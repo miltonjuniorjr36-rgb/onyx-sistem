@@ -22,6 +22,7 @@ import {
 } from 'lucide-react'
 import useOrderStore from '@/stores/orderStore'
 import { useUserStore } from '@/stores/userStore'
+import { useLanguage } from '@/contexts/LanguageContext'
 import { cn } from '@/lib/utils'
 
 export function AppSidebar() {
@@ -29,19 +30,24 @@ export function AppSidebar() {
   const { recentOrders } = useOrderStore()
   const { currentUser } = useUserStore()
   const { state } = useSidebar()
+  const { t } = useLanguage()
   const isCollapsed = state === 'collapsed'
 
   const isAdmin = currentUser?.role === 'Admin'
 
   const navItems = [
-    { label: 'Dashboard / Orders', icon: Home, path: '/orders-amount' },
-    { label: 'Reports', icon: BarChart3, path: '/orders-amount/reports' },
-    { label: 'Products', icon: Package, path: '/products' },
+    { label: t('nav.dashboard'), icon: Home, path: '/orders-amount' },
+    {
+      label: t('nav.reports'),
+      icon: BarChart3,
+      path: '/orders-amount/reports',
+    },
+    { label: t('nav.products'), icon: Package, path: '/products' },
   ]
 
   const adminItems = [
-    { label: 'User Management', icon: Users, path: '/users' },
-    { label: 'Activity Logs', icon: ShieldAlert, path: '/logs' },
+    { label: t('nav.users'), icon: Users, path: '/users' },
+    { label: t('nav.logs'), icon: ShieldAlert, path: '/logs' },
   ]
 
   return (
@@ -53,16 +59,16 @@ export function AppSidebar() {
             isCollapsed ? 'w-0 opacity-0' : 'w-full opacity-100',
           )}
         >
-          <span className="text-primary">ONYX</span>
+          <span className="text-primary">{t('app.name')}</span>
           <span className="text-xs text-muted-foreground whitespace-nowrap">
-            Order System
+            {t('app.subtitle')}
           </span>
         </div>
         {isCollapsed && <span className="text-primary font-bold">O</span>}
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Main Menu</SidebarGroupLabel>
+          <SidebarGroupLabel>{t('nav.main_menu')}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => (
@@ -85,7 +91,7 @@ export function AppSidebar() {
 
         {isAdmin && (
           <SidebarGroup>
-            <SidebarGroupLabel>Administration</SidebarGroupLabel>
+            <SidebarGroupLabel>{t('nav.admin')}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {adminItems.map((item) => (
@@ -109,7 +115,7 @@ export function AppSidebar() {
 
         {recentOrders.length > 0 && (
           <SidebarGroup>
-            <SidebarGroupLabel>Quick Access</SidebarGroupLabel>
+            <SidebarGroupLabel>{t('nav.quick_access')}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {recentOrders.map((order) => (

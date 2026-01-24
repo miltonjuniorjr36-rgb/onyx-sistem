@@ -8,11 +8,13 @@ import { ProfitSummary } from '@/components/orders/ProfitSummary'
 import { CustomerPaymentSection } from '@/components/orders/CustomerPaymentSection'
 import { SupplierSection } from '@/components/orders/SupplierSection'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/contexts/LanguageContext'
 
 export default function OrderDetail() {
   const { customer_invoice } = useParams<{ customer_invoice: string }>()
   const { orders, deleteOrder } = useOrderStore()
   const { currentUser } = useUserStore()
+  const { t } = useLanguage()
   const navigate = useNavigate()
 
   // Permissions
@@ -27,24 +29,26 @@ export default function OrderDetail() {
   if (!order) {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] text-center">
-        <h2 className="text-2xl font-bold mb-2">Order Not Found</h2>
-        <p className="text-muted-foreground mb-6">
-          The order you are looking for does not exist or has been removed.
-        </p>
-        <Button onClick={() => navigate('/orders-amount')}>Back to List</Button>
+        <h2 className="text-2xl font-bold mb-2">
+          {t('order_detail.not_found')}
+        </h2>
+        <Button onClick={() => navigate('/orders-amount')}>
+          {t('common.back')}
+        </Button>
       </div>
     )
   }
 
   const handleDelete = () => {
-    if (
-      confirm(
-        'WARNING: This will permanently delete the order and all associated financial records. Continue?',
-      )
-    ) {
+    if (confirm(t('order_detail.delete_confirm'))) {
       deleteOrder(order.id)
       navigate('/orders-amount')
     }
+  }
+
+  const translateStatus = (status: string) => {
+    const key = `status.${status.toLowerCase().replace(/ /g, '_')}`
+    return t(key)
   }
 
   const currencySymbol = order.currency === 'USD' ? '$' : '¥'
@@ -87,13 +91,15 @@ export default function OrderDetail() {
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
               <span className="flex items-center gap-1">
-                Invoice:{' '}
+                {t('dashboard.invoice')}:{' '}
                 <span className="font-medium text-foreground">
                   {order.invoice_no}
                 </span>
               </span>
               <span className="w-1 h-1 rounded-full bg-border" />
-              <span>Date: {order.order_date}</span>
+              <span>
+                {t('common.date')}: {order.order_date}
+              </span>
               <span className="w-1 h-1 rounded-full bg-border" />
               <Badge
                 className={
@@ -104,7 +110,7 @@ export default function OrderDetail() {
                       : 'bg-gray-500 hover:bg-gray-600'
                 }
               >
-                {order.status}
+                {translateStatus(order.status)}
               </Badge>
             </div>
           </div>
@@ -113,11 +119,11 @@ export default function OrderDetail() {
           <div className="flex items-center gap-2">
             <Link to={`/orders-amount/${order.id}/edit`}>
               <Button variant="outline" size="sm">
-                <Edit className="h-4 w-4 mr-2" /> Edit Details
+                <Edit className="h-4 w-4 mr-2" /> {t('common.edit')}
               </Button>
             </Link>
             <Button variant="destructive" size="sm" onClick={handleDelete}>
-              <Trash2 className="h-4 w-4 mr-2" /> Delete
+              <Trash2 className="h-4 w-4 mr-2" /> {t('common.delete')}
             </Button>
           </div>
         )}
@@ -126,7 +132,9 @@ export default function OrderDetail() {
       {/* Profit Analysis */}
       <section>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold">Financial Summary</h2>
+          <h2 className="text-lg font-semibold">
+            {t('order_detail.financial_summary')}
+          </h2>
         </div>
         <ProfitSummary order={order} />
       </section>
@@ -142,19 +150,25 @@ export default function OrderDetail() {
         {/* Right Column: Info & Actions */}
         <div className="space-y-6">
           <div className="rounded-xl border bg-card text-card-foreground shadow-sm p-6 sticky top-6">
-            <h3 className="font-semibold mb-4 text-lg">Order Details</h3>
+            <h3 className="font-semibold mb-4 text-lg">
+              {t('order_detail.order_details')}
+            </h3>
             <div className="space-y-4 text-sm">
               <div className="flex justify-between py-2 border-b">
-                <span className="text-muted-foreground">Internal ID</span>
+                <span className="text-muted-foreground">
+                  {t('order_form.internal_id')}
+                </span>
                 <span className="font-medium">{order.internal_id}</span>
               </div>
               <div className="flex justify-between py-2 border-b">
-                <span className="text-muted-foreground">Customer</span>
+                <span className="text-muted-foreground">
+                  {t('dashboard.customer')}
+                </span>
                 <span className="font-medium">{order.customer_name}</span>
               </div>
               <div className="flex justify-between py-2 border-b">
                 <span className="text-muted-foreground">
-                  Total Value (Contract)
+                  {t('order_detail.contract_value')}
                 </span>
                 <span className="font-medium">
                   {currencySymbol} {order.total_value.toLocaleString()}
@@ -162,7 +176,9 @@ export default function OrderDetail() {
               </div>
               {/* Added Financial Overview for immediate visibility */}
               <div className="flex justify-between py-2 border-b">
-                <span className="text-muted-foreground">Amount Received</span>
+                <span className="text-muted-foreground">
+                  {t('order_detail.amount_received')}
+                </span>
                 <span className="font-medium text-green-600">
                   {currencySymbol}{' '}
                   {totalReceived.toLocaleString(undefined, {
@@ -171,7 +187,9 @@ export default function OrderDetail() {
                 </span>
               </div>
               <div className="flex justify-between py-2 border-b">
-                <span className="text-muted-foreground">Balance Due</span>
+                <span className="text-muted-foreground">
+                  {t('order_detail.balance_due')}
+                </span>
                 <span
                   className={cn(
                     'font-medium',
@@ -188,14 +206,16 @@ export default function OrderDetail() {
               </div>
 
               <div className="flex justify-between py-2 border-b">
-                <span className="text-muted-foreground">Suppliers Linked</span>
+                <span className="text-muted-foreground">
+                  {t('order_detail.suppliers_linked')}
+                </span>
                 <span className="font-medium">{order.suppliers.length}</span>
               </div>
 
               {order.invoice_attachment && (
                 <div className="flex justify-between py-2 border-b items-center">
                   <span className="text-muted-foreground">
-                    Invoice Attachment
+                    {t('order_form.invoice_attachment')}
                   </span>
                   <a
                     href={order.invoice_attachment.url}
@@ -214,9 +234,7 @@ export default function OrderDetail() {
 
               <div className="pt-2">
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Profit is calculated by subtracting all supplier payments and
-                  extra costs from the total amount received from the customer
-                  (converted to RMB).
+                  {t('order_detail.profit_note')}
                 </p>
               </div>
             </div>

@@ -32,11 +32,13 @@ import { Label } from '@/components/ui/label'
 import { useProductStore } from '@/stores/productStore'
 import { useUserStore } from '@/stores/userStore'
 import { toast } from 'sonner'
+import { useLanguage } from '@/contexts/LanguageContext'
 
 export default function ProductCategories() {
   const { categories, addCategory, updateCategory, deleteCategory, files } =
     useProductStore()
   const { currentUser } = useUserStore()
+  const { t } = useLanguage()
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [editingCategory, setEditingCategory] = useState<{
     id: string
@@ -61,16 +63,16 @@ export default function ProductCategories() {
 
   const handleSave = () => {
     if (!categoryName.trim()) {
-      toast.error('Category name is required')
+      toast.error(t('validation.required'))
       return
     }
 
     if (editingCategory) {
       updateCategory(editingCategory.id, categoryName)
-      toast.success('Category updated successfully')
+      toast.success(t('common.save'))
     } else {
       addCategory(categoryName)
-      toast.success('Category created successfully')
+      toast.success(t('common.save'))
     }
     setIsDialogOpen(false)
   }
@@ -79,7 +81,7 @@ export default function ProductCategories() {
     if (deletingId) {
       deleteCategory(deletingId)
       setDeletingId(null)
-      toast.success('Category deleted successfully')
+      toast.success(t('common.delete'))
     }
   }
 
@@ -91,14 +93,14 @@ export default function ProductCategories() {
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Products</h1>
-          <p className="text-muted-foreground mt-1">
-            Manage product categories and files.
-          </p>
+          <h1 className="text-3xl font-bold tracking-tight">
+            {t('products.title')}
+          </h1>
+          <p className="text-muted-foreground mt-1">{t('products.subtitle')}</p>
         </div>
         {canEdit && (
           <Button onClick={() => handleOpenDialog()} className="gap-2">
-            <Plus className="h-4 w-4" /> New Category
+            <Plus className="h-4 w-4" /> {t('products.new_category')}
           </Button>
         )}
       </div>
@@ -119,7 +121,7 @@ export default function ProductCategories() {
                     {category.name}
                   </h3>
                   <p className="text-sm text-muted-foreground mt-1">
-                    {getFileCount(category.id)} files
+                    {getFileCount(category.id)} {t('products.files_found')}
                   </p>
                 </div>
               </CardContent>
@@ -137,13 +139,13 @@ export default function ProductCategories() {
                     <DropdownMenuItem
                       onClick={() => handleOpenDialog(category)}
                     >
-                      <Edit className="mr-2 h-4 w-4" /> Rename
+                      <Edit className="mr-2 h-4 w-4" /> {t('common.edit')}
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       className="text-destructive focus:text-destructive"
                       onClick={() => setDeletingId(category.id)}
                     >
-                      <Trash2 className="mr-2 h-4 w-4" /> Delete
+                      <Trash2 className="mr-2 h-4 w-4" /> {t('common.delete')}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -157,13 +159,15 @@ export default function ProductCategories() {
             <div className="bg-muted p-4 rounded-full mb-4">
               <Folder className="h-8 w-8 text-muted-foreground" />
             </div>
-            <h3 className="font-semibold text-lg">No categories found</h3>
+            <h3 className="font-semibold text-lg">
+              {t('products.no_categories')}
+            </h3>
             <p className="text-muted-foreground mb-4 max-w-sm">
-              Start by creating a category to organize your product files.
+              {t('products.start_creating')}
             </p>
             {canEdit && (
               <Button onClick={() => handleOpenDialog()} variant="outline">
-                Create First Category
+                {t('products.create_first')}
               </Button>
             )}
           </div>
@@ -175,7 +179,9 @@ export default function ProductCategories() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              {editingCategory ? 'Rename Category' : 'New Category'}
+              {editingCategory
+                ? t('products.rename_category')
+                : t('products.new_category')}
             </DialogTitle>
             <DialogDescription>
               {editingCategory
@@ -185,7 +191,7 @@ export default function ProductCategories() {
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
-              <Label htmlFor="name">Name</Label>
+              <Label htmlFor="name">{t('products.category_name')}</Label>
               <Input
                 id="name"
                 value={categoryName}
@@ -197,9 +203,9 @@ export default function ProductCategories() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsDialogOpen(false)}>
-              Cancel
+              {t('common.cancel')}
             </Button>
-            <Button onClick={handleSave}>Save</Button>
+            <Button onClick={handleSave}>{t('common.save')}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -211,19 +217,18 @@ export default function ProductCategories() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogTitle>{t('common.warning')}</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the
-              category and all associated files.
+              {t('products.delete_category_confirm')}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Delete
+              {t('common.delete')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

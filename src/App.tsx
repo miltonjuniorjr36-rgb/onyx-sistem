@@ -13,39 +13,45 @@ import ProductCategories from './pages/products/ProductCategories'
 import CategoryDetail from './pages/products/CategoryDetail'
 import UserManagement from './pages/users/UserManagement'
 import ActivityLogs from './pages/admin/ActivityLogs'
+import { LanguageProvider } from '@/contexts/LanguageContext'
 
 const App = () => (
   <BrowserRouter
     future={{ v7_startTransition: false, v7_relativeSplatPath: false }}
   >
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <Routes>
-        <Route element={<Layout />}>
-          <Route path="/" element={<Navigate to="/orders-amount" replace />} />
+    <LanguageProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <Routes>
+          <Route element={<Layout />}>
+            <Route
+              path="/"
+              element={<Navigate to="/orders-amount" replace />}
+            />
 
-          {/* Orders Routes */}
-          <Route path="/orders-amount" element={<OrdersList />} />
-          <Route path="/orders-amount/new" element={<OrderForm />} />
-          <Route path="/orders-amount/reports" element={<OrderReports />} />
-          <Route
-            path="/orders-amount/:customer_invoice"
-            element={<OrderDetail />}
-          />
-          <Route path="/orders-amount/:id/edit" element={<OrderForm />} />
+            {/* Orders Routes */}
+            <Route path="/orders-amount" element={<OrdersList />} />
+            <Route path="/orders-amount/new" element={<OrderForm />} />
+            <Route path="/orders-amount/reports" element={<OrderReports />} />
+            <Route
+              path="/orders-amount/:customer_invoice"
+              element={<OrderDetail />}
+            />
+            <Route path="/orders-amount/:id/edit" element={<OrderForm />} />
 
-          {/* Product Routes */}
-          <Route path="/products" element={<ProductCategories />} />
-          <Route path="/products/:categoryId" element={<CategoryDetail />} />
+            {/* Product Routes */}
+            <Route path="/products" element={<ProductCategories />} />
+            <Route path="/products/:categoryId" element={<CategoryDetail />} />
 
-          {/* Admin Routes */}
-          <Route path="/users" element={<UserManagement />} />
-          <Route path="/logs" element={<ActivityLogs />} />
-        </Route>
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </TooltipProvider>
+            {/* Admin Routes */}
+            <Route path="/users" element={<UserManagement />} />
+            <Route path="/logs" element={<ActivityLogs />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </TooltipProvider>
+    </LanguageProvider>
   </BrowserRouter>
 )
 

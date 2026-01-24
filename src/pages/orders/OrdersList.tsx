@@ -26,10 +26,12 @@ import {
 } from '@/components/ui/dropdown-menu'
 import useOrderStore from '@/stores/orderStore'
 import { useUserStore } from '@/stores/userStore'
+import { useLanguage } from '@/contexts/LanguageContext'
 
 export default function OrdersList() {
   const { orders } = useOrderStore()
   const { currentUser } = useUserStore()
+  const { t } = useLanguage()
   const navigate = useNavigate()
 
   const canEdit =
@@ -101,27 +103,32 @@ export default function OrdersList() {
     )
   }, [orders])
 
+  const translateStatus = (status: string) => {
+    const key = `status.${status.toLowerCase().replace(/ /g, '_')}`
+    return t(key)
+  }
+
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
-            Orders Dashboard
+            {t('dashboard.title')}
           </h1>
           <p className="text-muted-foreground mt-1">
-            Manage imports, payments, and cash flow.
+            {t('dashboard.subtitle')}
           </p>
         </div>
         <div className="flex items-center gap-3">
           <Link to="/orders-amount/reports">
             <Button variant="outline" className="gap-2">
-              <TrendingUp className="h-4 w-4" /> Reports
+              <TrendingUp className="h-4 w-4" /> {t('nav.reports')}
             </Button>
           </Link>
           {canEdit && (
             <Link to="/orders-amount/new">
               <Button className="gap-2 shadow-md">
-                <Plus className="h-4 w-4" /> New Order
+                <Plus className="h-4 w-4" /> {t('order_form.title_new')}
               </Button>
             </Link>
           )}
@@ -133,7 +140,7 @@ export default function OrdersList() {
         <Card className="shadow-sm border-l-4 border-l-blue-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Received (Est. USD)
+              {t('dashboard.total_received')}
             </CardTitle>
             <DollarSign className="h-4 w-4 text-blue-500" />
           </CardHeader>
@@ -145,10 +152,10 @@ export default function OrdersList() {
               })}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
-              Accumulated Cash In
+              {t('dashboard.accumulated_cash_in')}
             </p>
             <div className="mt-3 text-xs font-medium text-blue-600 bg-blue-50 inline-block px-2 py-1 rounded">
-              Receivable: ${' '}
+              {t('dashboard.receivable')}: ${' '}
               {financialSummary.receivableUSD.toLocaleString(undefined, {
                 maximumFractionDigits: 0,
               })}
@@ -159,7 +166,7 @@ export default function OrdersList() {
         <Card className="shadow-sm border-l-4 border-l-orange-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Outflows (RMB)
+              {t('dashboard.total_outflows')}
             </CardTitle>
             <TrendingDown className="h-4 w-4 text-orange-500" />
           </CardHeader>
@@ -171,10 +178,10 @@ export default function OrdersList() {
               })}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
-              Suppliers + Extra Costs
+              {t('dashboard.suppliers_extra')}
             </p>
             <div className="mt-3 text-xs font-medium text-orange-600 bg-orange-50 inline-block px-2 py-1 rounded">
-              Total Committed: ¥{' '}
+              {t('dashboard.total_committed')}: ¥{' '}
               {financialSummary.committedPayableRMB.toLocaleString(undefined, {
                 maximumFractionDigits: 0,
               })}
@@ -185,7 +192,7 @@ export default function OrdersList() {
         <Card className="shadow-sm border-l-4 border-l-green-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Active Orders
+              {t('dashboard.active_orders')}
             </CardTitle>
             <div className="h-4 w-4 text-green-500 font-bold text-center leading-4">
               #
@@ -199,9 +206,11 @@ export default function OrdersList() {
                 ).length
               }
             </div>
-            <p className="text-xs text-muted-foreground mt-1">In Progress</p>
+            <p className="text-xs text-muted-foreground mt-1">
+              {t('dashboard.in_progress')}
+            </p>
             <div className="mt-3 text-xs font-medium text-green-600 bg-green-50 inline-block px-2 py-1 rounded">
-              Total Registered: {orders.length}
+              {t('dashboard.total_registered')}: {orders.length}
             </div>
           </CardContent>
         </Card>
@@ -211,7 +220,7 @@ export default function OrdersList() {
       <div className="rounded-xl border bg-card shadow-sm overflow-hidden">
         <div className="p-4 border-b flex justify-between items-center bg-muted/30">
           <h3 className="font-semibold flex items-center gap-2">
-            Order List
+            {t('dashboard.order_list')}
             <Badge variant="secondary" className="text-xs font-normal">
               {orders.length}
             </Badge>
@@ -220,13 +229,13 @@ export default function OrdersList() {
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm" className="h-8 gap-1">
                 <Filter className="h-3.5 w-3.5" />
-                Filter
+                {t('common.filter')}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>All</DropdownMenuItem>
-              <DropdownMenuItem>Pending</DropdownMenuItem>
-              <DropdownMenuItem>Finished</DropdownMenuItem>
+              <DropdownMenuItem>{t('common.all')}</DropdownMenuItem>
+              <DropdownMenuItem>{t('status.partial')}</DropdownMenuItem>
+              <DropdownMenuItem>{t('status.finished')}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -234,13 +243,17 @@ export default function OrdersList() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-[180px]">Ref / Date</TableHead>
-                <TableHead>Customer</TableHead>
-                <TableHead>Invoice</TableHead>
-                <TableHead>Total Value</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Progress</TableHead>
-                <TableHead className="text-right">Action</TableHead>
+                <TableHead className="w-[180px]">
+                  {t('dashboard.ref_date')}
+                </TableHead>
+                <TableHead>{t('dashboard.customer')}</TableHead>
+                <TableHead>{t('dashboard.invoice')}</TableHead>
+                <TableHead>{t('dashboard.total_value')}</TableHead>
+                <TableHead>{t('common.status')}</TableHead>
+                <TableHead>{t('dashboard.progress')}</TableHead>
+                <TableHead className="text-right">
+                  {t('common.actions')}
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -250,7 +263,7 @@ export default function OrdersList() {
                     colSpan={7}
                     className="text-center h-24 text-muted-foreground"
                   >
-                    No orders found. Create a new order to start.
+                    {t('dashboard.no_orders')}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -315,13 +328,15 @@ export default function OrdersList() {
                               : ''
                           }
                         >
-                          {order.status}
+                          {translateStatus(order.status)}
                         </Badge>
                       </TableCell>
                       <TableCell>
                         <div className="w-full max-w-[120px] space-y-1.5">
                           <div className="flex justify-between text-xs">
-                            <span className="text-muted-foreground">Paid</span>
+                            <span className="text-muted-foreground">
+                              {t('status.paid')}
+                            </span>
                             <span className="font-medium">
                               {Math.round(percent)}%
                             </span>
@@ -336,7 +351,7 @@ export default function OrdersList() {
                       </TableCell>
                       <TableCell className="text-right">
                         <Button size="sm" variant="ghost">
-                          Details
+                          {t('common.details')}
                         </Button>
                       </TableCell>
                     </TableRow>

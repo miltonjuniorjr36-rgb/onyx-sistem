@@ -38,6 +38,7 @@ import useOrderStore from '@/stores/orderStore'
 import { useUserStore } from '@/stores/userStore'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
+import { useLanguage } from '@/contexts/LanguageContext'
 
 interface SupplierSectionProps {
   order: Order
@@ -53,6 +54,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
     deleteExtraCost,
   } = useOrderStore()
   const { currentUser } = useUserStore()
+  const { t } = useLanguage()
   const [isAddOpen, setIsAddOpen] = useState(false)
 
   const canEdit =
@@ -140,31 +142,36 @@ export function SupplierSection({ order }: SupplierSectionProps) {
     })
   }
 
+  const translateStatus = (status: string) => {
+    const key = `status.${status.toLowerCase().replace(/ /g, '_')}`
+    return t(key)
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-semibold tracking-tight">
-            Supplier Management
+            {t('order_detail.supplier_management')}
           </h2>
           <p className="text-sm text-muted-foreground">
-            Manage suppliers, factories, and logistics costs.
+            {t('order_detail.supplier_subtitle')}
           </p>
         </div>
         {canEdit && (
           <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
             <DialogTrigger asChild>
               <Button className="shadow-sm">
-                <Plus className="mr-2 h-4 w-4" /> Add Supplier
+                <Plus className="mr-2 h-4 w-4" /> {t('common.add')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>New Supplier / Cost</DialogTitle>
+                <DialogTitle>{t('common.new')}</DialogTitle>
               </DialogHeader>
               <div className="grid gap-4 py-4">
                 <div className="space-y-2">
-                  <Label>Supplier Name</Label>
+                  <Label>Name</Label>
                   <Input
                     placeholder="Ex: Factory X, DHL, Agent Y"
                     value={newSupplier.name}
@@ -174,9 +181,9 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Invoice (Ref)</Label>
+                  <Label>{t('dashboard.invoice')} (Ref)</Label>
                   <Input
-                    placeholder="Invoice No or Contract"
+                    placeholder="Invoice No"
                     value={newSupplier.invoice_no}
                     onChange={(e) =>
                       setNewSupplier({
@@ -188,7 +195,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Total Payable</Label>
+                    <Label>{t('common.amount')}</Label>
                     <Input
                       type="number"
                       placeholder="0.00"
@@ -202,7 +209,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Currency</Label>
+                    <Label>{t('common.currency')}</Label>
                     <Select
                       value={newSupplier.currency}
                       onValueChange={(v) =>
@@ -228,7 +235,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                   onClick={handleAddSupplier}
                   disabled={!newSupplier.name || !newSupplier.total_payable}
                 >
-                  Save Supplier
+                  {t('common.save')}
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -243,10 +250,8 @@ export function SupplierSection({ order }: SupplierSectionProps) {
               <User className="h-8 w-8 opacity-50" />
             </div>
             <div className="text-center">
-              <p className="font-medium">No suppliers registered</p>
-              <p className="text-sm">
-                Click "Add Supplier" to start tracking costs.
-              </p>
+              <p className="font-medium">{t('order_detail.no_suppliers')}</p>
+              <p className="text-sm">{t('order_detail.add_supplier_hint')}</p>
             </div>
           </CardContent>
         </Card>
@@ -289,7 +294,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
 
                     <div className="text-right mr-4 hidden sm:block">
                       <span className="text-xs text-muted-foreground uppercase tracking-wide">
-                        Commitment
+                        {t('dashboard.total_committed')}
                       </span>
                       <div className="font-mono font-medium">
                         {supplier.currency === 'USD' ? '$' : '¥'}{' '}
@@ -321,11 +326,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                             : 'bg-gray-500',
                       )}
                     >
-                      {isPaid
-                        ? 'Paid'
-                        : supplier.status === 'Partial'
-                          ? 'Partial'
-                          : 'Pending'}
+                      {translateStatus(isPaid ? 'Paid' : supplier.status)}
                     </Badge>
                   </div>
                 </AccordionTrigger>
@@ -335,7 +336,8 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <h4 className="font-semibold text-sm flex items-center gap-2 text-foreground/80">
-                          <Truck className="h-4 w-4" /> Supplier Payments
+                          <Truck className="h-4 w-4" />{' '}
+                          {t('profit.paid_suppliers')}
                         </h4>
                         {canEdit && (
                           <Button
@@ -347,7 +349,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                               setIsPayOpen(true)
                             }}
                           >
-                            <Plus className="h-3 w-3" /> Pay
+                            <Plus className="h-3 w-3" /> {t('common.pay')}
                           </Button>
                         )}
                       </div>
@@ -356,10 +358,10 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                           <TableHeader>
                             <TableRow className="h-8 hover:bg-transparent">
                               <TableHead className="h-8 text-xs font-medium">
-                                Date
+                                {t('common.date')}
                               </TableHead>
                               <TableHead className="h-8 text-xs font-medium text-right">
-                                Amount
+                                {t('common.amount')}
                               </TableHead>
                               {canEdit && (
                                 <TableHead className="h-8 w-[40px]"></TableHead>
@@ -415,8 +417,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <h4 className="font-semibold text-sm flex items-center gap-2 text-foreground/80">
-                          <Box className="h-4 w-4" /> Extra Costs
-                          (Logistics/Fees)
+                          <Box className="h-4 w-4" /> {t('profit.extra_costs')}
                         </h4>
                         {canEdit && (
                           <Button
@@ -428,7 +429,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                               setIsCostOpen(true)
                             }}
                           >
-                            <Plus className="h-3 w-3" /> Cost
+                            <Plus className="h-3 w-3" /> {t('common.cost')}
                           </Button>
                         )}
                       </div>
@@ -437,10 +438,10 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                           <TableHeader>
                             <TableRow className="h-8 hover:bg-transparent">
                               <TableHead className="h-8 text-xs font-medium">
-                                Description
+                                {t('common.description')}
                               </TableHead>
                               <TableHead className="h-8 text-xs font-medium text-right">
-                                Amount
+                                {t('common.amount')}
                               </TableHead>
                               {canEdit && (
                                 <TableHead className="h-8 w-[40px]"></TableHead>
@@ -492,8 +493,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                       </div>
                       {totalExtra > 0 && (
                         <div className="text-right text-xs font-semibold text-muted-foreground pt-1">
-                          Total Extras:{' '}
-                          {supplier.currency === 'USD' ? '$' : '¥'}{' '}
+                          Total: {supplier.currency === 'USD' ? '$' : '¥'}{' '}
                           {totalExtra.toLocaleString()}
                         </div>
                       )}
@@ -507,11 +507,11 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                         size="sm"
                         className="h-8 text-xs opacity-80 hover:opacity-100"
                         onClick={() => {
-                          if (confirm('Remove supplier?'))
+                          if (confirm(t('common.warning')))
                             deleteSupplier(order.id, supplier.id)
                         }}
                       >
-                        Remove Supplier
+                        {t('common.remove')}
                       </Button>
                     </div>
                   )}
@@ -526,11 +526,11 @@ export function SupplierSection({ order }: SupplierSectionProps) {
       <Dialog open={isPayOpen} onOpenChange={setIsPayOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Register Payment</DialogTitle>
+            <DialogTitle>{t('common.pay')}</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="space-y-2">
-              <Label>Payment Date</Label>
+              <Label>{t('common.date')}</Label>
               <Input
                 type="date"
                 value={tempPayment.date}
@@ -540,7 +540,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
               />
             </div>
             <div className="space-y-2">
-              <Label>Amount Paid</Label>
+              <Label>{t('common.amount')}</Label>
               <Input
                 type="number"
                 placeholder="0.00"
@@ -551,7 +551,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
               />
             </div>
             <div className="space-y-2">
-              <Label>Note</Label>
+              <Label>{t('common.note')}</Label>
               <Input
                 placeholder="Optional"
                 value={tempPayment.note}
@@ -563,7 +563,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
           </div>
           <DialogFooter>
             <Button onClick={handleAddPayment} disabled={!tempPayment.amount}>
-              Confirm
+              {t('common.confirm')}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -572,11 +572,11 @@ export function SupplierSection({ order }: SupplierSectionProps) {
       <Dialog open={isCostOpen} onOpenChange={setIsCostOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Add Extra Cost</DialogTitle>
+            <DialogTitle>{t('common.cost')}</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="space-y-2">
-              <Label>Cost Description</Label>
+              <Label>{t('common.description')}</Label>
               <Input
                 placeholder="Ex: Shipping, Customs Fee"
                 value={tempCost.label}
@@ -587,7 +587,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Date</Label>
+                <Label>{t('common.date')}</Label>
                 <Input
                   type="date"
                   value={tempCost.date}
@@ -597,7 +597,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                 />
               </div>
               <div className="space-y-2">
-                <Label>Amount</Label>
+                <Label>{t('common.amount')}</Label>
                 <Input
                   type="number"
                   placeholder="0.00"
@@ -614,7 +614,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
               onClick={handleAddCost}
               disabled={!tempCost.amount || !tempCost.label}
             >
-              Confirm
+              {t('common.confirm')}
             </Button>
           </DialogFooter>
         </DialogContent>

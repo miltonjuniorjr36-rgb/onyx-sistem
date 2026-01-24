@@ -1,12 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Order } from '@/types'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/contexts/LanguageContext'
 
 interface ProfitSummaryProps {
   order: Order
 }
 
 export function ProfitSummary({ order }: ProfitSummaryProps) {
+  const { t } = useLanguage()
+
   // 1. Customer Total Received (RMB) - Based on actual exchange rates logged in payments
   const customerReceivedRMB = order.customer_payments.reduce((acc, p) => {
     if (p.currency === 'RMB') {
@@ -52,7 +55,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
       <Card className="bg-blue-50/50 border-blue-100 shadow-sm">
         <CardHeader className="pb-2 p-4">
           <CardTitle className="text-xs font-bold uppercase tracking-wider text-blue-600">
-            Total Received (Client)
+            {t('profit.received_client')}
           </CardTitle>
         </CardHeader>
         <CardContent className="p-4 pt-0">
@@ -63,7 +66,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
             })}
           </div>
           <p className="text-xs text-muted-foreground mt-1">
-            Sum of converted payments
+            {t('profit.sum_converted')}
           </p>
         </CardContent>
       </Card>
@@ -71,7 +74,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
       <Card className="bg-orange-50/50 border-orange-100 shadow-sm">
         <CardHeader className="pb-2 p-4">
           <CardTitle className="text-xs font-bold uppercase tracking-wider text-orange-600">
-            Paid to Suppliers
+            {t('profit.paid_suppliers')}
           </CardTitle>
         </CardHeader>
         <CardContent className="p-4 pt-0">
@@ -82,7 +85,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
             })}
           </div>
           <p className="text-xs text-muted-foreground mt-1">
-            Executed payments
+            {t('profit.executed_payments')}
           </p>
         </CardContent>
       </Card>
@@ -90,7 +93,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
       <Card className="bg-purple-50/50 border-purple-100 shadow-sm">
         <CardHeader className="pb-2 p-4">
           <CardTitle className="text-xs font-bold uppercase tracking-wider text-purple-600">
-            Extra Costs
+            {t('profit.extra_costs')}
           </CardTitle>
         </CardHeader>
         <CardContent className="p-4 pt-0">
@@ -101,7 +104,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
             })}
           </div>
           <p className="text-xs text-muted-foreground mt-1">
-            Logistics and Fees
+            {t('profit.logistics_fees')}
           </p>
         </CardContent>
       </Card>
@@ -121,7 +124,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
               grossProfitRMB >= 0 ? 'text-green-600' : 'text-red-600',
             )}
           >
-            Real Profit (Cash Flow)
+            {t('profit.real_profit')}
           </CardTitle>
         </CardHeader>
         <CardContent className="p-4 pt-0">
@@ -137,7 +140,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
             })}
           </div>
           <p className="text-xs text-muted-foreground mt-1 font-medium">
-            Margin: {profitMargin.toFixed(1)}%
+            {t('profit.margin')}: {profitMargin.toFixed(1)}%
           </p>
         </CardContent>
       </Card>

@@ -1,10 +1,10 @@
-import { Search, Bell, User as UserIcon, LogOut } from 'lucide-react'
+import { Search, Bell, User as UserIcon, LogOut, Globe } from 'lucide-react'
 import { SidebarTrigger } from '@/components/ui/sidebar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { useUserStore } from '@/stores/userStore'
+import { useLanguage } from '@/contexts/LanguageContext'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,14 +15,20 @@ import {
 } from '@/components/ui/dropdown-menu'
 
 export function Header() {
-  const navigate = useNavigate()
   const [searchQuery, setSearchQuery] = useState('')
   const { currentUser, users, switchUser } = useUserStore()
+  const { t, language, setLanguage } = useLanguage()
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     console.log('Searching for:', searchQuery)
   }
+
+  const languages = [
+    { code: 'en', label: 'English' },
+    { code: 'pt', label: 'Português' },
+    { code: 'zh', label: '中文' },
+  ]
 
   return (
     <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background px-4 shadow-sm">
@@ -34,7 +40,7 @@ export function Header() {
           className="flex w-full max-w-lg items-center gap-0"
         >
           <Input
-            placeholder="Search invoice or customer..."
+            placeholder={t('app.search_placeholder')}
             className="rounded-l-full rounded-r-none border-r-0 focus-visible:ring-0 focus-visible:ring-offset-0"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -51,6 +57,26 @@ export function Header() {
       </div>
 
       <div className="flex items-center gap-2">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <Globe className="h-5 w-5" />
+              <span className="sr-only">Switch Language</span>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {languages.map((lang) => (
+              <DropdownMenuItem
+                key={lang.code}
+                onClick={() => setLanguage(lang.code as any)}
+                className={language === lang.code ? 'bg-muted' : ''}
+              >
+                {lang.label}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+
         <Button size="icon" variant="ghost">
           <Bell className="h-5 w-5" />
           <span className="sr-only">Notifications</span>
@@ -75,10 +101,10 @@ export function Header() {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel>{t('app.my_account')}</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuLabel className="font-normal text-xs text-muted-foreground">
-              Switch User (Dev Mode)
+              {t('app.switch_user')}
             </DropdownMenuLabel>
             {users.map((u) => (
               <DropdownMenuItem
@@ -91,7 +117,7 @@ export function Header() {
             ))}
             <DropdownMenuSeparator />
             <DropdownMenuItem className="text-destructive">
-              <LogOut className="mr-2 h-4 w-4" /> Log out
+              <LogOut className="mr-2 h-4 w-4" /> {t('app.logout')}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

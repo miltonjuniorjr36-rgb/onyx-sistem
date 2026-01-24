@@ -67,19 +67,14 @@ import { Textarea } from '@/components/ui/textarea'
 import { useProductStore } from '@/stores/productStore'
 import { useUserStore } from '@/stores/userStore'
 import { toast } from 'sonner'
-
-const fileSchema = z.object({
-  name: z.string().min(1, 'Name is required'),
-  description: z.string().optional(),
-  date: z.string().optional(),
-  attachment: z.any().refine((file) => !!file, 'File is required'),
-})
+import { useLanguage } from '@/contexts/LanguageContext'
 
 export default function CategoryDetail() {
   const { categoryId } = useParams<{ categoryId: string }>()
   const navigate = useNavigate()
   const { categories, files, addFile, deleteFile } = useProductStore()
   const { currentUser } = useUserStore()
+  const { t } = useLanguage()
 
   const category = categories.find((c) => c.id === categoryId)
 
@@ -91,6 +86,20 @@ export default function CategoryDetail() {
 
   const canEdit =
     currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
+
+  // Memoize schema
+  const fileSchema = useMemo(
+    () =>
+      z.object({
+        name: z.string().min(1, t('validation.required')),
+        description: z.string().optional(),
+        date: z.string().optional(),
+        attachment: z
+          .any()
+          .refine((file) => !!file, t('validation.file_required')),
+      }),
+    [t],
+  )
 
   // Form setup
   const form = useForm<z.infer<typeof fileSchema>>({
@@ -133,8 +142,12 @@ export default function CategoryDetail() {
   if (!category) {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] text-center">
-        <h2 className="text-2xl font-bold mb-2">Category Not Found</h2>
-        <Button onClick={() => navigate('/products')}>Back to Products</Button>
+        <h2 className="text-2xl font-bold mb-2">
+          {t('products.no_categories')}
+        </h2>
+        <Button onClick={() => navigate('/products')}>
+          {t('common.back')}
+        </Button>
       </div>
     )
   }
@@ -157,7 +170,7 @@ export default function CategoryDetail() {
       size: fileObj.size,
     })
 
-    toast.success('File added successfully!')
+    toast.success(t('common.save'))
     setIsAddDialogOpen(false)
     form.reset()
   }
@@ -166,7 +179,7 @@ export default function CategoryDetail() {
     if (deletingFileId) {
       deleteFile(deletingFileId)
       setDeletingFileId(null)
-      toast.success('File removed successfully')
+      toast.success(t('common.delete'))
     }
   }
 
@@ -194,13 +207,13 @@ export default function CategoryDetail() {
               {category.name}
             </h1>
             <p className="text-muted-foreground text-sm">
-              {filteredFiles.length} files found
+              {filteredFiles.length} {t('products.files_found')}
             </p>
           </div>
         </div>
         {canEdit && (
           <Button onClick={() => setIsAddDialogOpen(true)} className="gap-2">
-            <Upload className="h-4 w-4" /> Add File
+            <Upload className="h-4 w-4" /> {t('products.add_file')}
           </Button>
         )}
       </div>
@@ -210,7 +223,7 @@ export default function CategoryDetail() {
         <div className="relative w-full sm:max-w-xs">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search files..."
+            placeholder={t('products.search_files')}
             className="pl-9"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -226,11 +239,11 @@ export default function CategoryDetail() {
                 className="gap-2 w-full sm:w-auto"
               >
                 <ArrowUpDown className="h-4 w-4" />
-                Sort by: {sortBy === 'name' ? 'Name' : 'Date'}
+                {t('common.sort_by')}: {sortBy === 'name' ? 'Name' : 'Date'}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+              <DropdownMenuLabel>{t('common.sort_by')}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuRadioGroup
                 value={sortBy}
@@ -254,15 +267,17 @@ export default function CategoryDetail() {
           <TableHeader>
             <TableRow>
               <TableHead className="w-[50px]"></TableHead>
-              <TableHead>Name</TableHead>
+              <TableHead>{t('products.file_name')}</TableHead>
               <TableHead className="hidden md:table-cell">
-                Description
+                {t('common.description')}
               </TableHead>
-              <TableHead>Date</TableHead>
+              <TableHead>{t('common.date')}</TableHead>
               <TableHead className="hidden sm:table-cell text-right">
                 Size
               </TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead className="text-right">
+                {t('common.actions')}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -274,7 +289,7 @@ export default function CategoryDetail() {
                 >
                   <div className="flex flex-col items-center justify-center gap-2">
                     <FileText className="h-8 w-8 opacity-20" />
-                    <p>No files found in this category.</p>
+                    <p>{t('products.no_files')}</p>
                   </div>
                 </TableCell>
               </TableRow>
@@ -315,7 +330,7 @@ export default function CategoryDetail() {
                         size="icon"
                         className="h-8 w-8 text-muted-foreground hover:text-primary"
                         asChild
-                        title="View/Download"
+                        title={t('common.download')}
                       >
                         <a
                           href={file.url}
@@ -339,7 +354,8 @@ export default function CategoryDetail() {
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem asChild>
                             <a href={file.url} target="_blank" rel="noreferrer">
-                              <Eye className="mr-2 h-4 w-4" /> View
+                              <Eye className="mr-2 h-4 w-4" />{' '}
+                              {t('common.view')}
                             </a>
                           </DropdownMenuItem>
                           {canEdit && (
@@ -349,7 +365,8 @@ export default function CategoryDetail() {
                                 className="text-destructive focus:text-destructive"
                                 onClick={() => setDeletingFileId(file.id)}
                               >
-                                <Trash2 className="mr-2 h-4 w-4" /> Delete
+                                <Trash2 className="mr-2 h-4 w-4" />{' '}
+                                {t('common.delete')}
                               </DropdownMenuItem>
                             </>
                           )}
@@ -368,10 +385,8 @@ export default function CategoryDetail() {
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
-            <DialogTitle>Add File</DialogTitle>
-            <DialogDescription>
-              Fill in the details and attach the file below.
-            </DialogDescription>
+            <DialogTitle>{t('products.add_file')}</DialogTitle>
+            <DialogDescription>{t('order_form.subtitle')}</DialogDescription>
           </DialogHeader>
 
           <Form {...form}>
@@ -384,7 +399,7 @@ export default function CategoryDetail() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>File Name</FormLabel>
+                    <FormLabel>{t('products.file_name')}</FormLabel>
                     <FormControl>
                       <Input placeholder="Ex: Summer Catalog 2024" {...field} />
                     </FormControl>
@@ -398,10 +413,10 @@ export default function CategoryDetail() {
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Description (Optional)</FormLabel>
+                    <FormLabel>{t('common.description')}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Additional details about the file..."
+                        placeholder="Additional details..."
                         {...field}
                       />
                     </FormControl>
@@ -415,7 +430,7 @@ export default function CategoryDetail() {
                 name="date"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Reference Date</FormLabel>
+                    <FormLabel>{t('products.reference_date')}</FormLabel>
                     <FormControl>
                       <Input type="date" {...field} />
                     </FormControl>
@@ -429,7 +444,7 @@ export default function CategoryDetail() {
                 name="attachment"
                 render={({ field: { value, onChange, ...fieldProps } }) => (
                   <FormItem>
-                    <FormLabel>Attachment</FormLabel>
+                    <FormLabel>{t('products.attachment')}</FormLabel>
                     <FormControl>
                       <Input
                         {...fieldProps}
@@ -452,9 +467,9 @@ export default function CategoryDetail() {
                   variant="outline"
                   onClick={() => setIsAddDialogOpen(false)}
                 >
-                  Cancel
+                  {t('common.cancel')}
                 </Button>
-                <Button type="submit">Add</Button>
+                <Button type="submit">{t('common.add')}</Button>
               </DialogFooter>
             </form>
           </Form>
@@ -468,19 +483,18 @@ export default function CategoryDetail() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete file?</AlertDialogTitle>
+            <AlertDialogTitle>{t('common.warning')}</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. The file will be permanently removed
-              from this category.
+              {t('products.delete_file_confirm')}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDeleteFile}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Delete
+              {t('common.delete')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

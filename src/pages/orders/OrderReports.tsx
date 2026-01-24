@@ -40,10 +40,11 @@ import {
 } from '@/components/ui/select'
 import useOrderStore from '@/stores/orderStore'
 import { format, parseISO, isValid } from 'date-fns'
-import { enUS } from 'date-fns/locale'
+import { useLanguage } from '@/contexts/LanguageContext'
 
 export default function OrderReports() {
   const { orders } = useOrderStore()
+  const { t, locale } = useLanguage()
   const [selectedYear, setSelectedYear] = useState<string>(
     new Date().getFullYear().toString(),
   )
@@ -66,8 +67,8 @@ export default function OrderReports() {
       const monthDate = new Date(parseInt(selectedYear), i, 1)
       return {
         monthIdx: i,
-        monthName: format(monthDate, 'MMM', { locale: enUS }),
-        fullMonthName: format(monthDate, 'MMMM', { locale: enUS }),
+        monthName: format(monthDate, 'MMM', { locale }),
+        fullMonthName: format(monthDate, 'MMMM', { locale }),
         revenueUSD: 0,
         revenueRMB: 0,
         expensesRMB: 0,
@@ -121,7 +122,7 @@ export default function OrderReports() {
     })
 
     return data
-  }, [orders, selectedYear])
+  }, [orders, selectedYear, locale])
 
   const totals = useMemo(() => {
     return reportData.reduce(
@@ -136,10 +137,22 @@ export default function OrderReports() {
   }, [reportData])
 
   const chartConfig = {
-    revenueUSD: { label: 'Revenue (USD)', color: 'hsl(var(--chart-1))' },
-    revenueRMB: { label: 'Revenue (RMB)', color: 'hsl(var(--chart-2))' },
-    expensesRMB: { label: 'Expenses (RMB)', color: 'hsl(var(--chart-5))' },
-    profitRMB: { label: 'Net Profit (RMB)', color: 'hsl(var(--chart-3))' },
+    revenueUSD: {
+      label: t('reports.revenue') + ' (USD)',
+      color: 'hsl(var(--chart-1))',
+    },
+    revenueRMB: {
+      label: t('reports.revenue') + ' (RMB)',
+      color: 'hsl(var(--chart-2))',
+    },
+    expensesRMB: {
+      label: t('reports.expenses') + ' (RMB)',
+      color: 'hsl(var(--chart-5))',
+    },
+    profitRMB: {
+      label: t('reports.net_profit') + ' (RMB)',
+      color: 'hsl(var(--chart-3))',
+    },
   }
 
   return (
@@ -147,11 +160,9 @@ export default function OrderReports() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
-            Financial Reports
+            {t('reports.title')}
           </h1>
-          <p className="text-muted-foreground mt-1">
-            Cash flow analysis based on actual payments (Cash Basis).
-          </p>
+          <p className="text-muted-foreground mt-1">{t('reports.subtitle')}</p>
         </div>
         <div className="w-[180px]">
           <Select value={selectedYear} onValueChange={setSelectedYear}>
@@ -174,7 +185,7 @@ export default function OrderReports() {
         <Card className="bg-blue-50/50 border-blue-100">
           <CardHeader className="pb-2 p-4">
             <CardTitle className="text-sm font-medium text-blue-800 uppercase tracking-wider">
-              Total Revenue (USD)
+              {t('reports.total_revenue_usd')}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
@@ -186,7 +197,7 @@ export default function OrderReports() {
         <Card className="bg-indigo-50/50 border-indigo-100">
           <CardHeader className="pb-2 p-4">
             <CardTitle className="text-sm font-medium text-indigo-800 uppercase tracking-wider">
-              Total Revenue (RMB)
+              {t('reports.total_revenue_rmb')}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
@@ -201,7 +212,7 @@ export default function OrderReports() {
         <Card className="bg-orange-50/50 border-orange-100">
           <CardHeader className="pb-2 p-4">
             <CardTitle className="text-sm font-medium text-orange-800 uppercase tracking-wider">
-              Total Expenses (RMB)
+              {t('reports.total_expenses_rmb')}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
@@ -220,7 +231,7 @@ export default function OrderReports() {
             <CardTitle
               className={`text-sm font-medium uppercase tracking-wider ${totals.profitRMB >= 0 ? 'text-green-800' : 'text-red-800'}`}
             >
-              Net Profit (RMB)
+              {t('reports.net_profit_rmb')}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
@@ -233,7 +244,7 @@ export default function OrderReports() {
               })}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
-              Margin:{' '}
+              {t('profit.margin')}:{' '}
               {totals.revenueRMB > 0
                 ? ((totals.profitRMB / totals.revenueRMB) * 100).toFixed(1)
                 : 0}
@@ -247,8 +258,8 @@ export default function OrderReports() {
         {/* Gross Revenue Chart */}
         <Card>
           <CardHeader>
-            <CardTitle>Monthly Revenue (USD)</CardTitle>
-            <CardDescription>Confirmed entries in Dollar</CardDescription>
+            <CardTitle>{t('reports.monthly_revenue')}</CardTitle>
+            <CardDescription>{t('reports.revenue')}</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer
@@ -295,9 +306,10 @@ export default function OrderReports() {
         {/* Profitability Chart */}
         <Card>
           <CardHeader>
-            <CardTitle>Cash Flow (RMB)</CardTitle>
+            <CardTitle>{t('reports.cash_flow')}</CardTitle>
             <CardDescription>
-              Comparison: Revenue vs Expenses vs Profit
+              {t('reports.revenue')} vs {t('reports.expenses')} vs{' '}
+              {t('reports.net_profit')}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -324,14 +336,14 @@ export default function OrderReports() {
                 <ChartLegend content={<ChartLegendContent />} />
                 <Bar
                   dataKey="revenueRMB"
-                  name="Revenue"
+                  name={t('reports.revenue')}
                   fill="var(--color-revenueRMB)"
                   radius={[4, 4, 0, 0]}
                   stackId="a"
                 />
                 <Bar
                   dataKey="expensesRMB"
-                  name="Expenses"
+                  name={t('reports.expenses')}
                   fill="var(--color-expensesRMB)"
                   radius={[4, 4, 0, 0]}
                   stackId="b"
@@ -339,7 +351,7 @@ export default function OrderReports() {
                 <Line
                   type="monotone"
                   dataKey="profitRMB"
-                  name="Net Profit"
+                  name={t('reports.net_profit')}
                   stroke="var(--color-profitRMB)"
                   strokeWidth={3}
                   dot={{ r: 4 }}
@@ -353,21 +365,29 @@ export default function OrderReports() {
       {/* Detailed Table */}
       <Card>
         <CardHeader>
-          <CardTitle>Monthly Details</CardTitle>
-          <CardDescription>
-            Consolidated data by reference month.
-          </CardDescription>
+          <CardTitle>{t('reports.monthly_details')}</CardTitle>
+          <CardDescription>{t('reports.subtitle')}</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Month</TableHead>
-                <TableHead className="text-right">Revenue (USD)</TableHead>
-                <TableHead className="text-right">Revenue (RMB)</TableHead>
-                <TableHead className="text-right">Expenses (RMB)</TableHead>
-                <TableHead className="text-right">Net Profit (RMB)</TableHead>
-                <TableHead className="text-right">Margin</TableHead>
+                <TableHead>{t('reports.month')}</TableHead>
+                <TableHead className="text-right">
+                  {t('reports.revenue')} (USD)
+                </TableHead>
+                <TableHead className="text-right">
+                  {t('reports.revenue')} (RMB)
+                </TableHead>
+                <TableHead className="text-right">
+                  {t('reports.expenses')} (RMB)
+                </TableHead>
+                <TableHead className="text-right">
+                  {t('reports.net_profit')} (RMB)
+                </TableHead>
+                <TableHead className="text-right">
+                  {t('profit.margin')}
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -408,7 +428,7 @@ export default function OrderReports() {
                 </TableRow>
               ))}
               <TableRow className="bg-muted/50 font-bold">
-                <TableCell>TOTAL ANNUAL</TableCell>
+                <TableCell>{t('reports.total_annual')}</TableCell>
                 <TableCell className="text-right font-mono">
                   $ {totals.revenueUSD.toLocaleString()}
                 </TableCell>

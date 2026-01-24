@@ -37,6 +37,7 @@ import { Plus, Trash2, Calendar } from 'lucide-react'
 import useOrderStore from '@/stores/orderStore'
 import { useUserStore } from '@/stores/userStore'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/contexts/LanguageContext'
 
 interface CustomerPaymentSectionProps {
   order: Order
@@ -45,6 +46,7 @@ interface CustomerPaymentSectionProps {
 export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
   const { addCustomerPayment, deleteCustomerPayment } = useOrderStore()
   const { currentUser } = useUserStore()
+  const { t } = useLanguage()
   const [isOpen, setIsOpen] = useState(false)
 
   const canEdit =
@@ -114,24 +116,28 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
     <Card className="overflow-hidden">
       <CardHeader className="flex flex-row items-center justify-between pb-4 bg-muted/20">
         <div>
-          <CardTitle className="text-lg">Customer Payments</CardTitle>
-          <CardDescription>Track received payments.</CardDescription>
+          <CardTitle className="text-lg">
+            {t('order_detail.customer_payments')}
+          </CardTitle>
+          <CardDescription>{t('dashboard.subtitle')}</CardDescription>
         </div>
         {canEdit && (
           <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>
               <Button size="sm" className="gap-1 shadow-sm">
-                <Plus className="h-4 w-4" /> New Payment
+                <Plus className="h-4 w-4" /> {t('common.add')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Add Payment</DialogTitle>
+                <DialogTitle>
+                  {t('common.add')} {t('common.amount')}
+                </DialogTitle>
               </DialogHeader>
               <div className="grid gap-4 py-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Date Received</Label>
+                    <Label>{t('common.date')}</Label>
                     <Input
                       type="date"
                       value={newPayment.date}
@@ -141,7 +147,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Currency</Label>
+                    <Label>{t('common.currency')}</Label>
                     <Select
                       value={newPayment.currency}
                       onValueChange={(v) =>
@@ -163,7 +169,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Amount Received</Label>
+                    <Label>{t('common.amount')}</Label>
                     <div className="relative">
                       <span className="absolute left-3 top-2.5 text-muted-foreground text-sm">
                         {newPayment.currency === 'USD' ? '$' : '¥'}
@@ -183,7 +189,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label>Exchange Rate (USD &rarr; RMB)</Label>
+                    <Label>Rate (USD &rarr; RMB)</Label>
                     <Input
                       type="number"
                       placeholder="Ex: 7.20"
@@ -206,7 +212,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                   </div>
                 )}
                 <div className="space-y-2">
-                  <Label>Note</Label>
+                  <Label>{t('common.note')}</Label>
                   <Input
                     placeholder="Ex: Deposit 30%"
                     value={newPayment.note}
@@ -221,7 +227,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                   onClick={handleAdd}
                   disabled={!newPayment.amount || !newPayment.exchange_rate}
                 >
-                  Confirm Payment
+                  {t('common.confirm')}
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -233,7 +239,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
       <div className="grid grid-cols-2 md:grid-cols-4 divide-x border-b bg-card">
         <div className="p-4 text-center">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
-            Order Total ({order.currency})
+            {t('dashboard.total_value')} ({order.currency})
           </span>
           <span className="font-bold text-lg text-foreground">
             {currencySymbol} {order.total_value.toLocaleString()}
@@ -241,7 +247,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
         </div>
         <div className="p-4 text-center">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
-            Received ({order.currency})
+            {t('profit.received_client')} ({order.currency})
           </span>
           <span className="font-bold text-lg text-green-600">
             {currencySymbol}{' '}
@@ -252,7 +258,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
         </div>
         <div className="p-4 text-center bg-blue-50/30">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
-            Received (RMB Total)
+            {t('profit.received_client')} (RMB)
           </span>
           <span className="font-bold text-lg text-blue-600">
             ¥{' '}
@@ -263,7 +269,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
         </div>
         <div className="p-4 text-center">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
-            To Receive ({order.currency})
+            {t('order_detail.balance_due')} ({order.currency})
           </span>
           <span
             className={cn(
@@ -281,11 +287,11 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
         <Table>
           <TableHeader>
             <TableRow className="bg-muted/5">
-              <TableHead className="w-[120px]">Date</TableHead>
-              <TableHead>Amount</TableHead>
+              <TableHead className="w-[120px]">{t('common.date')}</TableHead>
+              <TableHead>{t('common.amount')}</TableHead>
               <TableHead>Rate</TableHead>
               <TableHead>Value (RMB)</TableHead>
-              <TableHead>Note</TableHead>
+              <TableHead>{t('common.note')}</TableHead>
               {canEdit && <TableHead className="w-[50px]"></TableHead>}
             </TableRow>
           </TableHeader>
