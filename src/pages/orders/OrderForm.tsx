@@ -1,7 +1,8 @@
+import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import useOrderStore from '@/stores/orderStore'
 import { Button } from '@/components/ui/button'
 import {
@@ -11,6 +12,7 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
+  FormDescription,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import {
@@ -28,6 +30,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { toast } from 'sonner'
+import { ArrowLeft } from 'lucide-react'
 
 const orderSchema = z.object({
   internal_id: z.string().min(1, 'ID Interno é obrigatório'),
@@ -47,7 +50,11 @@ const orderSchema = z.object({
 
 export default function OrderForm() {
   const navigate = useNavigate()
-  const { addOrder } = useOrderStore()
+  const { id } = useParams()
+  const { addOrder, updateOrder, orders } = useOrderStore()
+
+  const isEdit = !!id
+  const existingOrder = orders.find((o) => o.id === id)
 
   const form = useForm<z.infer<typeof orderSchema>>({
     resolver: zodResolver(orderSchema),
@@ -61,40 +68,60 @@ export default function OrderForm() {
     },
   })
 
+  useEffect(() => {
+    if (isEdit && existingOrder) {
+      form.reset({
+        internal_id: existingOrder.internal_id,
+        customer_name: existingOrder.customer_name,
+        invoice_no: existingOrder.invoice_no,
+        order_date: existingOrder.order_date,
+        total_value: existingOrder.total_value,
+        status: existingOrder.status,
+      })
+    }
+  }, [isEdit, existingOrder, form])
+
   const onSubmit = (data: z.infer<typeof orderSchema>) => {
-    addOrder({
-      ...data,
-      customer_payments: [],
-      suppliers: [],
-    })
-    toast.success('Pedido criado com sucesso!')
+    if (isEdit && id) {
+      updateOrder(id, data)
+      toast.success('Pedido atualizado com sucesso!')
+    } else {
+      addOrder({
+        ...data,
+        customer_payments: [],
+        suppliers: [],
+      })
+      toast.success('Pedido criado com sucesso!')
+    }
     navigate('/orders-amount')
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="max-w-2xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="flex items-center gap-4">
+        <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
+          <ArrowLeft className="h-5 w-5" />
+        </Button>
         <div>
-          <h1 className="text-2xl font-bold">Novo Pedido</h1>
+          <h1 className="text-2xl font-bold">
+            {isEdit ? 'Editar Pedido' : 'Novo Pedido'}
+          </h1>
           <p className="text-muted-foreground">
-            Preencha os dados iniciais do pedido.
+            Preencha os dados principais do pedido.
           </p>
         </div>
-        <Button variant="outline" onClick={() => navigate(-1)}>
-          Cancelar
-        </Button>
       </div>
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Dados do Cliente & Pedido</CardTitle>
+              <CardTitle>Dados Gerais</CardTitle>
               <CardDescription>
-                Estes dados identificam o pedido no sistema.
+                Estes dados identificam o pedido e o cliente.
               </CardDescription>
             </CardHeader>
-            <CardContent className="grid gap-4">
+            <CardContent className="grid gap-6">
               <div className="grid grid-cols-2 gap-4">
                 <FormField
                   control={form.control}
@@ -160,10 +187,20 @@ export default function OrderForm() {
                     <FormItem>
                       <FormLabel>Valor Total (USD)</FormLabel>
                       <FormControl>
-                        <Input type="number" step="0.01" {...field} />
+                        <div className="relative">
+                          <span className="absolute left-3 top-2.5 text-muted-foreground">
+                            $
+                          </span>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            className="pl-7"
+                            {...field}
+                          />
+                        </div>
                       </FormControl>
                       <FormDescription>
-                        Valor total a receber do cliente em Dólar.
+                        Valor total a receber do cliente.
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
@@ -179,6 +216,7 @@ export default function OrderForm() {
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
+                        value={field.value}
                       >
                         <FormControl>
                           <SelectTrigger>
@@ -205,11 +243,15 @@ export default function OrderForm() {
           </Card>
 
           <div className="flex justify-end gap-4">
-            <Button type="button" variant="ghost" onClick={() => navigate(-1)}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => navigate(-1)}
+            >
               Cancelar
             </Button>
             <Button type="submit" className="min-w-[150px]">
-              Criar Pedido
+              {isEdit ? 'Salvar Alterações' : 'Criar Pedido'}
             </Button>
           </div>
         </form>

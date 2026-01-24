@@ -1,12 +1,6 @@
 import { useState } from 'react'
-import { Order, Supplier, Currency } from '@/types'
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from '@/components/ui/card'
+import { Order, Currency } from '@/types'
+import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -39,7 +33,7 @@ import {
   DialogTrigger,
   DialogFooter,
 } from '@/components/ui/dialog'
-import { Plus, Trash2, Box, Truck } from 'lucide-react'
+import { Plus, Trash2, Box, Truck, User } from 'lucide-react'
 import useOrderStore from '@/stores/orderStore'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
@@ -144,23 +138,29 @@ export function SupplierSection({ order }: SupplierSectionProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold tracking-tight">
-          Gestão de Fornecedores
-        </h2>
+        <div>
+          <h2 className="text-xl font-semibold tracking-tight">
+            Gestão de Fornecedores
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            Adicione fornecedores, fábricas e custos logísticos.
+          </p>
+        </div>
         <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
           <DialogTrigger asChild>
-            <Button>
+            <Button className="shadow-sm">
               <Plus className="mr-2 h-4 w-4" /> Adicionar Fornecedor
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Novo Fornecedor</DialogTitle>
+              <DialogTitle>Novo Fornecedor / Custo</DialogTitle>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
                 <Label>Nome do Fornecedor</Label>
                 <Input
+                  placeholder="Ex: Fábrica X, DHL, Agente Y"
                   value={newSupplier.name}
                   onChange={(e) =>
                     setNewSupplier({ ...newSupplier, name: e.target.value })
@@ -168,8 +168,9 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                 />
               </div>
               <div className="space-y-2">
-                <Label>Invoice (Fatura)</Label>
+                <Label>Invoice (Referência)</Label>
                 <Input
+                  placeholder="Nº da Fatura ou Contrato"
                   value={newSupplier.invoice_no}
                   onChange={(e) =>
                     setNewSupplier({
@@ -184,6 +185,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                   <Label>Total a Pagar</Label>
                   <Input
                     type="number"
+                    placeholder="0.00"
                     value={newSupplier.total_payable}
                     onChange={(e) =>
                       setNewSupplier({
@@ -208,29 +210,41 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="RMB">RMB</SelectItem>
-                      <SelectItem value="USD">USD</SelectItem>
+                      <SelectItem value="RMB">RMB (¥)</SelectItem>
+                      <SelectItem value="USD">USD ($)</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
             </div>
             <DialogFooter>
-              <Button onClick={handleAddSupplier}>Salvar</Button>
+              <Button
+                onClick={handleAddSupplier}
+                disabled={!newSupplier.name || !newSupplier.total_payable}
+              >
+                Salvar Fornecedor
+              </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
       </div>
 
       {order.suppliers.length === 0 ? (
-        <Card className="border-dashed">
-          <CardContent className="flex flex-col items-center justify-center h-40 text-muted-foreground">
-            <Box className="h-10 w-10 mb-2 opacity-20" />
-            <p>Nenhum fornecedor vinculado a este pedido.</p>
+        <Card className="border-dashed bg-muted/10">
+          <CardContent className="flex flex-col items-center justify-center h-48 text-muted-foreground gap-3">
+            <div className="bg-muted p-4 rounded-full">
+              <User className="h-8 w-8 opacity-50" />
+            </div>
+            <div className="text-center">
+              <p className="font-medium">Nenhum fornecedor registrado</p>
+              <p className="text-sm">
+                Clique em "Adicionar Fornecedor" para começar a rastrear custos.
+              </p>
+            </div>
           </CardContent>
         </Card>
       ) : (
-        <Accordion type="single" collapsible className="w-full space-y-4">
+        <Accordion type="single" collapsible className="w-full space-y-3">
           {order.suppliers.map((supplier) => {
             const totalPaid = supplier.payments.reduce(
               (acc, p) => acc + p.amount,
@@ -241,100 +255,131 @@ export function SupplierSection({ order }: SupplierSectionProps) {
               0,
             )
             const remaining = supplier.total_payable - totalPaid
+            const isPaid = remaining <= 0 && supplier.total_payable > 0
 
             return (
               <AccordionItem
                 key={supplier.id}
                 value={supplier.id}
-                className="border rounded-lg bg-card px-4"
+                className="border rounded-lg bg-card px-4 shadow-sm"
               >
                 <AccordionTrigger className="hover:no-underline py-4">
-                  <div className="flex items-center justify-between w-full pr-4">
-                    <div className="text-left">
-                      <div className="font-semibold">{supplier.name}</div>
-                      <div className="text-xs text-muted-foreground">
+                  <div className="flex items-center justify-between w-full pr-4 gap-4">
+                    <div className="text-left flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-semibold">{supplier.name}</span>
+                        <Badge
+                          variant="outline"
+                          className="font-normal text-xs text-muted-foreground"
+                        >
+                          {supplier.currency}
+                        </Badge>
+                      </div>
+                      <div className="text-xs text-muted-foreground mt-0.5">
                         {supplier.invoice_no}
                       </div>
                     </div>
-                    <div className="flex items-center gap-4">
-                      <div className="text-right hidden sm:block">
-                        <div className="text-xs text-muted-foreground">
-                          Total / Restante
-                        </div>
-                        <div className="font-mono text-sm">
-                          {supplier.currency}{' '}
-                          {supplier.total_payable.toLocaleString()}
-                          <span className="mx-1 text-muted-foreground">/</span>
-                          <span
-                            className={cn(
-                              remaining > 0 ? 'text-red-600' : 'text-green-600',
-                            )}
-                          >
-                            {remaining.toLocaleString()}
-                          </span>
-                        </div>
+
+                    <div className="text-right mr-4 hidden sm:block">
+                      <span className="text-xs text-muted-foreground uppercase tracking-wide">
+                        Compromisso
+                      </span>
+                      <div className="font-mono font-medium">
+                        {supplier.currency === 'USD' ? '$' : '¥'}{' '}
+                        {supplier.total_payable.toLocaleString()}
                       </div>
-                      <Badge
-                        variant={
-                          supplier.status === 'Paid'
-                            ? 'default'
-                            : supplier.status === 'Partial'
-                              ? 'secondary'
-                              : 'outline'
-                        }
-                      >
-                        {supplier.status === 'Paid'
-                          ? 'Pago'
-                          : supplier.status === 'Partial'
-                            ? 'Parcial'
-                            : 'Pendente'}
-                      </Badge>
                     </div>
+
+                    <div className="text-right mr-4 hidden sm:block">
+                      <span className="text-xs text-muted-foreground uppercase tracking-wide">
+                        Restante
+                      </span>
+                      <div
+                        className={cn(
+                          'font-mono font-medium',
+                          remaining > 0 ? 'text-red-600' : 'text-green-600',
+                        )}
+                      >
+                        {remaining.toLocaleString()}
+                      </div>
+                    </div>
+
+                    <Badge
+                      className={cn(
+                        'whitespace-nowrap',
+                        isPaid
+                          ? 'bg-green-500 hover:bg-green-600'
+                          : supplier.status === 'Partial'
+                            ? 'bg-blue-500'
+                            : 'bg-gray-500',
+                      )}
+                    >
+                      {isPaid
+                        ? 'Pago'
+                        : supplier.status === 'Partial'
+                          ? 'Parcial'
+                          : 'Pendente'}
+                    </Badge>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pt-2 pb-6 border-t mt-2">
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid lg:grid-cols-2 gap-8">
                     {/* Payments Column */}
-                    <div className="space-y-2">
+                    <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <h4 className="font-medium text-sm flex items-center gap-2">
-                          <Truck className="h-4 w-4" /> Pagamentos
+                        <h4 className="font-semibold text-sm flex items-center gap-2 text-foreground/80">
+                          <Truck className="h-4 w-4" /> Pagamentos ao Fornecedor
                         </h4>
                         <Button
-                          variant="ghost"
+                          variant="outline"
                           size="sm"
-                          className="h-6 text-xs"
+                          className="h-7 text-xs gap-1"
                           onClick={() => {
                             setActiveSupplierId(supplier.id)
                             setIsPayOpen(true)
                           }}
                         >
-                          <Plus className="h-3 w-3 mr-1" /> Add
+                          <Plus className="h-3 w-3" /> Pagar
                         </Button>
                       </div>
-                      <div className="rounded-md border bg-muted/20">
+                      <div className="rounded-md border bg-muted/10 overflow-hidden">
                         <Table>
+                          <TableHeader>
+                            <TableRow className="h-8 hover:bg-transparent">
+                              <TableHead className="h-8 text-xs font-medium">
+                                Data
+                              </TableHead>
+                              <TableHead className="h-8 text-xs font-medium text-right">
+                                Valor
+                              </TableHead>
+                              <TableHead className="h-8 w-[40px]"></TableHead>
+                            </TableRow>
+                          </TableHeader>
                           <TableBody>
                             {supplier.payments.length === 0 && (
                               <TableRow>
-                                <TableCell className="text-center text-xs text-muted-foreground">
-                                  Sem pagamentos
+                                <TableCell
+                                  colSpan={3}
+                                  className="text-center text-xs text-muted-foreground py-4"
+                                >
+                                  Sem pagamentos registrados
                                 </TableCell>
                               </TableRow>
                             )}
                             {supplier.payments.map((p) => (
-                              <TableRow key={p.id}>
-                                <TableCell className="py-2 text-xs">
+                              <TableRow key={p.id} className="h-9">
+                                <TableCell className="py-1 text-xs">
                                   {p.date}
                                 </TableCell>
-                                <TableCell className="py-2 text-xs">
-                                  {p.currency} {p.amount.toLocaleString()}
+                                <TableCell className="py-1 text-xs text-right font-mono">
+                                  {p.currency === 'USD' ? '$' : '¥'}{' '}
+                                  {p.amount.toLocaleString()}
                                 </TableCell>
-                                <TableCell className="py-2 text-xs text-right">
+                                <TableCell className="py-1 text-xs text-right">
                                   <Button
                                     variant="ghost"
                                     size="icon"
-                                    className="h-5 w-5"
+                                    className="h-6 w-6"
                                     onClick={() =>
                                       deleteSupplierPayment(
                                         order.id,
@@ -343,7 +388,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                                       )
                                     }
                                   >
-                                    <Trash2 className="h-3 w-3" />
+                                    <Trash2 className="h-3 w-3 text-muted-foreground hover:text-destructive" />
                                   </Button>
                                 </TableCell>
                               </TableRow>
@@ -354,49 +399,62 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                     </div>
 
                     {/* Extra Costs Column */}
-                    <div className="space-y-2">
+                    <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <h4 className="font-medium text-sm flex items-center gap-2">
+                        <h4 className="font-semibold text-sm flex items-center gap-2 text-foreground/80">
                           <Box className="h-4 w-4" /> Custos Extras
+                          (Logística/Taxas)
                         </h4>
                         <Button
-                          variant="ghost"
+                          variant="outline"
                           size="sm"
-                          className="h-6 text-xs"
+                          className="h-7 text-xs gap-1"
                           onClick={() => {
                             setActiveSupplierId(supplier.id)
                             setIsCostOpen(true)
                           }}
                         >
-                          <Plus className="h-3 w-3 mr-1" /> Add
+                          <Plus className="h-3 w-3" /> Custo
                         </Button>
                       </div>
-                      <div className="rounded-md border bg-muted/20">
+                      <div className="rounded-md border bg-muted/10 overflow-hidden">
                         <Table>
+                          <TableHeader>
+                            <TableRow className="h-8 hover:bg-transparent">
+                              <TableHead className="h-8 text-xs font-medium">
+                                Descrição
+                              </TableHead>
+                              <TableHead className="h-8 text-xs font-medium text-right">
+                                Valor
+                              </TableHead>
+                              <TableHead className="h-8 w-[40px]"></TableHead>
+                            </TableRow>
+                          </TableHeader>
                           <TableBody>
                             {supplier.extra_costs.length === 0 && (
                               <TableRow>
-                                <TableCell className="text-center text-xs text-muted-foreground">
+                                <TableCell
+                                  colSpan={3}
+                                  className="text-center text-xs text-muted-foreground py-4"
+                                >
                                   Sem custos extras
                                 </TableCell>
                               </TableRow>
                             )}
                             {supplier.extra_costs.map((c) => (
-                              <TableRow key={c.id}>
-                                <TableCell className="py-2 text-xs">
-                                  {c.date || '-'}
-                                </TableCell>
-                                <TableCell className="py-2 text-xs">
+                              <TableRow key={c.id} className="h-9">
+                                <TableCell className="py-1 text-xs">
                                   {c.label}
                                 </TableCell>
-                                <TableCell className="py-2 text-xs">
-                                  {c.currency} {c.amount.toLocaleString()}
+                                <TableCell className="py-1 text-xs text-right font-mono">
+                                  {c.currency === 'USD' ? '$' : '¥'}{' '}
+                                  {c.amount.toLocaleString()}
                                 </TableCell>
-                                <TableCell className="py-2 text-xs text-right">
+                                <TableCell className="py-1 text-xs text-right">
                                   <Button
                                     variant="ghost"
                                     size="icon"
-                                    className="h-5 w-5"
+                                    className="h-6 w-6"
                                     onClick={() =>
                                       deleteExtraCost(
                                         order.id,
@@ -405,7 +463,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                                       )
                                     }
                                   >
-                                    <Trash2 className="h-3 w-3" />
+                                    <Trash2 className="h-3 w-3 text-muted-foreground hover:text-destructive" />
                                   </Button>
                                 </TableCell>
                               </TableRow>
@@ -414,18 +472,20 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                         </Table>
                       </div>
                       {totalExtra > 0 && (
-                        <div className="text-right text-xs font-medium text-muted-foreground">
-                          Total Extras: {supplier.currency}{' '}
+                        <div className="text-right text-xs font-semibold text-muted-foreground pt-1">
+                          Total Extras:{' '}
+                          {supplier.currency === 'USD' ? '$' : '¥'}{' '}
                           {totalExtra.toLocaleString()}
                         </div>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex justify-end mt-4 pt-4 border-t">
+                  <div className="flex justify-end mt-6 pt-4 border-t">
                     <Button
                       variant="destructive"
                       size="sm"
+                      className="h-8 text-xs opacity-80 hover:opacity-100"
                       onClick={() => {
                         if (confirm('Remover fornecedor?'))
                           deleteSupplier(order.id, supplier.id)
@@ -445,11 +505,11 @@ export function SupplierSection({ order }: SupplierSectionProps) {
       <Dialog open={isPayOpen} onOpenChange={setIsPayOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Registrar Pagamento</DialogTitle>
+            <DialogTitle>Registrar Pagamento Realizado</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="space-y-2">
-              <Label>Data</Label>
+              <Label>Data do Pagamento</Label>
               <Input
                 type="date"
                 value={tempPayment.date}
@@ -459,9 +519,10 @@ export function SupplierSection({ order }: SupplierSectionProps) {
               />
             </div>
             <div className="space-y-2">
-              <Label>Valor</Label>
+              <Label>Valor Pago</Label>
               <Input
                 type="number"
+                placeholder="0.00"
                 value={tempPayment.amount}
                 onChange={(e) =>
                   setTempPayment({ ...tempPayment, amount: e.target.value })
@@ -471,6 +532,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
             <div className="space-y-2">
               <Label>Observação</Label>
               <Input
+                placeholder="Opcional"
                 value={tempPayment.note}
                 onChange={(e) =>
                   setTempPayment({ ...tempPayment, note: e.target.value })
@@ -479,7 +541,9 @@ export function SupplierSection({ order }: SupplierSectionProps) {
             </div>
           </div>
           <DialogFooter>
-            <Button onClick={handleAddPayment}>Confirmar</Button>
+            <Button onClick={handleAddPayment} disabled={!tempPayment.amount}>
+              Confirmar
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -487,42 +551,50 @@ export function SupplierSection({ order }: SupplierSectionProps) {
       <Dialog open={isCostOpen} onOpenChange={setIsCostOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Custo Extra</DialogTitle>
+            <DialogTitle>Adicionar Custo Extra</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="space-y-2">
-              <Label>Data do Custo</Label>
+              <Label>Descrição do Custo</Label>
               <Input
-                type="date"
-                value={tempCost.date}
-                onChange={(e) =>
-                  setTempCost({ ...tempCost, date: e.target.value })
-                }
-              />
-            </div>
-            <div className="space-y-2">
-              <Label>Descrição (Label)</Label>
-              <Input
-                placeholder="Ex: Frete, Embalagem"
+                placeholder="Ex: Frete Interno, Embalagem Especial"
                 value={tempCost.label}
                 onChange={(e) =>
                   setTempCost({ ...tempCost, label: e.target.value })
                 }
               />
             </div>
-            <div className="space-y-2">
-              <Label>Valor</Label>
-              <Input
-                type="number"
-                value={tempCost.amount}
-                onChange={(e) =>
-                  setTempCost({ ...tempCost, amount: e.target.value })
-                }
-              />
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label>Data</Label>
+                <Input
+                  type="date"
+                  value={tempCost.date}
+                  onChange={(e) =>
+                    setTempCost({ ...tempCost, date: e.target.value })
+                  }
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Valor</Label>
+                <Input
+                  type="number"
+                  placeholder="0.00"
+                  value={tempCost.amount}
+                  onChange={(e) =>
+                    setTempCost({ ...tempCost, amount: e.target.value })
+                  }
+                />
+              </div>
             </div>
           </div>
           <DialogFooter>
-            <Button onClick={handleAddCost}>Confirmar</Button>
+            <Button
+              onClick={handleAddCost}
+              disabled={!tempCost.amount || !tempCost.label}
+            >
+              Confirmar
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

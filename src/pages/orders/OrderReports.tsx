@@ -12,9 +12,17 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from '@/components/ui/chart'
-import { Bar, BarChart, CartesianGrid, XAxis, Line, LineChart } from 'recharts'
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  XAxis,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+} from 'recharts'
 import useOrderStore from '@/stores/orderStore'
-import { format, parseISO } from 'date-fns'
+import { format, parseISO, isValid } from 'date-fns'
 
 export default function OrderReports() {
   const { orders } = useOrderStore()
@@ -32,35 +40,49 @@ export default function OrderReports() {
     }
   > = {}
 
-  for (let i = 0; i < 12; i++) {
-    const d = new Date(currentYear, i, 1)
-    const key = format(d, 'MMM')
-    monthlyDataMap[key] = {
-      month: key,
+  // Setup buckets
+  const monthNames = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ]
+  monthNames.forEach((m, i) => {
+    monthlyDataMap[m] = {
+      month: m,
       revenueUSD: 0,
       revenueRMB: 0,
       profitRMB: 0,
       expensesRMB: 0,
     }
-  }
+  })
 
   // Iterate orders to aggregate financial data
   orders.forEach((order) => {
-    // 1. Gross Revenue (Income)
+    // 1. Gross Revenue (Income) - Based on Payment Dates
     order.customer_payments.forEach((payment) => {
       try {
+        if (!payment.date) return
         const date = parseISO(payment.date)
-        if (date.getFullYear() === currentYear) {
-          const key = format(date, 'MMM')
+        if (isValid(date) && date.getFullYear() === currentYear) {
+          const key = format(date, 'MMM') // e.g., "Jan"
           if (monthlyDataMap[key]) {
             monthlyDataMap[key].revenueUSD += payment.amount
-            // RMB based on payment rate
+            // RMB based on actual logged payment rate
             const rate = payment.exchange_rate || 0
             monthlyDataMap[key].revenueRMB += payment.amount * rate
           }
         }
       } catch (e) {
-        /* ignore */
+        console.error(e)
       }
     })
 
@@ -69,15 +91,13 @@ export default function OrderReports() {
       // Supplier Payments
       supplier.payments.forEach((p) => {
         try {
+          if (!p.date) return
           const date = parseISO(p.date)
-          if (date.getFullYear() === currentYear) {
+          if (isValid(date) && date.getFullYear() === currentYear) {
             const key = format(date, 'MMM')
             if (monthlyDataMap[key]) {
-              // Convert expense to RMB
-              const amountRMB =
-                p.currency === 'RMB'
-                  ? p.amount
-                  : p.amount * (p.exchange_rate || 7.2)
+              // Convert expense to RMB if USD
+              const amountRMB = p.currency === 'RMB' ? p.amount : p.amount * 7.2
               monthlyDataMap[key].expensesRMB += amountRMB
             }
           }
@@ -86,11 +106,12 @@ export default function OrderReports() {
         }
       })
 
-      // Extra Costs (Assume payment date matches cost date)
+      // Extra Costs
       supplier.extra_costs.forEach((c) => {
         try {
-          const date = parseISO(c.date) // Now we have date in ExtraCost
-          if (date.getFullYear() === currentYear) {
+          if (!c.date) return
+          const date = parseISO(c.date)
+          if (isValid(date) && date.getFullYear() === currentYear) {
             const key = format(date, 'MMM')
             if (monthlyDataMap[key]) {
               const amountRMB = c.currency === 'RMB' ? c.amount : c.amount * 7.2
@@ -110,24 +131,7 @@ export default function OrderReports() {
       monthlyDataMap[key].revenueRMB - monthlyDataMap[key].expensesRMB
   })
 
-  // Convert map to array and sort
-  const monthOrder = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ]
-  const chartData = Object.values(monthlyDataMap).sort((a, b) => {
-    return monthOrder.indexOf(a.month) - monthOrder.indexOf(b.month)
-  })
+  const chartData = Object.values(monthlyDataMap)
 
   const revenueConfig = {
     revenueUSD: { label: 'Faturamento (USD)', color: 'hsl(var(--chart-1))' },
@@ -141,16 +145,22 @@ export default function OrderReports() {
   }
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Relatórios Financeiros</h1>
+    <div className="space-y-8 animate-in fade-in duration-500">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight">
+          Relatórios Financeiros
+        </h1>
+        <p className="text-muted-foreground mt-1">
+          Análise de fluxo de caixa baseada em pagamentos reais em {currentYear}
+          .
+        </p>
+      </div>
 
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Faturamento Bruto (Mensal)</CardTitle>
-            <CardDescription>
-              Entradas confirmadas em {currentYear}
-            </CardDescription>
+            <CardTitle>Faturamento Mensal</CardTitle>
+            <CardDescription>Entradas confirmadas (USD vs RMB)</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer
@@ -170,13 +180,13 @@ export default function OrderReports() {
                 <Bar
                   dataKey="revenueUSD"
                   fill="var(--color-revenueUSD)"
-                  radius={4}
+                  radius={[4, 4, 0, 0]}
                   name="USD"
                 />
                 <Bar
                   dataKey="revenueRMB"
                   fill="var(--color-revenueRMB)"
-                  radius={4}
+                  radius={[4, 4, 0, 0]}
                   name="RMB"
                 />
               </BarChart>
@@ -186,8 +196,10 @@ export default function OrderReports() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Fluxo de Caixa & Lucro Líquido</CardTitle>
-            <CardDescription>Receitas vs Despesas (RMB)</CardDescription>
+            <CardTitle>Fluxo de Caixa & Lucro</CardTitle>
+            <CardDescription>
+              Entradas, Saídas e Lucro Líquido (RMB)
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer
@@ -232,14 +244,14 @@ export default function OrderReports() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card>
+        <Card className="bg-blue-50/50 border-blue-100">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">
+            <CardTitle className="text-sm font-medium text-blue-800">
               Total Faturado (USD)
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold text-blue-900">
               ${' '}
               {chartData
                 .reduce((acc, c) => acc + c.revenueUSD, 0)
@@ -247,14 +259,28 @@ export default function OrderReports() {
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card
+          className={cn(
+            'border-1',
+            chartData.reduce((acc, c) => acc + c.profitRMB, 0) >= 0
+              ? 'bg-green-50/50 border-green-100'
+              : 'bg-red-50/50 border-red-100',
+          )}
+        >
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">
+            <CardTitle className="text-sm font-medium text-green-800">
               Lucro Líquido Acumulado (RMB)
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-600">
+            <div
+              className={cn(
+                'text-2xl font-bold',
+                chartData.reduce((acc, c) => acc + c.profitRMB, 0) >= 0
+                  ? 'text-green-900'
+                  : 'text-red-900',
+              )}
+            >
               ¥{' '}
               {chartData
                 .reduce((acc, c) => acc + c.profitRMB, 0)
@@ -265,11 +291,11 @@ export default function OrderReports() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium">
-              Margem Líquida Total
+              Margem Líquida Média
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-blue-600">
+            <div className="text-2xl font-bold text-primary">
               {(() => {
                 const totalRev = chartData.reduce(
                   (acc, c) => acc + c.revenueRMB,

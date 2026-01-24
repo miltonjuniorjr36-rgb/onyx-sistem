@@ -2,7 +2,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import useOrderStore from '@/stores/orderStore'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { ArrowLeft, Trash2 } from 'lucide-react'
+import { ArrowLeft, Trash2, Edit } from 'lucide-react'
 import { ProfitSummary } from '@/components/orders/ProfitSummary'
 import { CustomerPaymentSection } from '@/components/orders/CustomerPaymentSection'
 import { SupplierSection } from '@/components/orders/SupplierSection'
@@ -12,16 +12,20 @@ export default function OrderDetail() {
   const { orders, deleteOrder } = useOrderStore()
   const navigate = useNavigate()
 
+  // Support finding by ID or Invoice No for flexible routing
   const order =
     orders.find((o) => o.id === customer_invoice) ||
     orders.find((o) => o.invoice_no === customer_invoice)
 
   if (!order) {
     return (
-      <div className="flex flex-col items-center justify-center h-96">
-        <h2 className="text-2xl font-bold">Pedido não encontrado</h2>
-        <Button className="mt-4" onClick={() => navigate('/orders-amount')}>
-          Voltar
+      <div className="flex flex-col items-center justify-center h-[60vh] text-center">
+        <h2 className="text-2xl font-bold mb-2">Pedido não encontrado</h2>
+        <p className="text-muted-foreground mb-6">
+          O pedido que você procura não existe ou foi removido.
+        </p>
+        <Button onClick={() => navigate('/orders-amount')}>
+          Voltar para Lista
         </Button>
       </div>
     )
@@ -30,7 +34,7 @@ export default function OrderDetail() {
   const handleDelete = () => {
     if (
       confirm(
-        'Tem certeza que deseja excluir este pedido e todos os dados vinculados?',
+        'ATENÇÃO: Isso excluirá permanentemente o pedido e todos os registros financeiros associados. Continuar?',
       )
     ) {
       deleteOrder(order.id)
@@ -39,32 +43,44 @@ export default function OrderDetail() {
   }
 
   return (
-    <div className="space-y-8 pb-10">
+    <div className="space-y-8 pb-10 max-w-7xl mx-auto animate-in fade-in duration-500">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
+      <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b pb-6">
+        <div className="flex items-start gap-4">
           <Link to="/orders-amount">
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" className="mt-1">
               <ArrowLeft className="h-5 w-5" />
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              {order.customer_name}
-              <span className="text-muted-foreground font-normal text-lg">
-                / {order.invoice_no}
+            <div className="flex items-center gap-3 mb-1">
+              <h1 className="text-3xl font-bold tracking-tight text-foreground">
+                {order.customer_name}
+              </h1>
+              <Badge
+                variant="outline"
+                className="text-base font-normal px-2 py-0.5"
+              >
+                {order.internal_id}
+              </Badge>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+              <span className="flex items-center gap-1">
+                Invoice:{' '}
+                <span className="font-medium text-foreground">
+                  {order.invoice_no}
+                </span>
               </span>
-            </h1>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
-              <Badge variant="outline">{order.internal_id}</Badge>
-              <span>{order.order_date}</span>
+              <span className="w-1 h-1 rounded-full bg-border" />
+              <span>Data: {order.order_date}</span>
+              <span className="w-1 h-1 rounded-full bg-border" />
               <Badge
                 className={
                   order.status === 'Paid Total'
-                    ? 'bg-green-500'
+                    ? 'bg-green-500 hover:bg-green-600'
                     : order.status === 'Paid Partial'
-                      ? 'bg-blue-500'
-                      : 'bg-gray-500'
+                      ? 'bg-blue-500 hover:bg-blue-600'
+                      : 'bg-gray-500 hover:bg-gray-600'
                 }
               >
                 {order.status}
@@ -73,41 +89,66 @@ export default function OrderDetail() {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <Link to={`/orders-amount/${order.id}/edit`}>
+            <Button variant="outline" size="sm">
+              <Edit className="h-4 w-4 mr-2" /> Editar Dados
+            </Button>
+          </Link>
           <Button variant="destructive" size="sm" onClick={handleDelete}>
-            <Trash2 className="h-4 w-4 mr-2" /> Excluir Pedido
+            <Trash2 className="h-4 w-4 mr-2" /> Excluir
           </Button>
         </div>
       </div>
 
       {/* Profit Analysis */}
       <section>
-        <h2 className="text-lg font-semibold mb-4">Análise Financeira</h2>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold">Resumo Financeiro</h2>
+        </div>
         <ProfitSummary order={order} />
       </section>
 
-      {/* Customer Section */}
-      <section className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 space-y-6">
+      {/* Main Content Grid */}
+      <section className="grid gap-8 lg:grid-cols-3">
+        {/* Left Column: Payments & Suppliers */}
+        <div className="lg:col-span-2 space-y-8">
           <CustomerPaymentSection order={order} />
           <SupplierSection order={order} />
         </div>
 
+        {/* Right Column: Info & Actions */}
         <div className="space-y-6">
-          {/* Info Side Panel - Could contain attachments, history logs, etc in future */}
-          <div className="rounded-lg border bg-muted/20 p-4">
-            <h3 className="font-semibold mb-2">Detalhes Rápidos</h3>
-            <div className="space-y-2 text-sm">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">ID Interno:</span>
-                <span>{order.internal_id}</span>
+          <div className="rounded-xl border bg-card text-card-foreground shadow-sm p-6 sticky top-6">
+            <h3 className="font-semibold mb-4 text-lg">Detalhes do Pedido</h3>
+            <div className="space-y-4 text-sm">
+              <div className="flex justify-between py-2 border-b">
+                <span className="text-muted-foreground">ID Interno</span>
+                <span className="font-medium">{order.internal_id}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Moeda Base:</span>
-                <span>USD</span>
+              <div className="flex justify-between py-2 border-b">
+                <span className="text-muted-foreground">Cliente</span>
+                <span className="font-medium">{order.customer_name}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Total (USD):</span>
-                <span>{order.total_value.toLocaleString()}</span>
+              <div className="flex justify-between py-2 border-b">
+                <span className="text-muted-foreground">
+                  Valor Total (Contrato)
+                </span>
+                <span className="font-medium">
+                  $ {order.total_value.toLocaleString()}
+                </span>
+              </div>
+              <div className="flex justify-between py-2 border-b">
+                <span className="text-muted-foreground">
+                  Fornecedores Vinculados
+                </span>
+                <span className="font-medium">{order.suppliers.length}</span>
+              </div>
+              <div className="pt-2">
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  O lucro é calculado subtraindo todos os pagamentos realizados
+                  a fornecedores e custos extras do valor total já recebido do
+                  cliente (convertido para RMB).
+                </p>
               </div>
             </div>
           </div>

@@ -18,7 +18,7 @@ const MOCK_ORDERS: Order[] = [
         amount: 20000,
         currency: 'USD',
         exchange_rate: 7.22,
-        note: 'Deposit',
+        note: 'Deposit 40%',
       },
     ],
     suppliers: [
@@ -124,12 +124,13 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     )
 
     let newStatus = order.status
-    if (totalReceived >= order.total_value) {
+    if (totalReceived >= order.total_value && order.total_value > 0) {
       newStatus = 'Paid Total'
     } else if (totalReceived > 0) {
       newStatus = 'Paid Partial'
     } else {
-      // Only reset to Awaiting Payment if it was one of the auto-statuses
+      // Only reset to Awaiting Payment if it was one of the auto-statuses or if it was manually set but now has no payments?
+      // We preserve manual status 'In Production' etc unless paid.
       if (order.status === 'Paid Total' || order.status === 'Paid Partial') {
         newStatus = 'Awaiting Payment'
       }
@@ -139,7 +140,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const addOrder = (order: Omit<Order, 'id'>) => {
     const newOrder = { ...order, id: Math.random().toString(36).substring(7) }
-    setOrders((prev) => [...prev, newOrder])
+    setOrders((prev) => [newOrder, ...prev])
     addToRecent(newOrder.id)
   }
 
@@ -259,7 +260,8 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
             0,
           )
           let status: Supplier['status'] = 'Unpaid'
-          if (totalPaid >= s.total_payable) status = 'Paid'
+          if (totalPaid >= s.total_payable && s.total_payable > 0)
+            status = 'Paid'
           else if (totalPaid > 0) status = 'Partial'
           return { ...updatedSupplier, status }
         })
@@ -288,7 +290,8 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
             0,
           )
           let status: Supplier['status'] = 'Unpaid'
-          if (totalPaid >= s.total_payable) status = 'Paid'
+          if (totalPaid >= s.total_payable && s.total_payable > 0)
+            status = 'Paid'
           else if (totalPaid > 0) status = 'Partial'
           return { ...updatedSupplier, status }
         })

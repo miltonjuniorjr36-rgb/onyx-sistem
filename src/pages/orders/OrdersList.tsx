@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   Plus,
   Filter,
@@ -27,15 +27,13 @@ import useOrderStore from '@/stores/orderStore'
 
 export default function OrdersList() {
   const { orders } = useOrderStore()
+  const navigate = useNavigate()
 
   // 1. Total To Receive (USD) = Sum of (Order.total_value - Sum(Order.payments))
   const totalReceivableUSD = orders.reduce((acc, o) => {
     const received = o.customer_payments.reduce((pAcc, p) => pAcc + p.amount, 0)
-    return acc + (o.total_value - received)
+    return acc + Math.max(0, o.total_value - received)
   }, 0)
-
-  // 2. Total Receivable in RMB - Not applicable as orders are now purely USD denominated for revenue.
-  // We can track Total Paid Suppliers (RMB) instead.
 
   // Total Received USD (Cash In)
   const totalReceivedUSD = orders.reduce(
@@ -44,10 +42,15 @@ export default function OrdersList() {
     0,
   )
 
-  // Total Payables (Suppliers)
+  // Total Payables (Suppliers) in RMB (approx for USD suppliers)
   const totalPayableRMB = orders.reduce(
     (acc, o) =>
-      acc + o.suppliers.reduce((sAcc, s) => sAcc + s.total_payable, 0),
+      acc +
+      o.suppliers.reduce((sAcc, s) => {
+        const amount =
+          s.currency === 'RMB' ? s.total_payable : s.total_payable * 7.2
+        return sAcc + amount
+      }, 0),
     0,
   )
 
@@ -60,7 +63,7 @@ export default function OrdersList() {
           sAcc +
           s.payments.reduce((pAcc, p) => {
             if (p.currency === 'RMB') return pAcc + p.amount
-            return pAcc + p.amount * (p.exchange_rate || 7.2)
+            return pAcc + p.amount * 7.2
           }, 0)
         )
       }, 0),
@@ -68,19 +71,24 @@ export default function OrdersList() {
   )
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            Dashboard & Pedidos
+          <h1 className="text-3xl font-bold tracking-tight">
+            Painel de Pedidos
           </h1>
-          <p className="text-muted-foreground">
-            Visão geral financeira e gestão de importação.
+          <p className="text-muted-foreground mt-1">
+            Gerencie importações, pagamentos e fluxo de caixa.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <Link to="/orders-amount/reports">
+            <Button variant="outline" className="gap-2">
+              <TrendingUp className="h-4 w-4" /> Relatórios
+            </Button>
+          </Link>
           <Link to="/orders-amount/new">
-            <Button size="sm" className="gap-1 shadow-md">
+            <Button className="gap-2 shadow-md">
               <Plus className="h-4 w-4" /> Novo Pedido
             </Button>
           </Link>
@@ -89,68 +97,80 @@ export default function OrdersList() {
 
       {/* Dashboard Cards */}
       <div className="grid gap-4 md:grid-cols-3">
-        <Card className="shadow-sm">
+        <Card className="shadow-sm border-l-4 border-l-blue-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              A Receber (Clientes)
+            <CardTitle className="text-sm font-medium text-muted-foreground">
+              Total Recebido (USD)
             </CardTitle>
-            <TrendingUp className="h-4 w-4 text-green-500" />
+            <DollarSign className="h-4 w-4 text-blue-500" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              ${totalReceivableUSD.toLocaleString()}
+              $ {totalReceivedUSD.toLocaleString()}
             </div>
-            <p className="text-xs text-muted-foreground">
-              Pendente em contratos ativos
+            <p className="text-xs text-muted-foreground mt-1">
+              Cash In total acumulado
             </p>
-            <div className="mt-2 text-xs text-green-600 font-medium">
-              Já Recebido: ${totalReceivedUSD.toLocaleString()}
+            <div className="mt-3 text-xs font-medium text-blue-600 bg-blue-50 inline-block px-2 py-1 rounded">
+              A Receber: $ {totalReceivableUSD.toLocaleString()}
             </div>
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm">
+        <Card className="shadow-sm border-l-4 border-l-orange-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              A Pagar (Fornecedores)
+            <CardTitle className="text-sm font-medium text-muted-foreground">
+              Pago a Fornecedores (RMB)
             </CardTitle>
-            <TrendingDown className="h-4 w-4 text-red-500" />
+            <TrendingDown className="h-4 w-4 text-orange-500" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              ¥{totalPayableRMB.toLocaleString()}
+              ¥ {totalPaidSupplierRMB.toLocaleString()}
             </div>
-            <p className="text-xs text-muted-foreground">Total Comprometido</p>
-            <div className="mt-2 text-xs text-red-600 font-medium">
-              Pago: ¥{totalPaidSupplierRMB.toLocaleString()}
+            <p className="text-xs text-muted-foreground mt-1">
+              Cash Out total realizado
+            </p>
+            <div className="mt-3 text-xs font-medium text-orange-600 bg-orange-50 inline-block px-2 py-1 rounded">
+              Comprometido: ¥ {totalPayableRMB.toLocaleString()}
             </div>
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm bg-primary/5 border-primary/20">
+        <Card className="shadow-sm border-l-4 border-l-green-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-primary">
+            <CardTitle className="text-sm font-medium text-muted-foreground">
               Pedidos Ativos
             </CardTitle>
-            <DollarSign className="h-4 w-4 text-primary" />
+            <div className="h-4 w-4 text-green-500 font-bold text-center leading-4">
+              #
+            </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-primary">
+            <div className="text-2xl font-bold">
               {
                 orders.filter(
                   (o) => o.status !== 'Finished' && o.status !== 'Paid Total',
                 ).length
               }
             </div>
-            <p className="text-xs text-primary/80">Em progresso</p>
+            <p className="text-xs text-muted-foreground mt-1">Em andamento</p>
+            <div className="mt-3 text-xs font-medium text-green-600 bg-green-50 inline-block px-2 py-1 rounded">
+              Total Registrados: {orders.length}
+            </div>
           </CardContent>
         </Card>
       </div>
 
       {/* Orders List */}
-      <div className="rounded-md border bg-card shadow-sm">
+      <div className="rounded-xl border bg-card shadow-sm overflow-hidden">
         <div className="p-4 border-b flex justify-between items-center bg-muted/30">
-          <h3 className="font-semibold">Lista de Pedidos</h3>
+          <h3 className="font-semibold flex items-center gap-2">
+            Lista de Pedidos
+            <Badge variant="secondary" className="text-xs font-normal">
+              {orders.length}
+            </Badge>
+          </h3>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm" className="h-8 gap-1">
@@ -159,90 +179,117 @@ export default function OrdersList() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
+              <DropdownMenuItem>Todos</DropdownMenuItem>
               <DropdownMenuItem>Pendentes</DropdownMenuItem>
-              <DropdownMenuItem>Pagos</DropdownMenuItem>
+              <DropdownMenuItem>Finalizados</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Ref / Data</TableHead>
-              <TableHead>Cliente</TableHead>
-              <TableHead>Invoice</TableHead>
-              <TableHead>Valor Total</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Recebido</TableHead>
-              <TableHead className="text-right">Ação</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {orders.map((order) => {
-              const totalReceived = order.customer_payments.reduce(
-                (acc, p) => acc + p.amount,
-                0,
-              )
-              const percent =
-                order.total_value > 0
-                  ? (totalReceived / order.total_value) * 100
-                  : 0
-
-              return (
-                <TableRow
-                  key={order.id}
-                  className="cursor-pointer hover:bg-muted/50"
-                >
-                  <TableCell>
-                    <div className="font-medium">{order.internal_id}</div>
-                    <div className="text-xs text-muted-foreground">
-                      {order.order_date}
-                    </div>
-                  </TableCell>
-                  <TableCell className="font-medium">
-                    {order.customer_name}
-                  </TableCell>
-                  <TableCell>{order.invoice_no}</TableCell>
-                  <TableCell className="font-mono">
-                    USD {order.total_value.toLocaleString()}
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={
-                        order.status === 'Paid Total'
-                          ? 'default'
-                          : order.status === 'Paid Partial'
-                            ? 'secondary'
-                            : 'outline'
-                      }
-                    >
-                      {order.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <div className="w-full max-w-[100px] space-y-1">
-                      <div className="text-xs font-medium">
-                        {Math.round(percent)}%
-                      </div>
-                      <div className="h-1.5 w-full bg-secondary rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-green-500"
-                          style={{ width: `${percent}%` }}
-                        ></div>
-                      </div>
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <Link to={`/orders-amount/${order.id}`}>
-                      <Button size="sm" variant="outline">
-                        Detalhes
-                      </Button>
-                    </Link>
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-[180px]">Ref / Data</TableHead>
+                <TableHead>Cliente</TableHead>
+                <TableHead>Invoice</TableHead>
+                <TableHead>Valor Total (USD)</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Progresso</TableHead>
+                <TableHead className="text-right">Ação</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {orders.length === 0 ? (
+                <TableRow>
+                  <TableCell
+                    colSpan={7}
+                    className="text-center h-24 text-muted-foreground"
+                  >
+                    Nenhum pedido encontrado. Crie um novo pedido para começar.
                   </TableCell>
                 </TableRow>
-              )
-            })}
-          </TableBody>
-        </Table>
+              ) : (
+                orders.map((order) => {
+                  const totalReceived = order.customer_payments.reduce(
+                    (acc, p) => acc + p.amount,
+                    0,
+                  )
+                  const percent =
+                    order.total_value > 0
+                      ? Math.min((totalReceived / order.total_value) * 100, 100)
+                      : 0
+
+                  return (
+                    <TableRow
+                      key={order.id}
+                      className="cursor-pointer hover:bg-muted/50"
+                      onClick={() => navigate(`/orders-amount/${order.id}`)}
+                    >
+                      <TableCell>
+                        <div className="font-semibold text-foreground">
+                          {order.internal_id}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {order.order_date}
+                        </div>
+                      </TableCell>
+                      <TableCell className="font-medium">
+                        {order.customer_name}
+                      </TableCell>
+                      <TableCell className="text-muted-foreground text-sm">
+                        {order.invoice_no}
+                      </TableCell>
+                      <TableCell className="font-mono font-medium">
+                        $ {order.total_value.toLocaleString()}
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant={
+                            order.status === 'Paid Total'
+                              ? 'default'
+                              : order.status === 'Paid Partial'
+                                ? 'secondary'
+                                : order.status === 'Awaiting Payment'
+                                  ? 'outline'
+                                  : 'secondary'
+                          }
+                          className={
+                            order.status === 'Paid Total'
+                              ? 'bg-green-500 hover:bg-green-600'
+                              : ''
+                          }
+                        >
+                          {order.status}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>
+                        <div className="w-full max-w-[120px] space-y-1.5">
+                          <div className="flex justify-between text-xs">
+                            <span className="text-muted-foreground">Pago</span>
+                            <span className="font-medium">
+                              {Math.round(percent)}%
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-full bg-secondary rounded-full overflow-hidden">
+                            <div
+                              className="h-full bg-green-500 transition-all duration-500"
+                              style={{ width: `${percent}%` }}
+                            ></div>
+                          </div>
+                        </div>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <Button size="sm" variant="ghost">
+                          Ver Detalhes
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  )
+                })
+              )}
+            </TableBody>
+          </Table>
+        </div>
       </div>
     </div>
   )

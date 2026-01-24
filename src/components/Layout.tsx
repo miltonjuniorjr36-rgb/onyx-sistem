@@ -12,7 +12,7 @@ export default function Layout() {
         <AppSidebar />
         <SidebarInset>
           <Header />
-          <main className="flex-1 overflow-auto bg-[#F9F9F9] p-4 md:p-6">
+          <main className="flex-1 overflow-auto bg-[#FAFAFA] dark:bg-zinc-950 p-4 md:p-8">
             <Outlet />
           </main>
         </SidebarInset>
