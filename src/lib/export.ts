@@ -161,12 +161,62 @@ export const exportToExcel = (sheets: ExcelSheet[], filename: string) => {
   }
 }
 
+export const exportToCSV = (data: Record<string, any>[], filename: string) => {
+  try {
+    if (!data || data.length === 0) {
+      toast.warning('No data to export')
+      return
+    }
+
+    const headers = Object.keys(data[0])
+    const csvContent = [
+      headers.join(','),
+      ...data.map((row) =>
+        headers
+          .map((header) => {
+            let value = row[header]
+            if (value === undefined || value === null) value = ''
+            if (typeof value === 'string') {
+              value = value.replace(/"/g, '""')
+              if (
+                value.includes(',') ||
+                value.includes('"') ||
+                value.includes('\n')
+              ) {
+                value = `"${value}"`
+              }
+            }
+            return value
+          })
+          .join(','),
+      ),
+    ].join('\n')
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+    const link = document.createElement('a')
+    if (link.download !== undefined) {
+      const url = URL.createObjectURL(blob)
+      link.setAttribute('href', url)
+      link.setAttribute(
+        'download',
+        filename.endsWith('.csv') ? filename : `${filename}.csv`,
+      )
+      link.style.visibility = 'hidden'
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      toast.success('CSV export started successfully')
+    }
+  } catch (error) {
+    console.error('CSV Export failed', error)
+    toast.error('Failed to export CSV')
+  }
+}
+
 export const prepareGlobalExportData = (
   orders: Order[],
   customers: Customer[],
 ) => {
-  // ... (Keeping existing helper for Orders/Customers if needed, omitting for brevity if not changing logic)
-  // Re-implementing simplified version to ensure it exists
   const ordersData = orders.map((order) => ({
     internal_id: order.internal_id,
     customer_name: order.customer_name,

@@ -66,19 +66,6 @@ export default function ActivityLogs() {
   // Modal
   const [inspectLog, setInspectLog] = useState<LogEntry | null>(null)
 
-  // Security Check
-  if (currentUser?.role !== 'Admin') {
-    return (
-      <div className="flex flex-col items-center justify-center h-[50vh] gap-4">
-        <h2 className="text-2xl font-bold">{t('users.access_denied')}</h2>
-        <p className="text-muted-foreground">{t('users.access_denied_msg')}</p>
-        <Button onClick={() => navigate('/orders-amount')}>
-          {t('common.back')}
-        </Button>
-      </div>
-    )
-  }
-
   // Extract unique values for filters
   const modules = useMemo(
     () => Array.from(new Set(logs.map((l) => l.module))),
@@ -130,6 +117,19 @@ export default function ActivityLogs() {
     setSelectedAction('all')
     setSearchId('')
     setDateRange(undefined)
+  }
+
+  // Security Check - Moved after hooks to comply with Rules of Hooks
+  if (currentUser?.role !== 'Admin') {
+    return (
+      <div className="flex flex-col items-center justify-center h-[50vh] gap-4">
+        <h2 className="text-2xl font-bold">{t('users.access_denied')}</h2>
+        <p className="text-muted-foreground">{t('users.access_denied_msg')}</p>
+        <Button onClick={() => navigate('/orders-amount')}>
+          {t('common.back')}
+        </Button>
+      </div>
+    )
   }
 
   return (
