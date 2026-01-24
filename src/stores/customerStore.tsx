@@ -2,8 +2,8 @@ import React, { createContext, useContext, useState } from 'react'
 import { Customer } from '@/types'
 import { useLogStore } from './logStore'
 import { useUserStore } from './userStore'
+import { calculateDiff } from '@/lib/utils'
 
-// Mock Data
 const MOCK_CUSTOMERS: Customer[] = [
   {
     id: 'c1',
@@ -49,9 +49,23 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
   const { addLog } = useLogStore()
   const { currentUser } = useUserStore()
 
-  const logAction = (action: string, target: string) => {
+  const logActivity = (
+    action: string,
+    targetName: string,
+    targetId: string,
+    summary: string,
+    changes?: any[],
+  ) => {
     if (currentUser) {
-      addLog(currentUser.name, currentUser.id, action, target)
+      addLog({
+        user: currentUser,
+        action,
+        module: 'Customers',
+        targetId,
+        targetName,
+        summary,
+        changes,
+      })
     }
   }
 
@@ -62,20 +76,42 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
       created_at: new Date().toISOString().split('T')[0],
     }
     setCustomers((prev) => [newCustomer, ...prev])
-    logAction('Customer Created', newCustomer.name)
+    logActivity(
+      'Create',
+      newCustomer.name,
+      newCustomer.id,
+      `Created customer ${newCustomer.name}`,
+    )
   }
 
   const updateCustomer = (id: string, data: Partial<Customer>) => {
+    const oldCustomer = customers.find((c) => c.id === id)
     setCustomers((prev) =>
       prev.map((c) => (c.id === id ? { ...c, ...data } : c)),
     )
-    logAction('Customer Updated', data.name || id)
+    if (oldCustomer) {
+      const changes = calculateDiff(oldCustomer, { ...oldCustomer, ...data })
+      logActivity(
+        'Edit',
+        oldCustomer.name,
+        id,
+        `Updated customer ${oldCustomer.name}`,
+        changes,
+      )
+    }
   }
 
   const deleteCustomer = (id: string) => {
     const customer = customers.find((c) => c.id === id)
     setCustomers((prev) => prev.filter((c) => c.id !== id))
-    logAction('Customer Deleted', customer?.name || id)
+    if (customer) {
+      logActivity(
+        'Delete',
+        customer.name,
+        id,
+        `Deleted customer ${customer.name}`,
+      )
+    }
   }
 
   return (

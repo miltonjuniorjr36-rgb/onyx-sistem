@@ -2,8 +2,8 @@ import React, { createContext, useContext, useState } from 'react'
 import { ProductCategory, ProductFile } from '@/types'
 import { useLogStore } from './logStore'
 import { useUserStore } from './userStore'
+import { calculateDiff } from '@/lib/utils'
 
-// Mock Data
 const MOCK_CATEGORIES: ProductCategory[] = [
   { id: '1', name: 'Home' },
   { id: '2', name: 'Appliances' },
@@ -50,6 +50,7 @@ interface ProductContextType {
   updateCategory: (id: string, name: string) => void
   deleteCategory: (id: string) => void
   addFile: (file: Omit<ProductFile, 'id'>) => void
+  updateFile: (id: string, data: Partial<ProductFile>) => void
   deleteFile: (id: string) => void
 }
 
@@ -65,9 +66,23 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({
   const { addLog } = useLogStore()
   const { currentUser } = useUserStore()
 
-  const logAction = (action: string, target: string) => {
+  const logActivity = (
+    action: string,
+    targetName: string,
+    targetId: string,
+    summary: string,
+    changes?: any[],
+  ) => {
     if (currentUser) {
-      addLog(currentUser.name, currentUser.id, action, target)
+      addLog({
+        user: currentUser,
+        action,
+        module: 'Products',
+        targetId,
+        targetName,
+        summary,
+        changes,
+      })
     }
   }
 
@@ -77,19 +92,26 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({
       name,
     }
     setCategories((prev) => [...prev, newCategory])
-    logAction('Category Created', name)
+    logActivity('Create', name, newCategory.id, `Created category ${name}`)
   }
 
   const updateCategory = (id: string, name: string) => {
+    const oldCat = categories.find((c) => c.id === id)
     setCategories((prev) => prev.map((c) => (c.id === id ? { ...c, name } : c)))
-    logAction('Category Updated', name)
+    if (oldCat) {
+      logActivity('Edit', oldCat.name, id, `Updated category ${oldCat.name}`, [
+        { field: 'name', oldValue: oldCat.name, newValue: name },
+      ])
+    }
   }
 
   const deleteCategory = (id: string) => {
     const cat = categories.find((c) => c.id === id)
     setCategories((prev) => prev.filter((c) => c.id !== id))
     setFiles((prev) => prev.filter((f) => f.categoryId !== id))
-    logAction('Category Deleted', cat?.name || id)
+    if (cat) {
+      logActivity('Delete', cat.name, id, `Deleted category ${cat.name}`)
+    }
   }
 
   const addFile = (file: Omit<ProductFile, 'id'>) => {
@@ -98,13 +120,35 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({
       id: Math.random().toString(36).substring(7),
     }
     setFiles((prev) => [newFile, ...prev])
-    logAction('File Uploaded', newFile.name)
+    logActivity(
+      'Create',
+      newFile.name,
+      newFile.id,
+      `Uploaded file ${newFile.name}`,
+    )
+  }
+
+  const updateFile = (id: string, data: Partial<ProductFile>) => {
+    const oldFile = files.find((f) => f.id === id)
+    setFiles((prev) => prev.map((f) => (f.id === id ? { ...f, ...data } : f)))
+    if (oldFile) {
+      const changes = calculateDiff(oldFile, { ...oldFile, ...data })
+      logActivity(
+        'Edit',
+        oldFile.name,
+        id,
+        `Updated file ${oldFile.name}`,
+        changes,
+      )
+    }
   }
 
   const deleteFile = (id: string) => {
     const file = files.find((f) => f.id === id)
     setFiles((prev) => prev.filter((f) => f.id !== id))
-    logAction('File Deleted', file?.name || id)
+    if (file) {
+      logActivity('Delete', file.name, id, `Deleted file ${file.name}`)
+    }
   }
 
   return (
@@ -116,6 +160,7 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({
         updateCategory,
         deleteCategory,
         addFile,
+        updateFile,
         deleteFile,
       }}
     >

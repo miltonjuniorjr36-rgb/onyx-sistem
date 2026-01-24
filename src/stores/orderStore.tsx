@@ -2,13 +2,13 @@ import React, { createContext, useContext, useState } from 'react'
 import { Order, Supplier, Payment, ExtraCost } from '@/types'
 import { useLogStore } from './logStore'
 import { useUserStore } from './userStore'
+import { calculateDiff } from '@/lib/utils'
 
-// Mock Data
 const MOCK_ORDERS: Order[] = [
   {
     id: '1',
     internal_id: 'ORD-001',
-    customer_id: 'c1', // Linked to TechGiant Solutions
+    customer_id: 'c1',
     customer_name: 'TechGiant Solutions',
     invoice_no: 'INV-2024-001',
     order_date: '2024-01-15',
@@ -59,7 +59,7 @@ const MOCK_ORDERS: Order[] = [
   {
     id: '2',
     internal_id: 'ORD-002',
-    customer_id: 'c2', // Linked to Global Trade Ltd
+    customer_id: 'c2',
     customer_name: 'Global Trade Ltd',
     invoice_no: 'INV-2024-002',
     order_date: '2024-02-10',
@@ -89,6 +89,11 @@ interface OrderContextType {
   updateOrder: (id: string, order: Partial<Order>) => void
   deleteOrder: (id: string) => void
   addCustomerPayment: (orderId: string, payment: Omit<Payment, 'id'>) => void
+  updateCustomerPayment: (
+    orderId: string,
+    paymentId: string,
+    data: Partial<Payment>,
+  ) => void
   deleteCustomerPayment: (orderId: string, paymentId: string) => void
   addSupplier: (orderId: string, supplier: Omit<Supplier, 'id'>) => void
   updateSupplier: (
@@ -101,6 +106,12 @@ interface OrderContextType {
     orderId: string,
     supplierId: string,
     payment: Omit<Payment, 'id'>,
+  ) => void
+  updateSupplierPayment: (
+    orderId: string,
+    supplierId: string,
+    paymentId: string,
+    data: Partial<Payment>,
   ) => void
   deleteSupplierPayment: (
     orderId: string,
@@ -127,9 +138,24 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
   const { addLog } = useLogStore()
   const { currentUser } = useUserStore()
 
-  const logAction = (action: string, target: string) => {
+  const logActivity = (
+    action: string,
+    module: string,
+    targetName: string,
+    targetId: string,
+    summary: string,
+    changes?: any[],
+  ) => {
     if (currentUser) {
-      addLog(currentUser.name, currentUser.id, action, target)
+      addLog({
+        user: currentUser,
+        action,
+        module,
+        targetId,
+        targetName,
+        summary,
+        changes,
+      })
     }
   }
 
@@ -165,20 +191,45 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     const newOrder = { ...order, id: Math.random().toString(36).substring(7) }
     setOrders((prev) => [newOrder, ...prev])
     addToRecent(newOrder.id)
-    logAction('Order Created', `Order ${newOrder.internal_id}`)
+    logActivity(
+      'Create',
+      'Orders',
+      newOrder.internal_id,
+      newOrder.id,
+      `Created order ${newOrder.internal_id}`,
+    )
   }
 
   const updateOrder = (id: string, updatedOrder: Partial<Order>) => {
+    const oldOrder = orders.find((o) => o.id === id)
     setOrders((prev) =>
       prev.map((o) => (o.id === id ? { ...o, ...updatedOrder } : o)),
     )
-    logAction('Order Updated', `Order ${id}`)
+    if (oldOrder) {
+      const changes = calculateDiff(oldOrder, { ...oldOrder, ...updatedOrder })
+      logActivity(
+        'Edit',
+        'Orders',
+        oldOrder.internal_id,
+        id,
+        `Updated order ${oldOrder.internal_id}`,
+        changes,
+      )
+    }
   }
 
   const deleteOrder = (id: string) => {
     const order = orders.find((o) => o.id === id)
     setOrders((prev) => prev.filter((o) => o.id !== id))
-    logAction('Order Deleted', `Order ${order?.internal_id || id}`)
+    if (order) {
+      logActivity(
+        'Delete',
+        'Orders',
+        order.internal_id,
+        id,
+        `Deleted order ${order.internal_id}`,
+      )
+    }
   }
 
   // --- Customer Payments ---
@@ -198,10 +249,48 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
           ...order,
           customer_payments: [...order.customer_payments, newPayment],
         }
-        logAction(
-          'Payment Added',
-          `Order ${order.internal_id} - ${payment.amount} ${payment.currency}`,
+        logActivity(
+          'Create',
+          'Payments',
+          `${order.internal_id} - Payment`,
+          newPayment.id,
+          `Added payment of ${payment.amount} ${payment.currency} to ${order.internal_id}`,
         )
+        return refreshOrderStatus(updatedOrder)
+      }),
+    )
+  }
+
+  const updateCustomerPayment = (
+    orderId: string,
+    paymentId: string,
+    data: Partial<Payment>,
+  ) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order
+
+        const oldPayment = order.customer_payments.find(
+          (p) => p.id === paymentId,
+        )
+        if (oldPayment) {
+          const changes = calculateDiff(oldPayment, { ...oldPayment, ...data })
+          logActivity(
+            'Edit',
+            'Payments',
+            `${order.internal_id} - Payment`,
+            paymentId,
+            `Updated payment for order ${order.internal_id}`,
+            changes,
+          )
+        }
+
+        const updatedOrder = {
+          ...order,
+          customer_payments: order.customer_payments.map((p) =>
+            p.id === paymentId ? { ...p, ...data } : p,
+          ),
+        }
         return refreshOrderStatus(updatedOrder)
       }),
     )
@@ -211,13 +300,22 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     setOrders((prev) =>
       prev.map((order) => {
         if (order.id !== orderId) return order
+        const payment = order.customer_payments.find((p) => p.id === paymentId)
+        if (payment) {
+          logActivity(
+            'Delete',
+            'Payments',
+            `${order.internal_id} - Payment`,
+            paymentId,
+            `Deleted payment of ${payment.amount} ${payment.currency}`,
+          )
+        }
         const updatedOrder = {
           ...order,
           customer_payments: order.customer_payments.filter(
             (p) => p.id !== paymentId,
           ),
         }
-        logAction('Payment Deleted', `Order ${order.internal_id}`)
         return refreshOrderStatus(updatedOrder)
       }),
     )
@@ -233,9 +331,12 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
           ...supplier,
           id: Math.random().toString(36).substring(7),
         }
-        logAction(
-          'Supplier Added',
-          `${newSupplier.name} to Order ${order.internal_id}`,
+        logActivity(
+          'Create',
+          'Suppliers',
+          `${supplier.name}`,
+          newSupplier.id,
+          `Added supplier ${supplier.name} to order ${order.internal_id}`,
         )
         return { ...order, suppliers: [...order.suppliers, newSupplier] }
       }),
@@ -250,7 +351,23 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     setOrders((prev) =>
       prev.map((order) => {
         if (order.id !== orderId) return order
-        logAction('Supplier Updated', `Order ${order.internal_id}`)
+
+        const oldSupplier = order.suppliers.find((s) => s.id === supplierId)
+        if (oldSupplier) {
+          const changes = calculateDiff(oldSupplier, {
+            ...oldSupplier,
+            ...data,
+          })
+          logActivity(
+            'Edit',
+            'Suppliers',
+            oldSupplier.name,
+            supplierId,
+            `Updated supplier ${oldSupplier.name}`,
+            changes,
+          )
+        }
+
         return {
           ...order,
           suppliers: order.suppliers.map((s) =>
@@ -265,7 +382,16 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     setOrders((prev) =>
       prev.map((order) => {
         if (order.id !== orderId) return order
-        logAction('Supplier Deleted', `Order ${order.internal_id}`)
+        const supplier = order.suppliers.find((s) => s.id === supplierId)
+        if (supplier) {
+          logActivity(
+            'Delete',
+            'Suppliers',
+            supplier.name,
+            supplierId,
+            `Removed supplier ${supplier.name} from order`,
+          )
+        }
         return {
           ...order,
           suppliers: order.suppliers.filter((s) => s.id !== supplierId),
@@ -286,6 +412,18 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
           ...payment,
           id: Math.random().toString(36).substring(7),
         }
+
+        const supplier = order.suppliers.find((s) => s.id === supplierId)
+        if (supplier) {
+          logActivity(
+            'Create',
+            'Supplier Payments',
+            `${supplier.name}`,
+            newPayment.id,
+            `Added payment of ${payment.amount} ${payment.currency} to ${supplier.name}`,
+          )
+        }
+
         const updatedSuppliers = order.suppliers.map((s) => {
           if (s.id !== supplierId) return s
           const updatedSupplier = {
@@ -302,10 +440,55 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
           else if (totalPaid > 0) status = 'Partial'
           return { ...updatedSupplier, status }
         })
-        logAction(
-          'Supplier Payment',
-          `Order ${order.internal_id} - ${payment.amount} ${payment.currency}`,
-        )
+        return { ...order, suppliers: updatedSuppliers }
+      }),
+    )
+  }
+
+  const updateSupplierPayment = (
+    orderId: string,
+    supplierId: string,
+    paymentId: string,
+    data: Partial<Payment>,
+  ) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order
+
+        const supplier = order.suppliers.find((s) => s.id === supplierId)
+        const oldPayment = supplier?.payments.find((p) => p.id === paymentId)
+
+        if (supplier && oldPayment) {
+          const changes = calculateDiff(oldPayment, { ...oldPayment, ...data })
+          logActivity(
+            'Edit',
+            'Supplier Payments',
+            supplier.name,
+            paymentId,
+            `Updated payment for supplier ${supplier.name}`,
+            changes,
+          )
+        }
+
+        const updatedSuppliers = order.suppliers.map((s) => {
+          if (s.id !== supplierId) return s
+          const updatedSupplier = {
+            ...s,
+            payments: s.payments.map((p) =>
+              p.id === paymentId ? { ...p, ...data } : p,
+            ),
+          }
+          // Recalculate status
+          const totalPaid = updatedSupplier.payments.reduce(
+            (acc, p) => acc + p.amount,
+            0,
+          )
+          let status: Supplier['status'] = 'Unpaid'
+          if (totalPaid >= s.total_payable && s.total_payable > 0)
+            status = 'Paid'
+          else if (totalPaid > 0) status = 'Partial'
+          return { ...updatedSupplier, status }
+        })
         return { ...order, suppliers: updatedSuppliers }
       }),
     )
@@ -319,6 +502,20 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     setOrders((prev) =>
       prev.map((order) => {
         if (order.id !== orderId) return order
+
+        const supplier = order.suppliers.find((s) => s.id === supplierId)
+        const payment = supplier?.payments.find((p) => p.id === paymentId)
+
+        if (payment && supplier) {
+          logActivity(
+            'Delete',
+            'Supplier Payments',
+            supplier.name,
+            paymentId,
+            `Deleted payment of ${payment.amount} ${payment.currency}`,
+          )
+        }
+
         const updatedSuppliers = order.suppliers.map((s) => {
           if (s.id !== supplierId) return s
           const updatedSupplier = {
@@ -335,7 +532,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
           else if (totalPaid > 0) status = 'Partial'
           return { ...updatedSupplier, status }
         })
-        logAction('Supplier Payment Deleted', `Order ${order.internal_id}`)
         return { ...order, suppliers: updatedSuppliers }
       }),
     )
@@ -350,14 +546,22 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
       prev.map((order) => {
         if (order.id !== orderId) return order
         const newCost = { ...cost, id: Math.random().toString(36).substring(7) }
+
+        const supplier = order.suppliers.find((s) => s.id === supplierId)
+        if (supplier) {
+          logActivity(
+            'Create',
+            'Extra Costs',
+            supplier.name,
+            newCost.id,
+            `Added extra cost: ${cost.label}`,
+          )
+        }
+
         const updatedSuppliers = order.suppliers.map((s) => {
           if (s.id !== supplierId) return s
           return { ...s, extra_costs: [...s.extra_costs, newCost] }
         })
-        logAction(
-          'Extra Cost Added',
-          `Order ${order.internal_id} - ${cost.label}`,
-        )
         return { ...order, suppliers: updatedSuppliers }
       }),
     )
@@ -371,6 +575,19 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     setOrders((prev) =>
       prev.map((order) => {
         if (order.id !== orderId) return order
+        const supplier = order.suppliers.find((s) => s.id === supplierId)
+        const cost = supplier?.extra_costs.find((c) => c.id === costId)
+
+        if (cost && supplier) {
+          logActivity(
+            'Delete',
+            'Extra Costs',
+            supplier.name,
+            costId,
+            `Deleted extra cost: ${cost.label}`,
+          )
+        }
+
         const updatedSuppliers = order.suppliers.map((s) => {
           if (s.id !== supplierId) return s
           return {
@@ -378,7 +595,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
             extra_costs: s.extra_costs.filter((c) => c.id !== costId),
           }
         })
-        logAction('Extra Cost Deleted', `Order ${order.internal_id}`)
         return { ...order, suppliers: updatedSuppliers }
       }),
     )
@@ -404,11 +620,13 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
         updateOrder,
         deleteOrder,
         addCustomerPayment,
+        updateCustomerPayment,
         deleteCustomerPayment,
         addSupplier,
         updateSupplier,
         deleteSupplier,
         addSupplierPayment,
+        updateSupplierPayment,
         deleteSupplierPayment,
         addExtraCost,
         deleteExtraCost,

@@ -14,6 +14,7 @@ import {
   Trash2,
   MoreHorizontal,
   ArrowUpDown,
+  Edit2,
 } from 'lucide-react'
 import { format } from 'date-fns'
 
@@ -72,7 +73,8 @@ import { useLanguage } from '@/contexts/LanguageContext'
 export default function CategoryDetail() {
   const { categoryId } = useParams<{ categoryId: string }>()
   const navigate = useNavigate()
-  const { categories, files, addFile, deleteFile } = useProductStore()
+  const { categories, files, addFile, updateFile, deleteFile } =
+    useProductStore()
   const { currentUser } = useUserStore()
   const { t } = useLanguage()
 
@@ -82,6 +84,7 @@ export default function CategoryDetail() {
   const [searchQuery, setSearchQuery] = useState('')
   const [sortBy, setSortBy] = useState<'name' | 'date'>('date')
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
+  const [editingFileId, setEditingFileId] = useState<string | null>(null)
   const [deletingFileId, setDeletingFileId] = useState<string | null>(null)
 
   const canEdit =
@@ -96,9 +99,7 @@ export default function CategoryDetail() {
         name: z.string().min(1, t('validation.required')),
         description: z.string().optional(),
         date: z.string().optional(),
-        attachment: z
-          .any()
-          .refine((file) => !!file, t('validation.file_required')),
+        attachment: z.any().optional(), // Optional for edit
       }),
     [t],
   )
@@ -154,25 +155,58 @@ export default function CategoryDetail() {
     )
   }
 
+  const handleOpenDialog = (fileId?: string) => {
+    if (fileId) {
+      const file = files.find((f) => f.id === fileId)
+      if (file) {
+        setEditingFileId(fileId)
+        form.reset({
+          name: file.name,
+          description: file.description || '',
+          date: file.date || new Date().toISOString().split('T')[0],
+        })
+      }
+    } else {
+      setEditingFileId(null)
+      form.reset({
+        name: '',
+        description: '',
+        date: new Date().toISOString().split('T')[0],
+        attachment: undefined,
+      })
+    }
+    setIsAddDialogOpen(true)
+  }
+
   const onSubmit = (data: z.infer<typeof fileSchema>) => {
-    // In a real app, handle file upload to server here.
-    // For now, we mock the file object
-    const fileObj = data.attachment as File
+    if (editingFileId) {
+      updateFile(editingFileId, {
+        name: data.name,
+        description: data.description,
+        date: data.date,
+      })
+      toast.success(t('common.save'))
+    } else {
+      const fileObj = data.attachment as File
+      if (!fileObj) {
+        toast.error(t('validation.file_required'))
+        return
+      }
 
-    // Create a mock URL (in real app this comes from backend storage)
-    const mockUrl = URL.createObjectURL(fileObj)
+      const mockUrl = URL.createObjectURL(fileObj)
 
-    addFile({
-      categoryId: categoryId!,
-      name: data.name,
-      description: data.description,
-      date: data.date,
-      url: mockUrl,
-      type: fileObj.type,
-      size: fileObj.size,
-    })
+      addFile({
+        categoryId: categoryId!,
+        name: data.name,
+        description: data.description,
+        date: data.date,
+        url: mockUrl,
+        type: fileObj.type,
+        size: fileObj.size,
+      })
+      toast.success(t('common.add'))
+    }
 
-    toast.success(t('common.save'))
     setIsAddDialogOpen(false)
     form.reset()
   }
@@ -214,7 +248,7 @@ export default function CategoryDetail() {
           </div>
         </div>
         {canEdit && (
-          <Button onClick={() => setIsAddDialogOpen(true)} className="gap-2">
+          <Button onClick={() => handleOpenDialog()} className="gap-2">
             <Upload className="h-4 w-4" /> {t('products.add_file')}
           </Button>
         )}
@@ -364,6 +398,12 @@ export default function CategoryDetail() {
                             <>
                               <DropdownMenuSeparator />
                               <DropdownMenuItem
+                                onClick={() => handleOpenDialog(file.id)}
+                              >
+                                <Edit2 className="mr-2 h-4 w-4" />{' '}
+                                {t('common.edit')}
+                              </DropdownMenuItem>
+                              <DropdownMenuItem
                                 className="text-destructive focus:text-destructive"
                                 onClick={() => setDeletingFileId(file.id)}
                               >
@@ -383,11 +423,13 @@ export default function CategoryDetail() {
         </Table>
       </div>
 
-      {/* Add File Dialog */}
+      {/* Add/Edit File Dialog */}
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
-            <DialogTitle>{t('products.add_file')}</DialogTitle>
+            <DialogTitle>
+              {editingFileId ? t('products.edit_file') : t('products.add_file')}
+            </DialogTitle>
             <DialogDescription>{t('order_form.subtitle')}</DialogDescription>
           </DialogHeader>
 
@@ -441,27 +483,29 @@ export default function CategoryDetail() {
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="attachment"
-                render={({ field: { value, onChange, ...fieldProps } }) => (
-                  <FormItem>
-                    <FormLabel>{t('products.attachment')}</FormLabel>
-                    <FormControl>
-                      <Input
-                        {...fieldProps}
-                        type="file"
-                        className="cursor-pointer file:text-primary"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0]
-                          onChange(file)
-                        }}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              {!editingFileId && (
+                <FormField
+                  control={form.control}
+                  name="attachment"
+                  render={({ field: { value, onChange, ...fieldProps } }) => (
+                    <FormItem>
+                      <FormLabel>{t('products.attachment')}</FormLabel>
+                      <FormControl>
+                        <Input
+                          {...fieldProps}
+                          type="file"
+                          className="cursor-pointer file:text-primary"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0]
+                            onChange(file)
+                          }}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
 
               <DialogFooter className="pt-4">
                 <Button
@@ -471,7 +515,9 @@ export default function CategoryDetail() {
                 >
                   {t('common.cancel')}
                 </Button>
-                <Button type="submit">{t('common.add')}</Button>
+                <Button type="submit">
+                  {editingFileId ? t('common.save') : t('common.add')}
+                </Button>
               </DialogFooter>
             </form>
           </Form>

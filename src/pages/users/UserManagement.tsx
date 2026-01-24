@@ -69,7 +69,7 @@ export default function UserManagement() {
           name: user.name,
           email: user.email,
           role: user.role,
-          password: '', // Don't show password
+          password: '', // Blank implies no change
         })
       }
     } else {
@@ -86,11 +86,16 @@ export default function UserManagement() {
     }
 
     if (editingUser) {
-      updateUser(editingUser, {
+      const updates: any = {
         name: formData.name,
         email: formData.email,
         role: formData.role,
-      })
+      }
+      if (formData.password) {
+        updates.password = formData.password
+      }
+
+      updateUser(editingUser, updates)
       toast.success(t('common.save'))
     } else {
       addUser({
@@ -255,19 +260,21 @@ export default function UserManagement() {
                 </SelectContent>
               </Select>
             </div>
-            {!editingUser && (
-              <div className="space-y-2">
-                <Label>{t('users.password')}</Label>
-                <Input
-                  type="password"
-                  value={formData.password}
-                  onChange={(e) =>
-                    setFormData({ ...formData, password: e.target.value })
-                  }
-                  placeholder={t('users.default_pass')}
-                />
-              </div>
-            )}
+            <div className="space-y-2">
+              <Label>{t('users.password')}</Label>
+              <Input
+                type="password"
+                value={formData.password}
+                onChange={(e) =>
+                  setFormData({ ...formData, password: e.target.value })
+                }
+                placeholder={
+                  editingUser
+                    ? 'Leave blank to keep unchanged'
+                    : t('users.default_pass')
+                }
+              />
+            </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsOpen(false)}>

@@ -3,7 +3,6 @@ import { Quotation } from '@/types'
 import { useLogStore } from './logStore'
 import { useUserStore } from './userStore'
 
-// Mock Data
 const MOCK_QUOTATIONS: Quotation[] = [
   {
     id: 'q1',
@@ -46,9 +45,21 @@ export const QuotationProvider: React.FC<{ children: React.ReactNode }> = ({
   const { addLog } = useLogStore()
   const { currentUser } = useUserStore()
 
-  const logAction = (action: string, target: string) => {
+  const logActivity = (
+    action: string,
+    targetName: string,
+    targetId: string,
+    summary: string,
+  ) => {
     if (currentUser) {
-      addLog(currentUser.name, currentUser.id, action, target)
+      addLog({
+        user: currentUser,
+        action,
+        module: 'Products', // Quotations part of products usually
+        targetId,
+        targetName,
+        summary,
+      })
     }
   }
 
@@ -58,13 +69,25 @@ export const QuotationProvider: React.FC<{ children: React.ReactNode }> = ({
       id: Math.random().toString(36).substring(7),
     }
     setQuotations((prev) => [newQuotation, ...prev])
-    logAction('Quotation Created', newQuotation.title)
+    logActivity(
+      'Create',
+      newQuotation.title,
+      newQuotation.id,
+      `Created quotation ${newQuotation.title}`,
+    )
   }
 
   const deleteQuotation = (id: string) => {
     const quotation = quotations.find((q) => q.id === id)
     setQuotations((prev) => prev.filter((q) => q.id !== id))
-    logAction('Quotation Deleted', quotation?.title || id)
+    if (quotation) {
+      logActivity(
+        'Delete',
+        quotation.title,
+        id,
+        `Deleted quotation ${quotation.title}`,
+      )
+    }
   }
 
   return (

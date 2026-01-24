@@ -48,8 +48,8 @@ export interface InvoiceAttachment {
 export interface Order {
   id: string
   internal_id: string
-  customer_id?: string // Linked customer ID
-  customer_name: string // Snapshot of customer name (or fallback)
+  customer_id?: string
+  customer_name: string
   invoice_no: string
   order_date: string
   total_value: number
@@ -64,7 +64,7 @@ export interface Order {
 
 export interface Customer {
   id: string
-  name: string // Non-translatable
+  name: string
   contact_name?: string
   phone?: string
   email?: string
@@ -110,14 +110,25 @@ export interface User {
   role: Role
   active: boolean
   avatar?: string
-  password?: string // Mock password
+  password?: string
+}
+
+export interface LogChange {
+  field: string
+  oldValue: any
+  newValue: any
 }
 
 export interface LogEntry {
   id: string
+  timestamp: string
   userId: string
   userName: string
+  userRole?: string
   action: string
-  target: string
-  timestamp: string
+  module: string
+  targetId: string
+  targetName: string
+  summary: string
+  changes?: LogChange[]
 }

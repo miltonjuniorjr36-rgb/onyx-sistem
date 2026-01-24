@@ -1,14 +1,18 @@
 import React, { createContext, useContext, useState } from 'react'
-import { LogEntry } from '@/types'
+import { LogEntry, LogChange, User } from '@/types'
+import { generateLogId } from '@/lib/utils'
 
 interface LogContextType {
   logs: LogEntry[]
-  addLog: (
-    userName: string,
-    userId: string,
-    action: string,
-    target: string,
-  ) => void
+  addLog: (params: {
+    user: User
+    action: string
+    module: string
+    targetId: string
+    targetName: string
+    summary: string
+    changes?: LogChange[]
+  }) => void
   clearLogs: () => void
 }
 
@@ -22,30 +26,43 @@ export const LogProvider: React.FC<{ children: React.ReactNode }> = ({
       id: '1',
       userId: '1',
       userName: 'Admin User',
+      userRole: 'Admin',
       action: 'System Init',
-      target: 'Application',
+      module: 'Admin',
+      targetId: 'Application',
+      targetName: 'Application',
+      summary: 'System initialized',
       timestamp: new Date().toISOString(),
     },
   ])
 
-  const addLog = (
-    userName: string,
-    userId: string,
-    action: string,
-    target: string,
-  ) => {
+  const addLog = (params: {
+    user: User
+    action: string
+    module: string
+    targetId: string
+    targetName: string
+    summary: string
+    changes?: LogChange[]
+  }) => {
     const newLog: LogEntry = {
-      id: Math.random().toString(36).substring(7),
-      userId,
-      userName,
-      action,
-      target,
+      id: generateLogId(),
+      userId: params.user.id,
+      userName: params.user.name,
+      userRole: params.user.role,
+      action: params.action,
+      module: params.module,
+      targetId: params.targetId,
+      targetName: params.targetName,
+      summary: params.summary,
+      changes: params.changes,
       timestamp: new Date().toISOString(),
     }
     setLogs((prev) => [newLog, ...prev])
   }
 
   const clearLogs = () => {
+    // In a real system, clearing audit logs should be restricted or prohibited
     setLogs([])
   }
 
