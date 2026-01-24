@@ -14,7 +14,7 @@ import {
 import { useCustomerStore } from '@/stores/customerStore'
 import { useOrderStore } from '@/stores/orderStore'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { exportToCSV } from '@/lib/export'
+import { exportToExcel, prepareGlobalExportData } from '@/lib/export'
 import { format } from 'date-fns'
 
 export default function CustomerList() {
@@ -61,22 +61,12 @@ export default function CustomerList() {
   }
 
   const handleExport = () => {
-    const data = filteredCustomers.map((customer) => {
-      const stats = getCustomerStats(customer.id)
-      return {
-        'Customer Name': customer.name,
-        Company: customer.company_name || '',
-        'Contact Name': customer.contact_name || '',
-        Email: customer.email || '',
-        'Total Orders': stats.totalOrders,
-        'Total Order Value (USD)': parseFloat(stats.totalValueUSD.toFixed(2)),
-        'Total Received (USD)': parseFloat(stats.totalReceivedUSD.toFixed(2)),
-        'Outstanding Balance (USD)': parseFloat(
-          stats.outstandingBalanceUSD.toFixed(2),
-        ),
-      }
-    })
-    exportToCSV(data, `customers_list_${format(new Date(), 'yyyy-MM-dd')}.csv`)
+    // Export all orders and filtered customers
+    const sheets = prepareGlobalExportData(orders, filteredCustomers)
+    exportToExcel(
+      sheets,
+      `customers_data_${format(new Date(), 'yyyy-MM-dd')}.xls`,
+    )
   }
 
   return (

@@ -11,16 +11,18 @@ import {
 } from '@/components/ui/dropdown-menu'
 import useOrderStore from '@/stores/orderStore'
 import { useUserStore } from '@/stores/userStore'
+import { useCustomerStore } from '@/stores/customerStore'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { OrdersStats } from '@/components/orders/OrdersStats'
 import { OrdersTable } from '@/components/orders/OrdersTable'
-import { exportToCSV } from '@/lib/export'
+import { exportToExcel, prepareGlobalExportData } from '@/lib/export'
 import { format } from 'date-fns'
 
 type FilterStatus = 'all' | 'partial' | 'finished'
 
 export default function OrdersList() {
   const { orders } = useOrderStore()
+  const { customers } = useCustomerStore()
   const { currentUser } = useUserStore()
   const { t } = useLanguage()
   const [statusFilter, setStatusFilter] = useState<FilterStatus>('all')
@@ -97,30 +99,9 @@ export default function OrdersList() {
   }, [orders])
 
   const handleExport = () => {
-    const data = filteredOrders.map((order) => {
-      const received = order.customer_payments.reduce((sum, p) => {
-        if (p.currency === order.currency) return sum + p.amount
-        const rate = p.exchange_rate || 7.2
-        return (
-          sum + (order.currency === 'USD' ? p.amount / rate : p.amount * rate)
-        )
-      }, 0)
-
-      return {
-        'Order ID': order.internal_id,
-        'Customer Name': order.customer_name,
-        Date: order.order_date,
-        Currency: order.currency,
-        'Total Value': order.total_value,
-        'Amount Paid': parseFloat(received.toFixed(2)),
-        Balance: parseFloat(
-          Math.max(0, order.total_value - received).toFixed(2),
-        ),
-        Status: t(`status.${order.status.toLowerCase().replace(/ /g, '_')}`),
-      }
-    })
-
-    exportToCSV(data, `orders_list_${format(new Date(), 'yyyy-MM-dd')}.csv`)
+    // Export filtered orders and all customers
+    const sheets = prepareGlobalExportData(filteredOrders, customers)
+    exportToExcel(sheets, `orders_data_${format(new Date(), 'yyyy-MM-dd')}.xls`)
   }
 
   return (

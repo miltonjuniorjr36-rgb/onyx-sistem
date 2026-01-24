@@ -14,6 +14,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
 import useOrderStore from '@/stores/orderStore'
+import { useCustomerStore } from '@/stores/customerStore'
 import {
   format,
   parseISO,
@@ -31,12 +32,13 @@ import { Calendar as CalendarIcon, Filter, Download } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { OrderReportStats } from '@/components/orders/OrderReportStats'
 import { OrderReportTable } from '@/components/orders/OrderReportTable'
-import { exportToCSV } from '@/lib/export'
+import { exportToExcel, prepareGlobalExportData } from '@/lib/export'
 
 type FilterType = 'year' | 'month' | 'range' | 'custom'
 
 export default function OrderReports() {
   const { orders } = useOrderStore()
+  const { customers } = useCustomerStore()
   const { t, locale } = useLanguage()
 
   const [filterType, setFilterType] = useState<FilterType>('year')
@@ -242,36 +244,12 @@ export default function OrderReports() {
   }, [reportData])
 
   const handleExport = () => {
-    const data = reportData.map((row) => ({
-      Month: row.monthLabel,
-      'Total Orders': row.orderCount,
-      'Revenue (USD)': parseFloat(row.revenueUSD.toFixed(2)),
-      'Revenue (RMB)': parseFloat(row.revenueRMB.toFixed(2)),
-      'Expenses (RMB)': parseFloat(row.expensesRMB.toFixed(2)),
-      'Net Profit (RMB)': parseFloat(row.profitRMB.toFixed(2)),
-      'Margin %':
-        row.revenueRMB > 0
-          ? parseFloat(((row.profitRMB / row.revenueRMB) * 100).toFixed(1))
-          : 0,
-    }))
-
-    // Add totals row
-    data.push({
-      Month: 'TOTAL',
-      'Total Orders': totals.orderCount,
-      'Revenue (USD)': parseFloat(totals.revenueUSD.toFixed(2)),
-      'Revenue (RMB)': parseFloat(totals.revenueRMB.toFixed(2)),
-      'Expenses (RMB)': parseFloat(totals.expensesRMB.toFixed(2)),
-      'Net Profit (RMB)': parseFloat(totals.profitRMB.toFixed(2)),
-      'Margin %':
-        totals.revenueRMB > 0
-          ? parseFloat(
-              ((totals.profitRMB / totals.revenueRMB) * 100).toFixed(1),
-            )
-          : 0,
-    })
-
-    exportToCSV(data, `orders_report_${format(new Date(), 'yyyy-MM-dd')}.csv`)
+    // Export all data
+    const sheets = prepareGlobalExportData(orders, customers)
+    exportToExcel(
+      sheets,
+      `orders_full_data_${format(new Date(), 'yyyy-MM-dd')}.xls`,
+    )
   }
 
   return (

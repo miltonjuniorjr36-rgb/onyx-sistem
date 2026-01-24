@@ -28,7 +28,7 @@ import {
   parseISO,
   format,
 } from 'date-fns'
-import { exportToCSV } from '@/lib/export'
+import { exportToExcel, prepareGlobalExportData } from '@/lib/export'
 
 export default function CustomerReports() {
   const { customers } = useCustomerStore()
@@ -107,24 +107,9 @@ export default function CustomerReports() {
   )
 
   const handleExport = () => {
-    const data = reportData.map((row) => ({
-      'Customer Name': row.customer.name,
-      'Total Orders': row.totalOrders,
-      'Total Value (USD)': parseFloat(row.totalValueUSD.toFixed(2)),
-      'Total Received (USD)': parseFloat(row.totalReceivedUSD.toFixed(2)),
-      'Outstanding (USD)': parseFloat(row.outstandingUSD.toFixed(2)),
-    }))
-
-    // Add total row
-    data.push({
-      'Customer Name': 'TOTAL',
-      'Total Orders': totals.orders,
-      'Total Value (USD)': parseFloat(totals.value.toFixed(2)),
-      'Total Received (USD)': parseFloat(totals.received.toFixed(2)),
-      'Outstanding (USD)': parseFloat(totals.outstanding.toFixed(2)),
-    })
-
-    exportToCSV(data, `customers_report_${selectedYear}.csv`)
+    // Export full dataset
+    const sheets = prepareGlobalExportData(orders, customers)
+    exportToExcel(sheets, `customers_full_data_${selectedYear}.xls`)
   }
 
   return (
