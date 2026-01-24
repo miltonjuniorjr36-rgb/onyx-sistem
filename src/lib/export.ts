@@ -164,6 +164,63 @@ export const exportToExcel = (sheets: ExcelSheet[], filename: string) => {
   }
 }
 
+export const exportToCSV = (data: Record<string, any>[], filename: string) => {
+  try {
+    if (!data || data.length === 0) {
+      toast.error('No data to export')
+      return
+    }
+
+    const headers = Object.keys(data[0])
+
+    const csvContent = [
+      headers.join(','),
+      ...data.map((row) =>
+        headers
+          .map((header) => {
+            const value = row[header]
+            const stringValue =
+              value === null || value === undefined ? '' : String(value)
+            // Handle values containing commas, quotes, or newlines by wrapping in quotes and escaping existing quotes
+            if (
+              stringValue.includes(',') ||
+              stringValue.includes('"') ||
+              stringValue.includes('\n')
+            ) {
+              return `"${stringValue.replace(/"/g, '""')}"`
+            }
+            return stringValue
+          })
+          .join(','),
+      ),
+    ].join('\n')
+
+    // Add BOM for UTF-8 compatibility in Excel
+    const blob = new Blob(['\uFEFF' + csvContent], {
+      type: 'text/csv;charset=utf-8;',
+    })
+
+    const link = document.createElement('a')
+    if (link.download !== undefined) {
+      const url = URL.createObjectURL(blob)
+      link.setAttribute('href', url)
+      link.setAttribute(
+        'download',
+        filename.endsWith('.csv') ? filename : `${filename}.csv`,
+      )
+      link.style.visibility = 'hidden'
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+
+      toast.success('CSV Export started successfully')
+    }
+  } catch (error) {
+    console.error('CSV Export failed', error)
+    toast.error('Failed to export CSV')
+  }
+}
+
 // --- Data Preparation Helper ---
 
 export const prepareGlobalExportData = (
