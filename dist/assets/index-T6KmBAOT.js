@@ -334,7 +334,7 @@ var require_react_development = /* @__PURE__ */ __commonJSMin(((exports, module)
 			this.updater = updater || ReactNoopUpdateQueue;
 		}
 		function ComponentDummy() {}
-		function PureComponent$8(props, context, updater) {
+		function PureComponent$10(props, context, updater) {
 			this.props = props;
 			this.context = context;
 			this.refs = emptyObject;
@@ -490,8 +490,8 @@ var require_react_development = /* @__PURE__ */ __commonJSMin(((exports, module)
 				"=": "=0",
 				":": "=2"
 			};
-			return "$" + key.replace(/[=:]/g, function(match$1) {
-				return escaperLookup[match$1];
+			return "$" + key.replace(/[=:]/g, function(match$2) {
+				return escaperLookup[match$2];
 			});
 		}
 		function getElementKey(element, index$1) {
@@ -694,8 +694,8 @@ var require_react_development = /* @__PURE__ */ __commonJSMin(((exports, module)
 		};
 		for (fnName in deprecatedAPIs) deprecatedAPIs.hasOwnProperty(fnName) && defineDeprecationWarning(fnName, deprecatedAPIs[fnName]);
 		ComponentDummy.prototype = Component$2.prototype;
-		deprecatedAPIs = PureComponent$8.prototype = new ComponentDummy();
-		deprecatedAPIs.constructor = PureComponent$8;
+		deprecatedAPIs = PureComponent$10.prototype = new ComponentDummy();
+		deprecatedAPIs.constructor = PureComponent$10;
 		assign$1(deprecatedAPIs, Component$2.prototype);
 		deprecatedAPIs.isPureReactComponent = !0;
 		var isArrayImpl = Array.isArray, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = {
@@ -775,7 +775,7 @@ var require_react_development = /* @__PURE__ */ __commonJSMin(((exports, module)
 		exports.Component = Component$2;
 		exports.Fragment = REACT_FRAGMENT_TYPE;
 		exports.Profiler = REACT_PROFILER_TYPE;
-		exports.PureComponent = PureComponent$8;
+		exports.PureComponent = PureComponent$10;
 		exports.StrictMode = REACT_STRICT_MODE_TYPE;
 		exports.Suspense = REACT_SUSPENSE_TYPE;
 		exports.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = ReactSharedInternals;
@@ -1109,7 +1109,7 @@ var require_react_dom_development = /* @__PURE__ */ __commonJSMin(((exports) => 
 			return dispatcher;
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var React$35 = require_react(), Internals = {
+		var React$37 = require_react(), Internals = {
 			d: {
 				f: noop$2,
 				r: function() {
@@ -1125,7 +1125,7 @@ var require_react_dom_development = /* @__PURE__ */ __commonJSMin(((exports) => 
 			},
 			p: 0,
 			findDOMNode: null
-		}, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React$35.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+		}, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React$37.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
 		"function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error("React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills");
 		exports.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = Internals;
 		exports.createPortal = function(children, container) {
@@ -1645,8 +1645,8 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			if (void 0 === prefix$2) try {
 				throw Error();
 			} catch (x$2) {
-				var match$1 = x$2.stack.trim().match(/\n( *(at )?)/);
-				prefix$2 = match$1 && match$1[1] || "";
+				var match$2 = x$2.stack.trim().match(/\n( *(at )?)/);
+				prefix$2 = match$2 && match$2[1] || "";
 				suffix = -1 < x$2.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < x$2.stack.indexOf("@") ? "@unknown:0:0" : "";
 			}
 			return "\n" + prefix$2 + name + suffix;
@@ -2365,7 +2365,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			"number" === type && getActiveElement(node.ownerDocument) === node || node.defaultValue === "" + value || (node.defaultValue = "" + value);
 		}
 		function validateOptionProps(element, props) {
-			props.value ?? ("object" === typeof props.children && null !== props.children ? React$35.Children.forEach(props.children, function(child) {
+			props.value ?? ("object" === typeof props.children && null !== props.children ? React$37.Children.forEach(props.children, function(child) {
 				null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = !0, console.error("Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."));
 			}) : null == props.dangerouslySetInnerHTML || didWarnInvalidInnerHTML || (didWarnInvalidInnerHTML = !0, console.error("Pass a `value` prop if you set dangerouslyInnerHTML so React knows which value should be selected.")));
 			null == props.selected || didWarnSelectedSetOnOption || (console.error("Use the `defaultValue` or `value` props on <select> instead of setting `selected` on <option>."), didWarnSelectedSetOnOption = !0);
@@ -12656,10 +12656,10 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			container[internalContainerInstanceKey] && (container._reactRootContainer ? console.error("You are calling ReactDOMClient.createRoot() on a container that was previously passed to ReactDOM.render(). This is not supported.") : console.error("You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() before. Instead, call root.render() on the existing root instead if you want to update it."));
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var Scheduler = require_scheduler(), React$35 = require_react(), ReactDOM$2 = require_react_dom(), assign$1 = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy");
+		var Scheduler = require_scheduler(), React$37 = require_react(), ReactDOM$2 = require_react_dom(), assign$1 = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy");
 		var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
 		var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel");
-		var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React$35.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM$2.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+		var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React$37.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM$2.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
 			pending: !1,
 			data: null,
 			method: null,
@@ -15281,7 +15281,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			}
 		};
 		(function() {
-			var isomorphicReactPackageVersion = React$35.version;
+			var isomorphicReactPackageVersion = React$37.version;
 			if ("19.2.3" !== isomorphicReactPackageVersion) throw Error("Incompatible React versions: The \"react\" and \"react-dom\" packages must have the exact same version. Instead got:\n  - react:      " + (isomorphicReactPackageVersion + "\n  - react-dom:  19.2.3\nLearn more: https://react.dev/warnings/version-mismatch"));
 		})();
 		"function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error("React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://react.dev/link/react-polyfills");
@@ -15614,8 +15614,8 @@ function matchRoutesImpl(routes, locationArg, basename, allowPartial) {
 	}
 	return matches;
 }
-function convertRouteMatchToUiMatch(match$1, loaderData) {
-	let { route, pathname, params } = match$1;
+function convertRouteMatchToUiMatch(match$2, loaderData) {
+	let { route, pathname, params } = match$2;
 	return {
 		id: route.id,
 		pathname,
@@ -15699,26 +15699,26 @@ function matchRouteBranch(branch, pathname, allowPartial = false) {
 		let meta$2 = routesMeta[i$2];
 		let end = i$2 === routesMeta.length - 1;
 		let remainingPathname = matchedPathname === "/" ? pathname : pathname.slice(matchedPathname.length) || "/";
-		let match$1 = matchPath({
+		let match$2 = matchPath({
 			path: meta$2.relativePath,
 			caseSensitive: meta$2.caseSensitive,
 			end
 		}, remainingPathname);
 		let route = meta$2.route;
-		if (!match$1 && end && allowPartial && !routesMeta[routesMeta.length - 1].route.index) match$1 = matchPath({
+		if (!match$2 && end && allowPartial && !routesMeta[routesMeta.length - 1].route.index) match$2 = matchPath({
 			path: meta$2.relativePath,
 			caseSensitive: meta$2.caseSensitive,
 			end: false
 		}, remainingPathname);
-		if (!match$1) return null;
-		Object.assign(matchedParams, match$1.params);
+		if (!match$2) return null;
+		Object.assign(matchedParams, match$2.params);
 		matches.push({
 			params: matchedParams,
-			pathname: joinPaths([matchedPathname, match$1.pathname]),
-			pathnameBase: normalizePathname(joinPaths([matchedPathname, match$1.pathnameBase])),
+			pathname: joinPaths([matchedPathname, match$2.pathname]),
+			pathnameBase: normalizePathname(joinPaths([matchedPathname, match$2.pathnameBase])),
 			route
 		});
-		if (match$1.pathnameBase !== "/") matchedPathname = joinPaths([matchedPathname, match$1.pathnameBase]);
+		if (match$2.pathnameBase !== "/") matchedPathname = joinPaths([matchedPathname, match$2.pathnameBase]);
 	}
 	return matches;
 }
@@ -15729,11 +15729,11 @@ function matchPath(pattern, pathname) {
 		end: true
 	};
 	let [matcher, compiledParams] = compilePath(pattern.path, pattern.caseSensitive, pattern.end);
-	let match$1 = pathname.match(matcher);
-	if (!match$1) return null;
-	let matchedPathname = match$1[0];
+	let match$2 = pathname.match(matcher);
+	if (!match$2) return null;
+	let matchedPathname = match$2[0];
 	let pathnameBase = matchedPathname.replace(/(.)\/+$/, "$1");
-	let captureGroups = match$1.slice(1);
+	let captureGroups = match$2.slice(1);
 	return {
 		params: compiledParams.reduce((memo2, { paramName, isOptional }, index$1) => {
 			if (paramName === "*") {
@@ -15818,11 +15818,11 @@ function getInvalidPathError(char, field, dest, path$1) {
 	return `Cannot include a '${char}' character in a manually specified \`to.${field}\` field [${JSON.stringify(path$1)}].  Please separate it out to the \`to.${dest}\` field. Alternatively you may provide the full path as a string in <Link to="..."> and the router will parse it for you.`;
 }
 function getPathContributingMatches(matches) {
-	return matches.filter((match$1, index$1) => index$1 === 0 || match$1.route.path && match$1.route.path.length > 0);
+	return matches.filter((match$2, index$1) => index$1 === 0 || match$2.route.path && match$2.route.path.length > 0);
 }
 function getResolveToMatches(matches) {
 	let pathMatches = getPathContributingMatches(matches);
-	return pathMatches.map((match$1, idx) => idx === pathMatches.length - 1 ? match$1.pathname : match$1.pathnameBase);
+	return pathMatches.map((match$2, idx) => idx === pathMatches.length - 1 ? match$2.pathname : match$2.pathnameBase);
 }
 function resolveTo(toArg, routePathnames, locationPathname, isPathRelative = false) {
 	let to;
@@ -16051,10 +16051,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 	let matches = matchRoutes(routes, { pathname: remainingPathname });
 	warning(parentRoute || matches != null, `No routes matched location "${location.pathname}${location.search}${location.hash}" `);
 	warning(matches == null || matches[matches.length - 1].route.element !== void 0 || matches[matches.length - 1].route.Component !== void 0 || matches[matches.length - 1].route.lazy !== void 0, `Matched leaf route at location "${location.pathname}${location.search}${location.hash}" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an "empty" page.`);
-	let renderedMatches = _renderMatches(matches && matches.map((match$1) => Object.assign({}, match$1, {
-		params: Object.assign({}, parentParams, match$1.params),
-		pathname: joinPaths([parentPathnameBase, navigator$1.encodeLocation ? navigator$1.encodeLocation(match$1.pathname.replace(/\?/g, "%3F").replace(/#/g, "%23")).pathname : match$1.pathname]),
-		pathnameBase: match$1.pathnameBase === "/" ? parentPathnameBase : joinPaths([parentPathnameBase, navigator$1.encodeLocation ? navigator$1.encodeLocation(match$1.pathnameBase.replace(/\?/g, "%3F").replace(/#/g, "%23")).pathname : match$1.pathnameBase])
+	let renderedMatches = _renderMatches(matches && matches.map((match$2) => Object.assign({}, match$2, {
+		params: Object.assign({}, parentParams, match$2.params),
+		pathname: joinPaths([parentPathnameBase, navigator$1.encodeLocation ? navigator$1.encodeLocation(match$2.pathname.replace(/\?/g, "%3F").replace(/#/g, "%23")).pathname : match$2.pathname]),
+		pathnameBase: match$2.pathnameBase === "/" ? parentPathnameBase : joinPaths([parentPathnameBase, navigator$1.encodeLocation ? navigator$1.encodeLocation(match$2.pathnameBase.replace(/\?/g, "%3F").replace(/#/g, "%23")).pathname : match$2.pathnameBase])
 	})), parentMatches, dataRouterState, onError, future);
 	if (locationArg && renderedMatches) return /* @__PURE__ */ import_react.createElement(LocationContext.Provider, { value: {
 		location: {
@@ -16154,9 +16154,9 @@ function RSCErrorHandler({ children, error }) {
 	}
 	return children;
 }
-function RenderedRoute({ routeContext, match: match$1, children }) {
+function RenderedRoute({ routeContext, match: match$2, children }) {
 	let dataRouterContext = import_react.useContext(DataRouterContext);
-	if (dataRouterContext && dataRouterContext.static && dataRouterContext.staticContext && (match$1.route.errorElement || match$1.route.ErrorBoundary)) dataRouterContext.staticContext._deepestRenderedBoundaryId = match$1.route.id;
+	if (dataRouterContext && dataRouterContext.static && dataRouterContext.staticContext && (match$2.route.errorElement || match$2.route.ErrorBoundary)) dataRouterContext.staticContext._deepestRenderedBoundaryId = match$2.route.id;
 	return /* @__PURE__ */ import_react.createElement(RouteContext.Provider, { value: routeContext }, children);
 }
 function _renderMatches(matches, parentMatches = [], dataRouterState = null, onErrorHandler = null, future = null) {
@@ -16176,12 +16176,12 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 	let renderFallback = false;
 	let fallbackIndex = -1;
 	if (dataRouterState) for (let i$2 = 0; i$2 < renderedMatches.length; i$2++) {
-		let match$1 = renderedMatches[i$2];
-		if (match$1.route.HydrateFallback || match$1.route.hydrateFallbackElement) fallbackIndex = i$2;
-		if (match$1.route.id) {
+		let match$2 = renderedMatches[i$2];
+		if (match$2.route.HydrateFallback || match$2.route.hydrateFallbackElement) fallbackIndex = i$2;
+		if (match$2.route.id) {
 			let { loaderData, errors: errors2 } = dataRouterState;
-			let needsToRunLoader = match$1.route.loader && !loaderData.hasOwnProperty(match$1.route.id) && (!errors2 || errors2[match$1.route.id] === void 0);
-			if (match$1.route.lazy || needsToRunLoader) {
+			let needsToRunLoader = match$2.route.loader && !loaderData.hasOwnProperty(match$2.route.id) && (!errors2 || errors2[match$2.route.id] === void 0);
+			if (match$2.route.lazy || needsToRunLoader) {
 				renderFallback = true;
 				if (fallbackIndex >= 0) renderedMatches = renderedMatches.slice(0, fallbackIndex + 1);
 				else renderedMatches = [renderedMatches[0]];
@@ -16197,14 +16197,14 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 			errorInfo
 		});
 	} : void 0;
-	return renderedMatches.reduceRight((outlet, match$1, index$1) => {
+	return renderedMatches.reduceRight((outlet, match$2, index$1) => {
 		let error;
 		let shouldRenderHydrateFallback = false;
 		let errorElement = null;
 		let hydrateFallbackElement = null;
 		if (dataRouterState) {
-			error = errors && match$1.route.id ? errors[match$1.route.id] : void 0;
-			errorElement = match$1.route.errorElement || defaultErrorElement;
+			error = errors && match$2.route.id ? errors[match$2.route.id] : void 0;
+			errorElement = match$2.route.errorElement || defaultErrorElement;
 			if (renderFallback) {
 				if (fallbackIndex < 0 && index$1 === 0) {
 					warningOnce("route-fallback", false, "No `HydrateFallback` element provided to render during initial hydration");
@@ -16212,7 +16212,7 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 					hydrateFallbackElement = null;
 				} else if (fallbackIndex === index$1) {
 					shouldRenderHydrateFallback = true;
-					hydrateFallbackElement = match$1.route.hydrateFallbackElement || null;
+					hydrateFallbackElement = match$2.route.hydrateFallbackElement || null;
 				}
 			}
 		}
@@ -16221,11 +16221,11 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 			let children;
 			if (error) children = errorElement;
 			else if (shouldRenderHydrateFallback) children = hydrateFallbackElement;
-			else if (match$1.route.Component) children = /* @__PURE__ */ import_react.createElement(match$1.route.Component, null);
-			else if (match$1.route.element) children = match$1.route.element;
+			else if (match$2.route.Component) children = /* @__PURE__ */ import_react.createElement(match$2.route.Component, null);
+			else if (match$2.route.element) children = match$2.route.element;
 			else children = outlet;
 			return /* @__PURE__ */ import_react.createElement(RenderedRoute, {
-				match: match$1,
+				match: match$2,
 				routeContext: {
 					outlet,
 					matches: matches2,
@@ -16234,7 +16234,7 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 				children
 			});
 		};
-		return dataRouterState && (match$1.route.ErrorBoundary || match$1.route.errorElement || index$1 === 0) ? /* @__PURE__ */ import_react.createElement(RenderErrorBoundary, {
+		return dataRouterState && (match$2.route.ErrorBoundary || match$2.route.errorElement || index$1 === 0) ? /* @__PURE__ */ import_react.createElement(RenderErrorBoundary, {
 			location: dataRouterState.location,
 			revalidation: dataRouterState.revalidation,
 			component: errorElement,
@@ -16532,7 +16532,7 @@ var ESCAPE_LOOKUP = {
 };
 var ESCAPE_REGEX = /[&><\u2028\u2029]/g;
 function escapeHtml(html) {
-	return html.replace(ESCAPE_REGEX, (match$1) => ESCAPE_LOOKUP[match$1]);
+	return html.replace(ESCAPE_REGEX, (match$2) => ESCAPE_LOOKUP[match$2]);
 }
 function invariant2(value, message$1) {
 	if (value === false || value === null || typeof value === "undefined") throw new Error(message$1);
@@ -16573,8 +16573,8 @@ function isHtmlLinkDescriptor(object$1) {
 	return typeof object$1.rel === "string" && typeof object$1.href === "string";
 }
 async function getKeyedPrefetchLinks(matches, manifest, routeModules) {
-	return dedupeLinkDescriptors((await Promise.all(matches.map(async (match$1) => {
-		let route = manifest.routes[match$1.route.id];
+	return dedupeLinkDescriptors((await Promise.all(matches.map(async (match$2) => {
+		let route = manifest.routes[match$2.route.id];
 		if (route) {
 			let mod = await loadRouteModule(route, routeModules);
 			return mod.links ? mod.links() : [];
@@ -16590,24 +16590,24 @@ async function getKeyedPrefetchLinks(matches, manifest, routeModules) {
 	}));
 }
 function getNewMatchesForLinks(page, nextMatches, currentMatches, manifest, location, mode) {
-	let isNew = (match$1, index$1) => {
+	let isNew = (match$2, index$1) => {
 		if (!currentMatches[index$1]) return true;
-		return match$1.route.id !== currentMatches[index$1].route.id;
+		return match$2.route.id !== currentMatches[index$1].route.id;
 	};
-	let matchPathChanged = (match$1, index$1) => {
-		return currentMatches[index$1].pathname !== match$1.pathname || currentMatches[index$1].route.path?.endsWith("*") && currentMatches[index$1].params["*"] !== match$1.params["*"];
+	let matchPathChanged = (match$2, index$1) => {
+		return currentMatches[index$1].pathname !== match$2.pathname || currentMatches[index$1].route.path?.endsWith("*") && currentMatches[index$1].params["*"] !== match$2.params["*"];
 	};
-	if (mode === "assets") return nextMatches.filter((match$1, index$1) => isNew(match$1, index$1) || matchPathChanged(match$1, index$1));
-	if (mode === "data") return nextMatches.filter((match$1, index$1) => {
-		let manifestRoute = manifest.routes[match$1.route.id];
+	if (mode === "assets") return nextMatches.filter((match$2, index$1) => isNew(match$2, index$1) || matchPathChanged(match$2, index$1));
+	if (mode === "data") return nextMatches.filter((match$2, index$1) => {
+		let manifestRoute = manifest.routes[match$2.route.id];
 		if (!manifestRoute || !manifestRoute.hasLoader) return false;
-		if (isNew(match$1, index$1) || matchPathChanged(match$1, index$1)) return true;
-		if (match$1.route.shouldRevalidate) {
-			let routeChoice = match$1.route.shouldRevalidate({
+		if (isNew(match$2, index$1) || matchPathChanged(match$2, index$1)) return true;
+		if (match$2.route.shouldRevalidate) {
+			let routeChoice = match$2.route.shouldRevalidate({
 				currentUrl: new URL(location.pathname + location.search + location.hash, window.origin),
 				currentParams: currentMatches[0]?.params || {},
 				nextUrl: new URL(page, window.origin),
-				nextParams: match$1.params,
+				nextParams: match$2.params,
 				defaultShouldRevalidate: true
 			});
 			if (typeof routeChoice === "boolean") return routeChoice;
@@ -16617,8 +16617,8 @@ function getNewMatchesForLinks(page, nextMatches, currentMatches, manifest, loca
 	return [];
 }
 function getModuleLinkHrefs(matches, manifest, { includeHydrateFallback } = {}) {
-	return dedupeHrefs(matches.map((match$1) => {
-		let route = manifest.routes[match$1.route.id];
+	return dedupeHrefs(matches.map((match$2) => {
+		let route = manifest.routes[match$2.route.id];
 		if (!route) return [];
 		let hrefs = [route.module];
 		if (route.clientActionModule) hrefs = hrefs.concat(route.clientActionModule);
@@ -17128,7 +17128,7 @@ function useFormAction(action, { relative } = {}) {
 	let { basename } = import_react.useContext(NavigationContext);
 	let routeContext = import_react.useContext(RouteContext);
 	invariant$1(routeContext, "useFormAction must be used inside a RouteContext");
-	let [match$1] = routeContext.matches.slice(-1);
+	let [match$2] = routeContext.matches.slice(-1);
 	let path$1 = { ...useResolvedPath(action ? action : ".", { relative }) };
 	let location = useLocation();
 	if (action == null) {
@@ -17142,7 +17142,7 @@ function useFormAction(action, { relative } = {}) {
 			path$1.search = qs ? `?${qs}` : "";
 		}
 	}
-	if ((!action || action === ".") && match$1.route.index) path$1.search = path$1.search ? path$1.search.replace(/^\?/, "?index&") : "?index";
+	if ((!action || action === ".") && match$2.route.index) path$1.search = path$1.search ? path$1.search.replace(/^\?/, "?index&") : "?index";
 	if (basename !== "/") path$1.pathname = path$1.pathname === "/" ? basename : joinPaths([basename, path$1.pathname]);
 	return createPath(path$1);
 }
@@ -17572,15 +17572,15 @@ var require_react_jsx_runtime_development = /* @__PURE__ */ __commonJSMin(((expo
 		function isValidElement$7(object$1) {
 			return "object" === typeof object$1 && null !== object$1 && object$1.$$typeof === REACT_ELEMENT_TYPE;
 		}
-		var React$35 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React$35.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty$12 = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
+		var React$37 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React$37.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty$12 = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
 			return null;
 		};
-		React$35 = { react_stack_bottom_frame: function(callStackForError) {
+		React$37 = { react_stack_bottom_frame: function(callStackForError) {
 			return callStackForError();
 		} };
 		var specialPropKeyWarningShown;
 		var didWarnAboutElementRef = {};
-		var unknownOwnerDebugStack = React$35.react_stack_bottom_frame.bind(React$35, UnknownOwner)();
+		var unknownOwnerDebugStack = React$37.react_stack_bottom_frame.bind(React$37, UnknownOwner)();
 		var unknownOwnerDebugTask = createTask(getTaskName(UnknownOwner));
 		var didWarnAboutKeySpread = {};
 		exports.Fragment = REACT_FRAGMENT_TYPE;
@@ -18200,7 +18200,7 @@ function useControllableState({ prop, defaultProp, onChange = () => {}, caller }
 	}
 	return [value, import_react.useCallback((nextValue) => {
 		if (isControlled) {
-			const value2 = isFunction$22(nextValue) ? nextValue(prop) : nextValue;
+			const value2 = isFunction$24(nextValue) ? nextValue(prop) : nextValue;
 			if (value2 !== prop) onChangeRef.current?.(value2);
 		} else setUncontrolledProp(nextValue);
 	}, [
@@ -18229,7 +18229,7 @@ function useUncontrolledState({ defaultProp, onChange }) {
 		onChangeRef
 	];
 }
-function isFunction$22(value) {
+function isFunction$24(value) {
 	return typeof value === "function";
 }
 var VISUALLY_HIDDEN_STYLES = Object.freeze({
@@ -18848,7 +18848,7 @@ const cva = (base, config$1) => (props) => {
 * See the LICENSE file in the root directory of this source tree.
 */
 var toKebabCase = (string$2) => string$2.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-var toCamelCase = (string$2) => string$2.replace(/^([A-Z])|[\s-_]+(\w)/g, (match$1, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
+var toCamelCase = (string$2) => string$2.replace(/^([A-Z])|[\s-_]+(\w)/g, (match$2, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
 var toPascalCase = (string$2) => {
 	const camelCase = toCamelCase(string$2);
 	return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
@@ -20587,13 +20587,13 @@ var getDefaultConfig = () => {
 	};
 };
 var twMerge = /* @__PURE__ */ createTailwindMerge(getDefaultConfig);
-function cn$1(...inputs) {
+function cn(...inputs) {
 	return twMerge(clsx(inputs));
 }
 var ToastProvider = Provider$1;
 var ToastViewport = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Viewport$1, {
 	ref,
-	className: cn$1("fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]", className),
+	className: cn("fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]", className),
 	...props
 }));
 ToastViewport.displayName = Viewport$1.displayName;
@@ -20607,20 +20607,20 @@ var toastVariants = cva("group pointer-events-auto relative flex w-full items-ce
 var Toast$1 = import_react.forwardRef(({ className, variant, ...props }, ref) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root2$4, {
 		ref,
-		className: cn$1(toastVariants({ variant }), className),
+		className: cn(toastVariants({ variant }), className),
 		...props
 	});
 });
 Toast$1.displayName = Root2$4.displayName;
 var ToastAction = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Action, {
 	ref,
-	className: cn$1("inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive", className),
+	className: cn("inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive", className),
 	...props
 }));
 ToastAction.displayName = Action.displayName;
 var ToastClose = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Close$1, {
 	ref,
-	className: cn$1("absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600", className),
+	className: cn("absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600", className),
 	"toast-close": "",
 	...props,
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
@@ -20628,13 +20628,13 @@ var ToastClose = import_react.forwardRef(({ className, ...props }, ref) => /* @_
 ToastClose.displayName = Close$1.displayName;
 var ToastTitle = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Title$1, {
 	ref,
-	className: cn$1("text-sm font-semibold", className),
+	className: cn("text-sm font-semibold", className),
 	...props
 }));
 ToastTitle.displayName = Title$1.displayName;
 var ToastDescription = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Description$1, {
 	ref,
-	className: cn$1("text-sm opacity-90", className),
+	className: cn("text-sm opacity-90", className),
 	...props
 }));
 ToastDescription.displayName = Description$1.displayName;
@@ -21050,7 +21050,7 @@ var TOAST_WIDTH = 356;
 var GAP = 14;
 var SWIPE_THRESHOLD = 45;
 var TIME_BEFORE_UNMOUNT = 200;
-function cn$2(...classes) {
+function cn$1(...classes) {
 	return classes.filter(Boolean).join(" ");
 }
 function getDefaultSwipeDirections(position) {
@@ -21203,12 +21203,12 @@ var Toast = (props) => {
 		if (icons == null ? void 0 : icons.loading) {
 			var _toast_classNames1$1;
 			return /* @__PURE__ */ import_react.createElement("div", {
-				className: cn$2(classNames == null ? void 0 : classNames.loader, toast$2 == null ? void 0 : (_toast_classNames1$1 = toast$2.classNames) == null ? void 0 : _toast_classNames1$1.loader, "sonner-loader"),
+				className: cn$1(classNames == null ? void 0 : classNames.loader, toast$2 == null ? void 0 : (_toast_classNames1$1 = toast$2.classNames) == null ? void 0 : _toast_classNames1$1.loader, "sonner-loader"),
 				"data-visible": toastType === "loading"
 			}, icons.loading);
 		}
 		return /* @__PURE__ */ import_react.createElement(Loader, {
-			className: cn$2(classNames == null ? void 0 : classNames.loader, toast$2 == null ? void 0 : (_toast_classNames$1 = toast$2.classNames) == null ? void 0 : _toast_classNames$1.loader),
+			className: cn$1(classNames == null ? void 0 : classNames.loader, toast$2 == null ? void 0 : (_toast_classNames$1 = toast$2.classNames) == null ? void 0 : _toast_classNames$1.loader),
 			visible: toastType === "loading"
 		});
 	}
@@ -21217,7 +21217,7 @@ var Toast = (props) => {
 	return /* @__PURE__ */ import_react.createElement("li", {
 		tabIndex: 0,
 		ref: toastRef,
-		className: cn$2(className, toastClassname, classNames == null ? void 0 : classNames.toast, toast$2 == null ? void 0 : (_toast_classNames = toast$2.classNames) == null ? void 0 : _toast_classNames.toast, classNames == null ? void 0 : classNames.default, classNames == null ? void 0 : classNames[toastType], toast$2 == null ? void 0 : (_toast_classNames1 = toast$2.classNames) == null ? void 0 : _toast_classNames1[toastType]),
+		className: cn$1(className, toastClassname, classNames == null ? void 0 : classNames.toast, toast$2 == null ? void 0 : (_toast_classNames = toast$2.classNames) == null ? void 0 : _toast_classNames.toast, classNames == null ? void 0 : classNames.default, classNames == null ? void 0 : classNames[toastType], toast$2 == null ? void 0 : (_toast_classNames1 = toast$2.classNames) == null ? void 0 : _toast_classNames1[toastType]),
 		"data-sonner-toast": "",
 		"data-rich-colors": (_toast_richColors = toast$2.richColors) != null ? _toast_richColors : defaultRichColors,
 		"data-styled": !Boolean(toast$2.jsx || toast$2.unstyled || unstyled),
@@ -21332,19 +21332,19 @@ var Toast = (props) => {
 			deleteToast();
 			toast$2.onDismiss == null || toast$2.onDismiss.call(toast$2, toast$2);
 		},
-		className: cn$2(classNames == null ? void 0 : classNames.closeButton, toast$2 == null ? void 0 : (_toast_classNames2 = toast$2.classNames) == null ? void 0 : _toast_classNames2.closeButton)
+		className: cn$1(classNames == null ? void 0 : classNames.closeButton, toast$2 == null ? void 0 : (_toast_classNames2 = toast$2.classNames) == null ? void 0 : _toast_classNames2.closeButton)
 	}, (_icons_close = icons == null ? void 0 : icons.close) != null ? _icons_close : CloseIcon) : null, (toastType || toast$2.icon || toast$2.promise) && toast$2.icon !== null && ((icons == null ? void 0 : icons[toastType]) !== null || toast$2.icon) ? /* @__PURE__ */ import_react.createElement("div", {
 		"data-icon": "",
-		className: cn$2(classNames == null ? void 0 : classNames.icon, toast$2 == null ? void 0 : (_toast_classNames3 = toast$2.classNames) == null ? void 0 : _toast_classNames3.icon)
+		className: cn$1(classNames == null ? void 0 : classNames.icon, toast$2 == null ? void 0 : (_toast_classNames3 = toast$2.classNames) == null ? void 0 : _toast_classNames3.icon)
 	}, toast$2.promise || toast$2.type === "loading" && !toast$2.icon ? toast$2.icon || getLoadingIcon() : null, toast$2.type !== "loading" ? icon : null) : null, /* @__PURE__ */ import_react.createElement("div", {
 		"data-content": "",
-		className: cn$2(classNames == null ? void 0 : classNames.content, toast$2 == null ? void 0 : (_toast_classNames4 = toast$2.classNames) == null ? void 0 : _toast_classNames4.content)
+		className: cn$1(classNames == null ? void 0 : classNames.content, toast$2 == null ? void 0 : (_toast_classNames4 = toast$2.classNames) == null ? void 0 : _toast_classNames4.content)
 	}, /* @__PURE__ */ import_react.createElement("div", {
 		"data-title": "",
-		className: cn$2(classNames == null ? void 0 : classNames.title, toast$2 == null ? void 0 : (_toast_classNames5 = toast$2.classNames) == null ? void 0 : _toast_classNames5.title)
+		className: cn$1(classNames == null ? void 0 : classNames.title, toast$2 == null ? void 0 : (_toast_classNames5 = toast$2.classNames) == null ? void 0 : _toast_classNames5.title)
 	}, toast$2.jsx ? toast$2.jsx : typeof toast$2.title === "function" ? toast$2.title() : toast$2.title), toast$2.description ? /* @__PURE__ */ import_react.createElement("div", {
 		"data-description": "",
-		className: cn$2(descriptionClassName, toastDescriptionClassname, classNames == null ? void 0 : classNames.description, toast$2 == null ? void 0 : (_toast_classNames6 = toast$2.classNames) == null ? void 0 : _toast_classNames6.description)
+		className: cn$1(descriptionClassName, toastDescriptionClassname, classNames == null ? void 0 : classNames.description, toast$2 == null ? void 0 : (_toast_classNames6 = toast$2.classNames) == null ? void 0 : _toast_classNames6.description)
 	}, typeof toast$2.description === "function" ? toast$2.description() : toast$2.description) : null), /* @__PURE__ */ import_react.isValidElement(toast$2.cancel) ? toast$2.cancel : toast$2.cancel && isAction(toast$2.cancel) ? /* @__PURE__ */ import_react.createElement("button", {
 		"data-button": true,
 		"data-cancel": true,
@@ -21355,7 +21355,7 @@ var Toast = (props) => {
 			toast$2.cancel.onClick == null || toast$2.cancel.onClick.call(toast$2.cancel, event);
 			deleteToast();
 		},
-		className: cn$2(classNames == null ? void 0 : classNames.cancelButton, toast$2 == null ? void 0 : (_toast_classNames7 = toast$2.classNames) == null ? void 0 : _toast_classNames7.cancelButton)
+		className: cn$1(classNames == null ? void 0 : classNames.cancelButton, toast$2 == null ? void 0 : (_toast_classNames7 = toast$2.classNames) == null ? void 0 : _toast_classNames7.cancelButton)
 	}, toast$2.cancel.label) : null, /* @__PURE__ */ import_react.isValidElement(toast$2.action) ? toast$2.action : toast$2.action && isAction(toast$2.action) ? /* @__PURE__ */ import_react.createElement("button", {
 		"data-button": true,
 		"data-action": true,
@@ -21366,7 +21366,7 @@ var Toast = (props) => {
 			if (event.defaultPrevented) return;
 			deleteToast();
 		},
-		className: cn$2(classNames == null ? void 0 : classNames.actionButton, toast$2 == null ? void 0 : (_toast_classNames8 = toast$2.classNames) == null ? void 0 : _toast_classNames8.actionButton)
+		className: cn$1(classNames == null ? void 0 : classNames.actionButton, toast$2 == null ? void 0 : (_toast_classNames8 = toast$2.classNames) == null ? void 0 : _toast_classNames8.actionButton)
 	}, toast$2.action.label) : null);
 };
 function getDocumentDirection() {
@@ -21630,7 +21630,7 @@ var sides = [
 	"left"
 ];
 var min$3 = Math.min;
-var max$3 = Math.max;
+var max$4 = Math.max;
 var round = Math.round;
 var floor = Math.floor;
 var createCoords = (v) => ({
@@ -21648,7 +21648,7 @@ var oppositeAlignmentMap = {
 	end: "start"
 };
 function clamp$1(start, value, end) {
-	return max$3(start, min$3(value, end));
+	return max$4(start, min$3(value, end));
 }
 function evaluate(value, param) {
 	return typeof value === "function" ? value(param) : value;
@@ -21929,11 +21929,11 @@ var arrow$2 = (options$1) => ({
 		const minPadding = min$3(paddingObject[minProp], largestPossiblePadding);
 		const maxPadding = min$3(paddingObject[maxProp], largestPossiblePadding);
 		const min$1$1 = minPadding;
-		const max$4 = clientSize - arrowDimensions[length] - maxPadding;
+		const max$5 = clientSize - arrowDimensions[length] - maxPadding;
 		const center = clientSize / 2 - arrowDimensions[length] / 2 + centerToReference;
-		const offset$3 = clamp$1(min$1$1, center, max$4);
+		const offset$3 = clamp$1(min$1$1, center, max$5);
 		const shouldAddOffset = !middlewareData.arrow && getAlignment(placement) != null && center !== offset$3 && rects.reference[length] / 2 - (center < min$1$1 ? minPadding : maxPadding) - arrowDimensions[length] / 2 < 0;
-		const alignmentOffset = shouldAddOffset ? center < min$1$1 ? center - min$1$1 : center - max$4 : 0;
+		const alignmentOffset = shouldAddOffset ? center < min$1$1 ? center - min$1$1 : center - max$5 : 0;
 		return {
 			[axis]: coords[axis] + alignmentOffset,
 			data: {
@@ -22133,15 +22133,15 @@ var shift$2 = function(options$1) {
 				const minSide = mainAxis === "y" ? "top" : "left";
 				const maxSide = mainAxis === "y" ? "bottom" : "right";
 				const min$4 = mainAxisCoord + overflow[minSide];
-				const max$4 = mainAxisCoord - overflow[maxSide];
-				mainAxisCoord = clamp$1(min$4, mainAxisCoord, max$4);
+				const max$5 = mainAxisCoord - overflow[maxSide];
+				mainAxisCoord = clamp$1(min$4, mainAxisCoord, max$5);
 			}
 			if (checkCrossAxis) {
 				const minSide = crossAxis === "y" ? "top" : "left";
 				const maxSide = crossAxis === "y" ? "bottom" : "right";
 				const min$4 = crossAxisCoord + overflow[minSide];
-				const max$4 = crossAxisCoord - overflow[maxSide];
-				crossAxisCoord = clamp$1(min$4, crossAxisCoord, max$4);
+				const max$5 = crossAxisCoord - overflow[maxSide];
+				crossAxisCoord = clamp$1(min$4, crossAxisCoord, max$5);
 			}
 			const limitedCoords = limiter.fn({
 				...state,
@@ -22242,12 +22242,12 @@ var size$2 = function(options$1) {
 			if ((_state$middlewareData = state.middlewareData.shift) != null && _state$middlewareData.enabled.x) availableWidth = maximumClippingWidth;
 			if ((_state$middlewareData2 = state.middlewareData.shift) != null && _state$middlewareData2.enabled.y) availableHeight = maximumClippingHeight;
 			if (noShift && !alignment) {
-				const xMin = max$3(overflow.left, 0);
-				const xMax = max$3(overflow.right, 0);
-				const yMin = max$3(overflow.top, 0);
-				const yMax = max$3(overflow.bottom, 0);
-				if (isYAxis) availableWidth = width - 2 * (xMin !== 0 || xMax !== 0 ? xMin + xMax : max$3(overflow.left, overflow.right));
-				else availableHeight = height - 2 * (yMin !== 0 || yMax !== 0 ? yMin + yMax : max$3(overflow.top, overflow.bottom));
+				const xMin = max$4(overflow.left, 0);
+				const xMax = max$4(overflow.right, 0);
+				const yMin = max$4(overflow.top, 0);
+				const yMax = max$4(overflow.bottom, 0);
+				if (isYAxis) availableWidth = width - 2 * (xMin !== 0 || xMax !== 0 ? xMin + xMax : max$4(overflow.left, overflow.right));
+				else availableHeight = height - 2 * (yMin !== 0 || yMax !== 0 ? yMin + yMax : max$4(overflow.top, overflow.bottom));
 			}
 			await apply$2({
 				...state,
@@ -22541,11 +22541,11 @@ function getDocumentRect(element) {
 	const html = getDocumentElement(element);
 	const scroll = getNodeScroll(element);
 	const body = element.ownerDocument.body;
-	const width = max$3(html.scrollWidth, html.clientWidth, body.scrollWidth, body.clientWidth);
-	const height = max$3(html.scrollHeight, html.clientHeight, body.scrollHeight, body.clientHeight);
+	const width = max$4(html.scrollWidth, html.clientWidth, body.scrollWidth, body.clientWidth);
+	const height = max$4(html.scrollHeight, html.clientHeight, body.scrollHeight, body.clientHeight);
 	let x$2 = -scroll.scrollLeft + getWindowScrollBarX(element);
 	const y$1 = -scroll.scrollTop;
-	if (getComputedStyle$1(body).direction === "rtl") x$2 += max$3(html.clientWidth, body.clientWidth) - width;
+	if (getComputedStyle$1(body).direction === "rtl") x$2 += max$4(html.clientWidth, body.clientWidth) - width;
 	return {
 		width,
 		height,
@@ -22645,10 +22645,10 @@ function getClippingRect(_ref) {
 	const firstClippingAncestor = clippingAncestors[0];
 	const clippingRect = clippingAncestors.reduce((accRect, clippingAncestor) => {
 		const rect = getClientRectFromClippingAncestor(element, clippingAncestor, strategy);
-		accRect.top = max$3(rect.top, accRect.top);
+		accRect.top = max$4(rect.top, accRect.top);
 		accRect.right = min$3(rect.right, accRect.right);
 		accRect.bottom = min$3(rect.bottom, accRect.bottom);
-		accRect.left = max$3(rect.left, accRect.left);
+		accRect.left = max$4(rect.left, accRect.left);
 		return accRect;
 	}, getClientRectFromClippingAncestor(element, firstClippingAncestor, strategy));
 	return {
@@ -22777,7 +22777,7 @@ function observeMove(element, onMove) {
 		const insetLeft = floor(left);
 		const options$1 = {
 			rootMargin: -insetTop + "px " + -insetRight + "px " + -insetBottom + "px " + -insetLeft + "px",
-			threshold: max$3(0, min$3(1, threshold$1)) || 1
+			threshold: max$4(0, min$3(1, threshold$1)) || 1
 		};
 		let isFirstUpdate = true;
 		function handleObserve(entries) {
@@ -23890,7 +23890,7 @@ var TooltipTrigger = Trigger$4;
 var TooltipContent = import_react.forwardRef(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content2$4, {
 	ref,
 	sideOffset,
-	className: cn$1("z-50 overflow-hidden rounded-md border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-tooltip-content-transform-origin]", className),
+	className: cn("z-50 overflow-hidden rounded-md border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-tooltip-content-transform-origin]", className),
 	...props
 }));
 TooltipContent.displayName = Content2$4.displayName;
@@ -24052,7 +24052,7 @@ var buttonVariants = cva("inline-flex items-center justify-center gap-2 whitespa
 });
 var Button = import_react.forwardRef(({ className, variant, size: size$3, asChild = false, ...props }, ref) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot : "button", {
-		className: cn$1(buttonVariants({
+		className: cn(buttonVariants({
 			variant,
 			size: size$3,
 			className
@@ -24065,7 +24065,7 @@ Button.displayName = "Button";
 var Input = import_react.forwardRef(({ className, type, ...props }, ref) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 		type,
-		className: cn$1("flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm", className),
+		className: cn("flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm", className),
 		ref,
 		...props
 	});
@@ -24134,7 +24134,7 @@ var Separator$2 = import_react.forwardRef(({ className, orientation = "horizonta
 	ref,
 	decorative,
 	orientation,
-	className: cn$1("shrink-0 bg-border", orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]", className),
+	className: cn("shrink-0 bg-border", orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]", className),
 	...props
 }));
 Separator$2.displayName = Root$4.displayName;
@@ -25319,7 +25319,7 @@ var Close = DialogClose$1;
 var Sheet = Root$3;
 var SheetPortal = Portal$3;
 var SheetOverlay = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Overlay, {
-	className: cn$1("fixed inset-0 z-50 bg-black/80  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0", className),
+	className: cn("fixed inset-0 z-50 bg-black/80  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0", className),
 	...props,
 	ref
 }));
@@ -25335,7 +25335,7 @@ var sheetVariants = cva("fixed z-50 gap-4 bg-background p-6 shadow-lg transition
 });
 var SheetContent = import_react.forwardRef(({ side = "right", className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SheetPortal, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SheetOverlay, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Content$1, {
 	ref,
-	className: cn$1(sheetVariants({ side }), className),
+	className: cn(sheetVariants({ side }), className),
 	...props,
 	children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Close, {
 		className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary",
@@ -25347,30 +25347,30 @@ var SheetContent = import_react.forwardRef(({ side = "right", className, childre
 })] }));
 SheetContent.displayName = Content$1.displayName;
 var SheetHeader = ({ className, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	className: cn$1("flex flex-col space-y-2 text-center sm:text-left", className),
+	className: cn("flex flex-col space-y-2 text-center sm:text-left", className),
 	...props
 });
 SheetHeader.displayName = "SheetHeader";
 var SheetFooter = ({ className, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	className: cn$1("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className),
+	className: cn("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className),
 	...props
 });
 SheetFooter.displayName = "SheetFooter";
 var SheetTitle = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Title, {
 	ref,
-	className: cn$1("text-lg font-semibold text-foreground", className),
+	className: cn("text-lg font-semibold text-foreground", className),
 	...props
 }));
 SheetTitle.displayName = Title.displayName;
 var SheetDescription = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Description, {
 	ref,
-	className: cn$1("text-sm text-muted-foreground", className),
+	className: cn("text-sm text-muted-foreground", className),
 	...props
 }));
 SheetDescription.displayName = Description.displayName;
 function Skeleton({ className, ...props }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: cn$1("animate-pulse rounded-md bg-muted", className),
+		className: cn("animate-pulse rounded-md bg-muted", className),
 		...props
 	});
 }
@@ -25442,7 +25442,7 @@ var SidebarProvider = import_react.forwardRef(({ defaultOpen = true, open: openP
 					"--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
 					...style
 				},
-				className: cn$1("group/sidebar-wrapper flex min-h-svh w-full has-[[data-variant=inset]]:bg-sidebar", className),
+				className: cn("group/sidebar-wrapper flex min-h-svh w-full has-[[data-variant=inset]]:bg-sidebar", className),
 				ref,
 				...props,
 				children
@@ -25454,7 +25454,7 @@ SidebarProvider.displayName = "SidebarProvider";
 var Sidebar = import_react.forwardRef(({ side = "left", variant = "sidebar", collapsible = "offcanvas", className, children, ...props }, ref) => {
 	const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
 	if (collapsible === "none") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: cn$1("flex h-full w-[--sidebar-width] flex-col bg-sidebar text-sidebar-foreground", className),
+		className: cn("flex h-full w-[--sidebar-width] flex-col bg-sidebar text-sidebar-foreground", className),
 		ref,
 		...props,
 		children
@@ -25485,8 +25485,8 @@ var Sidebar = import_react.forwardRef(({ side = "left", variant = "sidebar", col
 		"data-collapsible": state === "collapsed" ? collapsible : "",
 		"data-variant": variant,
 		"data-side": side,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: cn$1("relative w-[--sidebar-width] bg-transparent transition-[width] duration-200 ease-linear", "group-data-[collapsible=offcanvas]:w-0", "group-data-[side=right]:rotate-180", variant === "floating" || variant === "inset" ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4))]" : "group-data-[collapsible=icon]:w-[--sidebar-width-icon]") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: cn$1("fixed inset-y-0 z-10 hidden h-svh w-[--sidebar-width] transition-[left,right,width] duration-200 ease-linear md:flex", side === "left" ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]" : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]", variant === "floating" || variant === "inset" ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4)_+2px)]" : "group-data-[collapsible=icon]:w-[--sidebar-width-icon] group-data-[side=left]:border-r group-data-[side=right]:border-l", className),
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: cn("relative w-[--sidebar-width] bg-transparent transition-[width] duration-200 ease-linear", "group-data-[collapsible=offcanvas]:w-0", "group-data-[side=right]:rotate-180", variant === "floating" || variant === "inset" ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4))]" : "group-data-[collapsible=icon]:w-[--sidebar-width-icon]") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: cn("fixed inset-y-0 z-10 hidden h-svh w-[--sidebar-width] transition-[left,right,width] duration-200 ease-linear md:flex", side === "left" ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]" : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]", variant === "floating" || variant === "inset" ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4)_+2px)]" : "group-data-[collapsible=icon]:w-[--sidebar-width-icon] group-data-[side=left]:border-r group-data-[side=right]:border-l", className),
 			...props,
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				"data-sidebar": "sidebar",
@@ -25504,7 +25504,7 @@ var SidebarTrigger = import_react.forwardRef(({ className, onClick, ...props }, 
 		"data-sidebar": "trigger",
 		variant: "ghost",
 		size: "icon",
-		className: cn$1("h-7 w-7", className),
+		className: cn("h-7 w-7", className),
 		onClick: (event) => {
 			onClick?.(event);
 			toggleSidebar();
@@ -25526,7 +25526,7 @@ var SidebarRail = import_react.forwardRef(({ className, ...props }, ref) => {
 		tabIndex: -1,
 		onClick: toggleSidebar,
 		title: "Toggle Sidebar",
-		className: cn$1("absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] hover:after:bg-sidebar-border group-data-[side=left]:-right-4 group-data-[side=right]:left-0 sm:flex", "[[data-side=left]_&]:cursor-w-resize [[data-side=right]_&]:cursor-e-resize", "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize", "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full group-data-[collapsible=offcanvas]:hover:bg-sidebar", "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2", "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2", className),
+		className: cn("absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] hover:after:bg-sidebar-border group-data-[side=left]:-right-4 group-data-[side=right]:left-0 sm:flex", "[[data-side=left]_&]:cursor-w-resize [[data-side=right]_&]:cursor-e-resize", "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize", "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full group-data-[collapsible=offcanvas]:hover:bg-sidebar", "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2", "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2", className),
 		...props
 	});
 });
@@ -25534,7 +25534,7 @@ SidebarRail.displayName = "SidebarRail";
 var SidebarInset = import_react.forwardRef(({ className, ...props }, ref) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
 		ref,
-		className: cn$1("relative flex w-full flex-1 flex-col bg-background", "md:peer-data-[variant=inset]:m-2 md:peer-data-[state=collapsed]:peer-data-[variant=inset]:ml-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow", className),
+		className: cn("relative flex w-full flex-1 flex-col bg-background", "md:peer-data-[variant=inset]:m-2 md:peer-data-[state=collapsed]:peer-data-[variant=inset]:ml-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow", className),
 		...props
 	});
 });
@@ -25543,7 +25543,7 @@ var SidebarInput = import_react.forwardRef(({ className, ...props }, ref) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 		ref,
 		"data-sidebar": "input",
-		className: cn$1("h-8 w-full bg-background shadow-none focus-visible:ring-2 focus-visible:ring-sidebar-ring", className),
+		className: cn("h-8 w-full bg-background shadow-none focus-visible:ring-2 focus-visible:ring-sidebar-ring", className),
 		...props
 	});
 });
@@ -25552,7 +25552,7 @@ var SidebarHeader = import_react.forwardRef(({ className, ...props }, ref) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		ref,
 		"data-sidebar": "header",
-		className: cn$1("flex flex-col gap-2 p-2", className),
+		className: cn("flex flex-col gap-2 p-2", className),
 		...props
 	});
 });
@@ -25561,7 +25561,7 @@ var SidebarFooter = import_react.forwardRef(({ className, ...props }, ref) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		ref,
 		"data-sidebar": "footer",
-		className: cn$1("flex flex-col gap-2 p-2", className),
+		className: cn("flex flex-col gap-2 p-2", className),
 		...props
 	});
 });
@@ -25570,7 +25570,7 @@ var SidebarSeparator = import_react.forwardRef(({ className, ...props }, ref) =>
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Separator$2, {
 		ref,
 		"data-sidebar": "separator",
-		className: cn$1("mx-2 w-auto bg-sidebar-border", className),
+		className: cn("mx-2 w-auto bg-sidebar-border", className),
 		...props
 	});
 });
@@ -25579,7 +25579,7 @@ var SidebarContent = import_react.forwardRef(({ className, ...props }, ref) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		ref,
 		"data-sidebar": "content",
-		className: cn$1("flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden", className),
+		className: cn("flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden", className),
 		...props
 	});
 });
@@ -25588,7 +25588,7 @@ var SidebarGroup = import_react.forwardRef(({ className, ...props }, ref) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		ref,
 		"data-sidebar": "group",
-		className: cn$1("relative flex w-full min-w-0 flex-col p-2", className),
+		className: cn("relative flex w-full min-w-0 flex-col p-2", className),
 		...props
 	});
 });
@@ -25597,7 +25597,7 @@ var SidebarGroupLabel = import_react.forwardRef(({ className, asChild = false, .
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot : "div", {
 		ref,
 		"data-sidebar": "group-label",
-		className: cn$1("flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 outline-none ring-sidebar-ring transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0", "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0", className),
+		className: cn("flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 outline-none ring-sidebar-ring transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0", "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0", className),
 		...props
 	});
 });
@@ -25606,7 +25606,7 @@ var SidebarGroupAction = import_react.forwardRef(({ className, asChild = false, 
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot : "button", {
 		ref,
 		"data-sidebar": "group-action",
-		className: cn$1("absolute right-3 top-3.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground outline-none ring-sidebar-ring transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0", "after:absolute after:-inset-2 after:md:hidden", "group-data-[collapsible=icon]:hidden", className),
+		className: cn("absolute right-3 top-3.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground outline-none ring-sidebar-ring transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0", "after:absolute after:-inset-2 after:md:hidden", "group-data-[collapsible=icon]:hidden", className),
 		...props
 	});
 });
@@ -25614,21 +25614,21 @@ SidebarGroupAction.displayName = "SidebarGroupAction";
 var SidebarGroupContent = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	ref,
 	"data-sidebar": "group-content",
-	className: cn$1("w-full text-sm", className),
+	className: cn("w-full text-sm", className),
 	...props
 }));
 SidebarGroupContent.displayName = "SidebarGroupContent";
 var SidebarMenu = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 	ref,
 	"data-sidebar": "menu",
-	className: cn$1("flex w-full min-w-0 flex-col gap-1", className),
+	className: cn("flex w-full min-w-0 flex-col gap-1", className),
 	...props
 }));
 SidebarMenu.displayName = "SidebarMenu";
 var SidebarMenuItem = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
 	ref,
 	"data-sidebar": "menu-item",
-	className: cn$1("group/menu-item relative", className),
+	className: cn("group/menu-item relative", className),
 	...props
 }));
 SidebarMenuItem.displayName = "SidebarMenuItem";
@@ -25657,7 +25657,7 @@ var SidebarMenuButton = import_react.forwardRef(({ asChild = false, isActive = f
 		"data-sidebar": "menu-button",
 		"data-size": size$3,
 		"data-active": isActive,
-		className: cn$1(sidebarMenuButtonVariants({
+		className: cn(sidebarMenuButtonVariants({
 			variant,
 			size: size$3
 		}), className),
@@ -25680,7 +25680,7 @@ var SidebarMenuAction = import_react.forwardRef(({ className, asChild = false, s
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot : "button", {
 		ref,
 		"data-sidebar": "menu-action",
-		className: cn$1("absolute right-1 top-1.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground outline-none ring-sidebar-ring transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 peer-hover/menu-button:text-sidebar-accent-foreground [&>svg]:size-4 [&>svg]:shrink-0", "after:absolute after:-inset-2 after:md:hidden", "peer-data-[size=sm]/menu-button:top-1", "peer-data-[size=default]/menu-button:top-1.5", "peer-data-[size=lg]/menu-button:top-2.5", "group-data-[collapsible=icon]:hidden", showOnHover && "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 peer-data-[active=true]/menu-button:text-sidebar-accent-foreground md:opacity-0", className),
+		className: cn("absolute right-1 top-1.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground outline-none ring-sidebar-ring transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 peer-hover/menu-button:text-sidebar-accent-foreground [&>svg]:size-4 [&>svg]:shrink-0", "after:absolute after:-inset-2 after:md:hidden", "peer-data-[size=sm]/menu-button:top-1", "peer-data-[size=default]/menu-button:top-1.5", "peer-data-[size=lg]/menu-button:top-2.5", "group-data-[collapsible=icon]:hidden", showOnHover && "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 peer-data-[active=true]/menu-button:text-sidebar-accent-foreground md:opacity-0", className),
 		...props
 	});
 });
@@ -25688,7 +25688,7 @@ SidebarMenuAction.displayName = "SidebarMenuAction";
 var SidebarMenuBadge = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	ref,
 	"data-sidebar": "menu-badge",
-	className: cn$1("pointer-events-none absolute right-1 flex h-5 min-w-5 select-none items-center justify-center rounded-md px-1 text-xs font-medium tabular-nums text-sidebar-foreground", "peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[active=true]/menu-button:text-sidebar-accent-foreground", "peer-data-[size=sm]/menu-button:top-1", "peer-data-[size=default]/menu-button:top-1.5", "peer-data-[size=lg]/menu-button:top-2.5", "group-data-[collapsible=icon]:hidden", className),
+	className: cn("pointer-events-none absolute right-1 flex h-5 min-w-5 select-none items-center justify-center rounded-md px-1 text-xs font-medium tabular-nums text-sidebar-foreground", "peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[active=true]/menu-button:text-sidebar-accent-foreground", "peer-data-[size=sm]/menu-button:top-1", "peer-data-[size=default]/menu-button:top-1.5", "peer-data-[size=lg]/menu-button:top-2.5", "group-data-[collapsible=icon]:hidden", className),
 	...props
 }));
 SidebarMenuBadge.displayName = "SidebarMenuBadge";
@@ -25699,7 +25699,7 @@ var SidebarMenuSkeleton = import_react.forwardRef(({ className, showIcon = false
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		ref,
 		"data-sidebar": "menu-skeleton",
-		className: cn$1("flex h-8 items-center gap-2 rounded-md px-2", className),
+		className: cn("flex h-8 items-center gap-2 rounded-md px-2", className),
 		...props,
 		children: [showIcon && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Skeleton, {
 			className: "size-4 rounded-md",
@@ -25715,7 +25715,7 @@ SidebarMenuSkeleton.displayName = "SidebarMenuSkeleton";
 var SidebarMenuSub = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 	ref,
 	"data-sidebar": "menu-sub",
-	className: cn$1("mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5", "group-data-[collapsible=icon]:hidden", className),
+	className: cn("mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5", "group-data-[collapsible=icon]:hidden", className),
 	...props
 }));
 SidebarMenuSub.displayName = "SidebarMenuSub";
@@ -25730,7 +25730,7 @@ var SidebarMenuSubButton = import_react.forwardRef(({ asChild = false, size: siz
 		"data-sidebar": "menu-sub-button",
 		"data-size": size$3,
 		"data-active": isActive,
-		className: cn$1("flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground outline-none ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground", "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground", size$3 === "sm" && "text-xs", size$3 === "md" && "text-sm", "group-data-[collapsible=icon]:hidden", className),
+		className: cn("flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground outline-none ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground", "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground", size$3 === "sm" && "text-xs", size$3 === "md" && "text-sm", "group-data-[collapsible=icon]:hidden", className),
 		...props
 	});
 });
@@ -26030,7 +26030,7 @@ function AppSidebar() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarHeader, {
 				className: "h-14 flex items-center justify-center border-b px-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: cn$1("flex items-center gap-2 font-bold text-xl overflow-hidden transition-all duration-300", isCollapsed ? "w-0 opacity-0" : "w-full opacity-100"),
+					className: cn("flex items-center gap-2 font-bold text-xl overflow-hidden transition-all duration-300", isCollapsed ? "w-0 opacity-0" : "w-full opacity-100"),
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "text-primary",
 						children: "ONYX"
@@ -26154,7 +26154,7 @@ var badgeVariants = cva("inline-flex items-center rounded-full border px-2.5 py-
 });
 function Badge({ className, variant, ...props }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: cn$1(badgeVariants({ variant }), className),
+		className: cn(badgeVariants({ variant }), className),
 		...props
 	});
 }
@@ -26162,86 +26162,86 @@ var Table = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE
 	className: "relative w-full overflow-auto",
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("table", {
 		ref,
-		className: cn$1("w-full caption-bottom text-sm", className),
+		className: cn("w-full caption-bottom text-sm", className),
 		...props
 	})
 }));
 Table.displayName = "Table";
 var TableHeader = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", {
 	ref,
-	className: cn$1("[&_tr]:border-b", className),
+	className: cn("[&_tr]:border-b", className),
 	...props
 }));
 TableHeader.displayName = "TableHeader";
 var TableBody = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
 	ref,
-	className: cn$1("[&_tr:last-child]:border-0", className),
+	className: cn("[&_tr:last-child]:border-0", className),
 	...props
 }));
 TableBody.displayName = "TableBody";
 var TableFooter = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tfoot", {
 	ref,
-	className: cn$1("border-t bg-muted/50 font-medium [&>tr]:last:border-b-0", className),
+	className: cn("border-t bg-muted/50 font-medium [&>tr]:last:border-b-0", className),
 	...props
 }));
 TableFooter.displayName = "TableFooter";
 var TableRow = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", {
 	ref,
-	className: cn$1("border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted", className),
+	className: cn("border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted", className),
 	...props
 }));
 TableRow.displayName = "TableRow";
 var TableHead = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
 	ref,
-	className: cn$1("h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0", className),
+	className: cn("h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0", className),
 	...props
 }));
 TableHead.displayName = "TableHead";
 var TableCell = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
 	ref,
-	className: cn$1("p-4 align-middle [&:has([role=checkbox])]:pr-0", className),
+	className: cn("p-4 align-middle [&:has([role=checkbox])]:pr-0", className),
 	...props
 }));
 TableCell.displayName = "TableCell";
 var TableCaption = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("caption", {
 	ref,
-	className: cn$1("mt-4 text-sm text-muted-foreground", className),
+	className: cn("mt-4 text-sm text-muted-foreground", className),
 	...props
 }));
 TableCaption.displayName = "TableCaption";
 var Card = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	ref,
-	className: cn$1("rounded-lg border bg-card text-card-foreground shadow-sm", className),
+	className: cn("rounded-lg border bg-card text-card-foreground shadow-sm", className),
 	...props
 }));
 Card.displayName = "Card";
 var CardHeader = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	ref,
-	className: cn$1("flex flex-col space-y-1.5 p-6", className),
+	className: cn("flex flex-col space-y-1.5 p-6", className),
 	...props
 }));
 CardHeader.displayName = "CardHeader";
 var CardTitle = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	ref,
-	className: cn$1("text-2xl font-semibold leading-none tracking-tight", className),
+	className: cn("text-2xl font-semibold leading-none tracking-tight", className),
 	...props
 }));
 CardTitle.displayName = "CardTitle";
 var CardDescription = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	ref,
-	className: cn$1("text-sm text-muted-foreground", className),
+	className: cn("text-sm text-muted-foreground", className),
 	...props
 }));
 CardDescription.displayName = "CardDescription";
 var CardContent = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	ref,
-	className: cn$1("p-6 pt-0", className),
+	className: cn("p-6 pt-0", className),
 	...props
 }));
 CardContent.displayName = "CardContent";
 var CardFooter = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	ref,
-	className: cn$1("flex items-center p-6 pt-0", className),
+	className: cn("flex items-center p-6 pt-0", className),
 	...props
 }));
 CardFooter.displayName = "CardFooter";
@@ -27450,33 +27450,33 @@ var DropdownMenu = Root2$2;
 var DropdownMenuTrigger = Trigger$2;
 var DropdownMenuSubTrigger = import_react.forwardRef(({ className, inset, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SubTrigger2, {
 	ref,
-	className: cn$1("flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent data-[state=open]:bg-accent [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0", inset && "pl-8", className),
+	className: cn("flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent data-[state=open]:bg-accent [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0", inset && "pl-8", className),
 	...props,
 	children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "ml-auto" })]
 }));
 DropdownMenuSubTrigger.displayName = SubTrigger2.displayName;
 var DropdownMenuSubContent = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SubContent2, {
 	ref,
-	className: cn$1("z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-dropdown-menu-content-transform-origin]", className),
+	className: cn("z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-dropdown-menu-content-transform-origin]", className),
 	...props
 }));
 DropdownMenuSubContent.displayName = SubContent2.displayName;
 var DropdownMenuContent = import_react.forwardRef(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal2, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content2$2, {
 	ref,
 	sideOffset,
-	className: cn$1("z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-dropdown-menu-content-transform-origin]", className),
+	className: cn("z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-dropdown-menu-content-transform-origin]", className),
 	...props
 }) }));
 DropdownMenuContent.displayName = Content2$2.displayName;
 var DropdownMenuItem = import_react.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Item2, {
 	ref,
-	className: cn$1("relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0", inset && "pl-8", className),
+	className: cn("relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0", inset && "pl-8", className),
 	...props
 }));
 DropdownMenuItem.displayName = Item2.displayName;
 var DropdownMenuCheckboxItem = import_react.forwardRef(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CheckboxItem2, {
 	ref,
-	className: cn$1("relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50", className),
+	className: cn("relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50", className),
 	checked,
 	...props,
 	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -27487,7 +27487,7 @@ var DropdownMenuCheckboxItem = import_react.forwardRef(({ className, children, c
 DropdownMenuCheckboxItem.displayName = CheckboxItem2.displayName;
 var DropdownMenuRadioItem = import_react.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(RadioItem2, {
 	ref,
-	className: cn$1("relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50", className),
+	className: cn("relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50", className),
 	...props,
 	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 		className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center",
@@ -27497,19 +27497,19 @@ var DropdownMenuRadioItem = import_react.forwardRef(({ className, children, ...p
 DropdownMenuRadioItem.displayName = RadioItem2.displayName;
 var DropdownMenuLabel = import_react.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label2, {
 	ref,
-	className: cn$1("px-2 py-1.5 text-sm font-semibold", inset && "pl-8", className),
+	className: cn("px-2 py-1.5 text-sm font-semibold", inset && "pl-8", className),
 	...props
 }));
 DropdownMenuLabel.displayName = Label2.displayName;
 var DropdownMenuSeparator = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Separator2, {
 	ref,
-	className: cn$1("-mx-1 my-1 h-px bg-muted", className),
+	className: cn("-mx-1 my-1 h-px bg-muted", className),
 	...props
 }));
 DropdownMenuSeparator.displayName = Separator2.displayName;
 var DropdownMenuShortcut = ({ className, ...props }) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-		className: cn$1("ml-auto text-xs tracking-widest opacity-60", className),
+		className: cn("ml-auto text-xs tracking-widest opacity-60", className),
 		...props
 	});
 };
@@ -27517,20 +27517,36 @@ DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
 function OrdersList() {
 	const { orders } = orderStore_default();
 	const navigate = useNavigate();
-	const totalReceivableUSD = orders.reduce((acc, o$1) => {
-		const received = o$1.customer_payments.reduce((pAcc, p) => pAcc + p.amount, 0);
-		return acc + Math.max(0, o$1.total_value - received);
-	}, 0);
-	const totalReceivedUSD = orders.reduce((acc, o$1) => acc + o$1.customer_payments.reduce((pAcc, p) => pAcc + p.amount, 0), 0);
-	const totalPayableRMB = orders.reduce((acc, o$1) => acc + o$1.suppliers.reduce((sAcc, s$3) => {
-		return sAcc + (s$3.currency === "RMB" ? s$3.total_payable : s$3.total_payable * 7.2);
-	}, 0), 0);
-	const totalPaidSupplierRMB = orders.reduce((acc, o$1) => acc + o$1.suppliers.reduce((sAcc, s$3) => {
-		return sAcc + s$3.payments.reduce((pAcc, p) => {
-			if (p.currency === "RMB") return pAcc + p.amount;
-			return pAcc + p.amount * 7.2;
-		}, 0);
-	}, 0), 0);
+	const financialSummary = (0, import_react.useMemo)(() => {
+		return orders.reduce((acc, order) => {
+			const receivedUSD = order.customer_payments.reduce((sum, p) => sum + p.amount, 0);
+			const balanceUSD = Math.max(0, order.total_value - receivedUSD);
+			const committedPayableRMB = order.suppliers.reduce((sum, s$3) => {
+				return sum + (s$3.currency === "RMB" ? s$3.total_payable : s$3.total_payable * 7.2);
+			}, 0);
+			const paidSupplierRMB = order.suppliers.reduce((sum, s$3) => {
+				return sum + s$3.payments.reduce((pSum, p) => {
+					return pSum + (p.currency === "RMB" ? p.amount : p.amount * (p.exchange_rate || 7.2));
+				}, 0);
+			}, 0);
+			const extraCostsRMB = order.suppliers.reduce((sum, s$3) => {
+				return sum + s$3.extra_costs.reduce((cSum, c$1) => {
+					return cSum + (c$1.currency === "RMB" ? c$1.amount : c$1.amount * 7.2);
+				}, 0);
+			}, 0);
+			return {
+				receivedUSD: acc.receivedUSD + receivedUSD,
+				receivableUSD: acc.receivableUSD + balanceUSD,
+				paidSupplierRMB: acc.paidSupplierRMB + paidSupplierRMB + extraCostsRMB,
+				committedPayableRMB: acc.committedPayableRMB + committedPayableRMB
+			};
+		}, {
+			receivedUSD: 0,
+			receivableUSD: 0,
+			paidSupplierRMB: 0,
+			committedPayableRMB: 0
+		});
+	}, [orders]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8 animate-in fade-in duration-500",
 		children: [
@@ -27574,7 +27590,7 @@ function OrdersList() {
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "text-2xl font-bold",
-								children: ["$ ", totalReceivedUSD.toLocaleString()]
+								children: ["$ ", financialSummary.receivedUSD.toLocaleString()]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-muted-foreground mt-1",
@@ -27582,7 +27598,7 @@ function OrdersList() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mt-3 text-xs font-medium text-blue-600 bg-blue-50 inline-block px-2 py-1 rounded",
-								children: ["A Receber: $ ", totalReceivableUSD.toLocaleString()]
+								children: ["A Receber: $ ", financialSummary.receivableUSD.toLocaleString()]
 							})
 						] })]
 					}),
@@ -27592,20 +27608,28 @@ function OrdersList() {
 							className: "flex flex-row items-center justify-between space-y-0 pb-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-muted-foreground",
-								children: "Pago a Fornecedores (RMB)"
+								children: "Saídas Totais (RMB)"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingDown, { className: "h-4 w-4 text-orange-500" })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "text-2xl font-bold",
-								children: ["¥ ", totalPaidSupplierRMB.toLocaleString()]
+								children: [
+									"¥",
+									" ",
+									financialSummary.paidSupplierRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-muted-foreground mt-1",
-								children: "Cash Out total realizado"
+								children: "Fornecedores + Custos Extras"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mt-3 text-xs font-medium text-orange-600 bg-orange-50 inline-block px-2 py-1 rounded",
-								children: ["Comprometido: ¥ ", totalPayableRMB.toLocaleString()]
+								children: [
+									"Comprometido Total: ¥",
+									" ",
+									financialSummary.committedPayableRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+								]
 							})
 						] })]
 					}),
@@ -27752,12 +27776,14 @@ function OrdersList() {
 }
 function ProfitSummary({ order }) {
 	const customerReceivedRMB = order.customer_payments.reduce((acc, p) => {
-		return acc + p.amount * (p.exchange_rate || 0);
+		const rate = p.exchange_rate || 0;
+		return acc + p.amount * rate;
 	}, 0);
 	const suppliersPaidRMB = order.suppliers.reduce((acc, s$3) => {
 		return acc + s$3.payments.reduce((pAcc, p) => {
 			if (p.currency === "RMB") return pAcc + p.amount;
-			return pAcc + p.amount * 7.2;
+			const rate = p.exchange_rate || 7.2;
+			return pAcc + p.amount * rate;
 		}, 0);
 	}, 0);
 	const extraCostsRMB = order.suppliers.reduce((acc, s$3) => {
@@ -27841,17 +27867,17 @@ function ProfitSummary({ order }) {
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				className: cn$1("border-l-4 shadow-sm", grossProfitRMB >= 0 ? "border-l-green-500 bg-green-50/50 border-green-100" : "border-l-red-500 bg-red-50/50 border-red-100"),
+				className: cn("border-l-4 shadow-sm", grossProfitRMB >= 0 ? "border-l-green-500 bg-green-50/50 border-green-100" : "border-l-red-500 bg-red-50/50 border-red-100"),
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
 					className: "pb-2 p-4",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-						className: cn$1("text-xs font-bold uppercase tracking-wider", grossProfitRMB >= 0 ? "text-green-600" : "text-red-600"),
+						className: cn("text-xs font-bold uppercase tracking-wider", grossProfitRMB >= 0 ? "text-green-600" : "text-red-600"),
 						children: "Lucro Real (Cash Flow)"
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 					className: "p-4 pt-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: cn$1("text-2xl font-bold", grossProfitRMB >= 0 ? "text-green-700" : "text-red-700"),
+						className: cn("text-2xl font-bold", grossProfitRMB >= 0 ? "text-green-700" : "text-red-700"),
 						children: [
 							"¥",
 							" ",
@@ -27887,12 +27913,12 @@ var Root$1 = Label$3;
 var labelVariants = cva("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70");
 var Label$1 = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$1, {
 	ref,
-	className: cn$1(labelVariants(), className),
+	className: cn(labelVariants(), className),
 	...props
 }));
 Label$1.displayName = Root$1.displayName;
-function clamp(value, [min$4, max$4]) {
-	return Math.min(max$4, Math.max(min$4, value));
+function clamp(value, [min$4, max$5]) {
+	return Math.min(max$5, Math.max(min$4, value));
 }
 function usePrevious(value) {
 	const ref = import_react.useRef({
@@ -28861,7 +28887,7 @@ var Select = Root2$1;
 var SelectValue = Value;
 var SelectTrigger = import_react.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Trigger$1, {
 	ref,
-	className: cn$1("flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background data-[placeholder]:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1", className),
+	className: cn("flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background data-[placeholder]:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1", className),
 	...props,
 	children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
 		asChild: true,
@@ -28871,27 +28897,27 @@ var SelectTrigger = import_react.forwardRef(({ className, children, ...props }, 
 SelectTrigger.displayName = Trigger$1.displayName;
 var SelectScrollUpButton = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScrollUpButton, {
 	ref,
-	className: cn$1("flex cursor-default items-center justify-center py-1", className),
+	className: cn("flex cursor-default items-center justify-center py-1", className),
 	...props,
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronUp, { className: "h-4 w-4" })
 }));
 SelectScrollUpButton.displayName = ScrollUpButton.displayName;
 var SelectScrollDownButton = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScrollDownButton, {
 	ref,
-	className: cn$1("flex cursor-default items-center justify-center py-1", className),
+	className: cn("flex cursor-default items-center justify-center py-1", className),
 	...props,
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "h-4 w-4" })
 }));
 SelectScrollDownButton.displayName = ScrollDownButton.displayName;
 var SelectContent = import_react.forwardRef(({ className, children, position = "popper", ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal$1, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Content2$1, {
 	ref,
-	className: cn$1("relative z-50 max-h-[--radix-select-content-available-height] min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-md border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-select-content-transform-origin]", position === "popper" && "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1", className),
+	className: cn("relative z-50 max-h-[--radix-select-content-available-height] min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-md border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-select-content-transform-origin]", position === "popper" && "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1", className),
 	position,
 	...props,
 	children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectScrollUpButton, {}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Viewport, {
-			className: cn$1("p-1", position === "popper" && "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"),
+			className: cn("p-1", position === "popper" && "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"),
 			children
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectScrollDownButton, {})
@@ -28900,13 +28926,13 @@ var SelectContent = import_react.forwardRef(({ className, children, position = "
 SelectContent.displayName = Content2$1.displayName;
 var SelectLabel = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label$2, {
 	ref,
-	className: cn$1("py-1.5 pl-8 pr-2 text-sm font-semibold", className),
+	className: cn("py-1.5 pl-8 pr-2 text-sm font-semibold", className),
 	...props
 }));
 SelectLabel.displayName = Label$2.displayName;
 var SelectItem = import_react.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Item$1, {
 	ref,
-	className: cn$1("relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50", className),
+	className: cn("relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50", className),
 	...props,
 	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 		className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center",
@@ -28916,7 +28942,7 @@ var SelectItem = import_react.forwardRef(({ className, children, ...props }, ref
 SelectItem.displayName = Item$1.displayName;
 var SelectSeparator = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Separator, {
 	ref,
-	className: cn$1("-mx-1 my-1 h-px bg-muted", className),
+	className: cn("-mx-1 my-1 h-px bg-muted", className),
 	...props
 }));
 SelectSeparator.displayName = Separator.displayName;
@@ -28925,13 +28951,13 @@ var DialogTrigger = Trigger$3;
 var DialogPortal = Portal$3;
 var DialogOverlay = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Overlay, {
 	ref,
-	className: cn$1("fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0", className),
+	className: cn("fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0", className),
 	...props
 }));
 DialogOverlay.displayName = Overlay.displayName;
 var DialogContent = import_react.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogPortal, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogOverlay, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Content$1, {
 	ref,
-	className: cn$1("fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg overflow-y-auto max-h-screen", className),
+	className: cn("fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg overflow-y-auto max-h-screen", className),
 	...props,
 	children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Close, {
 		className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground",
@@ -28943,24 +28969,24 @@ var DialogContent = import_react.forwardRef(({ className, children, ...props }, 
 })] }));
 DialogContent.displayName = Content$1.displayName;
 var DialogHeader = ({ className, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	className: cn$1("flex flex-col space-y-1.5 text-center sm:text-left", className),
+	className: cn("flex flex-col space-y-1.5 text-center sm:text-left", className),
 	...props
 });
 DialogHeader.displayName = "DialogHeader";
 var DialogFooter = ({ className, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	className: cn$1("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className),
+	className: cn("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className),
 	...props
 });
 DialogFooter.displayName = "DialogFooter";
 var DialogTitle = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Title, {
 	ref,
-	className: cn$1("text-lg font-semibold leading-none tracking-tight", className),
+	className: cn("text-lg font-semibold leading-none tracking-tight", className),
 	...props
 }));
 DialogTitle.displayName = Title.displayName;
 var DialogDescription = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Description, {
 	ref,
-	className: cn$1("text-sm text-muted-foreground", className),
+	className: cn("text-sm text-muted-foreground", className),
 	...props
 }));
 DialogDescription.displayName = Description.displayName;
@@ -29157,7 +29183,7 @@ function CustomerPaymentSection({ order }) {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
 							children: "A Receber (USD)"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: cn$1("font-bold text-lg", balanceUSD > 0 ? "text-red-600" : "text-muted-foreground"),
+							className: cn("font-bold text-lg", balanceUSD > 0 ? "text-red-600" : "text-muted-foreground"),
 							children: ["$ ", balanceUSD.toLocaleString()]
 						})]
 					})
@@ -29584,7 +29610,7 @@ var Content2 = AccordionContent$1;
 var Accordion = Root2;
 var AccordionItem = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Item, {
 	ref,
-	className: cn$1("border-b", className),
+	className: cn("border-b", className),
 	...props
 }));
 AccordionItem.displayName = "AccordionItem";
@@ -29592,7 +29618,7 @@ var AccordionTrigger = import_react.forwardRef(({ className, children, ...props 
 	className: "flex",
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Trigger2, {
 		ref,
-		className: cn$1("flex flex-1 items-center justify-between py-4 font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180", className),
+		className: cn("flex flex-1 items-center justify-between py-4 font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180", className),
 		...props,
 		children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "h-4 w-4 shrink-0 transition-transform duration-200" })]
 	})
@@ -29603,7 +29629,7 @@ var AccordionContent = import_react.forwardRef(({ className, children, ...props 
 	className: "overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down",
 	...props,
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: cn$1("pb-4 pt-0", className),
+		className: cn("pb-4 pt-0", className),
 		children
 	})
 }));
@@ -29843,12 +29869,12 @@ function SupplierSection({ order }) {
 											className: "text-xs text-muted-foreground uppercase tracking-wide",
 											children: "Restante"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: cn$1("font-mono font-medium", remaining > 0 ? "text-red-600" : "text-green-600"),
+											className: cn("font-mono font-medium", remaining > 0 ? "text-red-600" : "text-green-600"),
 											children: remaining.toLocaleString()
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-										className: cn$1("whitespace-nowrap", isPaid ? "bg-green-500 hover:bg-green-600" : supplier.status === "Partial" ? "bg-blue-500" : "bg-gray-500"),
+										className: cn("whitespace-nowrap", isPaid ? "bg-green-500 hover:bg-green-600" : supplier.status === "Partial" ? "bg-blue-500" : "bg-gray-500"),
 										children: isPaid ? "Pago" : supplier.status === "Partial" ? "Parcial" : "Pendente"
 									})
 								]
@@ -30322,7 +30348,7 @@ var get$7 = (object$1, path$1, defaultValue) => {
 	return isUndefined(result) || result === object$1 ? isUndefined(object$1[path$1]) ? defaultValue : object$1[path$1] : result;
 };
 var isBoolean$2 = (value) => typeof value === "boolean";
-var isFunction$21 = (value) => typeof value === "function";
+var isFunction$23 = (value) => typeof value === "function";
 var set = (object$1, path$1, value) => {
 	let index$1 = -1;
 	const tempPath = isKey$4(path$1) ? [path$1] : stringToPath$2(path$1);
@@ -30579,10 +30605,10 @@ function useController(props) {
 	const ref = import_react.useCallback((elm) => {
 		const field$1 = get$7(control._fields, name);
 		if (field$1 && field$1._f && elm) field$1._f.ref = {
-			focus: () => isFunction$21(elm.focus) && elm.focus(),
-			select: () => isFunction$21(elm.select) && elm.select(),
-			setCustomValidity: (message$1) => isFunction$21(elm.setCustomValidity) && elm.setCustomValidity(message$1),
-			reportValidity: () => isFunction$21(elm.reportValidity) && elm.reportValidity()
+			focus: () => isFunction$23(elm.focus) && elm.focus(),
+			select: () => isFunction$23(elm.select) && elm.select(),
+			setCustomValidity: (message$1) => isFunction$23(elm.setCustomValidity) && elm.setCustomValidity(message$1),
+			reportValidity: () => isFunction$23(elm.reportValidity) && elm.reportValidity()
 		};
 	}, [control._fields, name]);
 	const field = import_react.useMemo(() => ({
@@ -30766,7 +30792,7 @@ function unset(object$1, path$1) {
 	return object$1;
 }
 var objectHasFunction = (data) => {
-	for (const key in data) if (isFunction$21(data[key])) return true;
+	for (const key in data) if (isFunction$23(data[key])) return true;
 	return false;
 };
 function isTraversable(value) {
@@ -30859,7 +30885,7 @@ var getValidationModes = (mode) => ({
 	isOnTouch: mode === VALIDATION_MODE.onTouched
 });
 var ASYNC_FUNCTION = "AsyncFunction";
-var hasPromiseValidation = (fieldReference) => !!fieldReference && !!fieldReference.validate && !!(isFunction$21(fieldReference.validate) && fieldReference.validate.constructor.name === ASYNC_FUNCTION || isObject$13(fieldReference.validate) && Object.values(fieldReference.validate).find((validateFunction) => validateFunction.constructor.name === ASYNC_FUNCTION));
+var hasPromiseValidation = (fieldReference) => !!fieldReference && !!fieldReference.validate && !!(isFunction$23(fieldReference.validate) && fieldReference.validate.constructor.name === ASYNC_FUNCTION || isObject$13(fieldReference.validate) && Object.values(fieldReference.validate).find((validateFunction) => validateFunction.constructor.name === ASYNC_FUNCTION));
 var hasValidation = (options$1) => options$1.mount && (options$1.required || options$1.min || options$1.max || options$1.maxLength || options$1.minLength || options$1.pattern || options$1.validate);
 var isWatched = (name, _names, isBlurEvent) => !isBlurEvent && (_names.watchAll || _names.watch.has(name) || [..._names.watch].some((watchName) => name.startsWith(watchName) && /^\.\w+/.test(name.slice(watchName.length))));
 var iterateFieldsByAction = (fields, action, fieldsNames, abortEarly) => {
@@ -30933,7 +30959,7 @@ var getValueAndMessage = (validationData) => isObject$13(validationData) && !isR
 	message: ""
 };
 var validateField = async (field, disabledFieldNames, formValues, validateAllFieldCriteria, shouldUseNativeValidation, isFieldArray) => {
-	const { ref, refs, required: required$1, maxLength, minLength, min: min$4, max: max$4, pattern, validate, name, valueAsNumber, mount } = field._f;
+	const { ref, refs, required: required$1, maxLength, minLength, min: min$4, max: max$5, pattern, validate, name, valueAsNumber, mount } = field._f;
 	const inputValue = get$7(formValues, name);
 	if (!mount || disabledFieldNames.has(name)) return {};
 	const inputRef = refs ? refs[0] : ref;
@@ -30976,10 +31002,10 @@ var validateField = async (field, disabledFieldNames, formValues, validateAllFie
 			}
 		}
 	}
-	if (!isEmpty && (!isNullOrUndefined(min$4) || !isNullOrUndefined(max$4))) {
+	if (!isEmpty && (!isNullOrUndefined(min$4) || !isNullOrUndefined(max$5))) {
 		let exceedMax;
 		let exceedMin;
-		const maxOutput = getValueAndMessage(max$4);
+		const maxOutput = getValueAndMessage(max$5);
 		const minOutput = getValueAndMessage(min$4);
 		if (!isNullOrUndefined(inputValue) && !isNaN(inputValue)) {
 			const valueNumber = ref.valueAsNumber || (inputValue ? +inputValue : inputValue);
@@ -31030,7 +31056,7 @@ var validateField = async (field, disabledFieldNames, formValues, validateAllFie
 		}
 	}
 	if (validate) {
-		if (isFunction$21(validate)) {
+		if (isFunction$23(validate)) {
 			const validateError = getValidateError(await validate(inputValue, formValues), inputRef);
 			if (validateError) {
 				error[name] = {
@@ -31082,7 +31108,7 @@ function createFormControl(props = {}) {
 		submitCount: 0,
 		isDirty: false,
 		isReady: false,
-		isLoading: isFunction$21(_options.defaultValues),
+		isLoading: isFunction$23(_options.defaultValues),
 		isValidating: false,
 		isSubmitted: false,
 		isSubmitting: false,
@@ -31492,7 +31518,7 @@ function createFormControl(props = {}) {
 		});
 		options$1 && options$1.shouldFocus && ref && ref.focus && ref.focus();
 	};
-	const watch = (name, defaultValue) => isFunction$21(name) ? _subjects.state.subscribe({ next: (payload) => "values" in payload && name(_getWatch(void 0, defaultValue), payload) }) : _getWatch(name, defaultValue, true);
+	const watch = (name, defaultValue) => isFunction$23(name) ? _subjects.state.subscribe({ next: (payload) => "values" in payload && name(_getWatch(void 0, defaultValue), payload) }) : _getWatch(name, defaultValue, true);
 	const _subscribe = (props$1) => _subjects.state.subscribe({ next: (formState) => {
 		if (shouldSubscribeByName(props$1.name, formState.name, props$1.exact) && shouldRenderFormState(formState, props$1.formState || _proxyFormState, _setFormState, props$1.reRenderRoot)) props$1.callback({
 			values: { ..._formValues },
@@ -31739,7 +31765,7 @@ function createFormControl(props = {}) {
 			defaultValues: _defaultValues
 		});
 	};
-	const reset = (formValues, keepStateOptions) => _reset(isFunction$21(formValues) ? formValues(_formValues) : formValues, {
+	const reset = (formValues, keepStateOptions) => _reset(isFunction$23(formValues) ? formValues(_formValues) : formValues, {
 		..._options.resetOptions,
 		...keepStateOptions
 	});
@@ -31750,7 +31776,7 @@ function createFormControl(props = {}) {
 			const fieldRef = fieldReference.refs ? fieldReference.refs[0] : fieldReference.ref;
 			if (fieldRef.focus) setTimeout(() => {
 				fieldRef.focus();
-				options$1.shouldSelect && isFunction$21(fieldRef.select) && fieldRef.select();
+				options$1.shouldSelect && isFunction$23(fieldRef.select) && fieldRef.select();
 			});
 		}
 	};
@@ -31760,7 +31786,7 @@ function createFormControl(props = {}) {
 			...updatedFormState
 		};
 	};
-	const _resetDefaultValues = () => isFunction$21(_options.defaultValues) && _options.defaultValues().then((values) => {
+	const _resetDefaultValues = () => isFunction$23(_options.defaultValues) && _options.defaultValues().then((values) => {
 		reset(values, _options.resetOptions);
 		_subjects.state.next({ isLoading: false });
 	});
@@ -31848,7 +31874,7 @@ function useForm(props = {}) {
 	const [formState, updateFormState] = import_react.useState({
 		isDirty: false,
 		isValidating: false,
-		isLoading: isFunction$21(props.defaultValues),
+		isLoading: isFunction$23(props.defaultValues),
 		isSubmitted: false,
 		isSubmitting: false,
 		isSubmitSuccessful: false,
@@ -31860,14 +31886,14 @@ function useForm(props = {}) {
 		errors: props.errors || {},
 		disabled: props.disabled || false,
 		isReady: false,
-		defaultValues: isFunction$21(props.defaultValues) ? void 0 : props.defaultValues
+		defaultValues: isFunction$23(props.defaultValues) ? void 0 : props.defaultValues
 	});
 	if (!_formControl.current) if (props.formControl) {
 		_formControl.current = {
 			...props.formControl,
 			formState
 		};
-		if (props.defaultValues && !isFunction$21(props.defaultValues)) props.formControl.reset(props.defaultValues, props.resetOptions);
+		if (props.defaultValues && !isFunction$23(props.defaultValues)) props.formControl.reset(props.defaultValues, props.resetOptions);
 	} else {
 		const { formControl, ...rest } = createFormControl(props);
 		_formControl.current = {
@@ -32055,8 +32081,8 @@ function floatSafeRemainder(val, step) {
 	const stepString = step.toString();
 	let stepDecCount = (stepString.split(".")[1] || "").length;
 	if (stepDecCount === 0 && /\d?e-\d?/.test(stepString)) {
-		const match$1 = stepString.match(/\d?e-(\d?)/);
-		if (match$1?.[1]) stepDecCount = Number.parseInt(match$1[1]);
+		const match$2 = stepString.match(/\d?e-(\d?)/);
+		if (match$2?.[1]) stepDecCount = Number.parseInt(match$2[1]);
 	}
 	const decCount = valDecCount > stepDecCount ? valDecCount : stepDecCount;
 	return Number.parseInt(val.toFixed(decCount).replace(".", "")) % Number.parseInt(step.toFixed(decCount).replace(".", "")) / 10 ** decCount;
@@ -35712,7 +35738,7 @@ var FormItem = import_react.forwardRef(({ className, ...props }, ref) => {
 		value: { id },
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			ref,
-			className: cn$1("space-y-2", className),
+			className: cn("space-y-2", className),
 			...props
 		})
 	});
@@ -35722,7 +35748,7 @@ var FormLabel = import_react.forwardRef(({ className, ...props }, ref) => {
 	const { error, formItemId } = useFormField();
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label$1, {
 		ref,
-		className: cn$1(error && "text-destructive", className),
+		className: cn(error && "text-destructive", className),
 		htmlFor: formItemId,
 		...props
 	});
@@ -35744,7 +35770,7 @@ var FormDescription = import_react.forwardRef(({ className, ...props }, ref) => 
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 		ref,
 		id: formDescriptionId,
-		className: cn$1("text-sm text-muted-foreground", className),
+		className: cn("text-sm text-muted-foreground", className),
 		...props
 	});
 });
@@ -35756,7 +35782,7 @@ var FormMessage = import_react.forwardRef(({ className, children, ...props }, re
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 		ref,
 		id: formMessageId,
-		className: cn$1("text-sm font-medium text-destructive", className),
+		className: cn("text-sm font-medium text-destructive", className),
 		...props,
 		children: body
 	});
@@ -36018,7 +36044,7 @@ function OrderImport() {
 				children: "Suporta arquivos CSV para criação em lote."
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: cn$1("border-2 border-dashed rounded-lg p-12 flex flex-col items-center justify-center transition-colors min-h-[300px]", isDragging ? "border-primary bg-primary/5" : "border-muted-foreground/25", status === "success" ? "border-green-500 bg-green-50" : ""),
+			className: cn("border-2 border-dashed rounded-lg p-12 flex flex-col items-center justify-center transition-colors min-h-[300px]", isDragging ? "border-primary bg-primary/5" : "border-muted-foreground/25", status === "success" ? "border-green-500 bg-green-50" : ""),
 			onDragOver: handleDragOver,
 			onDragLeave: handleDragLeave,
 			onDrop: handleDrop,
@@ -36178,12 +36204,12 @@ var require_isObject = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var require_isFunction = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var baseGetTag$7 = require__baseGetTag(), isObject$10 = require_isObject();
 	var asyncTag = "[object AsyncFunction]", funcTag$1 = "[object Function]", genTag = "[object GeneratorFunction]", proxyTag = "[object Proxy]";
-	function isFunction$20(value) {
+	function isFunction$22(value) {
 		if (!isObject$10(value)) return false;
 		var tag = baseGetTag$7(value);
 		return tag == funcTag$1 || tag == genTag || tag == asyncTag || tag == proxyTag;
 	}
-	module.exports = isFunction$20;
+	module.exports = isFunction$22;
 }));
 var require__coreJsData = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require__root()["__core-js_shared__"];
@@ -36215,7 +36241,7 @@ var require__toSource = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = toSource$2;
 }));
 var require__baseIsNative = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var isFunction$19 = require_isFunction(), isMasked = require__isMasked(), isObject$9 = require_isObject(), toSource$1 = require__toSource();
+	var isFunction$21 = require_isFunction(), isMasked = require__isMasked(), isObject$9 = require_isObject(), toSource$1 = require__toSource();
 	var reRegExpChar = /[\\^$.*+?()[\]{}|]/g;
 	var reIsHostCtor = /^\[object .+?Constructor\]$/;
 	var funcProto$1 = Function.prototype, objectProto$3 = Object.prototype;
@@ -36224,7 +36250,7 @@ var require__baseIsNative = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	var reIsNative = RegExp("^" + funcToString$1.call(hasOwnProperty$10).replace(reRegExpChar, "\\$&").replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, "$1.*?") + "$");
 	function baseIsNative$1(value) {
 		if (!isObject$9(value) || isMasked(value)) return false;
-		return (isFunction$19(value) ? reIsNative : reIsHostCtor).test(toSource$1(value));
+		return (isFunction$21(value) ? reIsNative : reIsHostCtor).test(toSource$1(value));
 	}
 	module.exports = baseIsNative$1;
 }));
@@ -36509,8 +36535,8 @@ var require__stringToPath = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	module.exports = memoizeCapped(function(string$2) {
 		var result = [];
 		if (string$2.charCodeAt(0) === 46) result.push("");
-		string$2.replace(rePropName, function(match$1, number$5, quote, subString) {
-			result.push(quote ? subString.replace(reEscapeChar, "$1") : number$5 || match$1);
+		string$2.replace(rePropName, function(match$2, number$5, quote, subString) {
+			result.push(quote ? subString.replace(reEscapeChar, "$1") : number$5 || match$2);
 		});
 		return result;
 	});
@@ -36580,10 +36606,10 @@ var require_get = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = get$6;
 }));
 var require_isNil = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	function isNil$11(value) {
+	function isNil$13(value) {
 		return value == null;
 	}
-	module.exports = isNil$11;
+	module.exports = isNil$13;
 }));
 var require_isString = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var baseGetTag$6 = require__baseGetTag(), isArray$10 = require_isArray(), isObjectLike$7 = require_isObjectLike();
@@ -36774,10 +36800,10 @@ var require_isNaN = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = isNaN$1;
 }));
 var import_isString$2 = /* @__PURE__ */ __toESM(require_isString());
-var import_isNaN$1 = /* @__PURE__ */ __toESM(require_isNaN());
+var import_isNaN$2 = /* @__PURE__ */ __toESM(require_isNaN());
 var import_get$4 = /* @__PURE__ */ __toESM(require_get());
 var import_isNumber = /* @__PURE__ */ __toESM(require_isNumber());
-var import_isNil$10 = /* @__PURE__ */ __toESM(require_isNil());
+var import_isNil$12 = /* @__PURE__ */ __toESM(require_isNil());
 var mathSign = function mathSign$1(value) {
 	if (value === 0) return 0;
 	if (value > 0) return 1;
@@ -36787,10 +36813,10 @@ var isPercent = function isPercent$2(value) {
 	return (0, import_isString$2.default)(value) && value.indexOf("%") === value.length - 1;
 };
 var isNumber = function isNumber$4(value) {
-	return (0, import_isNumber.default)(value) && !(0, import_isNaN$1.default)(value);
+	return (0, import_isNumber.default)(value) && !(0, import_isNaN$2.default)(value);
 };
 var isNullish = function isNullish$1(value) {
-	return (0, import_isNil$10.default)(value);
+	return (0, import_isNil$12.default)(value);
 };
 var isNumOrStr = function isNumOrStr$1(value) {
 	return isNumber(value) || (0, import_isString$2.default)(value);
@@ -36809,7 +36835,7 @@ var getPercentValue = function getPercentValue$1(percent, totalValue) {
 		var index$1 = percent.indexOf("%");
 		value = totalValue * parseFloat(percent.slice(0, index$1)) / 100;
 	} else value = +percent;
-	if ((0, import_isNaN$1.default)(value)) value = defaultValue;
+	if ((0, import_isNaN$2.default)(value)) value = defaultValue;
 	if (validate && value > totalValue) value = totalValue;
 	return value;
 };
@@ -36841,6 +36867,35 @@ function findEntryInArray(ary, specifiedKey, specifiedValue) {
 		return entry && (typeof specifiedKey === "function" ? specifiedKey(entry) : (0, import_get$4.default)(entry, specifiedKey)) === specifiedValue;
 	});
 }
+var getLinearRegression = function getLinearRegression$1(data) {
+	if (!data || !data.length) return null;
+	var len = data.length;
+	var xsum = 0;
+	var ysum = 0;
+	var xysum = 0;
+	var xxsum = 0;
+	var xmin = Infinity;
+	var xmax = -Infinity;
+	var xcurrent = 0;
+	var ycurrent = 0;
+	for (var i$2 = 0; i$2 < len; i$2++) {
+		xcurrent = data[i$2].cx || 0;
+		ycurrent = data[i$2].cy || 0;
+		xsum += xcurrent;
+		ysum += ycurrent;
+		xysum += xcurrent * ycurrent;
+		xxsum += xcurrent * xcurrent;
+		xmin = Math.min(xmin, xcurrent);
+		xmax = Math.max(xmax, xcurrent);
+	}
+	var a$2 = len * xxsum !== xsum * xsum ? (len * xysum - xsum * ysum) / (len * xxsum - xsum * xsum) : 0;
+	return {
+		xmin,
+		xmax,
+		a: a$2,
+		b: (ysum - a$2 * xsum) / len
+	};
+};
 var compareValues = function compareValues$1(a$2, b$1) {
 	if (isNumber(a$2) && isNumber(b$1)) return a$2 - b$1;
 	if ((0, import_isString$2.default)(a$2) && (0, import_isString$2.default)(b$1)) return a$2.localeCompare(b$1);
@@ -36853,13 +36908,13 @@ function shallowEqual(a$2, b$1) {
 	return true;
 }
 var import_isObject$3 = /* @__PURE__ */ __toESM(require_isObject());
-function _typeof$45(o$1) {
+function _typeof$48(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$45 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$48 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$45(o$1);
+	}, _typeof$48(o$1);
 }
 var SVGContainerPropKeys = ["viewBox", "children"];
 var SVGElementPropKeys = [
@@ -37354,7 +37409,7 @@ var getEventHandlerOfChild = function getEventHandlerOfChild$1(originalHandler, 
 	};
 };
 var adaptEventsOfChild = function adaptEventsOfChild$1(props, data, index$1) {
-	if (!(0, import_isObject$3.default)(props) || _typeof$45(props) !== "object") return null;
+	if (!(0, import_isObject$3.default)(props) || _typeof$48(props) !== "object") return null;
 	var out = null;
 	Object.keys(props).forEach(function(key) {
 		var item = props[key];
@@ -37366,15 +37421,15 @@ var adaptEventsOfChild = function adaptEventsOfChild$1(props, data, index$1) {
 	return out;
 };
 var import_get$3 = /* @__PURE__ */ __toESM(require_get());
-var import_isNil$9 = /* @__PURE__ */ __toESM(require_isNil());
+var import_isNil$11 = /* @__PURE__ */ __toESM(require_isNil());
 var import_isString$1 = /* @__PURE__ */ __toESM(require_isString());
-var import_isFunction$17 = /* @__PURE__ */ __toESM(require_isFunction());
+var import_isFunction$19 = /* @__PURE__ */ __toESM(require_isFunction());
 var import_isObject$2 = /* @__PURE__ */ __toESM(require_isObject());
 var import_react_is = require_react_is$1();
-var _excluded$17 = ["children"], _excluded2$6 = ["children"];
-function _objectWithoutProperties$17(source, excluded) {
+var _excluded$19 = ["children"], _excluded2$7 = ["children"];
+function _objectWithoutProperties$19(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$17(source, excluded);
+	var target = _objectWithoutPropertiesLoose$19(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -37387,7 +37442,7 @@ function _objectWithoutProperties$17(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$17(source, excluded) {
+function _objectWithoutPropertiesLoose$19(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -37396,13 +37451,13 @@ function _objectWithoutPropertiesLoose$17(source, excluded) {
 	}
 	return target;
 }
-function _typeof$44(o$1) {
+function _typeof$47(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$44 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$47 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$44(o$1);
+	}, _typeof$47(o$1);
 }
 var REACT_BROWSER_EVENT_MAP = {
 	click: "onClick",
@@ -37431,7 +37486,7 @@ var toArray = function toArray$1(children) {
 	if (children === lastChildren && Array.isArray(lastResult)) return lastResult;
 	var result = [];
 	import_react.Children.forEach(children, function(child) {
-		if ((0, import_isNil$9.default)(child)) return;
+		if ((0, import_isNil$11.default)(child)) return;
 		if ((0, import_react_is.isFragment)(child)) result = result.concat(toArray$1(child.props.children));
 		else result.push(child);
 	});
@@ -37547,12 +37602,12 @@ var isSvgElement = function isSvgElement$1(child) {
 	return child && child.type && (0, import_isString$1.default)(child.type) && SVG_TAGS.indexOf(child.type) >= 0;
 };
 var hasClipDot = function hasClipDot$1(dot) {
-	return dot && _typeof$44(dot) === "object" && "clipDot" in dot;
+	return dot && _typeof$47(dot) === "object" && "clipDot" in dot;
 };
 var isValidSpreadableProp = function isValidSpreadableProp$1(property$2, key, includeEvents, svgElementType) {
 	var _FilteredElementKeyMa;
 	var matchingElementTypeKeys = (_FilteredElementKeyMa = FilteredElementKeyMap === null || FilteredElementKeyMap === void 0 ? void 0 : FilteredElementKeyMap[svgElementType]) !== null && _FilteredElementKeyMa !== void 0 ? _FilteredElementKeyMa : [];
-	return key.startsWith("data-") || !(0, import_isFunction$17.default)(property$2) && (svgElementType && matchingElementTypeKeys.includes(key) || SVGElementPropKeys.includes(key)) || includeEvents && EventKeys.includes(key);
+	return key.startsWith("data-") || !(0, import_isFunction$19.default)(property$2) && (svgElementType && matchingElementTypeKeys.includes(key) || SVGElementPropKeys.includes(key)) || includeEvents && EventKeys.includes(key);
 };
 var filterProps = function filterProps$1(props, includeEvents, svgElementType) {
 	if (!props || typeof props === "function" || typeof props === "boolean") return null;
@@ -37582,10 +37637,10 @@ var isChildrenEqual = function isChildrenEqual$1(nextChildren, prevChildren) {
 	return true;
 };
 var isSingleChildEqual = function isSingleChildEqual$1(nextChild, prevChild) {
-	if ((0, import_isNil$9.default)(nextChild) && (0, import_isNil$9.default)(prevChild)) return true;
-	if (!(0, import_isNil$9.default)(nextChild) && !(0, import_isNil$9.default)(prevChild)) {
-		var _ref = nextChild.props || {}, nextChildren = _ref.children, nextProps = _objectWithoutProperties$17(_ref, _excluded$17);
-		var _ref2 = prevChild.props || {}, prevChildren = _ref2.children, prevProps = _objectWithoutProperties$17(_ref2, _excluded2$6);
+	if ((0, import_isNil$11.default)(nextChild) && (0, import_isNil$11.default)(prevChild)) return true;
+	if (!(0, import_isNil$11.default)(nextChild) && !(0, import_isNil$11.default)(prevChild)) {
+		var _ref = nextChild.props || {}, nextChildren = _ref.children, nextProps = _objectWithoutProperties$19(_ref, _excluded$19);
+		var _ref2 = prevChild.props || {}, prevChildren = _ref2.children, prevProps = _objectWithoutProperties$19(_ref2, _excluded2$7);
 		if (nextChildren && prevChildren) return shallowEqual(nextProps, prevProps) && isChildrenEqual(nextChildren, prevChildren);
 		if (!nextChildren && !prevChildren) return shallowEqual(nextProps, prevProps);
 		return false;
@@ -37617,7 +37672,7 @@ var getReactEventByType = function getReactEventByType$1(e) {
 var parseChildIndex = function parseChildIndex$1(child, children) {
 	return toArray(children).indexOf(child);
 };
-var _excluded$16 = [
+var _excluded$18 = [
 	"children",
 	"width",
 	"height",
@@ -37627,19 +37682,19 @@ var _excluded$16 = [
 	"title",
 	"desc"
 ];
-function _extends$26() {
-	_extends$26 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$29() {
+	_extends$29 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$26.apply(this, arguments);
+	return _extends$29.apply(this, arguments);
 }
-function _objectWithoutProperties$16(source, excluded) {
+function _objectWithoutProperties$18(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$16(source, excluded);
+	var target = _objectWithoutPropertiesLoose$18(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -37652,7 +37707,7 @@ function _objectWithoutProperties$16(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$16(source, excluded) {
+function _objectWithoutPropertiesLoose$18(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -37662,7 +37717,7 @@ function _objectWithoutPropertiesLoose$16(source, excluded) {
 	return target;
 }
 function Surface(props) {
-	var children = props.children, width = props.width, height = props.height, viewBox = props.viewBox, className = props.className, style = props.style, title = props.title, desc = props.desc, others = _objectWithoutProperties$16(props, _excluded$16);
+	var children = props.children, width = props.width, height = props.height, viewBox = props.viewBox, className = props.className, style = props.style, title = props.title, desc = props.desc, others = _objectWithoutProperties$18(props, _excluded$18);
 	var svgView = viewBox || {
 		width,
 		height,
@@ -37670,7 +37725,7 @@ function Surface(props) {
 		y: 0
 	};
 	var layerClass = clsx_default("recharts-surface", className);
-	return /* @__PURE__ */ import_react.createElement("svg", _extends$26({}, filterProps(others, true, "svg"), {
+	return /* @__PURE__ */ import_react.createElement("svg", _extends$29({}, filterProps(others, true, "svg"), {
 		className: layerClass,
 		width,
 		height,
@@ -37678,20 +37733,20 @@ function Surface(props) {
 		viewBox: "".concat(svgView.x, " ").concat(svgView.y, " ").concat(svgView.width, " ").concat(svgView.height)
 	}), /* @__PURE__ */ import_react.createElement("title", null, title), /* @__PURE__ */ import_react.createElement("desc", null, desc), children);
 }
-var _excluded$15 = ["children", "className"];
-function _extends$25() {
-	_extends$25 = Object.assign ? Object.assign.bind() : function(target) {
+var _excluded$17 = ["children", "className"];
+function _extends$28() {
+	_extends$28 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$25.apply(this, arguments);
+	return _extends$28.apply(this, arguments);
 }
-function _objectWithoutProperties$15(source, excluded) {
+function _objectWithoutProperties$17(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$15(source, excluded);
+	var target = _objectWithoutPropertiesLoose$17(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -37704,7 +37759,7 @@ function _objectWithoutProperties$15(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$15(source, excluded) {
+function _objectWithoutPropertiesLoose$17(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -37714,9 +37769,9 @@ function _objectWithoutPropertiesLoose$15(source, excluded) {
 	return target;
 }
 var Layer = /* @__PURE__ */ import_react.forwardRef(function(props, ref) {
-	var children = props.children, className = props.className, others = _objectWithoutProperties$15(props, _excluded$15);
+	var children = props.children, className = props.className, others = _objectWithoutProperties$17(props, _excluded$17);
 	var layerClass = clsx_default("recharts-layer", className);
-	return /* @__PURE__ */ import_react.createElement("g", _extends$25({ className: layerClass }, filterProps(others, true), { ref }), children);
+	return /* @__PURE__ */ import_react.createElement("g", _extends$28({ className: layerClass }, filterProps(others, true), { ref }), children);
 });
 var isDev$1 = true;
 var warn = function warn$2(condition, format$2) {
@@ -38642,30 +38697,30 @@ function wiggle_default(series, order) {
 	none_default(series, order);
 }
 var import_upperFirst$2 = /* @__PURE__ */ __toESM(require_upperFirst());
-function _typeof$43(o$1) {
+function _typeof$46(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$43 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$46 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$43(o$1);
+	}, _typeof$46(o$1);
 }
-var _excluded$14 = [
+var _excluded$16 = [
 	"type",
 	"size",
 	"sizeType"
 ];
-function _extends$24() {
-	_extends$24 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$27() {
+	_extends$27 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$24.apply(this, arguments);
+	return _extends$27.apply(this, arguments);
 }
-function ownKeys$35(e, r$2) {
+function ownKeys$37(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -38675,19 +38730,19 @@ function ownKeys$35(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$35(e) {
+function _objectSpread$37(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$35(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$40(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$35(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$37(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$43(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$37(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$40(obj, key, value) {
-	key = _toPropertyKey$41(key);
+function _defineProperty$43(obj, key, value) {
+	key = _toPropertyKey$44(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -38697,23 +38752,23 @@ function _defineProperty$40(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$41(t$1) {
-	var i$2 = _toPrimitive$41(t$1, "string");
-	return "symbol" == _typeof$43(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$44(t$1) {
+	var i$2 = _toPrimitive$44(t$1, "string");
+	return "symbol" == _typeof$46(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$41(t$1, r$2) {
-	if ("object" != _typeof$43(t$1) || !t$1) return t$1;
+function _toPrimitive$44(t$1, r$2) {
+	if ("object" != _typeof$46(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$43(i$2)) return i$2;
+		if ("object" != _typeof$46(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
 }
-function _objectWithoutProperties$14(source, excluded) {
+function _objectWithoutProperties$16(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$14(source, excluded);
+	var target = _objectWithoutPropertiesLoose$16(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -38726,7 +38781,7 @@ function _objectWithoutProperties$14(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$14(source, excluded) {
+function _objectWithoutPropertiesLoose$16(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -38767,7 +38822,7 @@ var registerSymbol = function registerSymbol$1(key, factory) {
 };
 var Symbols = function Symbols$1(_ref) {
 	var _ref$type = _ref.type, type = _ref$type === void 0 ? "circle" : _ref$type, _ref$size = _ref.size, size$3 = _ref$size === void 0 ? 64 : _ref$size, _ref$sizeType = _ref.sizeType, sizeType = _ref$sizeType === void 0 ? "area" : _ref$sizeType;
-	var props = _objectSpread$35(_objectSpread$35({}, _objectWithoutProperties$14(_ref, _excluded$14)), {}, {
+	var props = _objectSpread$37(_objectSpread$37({}, _objectWithoutProperties$16(_ref, _excluded$16)), {}, {
 		type,
 		size: size$3,
 		sizeType
@@ -38778,7 +38833,7 @@ var Symbols = function Symbols$1(_ref) {
 	};
 	var className = props.className, cx$1 = props.cx, cy = props.cy;
 	var filteredProps = filterProps(props, true);
-	if (cx$1 === +cx$1 && cy === +cy && size$3 === +size$3) return /* @__PURE__ */ import_react.createElement("path", _extends$24({}, filteredProps, {
+	if (cx$1 === +cx$1 && cy === +cy && size$3 === +size$3) return /* @__PURE__ */ import_react.createElement("path", _extends$27({}, filteredProps, {
 		className: clsx_default("recharts-symbols", className),
 		transform: "translate(".concat(cx$1, ", ").concat(cy, ")"),
 		d: getPath$2()
@@ -38786,26 +38841,26 @@ var Symbols = function Symbols$1(_ref) {
 	return null;
 };
 Symbols.registerSymbol = registerSymbol;
-var import_isFunction$16 = /* @__PURE__ */ __toESM(require_isFunction());
-function _typeof$42(o$1) {
+var import_isFunction$18 = /* @__PURE__ */ __toESM(require_isFunction());
+function _typeof$45(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$42 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$45 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$42(o$1);
+	}, _typeof$45(o$1);
 }
-function _extends$23() {
-	_extends$23 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$26() {
+	_extends$26 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$23.apply(this, arguments);
+	return _extends$26.apply(this, arguments);
 }
-function ownKeys$34(e, r$2) {
+function ownKeys$36(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -38815,62 +38870,62 @@ function ownKeys$34(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$34(e) {
+function _objectSpread$36(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$34(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$39(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$34(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$36(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$42(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$36(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _classCallCheck$18(instance, Constructor) {
+function _classCallCheck$21(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$18(target, props) {
+function _defineProperties$21(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$40(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$43(descriptor.key), descriptor);
 	}
 }
-function _createClass$18(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$18(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$18(Constructor, staticProps);
+function _createClass$21(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$21(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$21(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _callSuper$14(t$1, o$1, e) {
-	return o$1 = _getPrototypeOf$15(o$1), _possibleConstructorReturn$15(t$1, _isNativeReflectConstruct$15() ? Reflect.construct(o$1, e || [], _getPrototypeOf$15(t$1).constructor) : o$1.apply(t$1, e));
+function _callSuper$17(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$18(o$1), _possibleConstructorReturn$18(t$1, _isNativeReflectConstruct$18() ? Reflect.construct(o$1, e || [], _getPrototypeOf$18(t$1).constructor) : o$1.apply(t$1, e));
 }
-function _possibleConstructorReturn$15(self$1, call) {
-	if (call && (_typeof$42(call) === "object" || typeof call === "function")) return call;
+function _possibleConstructorReturn$18(self$1, call) {
+	if (call && (_typeof$45(call) === "object" || typeof call === "function")) return call;
 	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-	return _assertThisInitialized$15(self$1);
+	return _assertThisInitialized$18(self$1);
 }
-function _assertThisInitialized$15(self$1) {
+function _assertThisInitialized$18(self$1) {
 	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return self$1;
 }
-function _isNativeReflectConstruct$15() {
+function _isNativeReflectConstruct$18() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$15 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$18 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
-function _getPrototypeOf$15(o$1) {
-	_getPrototypeOf$15 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+function _getPrototypeOf$18(o$1) {
+	_getPrototypeOf$18 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
-	return _getPrototypeOf$15(o$1);
+	return _getPrototypeOf$18(o$1);
 }
-function _inherits$15(subClass, superClass) {
+function _inherits$18(subClass, superClass) {
 	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
 	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
 		value: subClass,
@@ -38878,17 +38933,17 @@ function _inherits$15(subClass, superClass) {
 		configurable: true
 	} });
 	Object.defineProperty(subClass, "prototype", { writable: false });
-	if (superClass) _setPrototypeOf$15(subClass, superClass);
+	if (superClass) _setPrototypeOf$18(subClass, superClass);
 }
-function _setPrototypeOf$15(o$1, p) {
-	_setPrototypeOf$15 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+function _setPrototypeOf$18(o$1, p) {
+	_setPrototypeOf$18 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
-	return _setPrototypeOf$15(o$1, p);
+	return _setPrototypeOf$18(o$1, p);
 }
-function _defineProperty$39(obj, key, value) {
-	key = _toPropertyKey$40(key);
+function _defineProperty$42(obj, key, value) {
+	key = _toPropertyKey$43(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -38898,16 +38953,16 @@ function _defineProperty$39(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$40(t$1) {
-	var i$2 = _toPrimitive$40(t$1, "string");
-	return "symbol" == _typeof$42(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$43(t$1) {
+	var i$2 = _toPrimitive$43(t$1, "string");
+	return "symbol" == _typeof$45(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$40(t$1, r$2) {
-	if ("object" != _typeof$42(t$1) || !t$1) return t$1;
+function _toPrimitive$43(t$1, r$2) {
+	if ("object" != _typeof$45(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$42(i$2)) return i$2;
+		if ("object" != _typeof$45(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -38915,11 +38970,11 @@ function _toPrimitive$40(t$1, r$2) {
 var SIZE = 32;
 var DefaultLegendContent = /* @__PURE__ */ function(_PureComponent) {
 	function DefaultLegendContent$1() {
-		_classCallCheck$18(this, DefaultLegendContent$1);
-		return _callSuper$14(this, DefaultLegendContent$1, arguments);
+		_classCallCheck$21(this, DefaultLegendContent$1);
+		return _callSuper$17(this, DefaultLegendContent$1, arguments);
 	}
-	_inherits$15(DefaultLegendContent$1, _PureComponent);
-	return _createClass$18(DefaultLegendContent$1, [
+	_inherits$18(DefaultLegendContent$1, _PureComponent);
+	return _createClass$21(DefaultLegendContent$1, [
 		{
 			key: "renderIcon",
 			value: function renderIcon(data) {
@@ -38953,7 +39008,7 @@ var DefaultLegendContent = /* @__PURE__ */ function(_PureComponent) {
 					className: "recharts-legend-icon"
 				});
 				if (/* @__PURE__ */ import_react.isValidElement(data.legendIcon)) {
-					var iconProps = _objectSpread$34({}, data);
+					var iconProps = _objectSpread$36({}, data);
 					delete iconProps.legendIcon;
 					return /* @__PURE__ */ import_react.cloneElement(data.legendIcon, iconProps);
 				}
@@ -38989,12 +39044,12 @@ var DefaultLegendContent = /* @__PURE__ */ function(_PureComponent) {
 				};
 				return payload.map(function(entry, i$2) {
 					var finalFormatter = entry.formatter || formatter;
-					var className = clsx_default(_defineProperty$39(_defineProperty$39({ "recharts-legend-item": true }, "legend-item-".concat(i$2), true), "inactive", entry.inactive));
+					var className = clsx_default(_defineProperty$42(_defineProperty$42({ "recharts-legend-item": true }, "legend-item-".concat(i$2), true), "inactive", entry.inactive));
 					if (entry.type === "none") return null;
-					var entryValue = !(0, import_isFunction$16.default)(entry.value) ? entry.value : null;
-					warn(!(0, import_isFunction$16.default)(entry.value), "The name property is also required when using a function for the dataKey of a chart's cartesian components. Ex: <Bar name=\"Name of my Data\"/>");
+					var entryValue = !(0, import_isFunction$18.default)(entry.value) ? entry.value : null;
+					warn(!(0, import_isFunction$18.default)(entry.value), "The name property is also required when using a function for the dataKey of a chart's cartesian components. Ex: <Bar name=\"Name of my Data\"/>");
 					var color$1 = entry.inactive ? inactiveColor : entry.color;
-					return /* @__PURE__ */ import_react.createElement("li", _extends$23({
+					return /* @__PURE__ */ import_react.createElement("li", _extends$26({
 						className,
 						style: itemStyle,
 						key: "legend-item-".concat(i$2)
@@ -39028,8 +39083,8 @@ var DefaultLegendContent = /* @__PURE__ */ function(_PureComponent) {
 		}
 	]);
 }(import_react.PureComponent);
-_defineProperty$39(DefaultLegendContent, "displayName", "Legend");
-_defineProperty$39(DefaultLegendContent, "defaultProps", {
+_defineProperty$42(DefaultLegendContent, "displayName", "Legend");
+_defineProperty$42(DefaultLegendContent, "defaultProps", {
 	iconSize: 14,
 	layout: "horizontal",
 	align: "center",
@@ -39416,9 +39471,9 @@ var require__baseKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = baseKeys$1;
 }));
 var require_isArrayLike = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var isFunction$16 = require_isFunction(), isLength$1 = require_isLength();
+	var isFunction$18 = require_isFunction(), isLength$1 = require_isLength();
 	function isArrayLike$5(value) {
-		return value != null && isLength$1(value.length) && !isFunction$16(value);
+		return value != null && isLength$1(value.length) && !isFunction$18(value);
 	}
 	module.exports = isArrayLike$5;
 }));
@@ -39791,22 +39846,22 @@ var import_uniqBy = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exp
 	}
 	module.exports = uniqBy$1;
 })))());
-var import_isFunction$15 = /* @__PURE__ */ __toESM(require_isFunction());
+var import_isFunction$17 = /* @__PURE__ */ __toESM(require_isFunction());
 function getUniqPayload(payload, option, defaultUniqBy$2) {
 	if (option === true) return (0, import_uniqBy.default)(payload, defaultUniqBy$2);
-	if ((0, import_isFunction$15.default)(option)) return (0, import_uniqBy.default)(payload, option);
+	if ((0, import_isFunction$17.default)(option)) return (0, import_uniqBy.default)(payload, option);
 	return payload;
 }
-function _typeof$41(o$1) {
+function _typeof$44(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$41 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$44 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$41(o$1);
+	}, _typeof$44(o$1);
 }
-var _excluded$13 = ["ref"];
-function ownKeys$33(e, r$2) {
+var _excluded$15 = ["ref"];
+function ownKeys$35(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -39816,62 +39871,62 @@ function ownKeys$33(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$33(e) {
+function _objectSpread$35(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$33(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$38(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$33(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$35(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$41(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$35(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _classCallCheck$17(instance, Constructor) {
+function _classCallCheck$20(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$17(target, props) {
+function _defineProperties$20(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$39(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$42(descriptor.key), descriptor);
 	}
 }
-function _createClass$17(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$17(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$17(Constructor, staticProps);
+function _createClass$20(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$20(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$20(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _callSuper$13(t$1, o$1, e) {
-	return o$1 = _getPrototypeOf$14(o$1), _possibleConstructorReturn$14(t$1, _isNativeReflectConstruct$14() ? Reflect.construct(o$1, e || [], _getPrototypeOf$14(t$1).constructor) : o$1.apply(t$1, e));
+function _callSuper$16(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$17(o$1), _possibleConstructorReturn$17(t$1, _isNativeReflectConstruct$17() ? Reflect.construct(o$1, e || [], _getPrototypeOf$17(t$1).constructor) : o$1.apply(t$1, e));
 }
-function _possibleConstructorReturn$14(self$1, call) {
-	if (call && (_typeof$41(call) === "object" || typeof call === "function")) return call;
+function _possibleConstructorReturn$17(self$1, call) {
+	if (call && (_typeof$44(call) === "object" || typeof call === "function")) return call;
 	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-	return _assertThisInitialized$14(self$1);
+	return _assertThisInitialized$17(self$1);
 }
-function _assertThisInitialized$14(self$1) {
+function _assertThisInitialized$17(self$1) {
 	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return self$1;
 }
-function _isNativeReflectConstruct$14() {
+function _isNativeReflectConstruct$17() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$14 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$17 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
-function _getPrototypeOf$14(o$1) {
-	_getPrototypeOf$14 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+function _getPrototypeOf$17(o$1) {
+	_getPrototypeOf$17 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
-	return _getPrototypeOf$14(o$1);
+	return _getPrototypeOf$17(o$1);
 }
-function _inherits$14(subClass, superClass) {
+function _inherits$17(subClass, superClass) {
 	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
 	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
 		value: subClass,
@@ -39879,17 +39934,17 @@ function _inherits$14(subClass, superClass) {
 		configurable: true
 	} });
 	Object.defineProperty(subClass, "prototype", { writable: false });
-	if (superClass) _setPrototypeOf$14(subClass, superClass);
+	if (superClass) _setPrototypeOf$17(subClass, superClass);
 }
-function _setPrototypeOf$14(o$1, p) {
-	_setPrototypeOf$14 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+function _setPrototypeOf$17(o$1, p) {
+	_setPrototypeOf$17 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
-	return _setPrototypeOf$14(o$1, p);
+	return _setPrototypeOf$17(o$1, p);
 }
-function _defineProperty$38(obj, key, value) {
-	key = _toPropertyKey$39(key);
+function _defineProperty$41(obj, key, value) {
+	key = _toPropertyKey$42(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -39899,23 +39954,23 @@ function _defineProperty$38(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$39(t$1) {
-	var i$2 = _toPrimitive$39(t$1, "string");
-	return "symbol" == _typeof$41(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$42(t$1) {
+	var i$2 = _toPrimitive$42(t$1, "string");
+	return "symbol" == _typeof$44(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$39(t$1, r$2) {
-	if ("object" != _typeof$41(t$1) || !t$1) return t$1;
+function _toPrimitive$42(t$1, r$2) {
+	if ("object" != _typeof$44(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$41(i$2)) return i$2;
+		if ("object" != _typeof$44(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
 }
-function _objectWithoutProperties$13(source, excluded) {
+function _objectWithoutProperties$15(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$13(source, excluded);
+	var target = _objectWithoutPropertiesLoose$15(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -39928,7 +39983,7 @@ function _objectWithoutProperties$13(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$13(source, excluded) {
+function _objectWithoutPropertiesLoose$15(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -39944,24 +39999,24 @@ function renderContent$1(content, props) {
 	if (/* @__PURE__ */ import_react.isValidElement(content)) return /* @__PURE__ */ import_react.cloneElement(content, props);
 	if (typeof content === "function") return /* @__PURE__ */ import_react.createElement(content, props);
 	props.ref;
-	var otherProps = _objectWithoutProperties$13(props, _excluded$13);
+	var otherProps = _objectWithoutProperties$15(props, _excluded$15);
 	return /* @__PURE__ */ import_react.createElement(DefaultLegendContent, otherProps);
 }
 var EPS$1 = 1;
 var Legend = /* @__PURE__ */ function(_PureComponent) {
 	function Legend$1() {
 		var _this;
-		_classCallCheck$17(this, Legend$1);
+		_classCallCheck$20(this, Legend$1);
 		for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) args[_key] = arguments[_key];
-		_this = _callSuper$13(this, Legend$1, [].concat(args));
-		_defineProperty$38(_this, "lastBoundingBox", {
+		_this = _callSuper$16(this, Legend$1, [].concat(args));
+		_defineProperty$41(_this, "lastBoundingBox", {
 			width: -1,
 			height: -1
 		});
 		return _this;
 	}
-	_inherits$14(Legend$1, _PureComponent);
-	return _createClass$17(Legend$1, [
+	_inherits$17(Legend$1, _PureComponent);
+	return _createClass$20(Legend$1, [
 		{
 			key: "componentDidMount",
 			value: function componentDidMount() {
@@ -40007,7 +40062,7 @@ var Legend = /* @__PURE__ */ function(_PureComponent) {
 		{
 			key: "getBBoxSnapshot",
 			value: function getBBoxSnapshot() {
-				if (this.lastBoundingBox.width >= 0 && this.lastBoundingBox.height >= 0) return _objectSpread$33({}, this.lastBoundingBox);
+				if (this.lastBoundingBox.width >= 0 && this.lastBoundingBox.height >= 0) return _objectSpread$35({}, this.lastBoundingBox);
 				return {
 					width: 0,
 					height: 0
@@ -40027,7 +40082,7 @@ var Legend = /* @__PURE__ */ function(_PureComponent) {
 					var _box = this.getBBoxSnapshot();
 					vPos = { top: ((chartHeight || 0) - _box.height) / 2 };
 				} else vPos = verticalAlign === "bottom" ? { bottom: margin && margin.bottom || 0 } : { top: margin && margin.top || 0 };
-				return _objectSpread$33(_objectSpread$33({}, hPos), vPos);
+				return _objectSpread$35(_objectSpread$35({}, hPos), vPos);
 			}
 		},
 		{
@@ -40035,7 +40090,7 @@ var Legend = /* @__PURE__ */ function(_PureComponent) {
 			value: function render() {
 				var _this2 = this;
 				var _this$props2 = this.props, content = _this$props2.content, width = _this$props2.width, height = _this$props2.height, wrapperStyle = _this$props2.wrapperStyle, payloadUniqBy = _this$props2.payloadUniqBy, payload = _this$props2.payload;
-				var outerStyle = _objectSpread$33(_objectSpread$33({
+				var outerStyle = _objectSpread$35(_objectSpread$35({
 					position: "absolute",
 					width: width || "auto",
 					height: height || "auto"
@@ -40046,21 +40101,21 @@ var Legend = /* @__PURE__ */ function(_PureComponent) {
 					ref: function ref(node) {
 						_this2.wrapperNode = node;
 					}
-				}, renderContent$1(content, _objectSpread$33(_objectSpread$33({}, this.props), {}, { payload: getUniqPayload(payload, payloadUniqBy, defaultUniqBy$1) })));
+				}, renderContent$1(content, _objectSpread$35(_objectSpread$35({}, this.props), {}, { payload: getUniqPayload(payload, payloadUniqBy, defaultUniqBy$1) })));
 			}
 		}
 	], [{
 		key: "getWithHeight",
 		value: function getWithHeight(item, chartWidth) {
-			var layout = _objectSpread$33(_objectSpread$33({}, this.defaultProps), item.props).layout;
+			var layout = _objectSpread$35(_objectSpread$35({}, this.defaultProps), item.props).layout;
 			if (layout === "vertical" && isNumber(item.props.height)) return { height: item.props.height };
 			if (layout === "horizontal") return { width: item.props.width || chartWidth };
 			return null;
 		}
 	}]);
 }(import_react.PureComponent);
-_defineProperty$38(Legend, "displayName", "Legend");
-_defineProperty$38(Legend, "defaultProps", {
+_defineProperty$41(Legend, "displayName", "Legend");
+_defineProperty$41(Legend, "defaultProps", {
 	iconSize: 14,
 	layout: "horizontal",
 	align: "center",
@@ -40311,24 +40366,24 @@ var require_sortBy = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	});
 }));
 var import_sortBy$2 = /* @__PURE__ */ __toESM(require_sortBy());
-var import_isNil$8 = /* @__PURE__ */ __toESM(require_isNil());
-function _typeof$40(o$1) {
+var import_isNil$10 = /* @__PURE__ */ __toESM(require_isNil());
+function _typeof$43(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$40 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$43 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$40(o$1);
+	}, _typeof$43(o$1);
 }
-function _extends$22() {
-	_extends$22 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$25() {
+	_extends$25 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$22.apply(this, arguments);
+	return _extends$25.apply(this, arguments);
 }
 function _slicedToArray$11(arr, i$2) {
 	return _arrayWithHoles$12(arr) || _iterableToArrayLimit$11(arr, i$2) || _unsupportedIterableToArray$19(arr, i$2) || _nonIterableRest$12();
@@ -40373,7 +40428,7 @@ function _iterableToArrayLimit$11(r$2, l) {
 function _arrayWithHoles$12(arr) {
 	if (Array.isArray(arr)) return arr;
 }
-function ownKeys$32(e, r$2) {
+function ownKeys$34(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -40383,19 +40438,19 @@ function ownKeys$32(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$32(e) {
+function _objectSpread$34(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$32(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$37(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$32(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$34(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$40(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$34(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$37(obj, key, value) {
-	key = _toPropertyKey$38(key);
+function _defineProperty$40(obj, key, value) {
+	key = _toPropertyKey$41(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -40405,16 +40460,16 @@ function _defineProperty$37(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$38(t$1) {
-	var i$2 = _toPrimitive$38(t$1, "string");
-	return "symbol" == _typeof$40(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$41(t$1) {
+	var i$2 = _toPrimitive$41(t$1, "string");
+	return "symbol" == _typeof$43(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$38(t$1, r$2) {
-	if ("object" != _typeof$40(t$1) || !t$1) return t$1;
+function _toPrimitive$41(t$1, r$2) {
+	if ("object" != _typeof$43(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$40(i$2)) return i$2;
+		if ("object" != _typeof$43(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -40432,7 +40487,7 @@ var DefaultTooltipContent = function DefaultTooltipContent$1(props) {
 			};
 			var items = (itemSorter ? (0, import_sortBy$2.default)(payload, itemSorter) : payload).map(function(entry, i$2) {
 				if (entry.type === "none") return null;
-				var finalItemStyle = _objectSpread$32({
+				var finalItemStyle = _objectSpread$34({
 					display: "block",
 					paddingTop: 4,
 					paddingBottom: 4,
@@ -40463,15 +40518,15 @@ var DefaultTooltipContent = function DefaultTooltipContent$1(props) {
 		}
 		return null;
 	};
-	var finalStyle = _objectSpread$32({
+	var finalStyle = _objectSpread$34({
 		margin: 0,
 		padding: 10,
 		backgroundColor: "#fff",
 		border: "1px solid #ccc",
 		whiteSpace: "nowrap"
 	}, contentStyle);
-	var finalLabelStyle = _objectSpread$32({ margin: 0 }, labelStyle);
-	var hasLabel = !(0, import_isNil$8.default)(label);
+	var finalLabelStyle = _objectSpread$34({ margin: 0 }, labelStyle);
+	var hasLabel = !(0, import_isNil$10.default)(label);
 	var finalLabel = hasLabel ? label : "";
 	var wrapperCN = clsx_default("recharts-default-tooltip", wrapperClassName);
 	var labelCN = clsx_default("recharts-tooltip-label", labelClassName);
@@ -40480,7 +40535,7 @@ var DefaultTooltipContent = function DefaultTooltipContent$1(props) {
 		role: "status",
 		"aria-live": "assertive"
 	} : {};
-	return /* @__PURE__ */ import_react.createElement("div", _extends$22({
+	return /* @__PURE__ */ import_react.createElement("div", _extends$25({
 		className: wrapperCN,
 		style: finalStyle
 	}, accessibilityAttributes), /* @__PURE__ */ import_react.createElement("p", {
@@ -40488,16 +40543,16 @@ var DefaultTooltipContent = function DefaultTooltipContent$1(props) {
 		style: finalLabelStyle
 	}, /* @__PURE__ */ import_react.isValidElement(finalLabel) ? finalLabel : "".concat(finalLabel)), renderContent$2());
 };
-function _typeof$39(o$1) {
+function _typeof$42(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$39 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$42 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$39(o$1);
+	}, _typeof$42(o$1);
 }
-function _defineProperty$36(obj, key, value) {
-	key = _toPropertyKey$37(key);
+function _defineProperty$39(obj, key, value) {
+	key = _toPropertyKey$40(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -40507,16 +40562,16 @@ function _defineProperty$36(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$37(t$1) {
-	var i$2 = _toPrimitive$37(t$1, "string");
-	return "symbol" == _typeof$39(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$40(t$1) {
+	var i$2 = _toPrimitive$40(t$1, "string");
+	return "symbol" == _typeof$42(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$37(t$1, r$2) {
-	if ("object" != _typeof$39(t$1) || !t$1) return t$1;
+function _toPrimitive$40(t$1, r$2) {
+	if ("object" != _typeof$42(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$39(i$2)) return i$2;
+		if ("object" != _typeof$42(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -40525,7 +40580,7 @@ var CSS_CLASS_PREFIX = "recharts-tooltip-wrapper";
 var TOOLTIP_HIDDEN = { visibility: "hidden" };
 function getTooltipCSSClassName(_ref) {
 	var coordinate = _ref.coordinate, translateX = _ref.translateX, translateY = _ref.translateY;
-	return clsx_default(CSS_CLASS_PREFIX, _defineProperty$36(_defineProperty$36(_defineProperty$36(_defineProperty$36({}, "".concat(CSS_CLASS_PREFIX, "-right"), isNumber(translateX) && coordinate && isNumber(coordinate.x) && translateX >= coordinate.x), "".concat(CSS_CLASS_PREFIX, "-left"), isNumber(translateX) && coordinate && isNumber(coordinate.x) && translateX < coordinate.x), "".concat(CSS_CLASS_PREFIX, "-bottom"), isNumber(translateY) && coordinate && isNumber(coordinate.y) && translateY >= coordinate.y), "".concat(CSS_CLASS_PREFIX, "-top"), isNumber(translateY) && coordinate && isNumber(coordinate.y) && translateY < coordinate.y));
+	return clsx_default(CSS_CLASS_PREFIX, _defineProperty$39(_defineProperty$39(_defineProperty$39(_defineProperty$39({}, "".concat(CSS_CLASS_PREFIX, "-right"), isNumber(translateX) && coordinate && isNumber(coordinate.x) && translateX >= coordinate.x), "".concat(CSS_CLASS_PREFIX, "-left"), isNumber(translateX) && coordinate && isNumber(coordinate.x) && translateX < coordinate.x), "".concat(CSS_CLASS_PREFIX, "-bottom"), isNumber(translateY) && coordinate && isNumber(coordinate.y) && translateY >= coordinate.y), "".concat(CSS_CLASS_PREFIX, "-top"), isNumber(translateY) && coordinate && isNumber(coordinate.y) && translateY < coordinate.y));
 }
 function getTooltipTranslateXY(_ref2) {
 	var allowEscapeViewBox = _ref2.allowEscapeViewBox, coordinate = _ref2.coordinate, key = _ref2.key, offsetTopLeft = _ref2.offsetTopLeft, position = _ref2.position, reverseDirection = _ref2.reverseDirection, tooltipDimension = _ref2.tooltipDimension, viewBox = _ref2.viewBox, viewBoxDimension = _ref2.viewBoxDimension;
@@ -40585,15 +40640,15 @@ function getTooltipTranslate(_ref4) {
 		})
 	};
 }
-function _typeof$38(o$1) {
+function _typeof$41(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$38 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$41 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$38(o$1);
+	}, _typeof$41(o$1);
 }
-function ownKeys$31(e, r$2) {
+function ownKeys$33(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -40603,62 +40658,62 @@ function ownKeys$31(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$31(e) {
+function _objectSpread$33(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$31(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$35(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$31(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$33(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$38(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$33(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _classCallCheck$16(instance, Constructor) {
+function _classCallCheck$19(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$16(target, props) {
+function _defineProperties$19(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$36(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$39(descriptor.key), descriptor);
 	}
 }
-function _createClass$16(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$16(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$16(Constructor, staticProps);
+function _createClass$19(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$19(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$19(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _callSuper$12(t$1, o$1, e) {
-	return o$1 = _getPrototypeOf$13(o$1), _possibleConstructorReturn$13(t$1, _isNativeReflectConstruct$13() ? Reflect.construct(o$1, e || [], _getPrototypeOf$13(t$1).constructor) : o$1.apply(t$1, e));
+function _callSuper$15(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$16(o$1), _possibleConstructorReturn$16(t$1, _isNativeReflectConstruct$16() ? Reflect.construct(o$1, e || [], _getPrototypeOf$16(t$1).constructor) : o$1.apply(t$1, e));
 }
-function _possibleConstructorReturn$13(self$1, call) {
-	if (call && (_typeof$38(call) === "object" || typeof call === "function")) return call;
+function _possibleConstructorReturn$16(self$1, call) {
+	if (call && (_typeof$41(call) === "object" || typeof call === "function")) return call;
 	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-	return _assertThisInitialized$13(self$1);
+	return _assertThisInitialized$16(self$1);
 }
-function _assertThisInitialized$13(self$1) {
+function _assertThisInitialized$16(self$1) {
 	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return self$1;
 }
-function _isNativeReflectConstruct$13() {
+function _isNativeReflectConstruct$16() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$13 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$16 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
-function _getPrototypeOf$13(o$1) {
-	_getPrototypeOf$13 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+function _getPrototypeOf$16(o$1) {
+	_getPrototypeOf$16 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
-	return _getPrototypeOf$13(o$1);
+	return _getPrototypeOf$16(o$1);
 }
-function _inherits$13(subClass, superClass) {
+function _inherits$16(subClass, superClass) {
 	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
 	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
 		value: subClass,
@@ -40666,17 +40721,17 @@ function _inherits$13(subClass, superClass) {
 		configurable: true
 	} });
 	Object.defineProperty(subClass, "prototype", { writable: false });
-	if (superClass) _setPrototypeOf$13(subClass, superClass);
+	if (superClass) _setPrototypeOf$16(subClass, superClass);
 }
-function _setPrototypeOf$13(o$1, p) {
-	_setPrototypeOf$13 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+function _setPrototypeOf$16(o$1, p) {
+	_setPrototypeOf$16 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
-	return _setPrototypeOf$13(o$1, p);
+	return _setPrototypeOf$16(o$1, p);
 }
-function _defineProperty$35(obj, key, value) {
-	key = _toPropertyKey$36(key);
+function _defineProperty$38(obj, key, value) {
+	key = _toPropertyKey$39(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -40686,16 +40741,16 @@ function _defineProperty$35(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$36(t$1) {
-	var i$2 = _toPrimitive$36(t$1, "string");
-	return "symbol" == _typeof$38(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$39(t$1) {
+	var i$2 = _toPrimitive$39(t$1, "string");
+	return "symbol" == _typeof$41(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$36(t$1, r$2) {
-	if ("object" != _typeof$38(t$1) || !t$1) return t$1;
+function _toPrimitive$39(t$1, r$2) {
+	if ("object" != _typeof$41(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$38(i$2)) return i$2;
+		if ("object" != _typeof$41(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -40704,10 +40759,10 @@ var EPSILON = 1;
 var TooltipBoundingBox = /* @__PURE__ */ function(_PureComponent) {
 	function TooltipBoundingBox$1() {
 		var _this;
-		_classCallCheck$16(this, TooltipBoundingBox$1);
+		_classCallCheck$19(this, TooltipBoundingBox$1);
 		for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) args[_key] = arguments[_key];
-		_this = _callSuper$12(this, TooltipBoundingBox$1, [].concat(args));
-		_defineProperty$35(_this, "state", {
+		_this = _callSuper$15(this, TooltipBoundingBox$1, [].concat(args));
+		_defineProperty$38(_this, "state", {
 			dismissed: false,
 			dismissedAtCoordinate: {
 				x: 0,
@@ -40718,7 +40773,7 @@ var TooltipBoundingBox = /* @__PURE__ */ function(_PureComponent) {
 				height: -1
 			}
 		});
-		_defineProperty$35(_this, "handleKeyDown", function(event) {
+		_defineProperty$38(_this, "handleKeyDown", function(event) {
 			if (event.key === "Escape") {
 				var _this$props$coordinat, _this$props$coordinat2, _this$props$coordinat3, _this$props$coordinat4;
 				_this.setState({
@@ -40732,8 +40787,8 @@ var TooltipBoundingBox = /* @__PURE__ */ function(_PureComponent) {
 		});
 		return _this;
 	}
-	_inherits$13(TooltipBoundingBox$1, _PureComponent);
-	return _createClass$16(TooltipBoundingBox$1, [
+	_inherits$16(TooltipBoundingBox$1, _PureComponent);
+	return _createClass$19(TooltipBoundingBox$1, [
 		{
 			key: "updateBBox",
 			value: function updateBBox() {
@@ -40786,7 +40841,7 @@ var TooltipBoundingBox = /* @__PURE__ */ function(_PureComponent) {
 					useTranslate3d,
 					viewBox
 				}), cssClasses = _getTooltipTranslate.cssClasses, cssProperties = _getTooltipTranslate.cssProperties;
-				var outerStyle = _objectSpread$31(_objectSpread$31({ transition: isAnimationActive && active ? "transform ".concat(animationDuration, "ms ").concat(animationEasing) : void 0 }, cssProperties), {}, {
+				var outerStyle = _objectSpread$33(_objectSpread$33({ transition: isAnimationActive && active ? "transform ".concat(animationDuration, "ms ").concat(animationEasing) : void 0 }, cssProperties), {}, {
 					pointerEvents: "none",
 					visibility: !this.state.dismissed && active && hasPayload ? "visible" : "hidden",
 					position: "absolute",
@@ -40822,15 +40877,15 @@ var Global = {
 		}
 	}
 };
-function _typeof$37(o$1) {
+function _typeof$40(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$37 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$40 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$37(o$1);
+	}, _typeof$40(o$1);
 }
-function ownKeys$30(e, r$2) {
+function ownKeys$32(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -40840,62 +40895,62 @@ function ownKeys$30(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$30(e) {
+function _objectSpread$32(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$30(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$34(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$30(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$32(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$37(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$32(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _classCallCheck$15(instance, Constructor) {
+function _classCallCheck$18(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$15(target, props) {
+function _defineProperties$18(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$35(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$38(descriptor.key), descriptor);
 	}
 }
-function _createClass$15(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$15(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$15(Constructor, staticProps);
+function _createClass$18(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$18(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$18(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _callSuper$11(t$1, o$1, e) {
-	return o$1 = _getPrototypeOf$12(o$1), _possibleConstructorReturn$12(t$1, _isNativeReflectConstruct$12() ? Reflect.construct(o$1, e || [], _getPrototypeOf$12(t$1).constructor) : o$1.apply(t$1, e));
+function _callSuper$14(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$15(o$1), _possibleConstructorReturn$15(t$1, _isNativeReflectConstruct$15() ? Reflect.construct(o$1, e || [], _getPrototypeOf$15(t$1).constructor) : o$1.apply(t$1, e));
 }
-function _possibleConstructorReturn$12(self$1, call) {
-	if (call && (_typeof$37(call) === "object" || typeof call === "function")) return call;
+function _possibleConstructorReturn$15(self$1, call) {
+	if (call && (_typeof$40(call) === "object" || typeof call === "function")) return call;
 	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-	return _assertThisInitialized$12(self$1);
+	return _assertThisInitialized$15(self$1);
 }
-function _assertThisInitialized$12(self$1) {
+function _assertThisInitialized$15(self$1) {
 	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return self$1;
 }
-function _isNativeReflectConstruct$12() {
+function _isNativeReflectConstruct$15() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$12 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$15 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
-function _getPrototypeOf$12(o$1) {
-	_getPrototypeOf$12 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+function _getPrototypeOf$15(o$1) {
+	_getPrototypeOf$15 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
-	return _getPrototypeOf$12(o$1);
+	return _getPrototypeOf$15(o$1);
 }
-function _inherits$12(subClass, superClass) {
+function _inherits$15(subClass, superClass) {
 	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
 	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
 		value: subClass,
@@ -40903,17 +40958,17 @@ function _inherits$12(subClass, superClass) {
 		configurable: true
 	} });
 	Object.defineProperty(subClass, "prototype", { writable: false });
-	if (superClass) _setPrototypeOf$12(subClass, superClass);
+	if (superClass) _setPrototypeOf$15(subClass, superClass);
 }
-function _setPrototypeOf$12(o$1, p) {
-	_setPrototypeOf$12 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+function _setPrototypeOf$15(o$1, p) {
+	_setPrototypeOf$15 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
-	return _setPrototypeOf$12(o$1, p);
+	return _setPrototypeOf$15(o$1, p);
 }
-function _defineProperty$34(obj, key, value) {
-	key = _toPropertyKey$35(key);
+function _defineProperty$37(obj, key, value) {
+	key = _toPropertyKey$38(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -40923,16 +40978,16 @@ function _defineProperty$34(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$35(t$1) {
-	var i$2 = _toPrimitive$35(t$1, "string");
-	return "symbol" == _typeof$37(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$38(t$1) {
+	var i$2 = _toPrimitive$38(t$1, "string");
+	return "symbol" == _typeof$40(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$35(t$1, r$2) {
-	if ("object" != _typeof$37(t$1) || !t$1) return t$1;
+function _toPrimitive$38(t$1, r$2) {
+	if ("object" != _typeof$40(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$37(i$2)) return i$2;
+		if ("object" != _typeof$40(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -40947,11 +41002,11 @@ function renderContent(content, props) {
 }
 var Tooltip = /* @__PURE__ */ function(_PureComponent) {
 	function Tooltip$3() {
-		_classCallCheck$15(this, Tooltip$3);
-		return _callSuper$11(this, Tooltip$3, arguments);
+		_classCallCheck$18(this, Tooltip$3);
+		return _callSuper$14(this, Tooltip$3, arguments);
 	}
-	_inherits$12(Tooltip$3, _PureComponent);
-	return _createClass$15(Tooltip$3, [{
+	_inherits$15(Tooltip$3, _PureComponent);
+	return _createClass$18(Tooltip$3, [{
 		key: "render",
 		value: function render() {
 			var _this = this;
@@ -40975,12 +41030,12 @@ var Tooltip = /* @__PURE__ */ function(_PureComponent) {
 				useTranslate3d,
 				viewBox,
 				wrapperStyle
-			}, renderContent(content, _objectSpread$30(_objectSpread$30({}, this.props), {}, { payload: finalPayload })));
+			}, renderContent(content, _objectSpread$32(_objectSpread$32({}, this.props), {}, { payload: finalPayload })));
 		}
 	}]);
 }(import_react.PureComponent);
-_defineProperty$34(Tooltip, "displayName", "Tooltip");
-_defineProperty$34(Tooltip, "defaultProps", {
+_defineProperty$37(Tooltip, "displayName", "Tooltip");
+_defineProperty$37(Tooltip, "defaultProps", {
 	accessibilityLayer: false,
 	allowEscapeViewBox: {
 		x: false,
@@ -41154,15 +41209,15 @@ var require_throttle = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = throttle$2;
 }));
 var import_throttle$1 = /* @__PURE__ */ __toESM(require_throttle());
-function _typeof$36(o$1) {
+function _typeof$39(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$36 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$39 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$36(o$1);
+	}, _typeof$39(o$1);
 }
-function ownKeys$29(e, r$2) {
+function ownKeys$31(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -41172,19 +41227,19 @@ function ownKeys$29(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$29(e) {
+function _objectSpread$31(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$29(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$33(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$29(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$31(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$36(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$31(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$33(obj, key, value) {
-	key = _toPropertyKey$34(key);
+function _defineProperty$36(obj, key, value) {
+	key = _toPropertyKey$37(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -41194,16 +41249,16 @@ function _defineProperty$33(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$34(t$1) {
-	var i$2 = _toPrimitive$34(t$1, "string");
-	return "symbol" == _typeof$36(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$37(t$1) {
+	var i$2 = _toPrimitive$37(t$1, "string");
+	return "symbol" == _typeof$39(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$34(t$1, r$2) {
-	if ("object" != _typeof$36(t$1) || !t$1) return t$1;
+function _toPrimitive$37(t$1, r$2) {
+	if ("object" != _typeof$39(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$36(i$2)) return i$2;
+		if ("object" != _typeof$39(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -41317,10 +41372,10 @@ var ResponsiveContainer = /* @__PURE__ */ (0, import_react.forwardRef)(function(
 		warn(calculatedWidth > 0 || calculatedHeight > 0, "The width(%s) and height(%s) of chart should be greater than 0,\n       please check the style of container, or the props width(%s) and height(%s),\n       or add a minWidth(%s) or minHeight(%s) or use aspect(%s) to control the\n       height and width.", calculatedWidth, calculatedHeight, width, height, minWidth, minHeight, aspect);
 		var isCharts = !Array.isArray(children) && getDisplayName(children.type).endsWith("Chart");
 		return import_react.Children.map(children, function(child) {
-			if (/* @__PURE__ */ import_react.isValidElement(child)) return /* @__PURE__ */ (0, import_react.cloneElement)(child, _objectSpread$29({
+			if (/* @__PURE__ */ import_react.isValidElement(child)) return /* @__PURE__ */ (0, import_react.cloneElement)(child, _objectSpread$31({
 				width: calculatedWidth,
 				height: calculatedHeight
-			}, isCharts ? { style: _objectSpread$29({
+			}, isCharts ? { style: _objectSpread$31({
 				height: "100%",
 				width: "100%",
 				maxHeight: calculatedHeight,
@@ -41341,7 +41396,7 @@ var ResponsiveContainer = /* @__PURE__ */ (0, import_react.forwardRef)(function(
 	return /* @__PURE__ */ import_react.createElement("div", {
 		id: id ? "".concat(id) : void 0,
 		className: clsx_default("recharts-responsive-container", className),
-		style: _objectSpread$29(_objectSpread$29({}, style), {}, {
+		style: _objectSpread$31(_objectSpread$31({}, style), {}, {
 			width,
 			height,
 			minWidth,
@@ -41355,15 +41410,15 @@ var Cell = function Cell$1(_props) {
 	return null;
 };
 Cell.displayName = "Cell";
-function _typeof$35(o$1) {
+function _typeof$38(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$35 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$38 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$35(o$1);
+	}, _typeof$38(o$1);
 }
-function ownKeys$28(e, r$2) {
+function ownKeys$30(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -41373,19 +41428,19 @@ function ownKeys$28(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$28(e) {
+function _objectSpread$30(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$28(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$32(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$28(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$30(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$35(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$30(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$32(obj, key, value) {
-	key = _toPropertyKey$33(key);
+function _defineProperty$35(obj, key, value) {
+	key = _toPropertyKey$36(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -41395,16 +41450,16 @@ function _defineProperty$32(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$33(t$1) {
-	var i$2 = _toPrimitive$33(t$1, "string");
-	return "symbol" == _typeof$35(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$36(t$1) {
+	var i$2 = _toPrimitive$36(t$1, "string");
+	return "symbol" == _typeof$38(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$33(t$1, r$2) {
-	if ("object" != _typeof$35(t$1) || !t$1) return t$1;
+function _toPrimitive$36(t$1, r$2) {
+	if ("object" != _typeof$38(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$35(i$2)) return i$2;
+		if ("object" != _typeof$38(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -41425,7 +41480,7 @@ var SPAN_STYLE = {
 };
 var MEASUREMENT_SPAN_ID = "recharts_measurement_span";
 function removeInvalidKeys(obj) {
-	var copyObj = _objectSpread$28({}, obj);
+	var copyObj = _objectSpread$30({}, obj);
 	Object.keys(copyObj).forEach(function(key) {
 		if (!copyObj[key]) delete copyObj[key];
 	});
@@ -41451,7 +41506,7 @@ var getStringSize = function getStringSize$1(text) {
 			measurementSpan.setAttribute("aria-hidden", "true");
 			document.body.appendChild(measurementSpan);
 		}
-		var measurementSpanStyle = _objectSpread$28(_objectSpread$28({}, SPAN_STYLE), copyStyle);
+		var measurementSpanStyle = _objectSpread$30(_objectSpread$30({}, SPAN_STYLE), copyStyle);
 		Object.assign(measurementSpan.style, measurementSpanStyle);
 		measurementSpan.textContent = "".concat(text);
 		var rect = measurementSpan.getBoundingClientRect();
@@ -41478,13 +41533,13 @@ var getOffset = function getOffset$2(rect) {
 		left: rect.left + window.scrollX - document.documentElement.clientLeft
 	};
 };
-function _typeof$34(o$1) {
+function _typeof$37(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$34 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$37 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$34(o$1);
+	}, _typeof$37(o$1);
 }
 function _slicedToArray$9(arr, i$2) {
 	return _arrayWithHoles$10(arr) || _iterableToArrayLimit$9(arr, i$2) || _unsupportedIterableToArray$17(arr, i$2) || _nonIterableRest$10();
@@ -41529,34 +41584,34 @@ function _iterableToArrayLimit$9(r$2, l) {
 function _arrayWithHoles$10(arr) {
 	if (Array.isArray(arr)) return arr;
 }
-function _classCallCheck$14(instance, Constructor) {
+function _classCallCheck$17(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$14(target, props) {
+function _defineProperties$17(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$32(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$35(descriptor.key), descriptor);
 	}
 }
-function _createClass$14(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$14(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$14(Constructor, staticProps);
+function _createClass$17(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$17(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$17(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _toPropertyKey$32(t$1) {
-	var i$2 = _toPrimitive$32(t$1, "string");
-	return "symbol" == _typeof$34(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$35(t$1) {
+	var i$2 = _toPrimitive$35(t$1, "string");
+	return "symbol" == _typeof$37(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$32(t$1, r$2) {
-	if ("object" != _typeof$34(t$1) || !t$1) return t$1;
+function _toPrimitive$35(t$1, r$2) {
+	if ("object" != _typeof$37(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$34(i$2)) return i$2;
+		if ("object" != _typeof$37(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -41581,7 +41636,7 @@ function convertToPx(value, unit$1) {
 }
 var DecimalCSS = /* @__PURE__ */ function() {
 	function DecimalCSS$1(num, unit$1) {
-		_classCallCheck$14(this, DecimalCSS$1);
+		_classCallCheck$17(this, DecimalCSS$1);
 		this.num = num;
 		this.unit = unit$1;
 		this.num = num;
@@ -41596,7 +41651,7 @@ var DecimalCSS = /* @__PURE__ */ function() {
 			this.unit = "px";
 		}
 	}
-	return _createClass$14(DecimalCSS$1, [
+	return _createClass$17(DecimalCSS$1, [
 		{
 			key: "add",
 			value: function add(other) {
@@ -41697,8 +41752,8 @@ function reduceCSSCalc(expression) {
 	if (result === STR_NAN) return "";
 	return result;
 }
-var import_isNil$7 = /* @__PURE__ */ __toESM(require_isNil());
-var _excluded$12 = [
+var import_isNil$9 = /* @__PURE__ */ __toESM(require_isNil());
+var _excluded$14 = [
 	"x",
 	"y",
 	"lineHeight",
@@ -41707,26 +41762,26 @@ var _excluded$12 = [
 	"textAnchor",
 	"verticalAnchor",
 	"fill"
-], _excluded2$5 = [
+], _excluded2$6 = [
 	"dx",
 	"dy",
 	"angle",
 	"className",
 	"breakAll"
 ];
-function _extends$21() {
-	_extends$21 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$24() {
+	_extends$24 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$21.apply(this, arguments);
+	return _extends$24.apply(this, arguments);
 }
-function _objectWithoutProperties$12(source, excluded) {
+function _objectWithoutProperties$14(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$12(source, excluded);
+	var target = _objectWithoutPropertiesLoose$14(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -41739,7 +41794,7 @@ function _objectWithoutProperties$12(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$12(source, excluded) {
+function _objectWithoutPropertiesLoose$14(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -41796,7 +41851,7 @@ var calculateWordWidths = function calculateWordWidths$1(_ref) {
 	var children = _ref.children, breakAll = _ref.breakAll, style = _ref.style;
 	try {
 		var words = [];
-		if (!(0, import_isNil$7.default)(children)) if (breakAll) words = children.toString().split("");
+		if (!(0, import_isNil$9.default)(children)) if (breakAll) words = children.toString().split("");
 		else words = children.toString().split(BREAKING_SPACES);
 		return {
 			wordsWithComputedWidth: words.map(function(word) {
@@ -41868,7 +41923,7 @@ var calculateWordsByLines = function calculateWordsByLines$1(_ref2, initialWords
 	return trimmedResult || originalResult;
 };
 var getWordsWithoutCalculate = function getWordsWithoutCalculate$1(children) {
-	return [{ words: !(0, import_isNil$7.default)(children) ? children.toString().split(BREAKING_SPACES) : [] }];
+	return [{ words: !(0, import_isNil$9.default)(children) ? children.toString().split(BREAKING_SPACES) : [] }];
 };
 var getWordsByLines = function getWordsByLines$1(_ref4) {
 	var width = _ref4.width, scaleToFit = _ref4.scaleToFit, children = _ref4.children, style = _ref4.style, breakAll = _ref4.breakAll, maxLines = _ref4.maxLines;
@@ -41895,7 +41950,7 @@ var getWordsByLines = function getWordsByLines$1(_ref4) {
 };
 var DEFAULT_FILL = "#808080";
 var Text = function Text$1(_ref5) {
-	var _ref5$x = _ref5.x, propsX = _ref5$x === void 0 ? 0 : _ref5$x, _ref5$y = _ref5.y, propsY = _ref5$y === void 0 ? 0 : _ref5$y, _ref5$lineHeight = _ref5.lineHeight, lineHeight = _ref5$lineHeight === void 0 ? "1em" : _ref5$lineHeight, _ref5$capHeight = _ref5.capHeight, capHeight = _ref5$capHeight === void 0 ? "0.71em" : _ref5$capHeight, _ref5$scaleToFit = _ref5.scaleToFit, scaleToFit = _ref5$scaleToFit === void 0 ? false : _ref5$scaleToFit, _ref5$textAnchor = _ref5.textAnchor, textAnchor = _ref5$textAnchor === void 0 ? "start" : _ref5$textAnchor, _ref5$verticalAnchor = _ref5.verticalAnchor, verticalAnchor = _ref5$verticalAnchor === void 0 ? "end" : _ref5$verticalAnchor, _ref5$fill = _ref5.fill, fill = _ref5$fill === void 0 ? DEFAULT_FILL : _ref5$fill, props = _objectWithoutProperties$12(_ref5, _excluded$12);
+	var _ref5$x = _ref5.x, propsX = _ref5$x === void 0 ? 0 : _ref5$x, _ref5$y = _ref5.y, propsY = _ref5$y === void 0 ? 0 : _ref5$y, _ref5$lineHeight = _ref5.lineHeight, lineHeight = _ref5$lineHeight === void 0 ? "1em" : _ref5$lineHeight, _ref5$capHeight = _ref5.capHeight, capHeight = _ref5$capHeight === void 0 ? "0.71em" : _ref5$capHeight, _ref5$scaleToFit = _ref5.scaleToFit, scaleToFit = _ref5$scaleToFit === void 0 ? false : _ref5$scaleToFit, _ref5$textAnchor = _ref5.textAnchor, textAnchor = _ref5$textAnchor === void 0 ? "start" : _ref5$textAnchor, _ref5$verticalAnchor = _ref5.verticalAnchor, verticalAnchor = _ref5$verticalAnchor === void 0 ? "end" : _ref5$verticalAnchor, _ref5$fill = _ref5.fill, fill = _ref5$fill === void 0 ? DEFAULT_FILL : _ref5$fill, props = _objectWithoutProperties$14(_ref5, _excluded$14);
 	var wordsByLines = (0, import_react.useMemo)(function() {
 		return getWordsByLines({
 			breakAll: props.breakAll,
@@ -41913,7 +41968,7 @@ var Text = function Text$1(_ref5) {
 		props.style,
 		props.width
 	]);
-	var dx = props.dx, dy = props.dy, angle = props.angle, className = props.className, breakAll = props.breakAll, textProps = _objectWithoutProperties$12(props, _excluded2$5);
+	var dx = props.dx, dy = props.dy, angle = props.angle, className = props.className, breakAll = props.breakAll, textProps = _objectWithoutProperties$14(props, _excluded2$6);
 	if (!isNumOrStr(propsX) || !isNumOrStr(propsY)) return null;
 	var x$2 = propsX + (isNumber(dx) ? dx : 0);
 	var y$1 = propsY + (isNumber(dy) ? dy : 0);
@@ -41937,7 +41992,7 @@ var Text = function Text$1(_ref5) {
 	}
 	if (angle) transforms.push("rotate(".concat(angle, ", ").concat(x$2, ", ").concat(y$1, ")"));
 	if (transforms.length) textProps.transform = transforms.join(" ");
-	return /* @__PURE__ */ import_react.createElement("text", _extends$21({}, filterProps(textProps, true), {
+	return /* @__PURE__ */ import_react.createElement("text", _extends$24({}, filterProps(textProps, true), {
 		x: x$2,
 		y: y$1,
 		className: clsx_default("recharts-text", className),
@@ -42122,15 +42177,15 @@ function tickStep(start, stop, count$3) {
 	const reverse$1 = stop < start, inc = reverse$1 ? tickIncrement(stop, start, count$3) : tickIncrement(start, stop, count$3);
 	return (reverse$1 ? -1 : 1) * (inc < 0 ? 1 / -inc : inc);
 }
-function max$2(values, valueof) {
-	let max$4;
+function max$3(values, valueof) {
+	let max$5;
 	if (valueof === void 0) {
-		for (const value of values) if (value != null && (max$4 < value || max$4 === void 0 && value >= value)) max$4 = value;
+		for (const value of values) if (value != null && (max$5 < value || max$5 === void 0 && value >= value)) max$5 = value;
 	} else {
 		let index$1 = -1;
-		for (let value of values) if ((value = valueof(value, ++index$1, values)) != null && (max$4 < value || max$4 === void 0 && value >= value)) max$4 = value;
+		for (let value of values) if ((value = valueof(value, ++index$1, values)) != null && (max$5 < value || max$5 === void 0 && value >= value)) max$5 = value;
 	}
-	return max$4;
+	return max$5;
 }
 function min$2(values, valueof) {
 	let min$4;
@@ -42185,8 +42240,8 @@ function quantile(values, p, valueof) {
 	values = Float64Array.from(numbers(values, valueof));
 	if (!(n$1 = values.length) || isNaN(p = +p)) return;
 	if (p <= 0 || n$1 < 2) return min$2(values);
-	if (p >= 1) return max$2(values);
-	var n$1, i$2 = (n$1 - 1) * p, i0 = Math.floor(i$2), value0 = max$2(quickselect(values, i0).subarray(0, i0 + 1));
+	if (p >= 1) return max$3(values);
+	var n$1, i$2 = (n$1 - 1) * p, i0 = Math.floor(i$2), value0 = max$3(quickselect(values, i0).subarray(0, i0 + 1));
 	return value0 + (min$2(values.subarray(i0 + 1)) - value0) * (i$2 - i0);
 }
 function quantileSorted(values, p, valueof = number$2) {
@@ -42596,12 +42651,12 @@ function hslConvert(o$1) {
 	if (!o$1) return new Hsl();
 	if (o$1 instanceof Hsl) return o$1;
 	o$1 = o$1.rgb();
-	var r$2 = o$1.r / 255, g = o$1.g / 255, b$1 = o$1.b / 255, min$4 = Math.min(r$2, g, b$1), max$4 = Math.max(r$2, g, b$1), h = NaN, s$3 = max$4 - min$4, l = (max$4 + min$4) / 2;
+	var r$2 = o$1.r / 255, g = o$1.g / 255, b$1 = o$1.b / 255, min$4 = Math.min(r$2, g, b$1), max$5 = Math.max(r$2, g, b$1), h = NaN, s$3 = max$5 - min$4, l = (max$5 + min$4) / 2;
 	if (s$3) {
-		if (r$2 === max$4) h = (g - b$1) / s$3 + (g < b$1) * 6;
-		else if (g === max$4) h = (b$1 - r$2) / s$3 + 2;
+		if (r$2 === max$5) h = (g - b$1) / s$3 + (g < b$1) * 6;
+		else if (g === max$5) h = (b$1 - r$2) / s$3 + 2;
 		else h = (r$2 - g) / s$3 + 4;
-		s$3 /= l < .5 ? max$4 + min$4 : 2 - max$4 - min$4;
+		s$3 /= l < .5 ? max$5 + min$4 : 2 - max$5 - min$4;
 		h *= 60;
 	} else s$3 = l > 0 && l < 1 ? 0 : h;
 	return new Hsl(h, s$3, l, o$1.opacity);
@@ -42949,19 +43004,19 @@ function formatNumerals_default(numerals) {
 }
 var re = /^(?:(.)?([<>=^]))?([+\-( ])?([$#])?(0)?(\d+)?(,)?(\.\d+)?(~)?([a-z%])?$/i;
 function formatSpecifier(specifier) {
-	if (!(match$1 = re.exec(specifier))) throw new Error("invalid format: " + specifier);
-	var match$1;
+	if (!(match$2 = re.exec(specifier))) throw new Error("invalid format: " + specifier);
+	var match$2;
 	return new FormatSpecifier({
-		fill: match$1[1],
-		align: match$1[2],
-		sign: match$1[3],
-		symbol: match$1[4],
-		zero: match$1[5],
-		width: match$1[6],
-		comma: match$1[7],
-		precision: match$1[8] && match$1[8].slice(1),
-		trim: match$1[9],
-		type: match$1[10]
+		fill: match$2[1],
+		align: match$2[2],
+		sign: match$2[3],
+		symbol: match$2[4],
+		zero: match$2[5],
+		width: match$2[6],
+		comma: match$2[7],
+		precision: match$2[8] && match$2[8].slice(1),
+		trim: match$2[9],
+		type: match$2[10]
 	});
 }
 formatSpecifier.prototype = FormatSpecifier.prototype;
@@ -43134,9 +43189,9 @@ function precisionFixed_default(step) {
 function precisionPrefix_default(step, value) {
 	return Math.max(0, Math.max(-8, Math.min(8, Math.floor(exponent_default(value) / 3))) * 3 - exponent_default(Math.abs(step)));
 }
-function precisionRound_default(step, max$4) {
-	step = Math.abs(step), max$4 = Math.abs(max$4) - step;
-	return Math.max(0, exponent_default(max$4) - exponent_default(step)) + 1;
+function precisionRound_default(step, max$5) {
+	step = Math.abs(step), max$5 = Math.abs(max$5) - step;
+	return Math.max(0, exponent_default(max$5) - exponent_default(step)) + 1;
 }
 function tickFormat(start, stop, count$3, specifier) {
 	var step = tickStep(start, stop, count$3), precision;
@@ -44763,10 +44818,10 @@ var require__baseGt = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 var require_max = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var baseExtremum$1 = require__baseExtremum(), baseGt = require__baseGt(), identity$3 = require_identity();
-	function max$1(array$1) {
+	function max$2(array$1) {
 		return array$1 && array$1.length ? baseExtremum$1(array$1, identity$3, baseGt) : void 0;
 	}
-	module.exports = max$1;
+	module.exports = max$2;
 }));
 var require__baseLt = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function baseLt$1(value, other) {
@@ -44797,10 +44852,10 @@ var require_flatMap = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 var require_isEqual = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var baseIsEqual = require__baseIsEqual();
-	function isEqual$4(value, other) {
+	function isEqual$6(value, other) {
 		return baseIsEqual(value, other);
 	}
-	module.exports = isEqual$4;
+	module.exports = isEqual$6;
 }));
 var require_decimal = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	(function(globalScope) {
@@ -45168,8 +45223,8 @@ var require_decimal = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			y$1.e = e;
 			return external ? round$1(y$1, pr) : y$1;
 		}
-		function checkInt32(i$2, min$4, max$4) {
-			if (i$2 !== ~~i$2 || i$2 < min$4 || i$2 > max$4) throw Error(invalidArgument + i$2);
+		function checkInt32(i$2, min$4, max$5) {
+			if (i$2 !== ~~i$2 || i$2 < min$4 || i$2 > max$5) throw Error(invalidArgument + i$2);
 		}
 		function digitsToString(d) {
 			var i$2, k$1, ws, indexOfLastWord = d.length - 1, str = "", w = d[0];
@@ -45889,10 +45944,10 @@ function _arrayWithHoles$8(arr) {
 	if (Array.isArray(arr)) return arr;
 }
 function getValidInterval(_ref) {
-	var _ref2 = _slicedToArray$7(_ref, 2), min$4 = _ref2[0], max$4 = _ref2[1];
-	var validMin = min$4, validMax = max$4;
-	if (min$4 > max$4) {
-		validMin = max$4;
+	var _ref2 = _slicedToArray$7(_ref, 2), min$4 = _ref2[0], max$5 = _ref2[1];
+	var validMin = min$4, validMax = max$5;
+	if (min$4 > max$5) {
+		validMin = max$5;
 		validMax = min$4;
 	}
 	return [validMin, validMax];
@@ -45922,27 +45977,27 @@ function getTickOfSingleValue(value, tickCount, allowDecimals) {
 		return middle.add(new import_decimal.default(n$1 - middleIndex).mul(step)).toNumber();
 	}), range$3)(0, tickCount);
 }
-function calculateStep(min$4, max$4, tickCount, allowDecimals) {
+function calculateStep(min$4, max$5, tickCount, allowDecimals) {
 	var correctionFactor = arguments.length > 4 && arguments[4] !== void 0 ? arguments[4] : 0;
-	if (!Number.isFinite((max$4 - min$4) / (tickCount - 1))) return {
+	if (!Number.isFinite((max$5 - min$4) / (tickCount - 1))) return {
 		step: new import_decimal.default(0),
 		tickMin: new import_decimal.default(0),
 		tickMax: new import_decimal.default(0)
 	};
-	var step = getFormatStep(new import_decimal.default(max$4).sub(min$4).div(tickCount - 1), allowDecimals, correctionFactor);
+	var step = getFormatStep(new import_decimal.default(max$5).sub(min$4).div(tickCount - 1), allowDecimals, correctionFactor);
 	var middle;
-	if (min$4 <= 0 && max$4 >= 0) middle = new import_decimal.default(0);
+	if (min$4 <= 0 && max$5 >= 0) middle = new import_decimal.default(0);
 	else {
-		middle = new import_decimal.default(min$4).add(max$4).div(2);
+		middle = new import_decimal.default(min$4).add(max$5).div(2);
 		middle = middle.sub(new import_decimal.default(middle).mod(step));
 	}
 	var belowCount = Math.ceil(middle.sub(min$4).div(step).toNumber());
-	var upCount = Math.ceil(new import_decimal.default(max$4).sub(middle).div(step).toNumber());
+	var upCount = Math.ceil(new import_decimal.default(max$5).sub(middle).div(step).toNumber());
 	var scaleCount = belowCount + upCount + 1;
-	if (scaleCount > tickCount) return calculateStep(min$4, max$4, tickCount, allowDecimals, correctionFactor + 1);
+	if (scaleCount > tickCount) return calculateStep(min$4, max$5, tickCount, allowDecimals, correctionFactor + 1);
 	if (scaleCount < tickCount) {
-		upCount = max$4 > 0 ? upCount + (tickCount - scaleCount) : upCount;
-		belowCount = max$4 > 0 ? belowCount : belowCount + (tickCount - scaleCount);
+		upCount = max$5 > 0 ? upCount + (tickCount - scaleCount) : upCount;
+		belowCount = max$5 > 0 ? belowCount : belowCount + (tickCount - scaleCount);
 	}
 	return {
 		step,
@@ -45951,31 +46006,31 @@ function calculateStep(min$4, max$4, tickCount, allowDecimals) {
 	};
 }
 function getNiceTickValuesFn(_ref3) {
-	var _ref4 = _slicedToArray$7(_ref3, 2), min$4 = _ref4[0], max$4 = _ref4[1];
+	var _ref4 = _slicedToArray$7(_ref3, 2), min$4 = _ref4[0], max$5 = _ref4[1];
 	var tickCount = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 6;
 	var allowDecimals = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : true;
 	var count$3 = Math.max(tickCount, 2);
-	var _getValidInterval2 = _slicedToArray$7(getValidInterval([min$4, max$4]), 2), cormin = _getValidInterval2[0], cormax = _getValidInterval2[1];
+	var _getValidInterval2 = _slicedToArray$7(getValidInterval([min$4, max$5]), 2), cormin = _getValidInterval2[0], cormax = _getValidInterval2[1];
 	if (cormin === -Infinity || cormax === Infinity) {
 		var _values = cormax === Infinity ? [cormin].concat(_toConsumableArray$9(range$3(0, tickCount - 1).map(function() {
 			return Infinity;
 		}))) : [].concat(_toConsumableArray$9(range$3(0, tickCount - 1).map(function() {
 			return -Infinity;
 		})), [cormax]);
-		return min$4 > max$4 ? reverse(_values) : _values;
+		return min$4 > max$5 ? reverse(_values) : _values;
 	}
 	if (cormin === cormax) return getTickOfSingleValue(cormin, tickCount, allowDecimals);
 	var _calculateStep = calculateStep(cormin, cormax, count$3, allowDecimals), step = _calculateStep.step, tickMin = _calculateStep.tickMin, tickMax = _calculateStep.tickMax;
 	var values = arithmetic_default.rangeStep(tickMin, tickMax.add(new import_decimal.default(.1).mul(step)), step);
-	return min$4 > max$4 ? reverse(values) : values;
+	return min$4 > max$5 ? reverse(values) : values;
 }
 function getTickValuesFn(_ref5) {
-	var _ref6 = _slicedToArray$7(_ref5, 2), min$4 = _ref6[0], max$4 = _ref6[1];
+	var _ref6 = _slicedToArray$7(_ref5, 2), min$4 = _ref6[0], max$5 = _ref6[1];
 	var tickCount = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 6;
 	var allowDecimals = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : true;
 	var count$3 = Math.max(tickCount, 2);
-	var _getValidInterval4 = _slicedToArray$7(getValidInterval([min$4, max$4]), 2), cormin = _getValidInterval4[0], cormax = _getValidInterval4[1];
-	if (cormin === -Infinity || cormax === Infinity) return [min$4, max$4];
+	var _getValidInterval4 = _slicedToArray$7(getValidInterval([min$4, max$5]), 2), cormin = _getValidInterval4[0], cormax = _getValidInterval4[1];
+	if (cormin === -Infinity || cormax === Infinity) return [min$4, max$5];
 	if (cormin === cormax) return getTickOfSingleValue(cormin, tickCount, allowDecimals);
 	var step = getFormatStep(new import_decimal.default(cormax).sub(cormin).div(count$3 - 1), allowDecimals, 0);
 	var values = compose(map(function(n$1) {
@@ -45983,18 +46038,18 @@ function getTickValuesFn(_ref5) {
 	}), range$3)(0, count$3).filter(function(entry) {
 		return entry >= cormin && entry <= cormax;
 	});
-	return min$4 > max$4 ? reverse(values) : values;
+	return min$4 > max$5 ? reverse(values) : values;
 }
 function getTickValuesFixedDomainFn(_ref7, tickCount) {
-	var _ref8 = _slicedToArray$7(_ref7, 2), min$4 = _ref8[0], max$4 = _ref8[1];
+	var _ref8 = _slicedToArray$7(_ref7, 2), min$4 = _ref8[0], max$5 = _ref8[1];
 	var allowDecimals = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : true;
-	var _getValidInterval6 = _slicedToArray$7(getValidInterval([min$4, max$4]), 2), cormin = _getValidInterval6[0], cormax = _getValidInterval6[1];
-	if (cormin === -Infinity || cormax === Infinity) return [min$4, max$4];
+	var _getValidInterval6 = _slicedToArray$7(getValidInterval([min$4, max$5]), 2), cormin = _getValidInterval6[0], cormax = _getValidInterval6[1];
+	if (cormin === -Infinity || cormax === Infinity) return [min$4, max$5];
 	if (cormin === cormax) return [cormin];
 	var count$3 = Math.max(tickCount, 2);
 	var step = getFormatStep(new import_decimal.default(cormax).sub(cormin).div(count$3 - 1), allowDecimals, 0);
 	var values = [].concat(_toConsumableArray$9(arithmetic_default.rangeStep(new import_decimal.default(cormin), new import_decimal.default(cormax).sub(new import_decimal.default(.99).mul(step)), step)), [cormax]);
-	return min$4 > max$4 ? reverse(values) : values;
+	return min$4 > max$5 ? reverse(values) : values;
 }
 var getNiceTickValues = memoize$1(getNiceTickValuesFn);
 memoize$1(getTickValuesFn);
@@ -46008,7 +46063,7 @@ function invariant(condition, message$1) {
 	var value = provided ? "".concat(prefix$1, ": ").concat(provided) : prefix$1;
 	throw new Error(value);
 }
-var _excluded$11 = [
+var _excluded$13 = [
 	"offset",
 	"layout",
 	"width",
@@ -46018,23 +46073,23 @@ var _excluded$11 = [
 	"xAxis",
 	"yAxis"
 ];
-function _typeof$33(o$1) {
+function _typeof$36(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$33 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$36 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$33(o$1);
+	}, _typeof$36(o$1);
 }
-function _extends$20() {
-	_extends$20 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$23() {
+	_extends$23 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$20.apply(this, arguments);
+	return _extends$23.apply(this, arguments);
 }
 function _slicedToArray$6(arr, i$2) {
 	return _arrayWithHoles$7(arr) || _iterableToArrayLimit$6(arr, i$2) || _unsupportedIterableToArray$13(arr, i$2) || _nonIterableRest$7();
@@ -46079,9 +46134,9 @@ function _iterableToArrayLimit$6(r$2, l) {
 function _arrayWithHoles$7(arr) {
 	if (Array.isArray(arr)) return arr;
 }
-function _objectWithoutProperties$11(source, excluded) {
+function _objectWithoutProperties$13(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$11(source, excluded);
+	var target = _objectWithoutPropertiesLoose$13(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -46094,7 +46149,7 @@ function _objectWithoutProperties$11(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$11(source, excluded) {
+function _objectWithoutPropertiesLoose$13(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -46103,51 +46158,51 @@ function _objectWithoutPropertiesLoose$11(source, excluded) {
 	}
 	return target;
 }
-function _classCallCheck$13(instance, Constructor) {
+function _classCallCheck$16(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$13(target, props) {
+function _defineProperties$16(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$31(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$34(descriptor.key), descriptor);
 	}
 }
-function _createClass$13(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$13(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$13(Constructor, staticProps);
+function _createClass$16(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$16(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$16(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _callSuper$10(t$1, o$1, e) {
-	return o$1 = _getPrototypeOf$11(o$1), _possibleConstructorReturn$11(t$1, _isNativeReflectConstruct$11() ? Reflect.construct(o$1, e || [], _getPrototypeOf$11(t$1).constructor) : o$1.apply(t$1, e));
+function _callSuper$13(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$14(o$1), _possibleConstructorReturn$14(t$1, _isNativeReflectConstruct$14() ? Reflect.construct(o$1, e || [], _getPrototypeOf$14(t$1).constructor) : o$1.apply(t$1, e));
 }
-function _possibleConstructorReturn$11(self$1, call) {
-	if (call && (_typeof$33(call) === "object" || typeof call === "function")) return call;
+function _possibleConstructorReturn$14(self$1, call) {
+	if (call && (_typeof$36(call) === "object" || typeof call === "function")) return call;
 	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-	return _assertThisInitialized$11(self$1);
+	return _assertThisInitialized$14(self$1);
 }
-function _assertThisInitialized$11(self$1) {
+function _assertThisInitialized$14(self$1) {
 	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return self$1;
 }
-function _isNativeReflectConstruct$11() {
+function _isNativeReflectConstruct$14() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$11 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$14 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
-function _getPrototypeOf$11(o$1) {
-	_getPrototypeOf$11 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+function _getPrototypeOf$14(o$1) {
+	_getPrototypeOf$14 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
-	return _getPrototypeOf$11(o$1);
+	return _getPrototypeOf$14(o$1);
 }
-function _inherits$11(subClass, superClass) {
+function _inherits$14(subClass, superClass) {
 	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
 	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
 		value: subClass,
@@ -46155,17 +46210,17 @@ function _inherits$11(subClass, superClass) {
 		configurable: true
 	} });
 	Object.defineProperty(subClass, "prototype", { writable: false });
-	if (superClass) _setPrototypeOf$11(subClass, superClass);
+	if (superClass) _setPrototypeOf$14(subClass, superClass);
 }
-function _setPrototypeOf$11(o$1, p) {
-	_setPrototypeOf$11 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+function _setPrototypeOf$14(o$1, p) {
+	_setPrototypeOf$14 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
-	return _setPrototypeOf$11(o$1, p);
+	return _setPrototypeOf$14(o$1, p);
 }
-function _defineProperty$31(obj, key, value) {
-	key = _toPropertyKey$31(key);
+function _defineProperty$34(obj, key, value) {
+	key = _toPropertyKey$34(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -46175,31 +46230,31 @@ function _defineProperty$31(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$31(t$1) {
-	var i$2 = _toPrimitive$31(t$1, "string");
-	return "symbol" == _typeof$33(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$34(t$1) {
+	var i$2 = _toPrimitive$34(t$1, "string");
+	return "symbol" == _typeof$36(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$31(t$1, r$2) {
-	if ("object" != _typeof$33(t$1) || !t$1) return t$1;
+function _toPrimitive$34(t$1, r$2) {
+	if ("object" != _typeof$36(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$33(i$2)) return i$2;
+		if ("object" != _typeof$36(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
 }
 var ErrorBar = /* @__PURE__ */ function(_React$Component) {
 	function ErrorBar$1() {
-		_classCallCheck$13(this, ErrorBar$1);
-		return _callSuper$10(this, ErrorBar$1, arguments);
+		_classCallCheck$16(this, ErrorBar$1);
+		return _callSuper$13(this, ErrorBar$1, arguments);
 	}
-	_inherits$11(ErrorBar$1, _React$Component);
-	return _createClass$13(ErrorBar$1, [{
+	_inherits$14(ErrorBar$1, _React$Component);
+	return _createClass$16(ErrorBar$1, [{
 		key: "render",
 		value: function render() {
 			var _this$props = this.props, offset$3 = _this$props.offset, layout = _this$props.layout, width = _this$props.width, dataKey = _this$props.dataKey, data = _this$props.data, dataPointFormatter = _this$props.dataPointFormatter, xAxis = _this$props.xAxis, yAxis = _this$props.yAxis;
-			var svgProps = filterProps(_objectWithoutProperties$11(_this$props, _excluded$11), false);
+			var svgProps = filterProps(_objectWithoutProperties$13(_this$props, _excluded$13), false);
 			this.props.direction === "x" && xAxis.type !== "number" && invariant(false, "ErrorBar requires Axis type property to be \"number\".");
 			var errorBars = data.map(function(entry) {
 				var _dataPointFormatter = dataPointFormatter(entry, dataKey), x$2 = _dataPointFormatter.x, y$1 = _dataPointFormatter.y, value = _dataPointFormatter.value, errorVal = _dataPointFormatter.errorVal;
@@ -46262,36 +46317,36 @@ var ErrorBar = /* @__PURE__ */ function(_React$Component) {
 						y2: _yMin
 					});
 				}
-				return /* @__PURE__ */ import_react.createElement(Layer, _extends$20({
+				return /* @__PURE__ */ import_react.createElement(Layer, _extends$23({
 					className: "recharts-errorBar",
 					key: "bar-".concat(lineCoordinates.map(function(c$1) {
 						return "".concat(c$1.x1, "-").concat(c$1.x2, "-").concat(c$1.y1, "-").concat(c$1.y2);
 					}))
 				}, svgProps), lineCoordinates.map(function(coordinates) {
-					return /* @__PURE__ */ import_react.createElement("line", _extends$20({}, coordinates, { key: "line-".concat(coordinates.x1, "-").concat(coordinates.x2, "-").concat(coordinates.y1, "-").concat(coordinates.y2) }));
+					return /* @__PURE__ */ import_react.createElement("line", _extends$23({}, coordinates, { key: "line-".concat(coordinates.x1, "-").concat(coordinates.x2, "-").concat(coordinates.y1, "-").concat(coordinates.y2) }));
 				}));
 			});
 			return /* @__PURE__ */ import_react.createElement(Layer, { className: "recharts-errorBars" }, errorBars);
 		}
 	}]);
 }(import_react.Component);
-_defineProperty$31(ErrorBar, "defaultProps", {
+_defineProperty$34(ErrorBar, "defaultProps", {
 	stroke: "black",
 	strokeWidth: 1.5,
 	width: 5,
 	offset: 0,
 	layout: "horizontal"
 });
-_defineProperty$31(ErrorBar, "displayName", "ErrorBar");
-function _typeof$32(o$1) {
+_defineProperty$34(ErrorBar, "displayName", "ErrorBar");
+function _typeof$35(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$32 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$35 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$32(o$1);
+	}, _typeof$35(o$1);
 }
-function ownKeys$27(e, r$2) {
+function ownKeys$29(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -46301,19 +46356,19 @@ function ownKeys$27(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$27(e) {
+function _objectSpread$29(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$27(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$30(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$27(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$29(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$33(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$29(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$30(obj, key, value) {
-	key = _toPropertyKey$30(key);
+function _defineProperty$33(obj, key, value) {
+	key = _toPropertyKey$33(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -46323,16 +46378,16 @@ function _defineProperty$30(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$30(t$1) {
-	var i$2 = _toPrimitive$30(t$1, "string");
-	return "symbol" == _typeof$32(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$33(t$1) {
+	var i$2 = _toPrimitive$33(t$1, "string");
+	return "symbol" == _typeof$35(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$30(t$1, r$2) {
-	if ("object" != _typeof$32(t$1) || !t$1) return t$1;
+function _toPrimitive$33(t$1, r$2) {
+	if ("object" != _typeof$35(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$32(i$2)) return i$2;
+		if ("object" != _typeof$35(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -46342,7 +46397,7 @@ var getLegendProps = function getLegendProps$1(_ref) {
 	var legendItem = findChildByType(children, Legend);
 	if (!legendItem) return null;
 	var legendDefaultProps = Legend.defaultProps;
-	var legendProps = legendDefaultProps !== void 0 ? _objectSpread$27(_objectSpread$27({}, legendDefaultProps), legendItem.props) : {};
+	var legendProps = legendDefaultProps !== void 0 ? _objectSpread$29(_objectSpread$29({}, legendDefaultProps), legendItem.props) : {};
 	var legendData;
 	if (legendItem.props && legendItem.props.payload) legendData = legendItem.props && legendItem.props.payload;
 	else if (legendContent === "children") legendData = (formattedGraphicalItems || []).reduce(function(result, _ref2) {
@@ -46360,7 +46415,7 @@ var getLegendProps = function getLegendProps$1(_ref) {
 	else legendData = (formattedGraphicalItems || []).map(function(_ref3) {
 		var item = _ref3.item;
 		var itemDefaultProps = item.type.defaultProps;
-		var itemProps = itemDefaultProps !== void 0 ? _objectSpread$27(_objectSpread$27({}, itemDefaultProps), item.props) : {};
+		var itemProps = itemDefaultProps !== void 0 ? _objectSpread$29(_objectSpread$29({}, itemDefaultProps), item.props) : {};
 		var dataKey = itemProps.dataKey, name = itemProps.name, legendType = itemProps.legendType;
 		return {
 			inactive: itemProps.hide,
@@ -46371,29 +46426,29 @@ var getLegendProps = function getLegendProps$1(_ref) {
 			payload: itemProps
 		};
 	});
-	return _objectSpread$27(_objectSpread$27(_objectSpread$27({}, legendProps), Legend.getWithHeight(legendItem, legendWidth)), {}, {
+	return _objectSpread$29(_objectSpread$29(_objectSpread$29({}, legendProps), Legend.getWithHeight(legendItem, legendWidth)), {}, {
 		payload: legendData,
 		item: legendItem
 	});
 };
-var import_max = /* @__PURE__ */ __toESM(require_max());
+var import_max$1 = /* @__PURE__ */ __toESM(require_max());
 var import_min = /* @__PURE__ */ __toESM(require_min());
-var import_isNil$6 = /* @__PURE__ */ __toESM(require_isNil());
-var import_isFunction$14 = /* @__PURE__ */ __toESM(require_isFunction());
+var import_isNil$8 = /* @__PURE__ */ __toESM(require_isNil());
+var import_isFunction$16 = /* @__PURE__ */ __toESM(require_isFunction());
 var import_isString = /* @__PURE__ */ __toESM(require_isString());
 var import_get$2 = /* @__PURE__ */ __toESM(require_get());
 var import_flatMap = /* @__PURE__ */ __toESM(require_flatMap());
-var import_isNaN = /* @__PURE__ */ __toESM(require_isNaN());
+var import_isNaN$1 = /* @__PURE__ */ __toESM(require_isNaN());
 var import_upperFirst$1 = /* @__PURE__ */ __toESM(require_upperFirst());
-var import_isEqual$3 = /* @__PURE__ */ __toESM(require_isEqual());
+var import_isEqual$5 = /* @__PURE__ */ __toESM(require_isEqual());
 var import_sortBy$1 = /* @__PURE__ */ __toESM(require_sortBy());
-function _typeof$31(o$1) {
+function _typeof$34(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$31 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$34 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$31(o$1);
+	}, _typeof$34(o$1);
 }
 function _toConsumableArray$8(arr) {
 	return _arrayWithoutHoles$8(arr) || _iterableToArray$9(arr) || _unsupportedIterableToArray$12(arr) || _nonIterableSpread$8();
@@ -46420,7 +46475,7 @@ function _arrayLikeToArray$12(arr, len) {
 	for (var i$2 = 0, arr2 = new Array(len); i$2 < len; i$2++) arr2[i$2] = arr[i$2];
 	return arr2;
 }
-function ownKeys$26(e, r$2) {
+function ownKeys$28(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -46430,19 +46485,19 @@ function ownKeys$26(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$26(e) {
+function _objectSpread$28(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$26(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$29(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$26(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$28(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$32(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$28(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$29(obj, key, value) {
-	key = _toPropertyKey$29(key);
+function _defineProperty$32(obj, key, value) {
+	key = _toPropertyKey$32(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -46452,24 +46507,24 @@ function _defineProperty$29(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$29(t$1) {
-	var i$2 = _toPrimitive$29(t$1, "string");
-	return "symbol" == _typeof$31(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$32(t$1) {
+	var i$2 = _toPrimitive$32(t$1, "string");
+	return "symbol" == _typeof$34(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$29(t$1, r$2) {
-	if ("object" != _typeof$31(t$1) || !t$1) return t$1;
+function _toPrimitive$32(t$1, r$2) {
+	if ("object" != _typeof$34(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$31(i$2)) return i$2;
+		if ("object" != _typeof$34(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
 }
 function getValueByDataKey(obj, dataKey, defaultValue) {
-	if ((0, import_isNil$6.default)(obj) || (0, import_isNil$6.default)(dataKey)) return defaultValue;
+	if ((0, import_isNil$8.default)(obj) || (0, import_isNil$8.default)(dataKey)) return defaultValue;
 	if (isNumOrStr(dataKey)) return (0, import_get$2.default)(obj, dataKey, defaultValue);
-	if ((0, import_isFunction$14.default)(dataKey)) return dataKey(obj);
+	if ((0, import_isFunction$16.default)(dataKey)) return dataKey(obj);
 	return defaultValue;
 }
 function getDomainOfDataByKey(data, key, type, filterNil) {
@@ -46480,10 +46535,10 @@ function getDomainOfDataByKey(data, key, type, filterNil) {
 		var domain = flattenData.filter(function(entry) {
 			return isNumber(entry) || parseFloat(entry);
 		});
-		return domain.length ? [(0, import_min.default)(domain), (0, import_max.default)(domain)] : [Infinity, -Infinity];
+		return domain.length ? [(0, import_min.default)(domain), (0, import_max$1.default)(domain)] : [Infinity, -Infinity];
 	}
 	return (filterNil ? flattenData.filter(function(entry) {
-		return !(0, import_isNil$6.default)(entry);
+		return !(0, import_isNil$8.default)(entry);
 	}) : flattenData).map(function(entry) {
 		return isNumOrStr(entry) || entry instanceof Date ? entry : "";
 	});
@@ -46539,7 +46594,7 @@ var calculateActiveTickIndex = function calculateActiveTickIndex$1(coordinate) {
 var getMainColorOfGraphicItem = function getMainColorOfGraphicItem$1(item) {
 	var _item$type;
 	var displayName = item.type.displayName;
-	var defaultedProps = (_item$type = item.type) !== null && _item$type !== void 0 && _item$type.defaultProps ? _objectSpread$26(_objectSpread$26({}, item.type.defaultProps), item.props) : item.props;
+	var defaultedProps = (_item$type = item.type) !== null && _item$type !== void 0 && _item$type.defaultProps ? _objectSpread$28(_objectSpread$28({}, item.type.defaultProps), item.props) : item.props;
 	var stroke = defaultedProps.stroke, fill = defaultedProps.fill;
 	var result;
 	switch (displayName) {
@@ -46571,15 +46626,15 @@ var getBarSizeList = function getBarSizeList$1(_ref2) {
 			});
 			if (barItems && barItems.length) {
 				var barItemDefaultProps = barItems[0].type.defaultProps;
-				var barItemProps = barItemDefaultProps !== void 0 ? _objectSpread$26(_objectSpread$26({}, barItemDefaultProps), barItems[0].props) : barItems[0].props;
+				var barItemProps = barItemDefaultProps !== void 0 ? _objectSpread$28(_objectSpread$28({}, barItemDefaultProps), barItems[0].props) : barItems[0].props;
 				var selfSize = barItemProps.barSize;
 				var cateId = barItemProps[cateAxisId];
 				if (!result[cateId]) result[cateId] = [];
-				var barSize = (0, import_isNil$6.default)(selfSize) ? globalSize : selfSize;
+				var barSize = (0, import_isNil$8.default)(selfSize) ? globalSize : selfSize;
 				result[cateId].push({
 					item: barItems[0],
 					stackList: barItems.slice(1),
-					barSize: (0, import_isNil$6.default)(barSize) ? void 0 : getPercentValue(barSize, totalSize, 0)
+					barSize: (0, import_isNil$8.default)(barSize) ? void 0 : getPercentValue(barSize, totalSize, 0)
 				});
 			}
 		}
@@ -46665,13 +46720,13 @@ var appendOffsetOfLegend = function appendOffsetOfLegend$1(offset$3, _unused, pr
 	if (legendProps) {
 		var _ref4 = legendBox || {}, boxWidth = _ref4.width, boxHeight = _ref4.height;
 		var align = legendProps.align, verticalAlign = legendProps.verticalAlign, layout = legendProps.layout;
-		if ((layout === "vertical" || layout === "horizontal" && verticalAlign === "middle") && align !== "center" && isNumber(offset$3[align])) return _objectSpread$26(_objectSpread$26({}, offset$3), {}, _defineProperty$29({}, align, offset$3[align] + (boxWidth || 0)));
-		if ((layout === "horizontal" || layout === "vertical" && align === "center") && verticalAlign !== "middle" && isNumber(offset$3[verticalAlign])) return _objectSpread$26(_objectSpread$26({}, offset$3), {}, _defineProperty$29({}, verticalAlign, offset$3[verticalAlign] + (boxHeight || 0)));
+		if ((layout === "vertical" || layout === "horizontal" && verticalAlign === "middle") && align !== "center" && isNumber(offset$3[align])) return _objectSpread$28(_objectSpread$28({}, offset$3), {}, _defineProperty$32({}, align, offset$3[align] + (boxWidth || 0)));
+		if ((layout === "horizontal" || layout === "vertical" && align === "center") && verticalAlign !== "middle" && isNumber(offset$3[verticalAlign])) return _objectSpread$28(_objectSpread$28({}, offset$3), {}, _defineProperty$32({}, verticalAlign, offset$3[verticalAlign] + (boxHeight || 0)));
 	}
 	return offset$3;
 };
 var isErrorBarRelevantForAxis = function isErrorBarRelevantForAxis$1(layout, axisType, direction) {
-	if ((0, import_isNil$6.default)(axisType)) return true;
+	if ((0, import_isNil$8.default)(axisType)) return true;
 	if (layout === "horizontal") return axisType === "yAxis";
 	if (layout === "vertical") return axisType === "xAxis";
 	if (direction === "x") return axisType === "xAxis";
@@ -46689,8 +46744,8 @@ var getDomainOfErrorBars = function getDomainOfErrorBars$1(data, item, dataKey, 
 		});
 		return data.reduce(function(result, entry) {
 			var entryValue = getValueByDataKey(entry, dataKey);
-			if ((0, import_isNil$6.default)(entryValue)) return result;
-			var mainValue = Array.isArray(entryValue) ? [(0, import_min.default)(entryValue), (0, import_max.default)(entryValue)] : [entryValue, entryValue];
+			if ((0, import_isNil$8.default)(entryValue)) return result;
+			var mainValue = Array.isArray(entryValue) ? [(0, import_min.default)(entryValue), (0, import_max$1.default)(entryValue)] : [entryValue, entryValue];
 			var errorDomain = keys$6.reduce(function(prevErrorArr, k$1) {
 				var errorValue = getValueByDataKey(entry, k$1, 0);
 				var lowerValue = mainValue[0] - Math.abs(Array.isArray(errorValue) ? errorValue[0] : errorValue);
@@ -46706,7 +46761,7 @@ var parseErrorBarsOfAxis = function parseErrorBarsOfAxis$1(data, items, dataKey,
 	var domains = items.map(function(item) {
 		return getDomainOfErrorBars(data, item, dataKey, layout, axisType);
 	}).filter(function(entry) {
-		return !(0, import_isNil$6.default)(entry);
+		return !(0, import_isNil$8.default)(entry);
 	});
 	if (domains && domains.length) return domains.reduce(function(result, entry) {
 		return [Math.min(result[0], entry[0]), Math.max(result[1], entry[1])];
@@ -46762,7 +46817,7 @@ var getTicksOfAxis = function getTicksOfAxis$1(axis, isGrid, isAll) {
 			offset: offset$3
 		};
 	}).filter(function(row) {
-		return !(0, import_isNaN.default)(row.coordinate);
+		return !(0, import_isNaN$1.default)(row.coordinate);
 	});
 	if (axis.isCategorical && axis.categoricalDomain) return axis.categoricalDomain.map(function(entry, index$1) {
 		return {
@@ -46832,7 +46887,7 @@ var parseScale = function parseScale$1(axis, chartType, hasBar) {
 			realScaleType: d3_scale_exports[name] ? name : "point"
 		};
 	}
-	return (0, import_isFunction$14.default)(scale) ? { scale } : {
+	return (0, import_isFunction$16.default)(scale) ? { scale } : {
 		scale: point(),
 		realScaleType: "point"
 	};
@@ -46873,7 +46928,7 @@ var STACK_OFFSET_MAP = {
 			var positive = 0;
 			var negative = 0;
 			for (var i$2 = 0; i$2 < n$1; ++i$2) {
-				var value = (0, import_isNaN.default)(series[i$2][j][1]) ? series[i$2][j][0] : series[i$2][j][1];
+				var value = (0, import_isNaN$1.default)(series[i$2][j][1]) ? series[i$2][j][0] : series[i$2][j][1];
 				if (value >= 0) {
 					series[i$2][j][0] = positive;
 					series[i$2][j][1] = positive + value;
@@ -46896,7 +46951,7 @@ var STACK_OFFSET_MAP = {
 		for (var j = 0, m = series[0].length; j < m; ++j) {
 			var positive = 0;
 			for (var i$2 = 0; i$2 < n$1; ++i$2) {
-				var value = (0, import_isNaN.default)(series[i$2][j][1]) ? series[i$2][j][0] : series[i$2][j][1];
+				var value = (0, import_isNaN$1.default)(series[i$2][j][1]) ? series[i$2][j][0] : series[i$2][j][1];
 				if (value >= 0) {
 					series[i$2][j][0] = positive;
 					series[i$2][j][1] = positive + value;
@@ -46922,7 +46977,7 @@ var getStackGroupsByAxisId = function getStackGroupsByAxisId$1(data, _items, num
 	if (!data) return null;
 	var stackGroups = (reverseStackOrder ? _items.reverse() : _items).reduce(function(result, item) {
 		var _item$type2;
-		var defaultedProps = (_item$type2 = item.type) !== null && _item$type2 !== void 0 && _item$type2.defaultProps ? _objectSpread$26(_objectSpread$26({}, item.type.defaultProps), item.props) : item.props;
+		var defaultedProps = (_item$type2 = item.type) !== null && _item$type2 !== void 0 && _item$type2.defaultProps ? _objectSpread$28(_objectSpread$28({}, item.type.defaultProps), item.props) : item.props;
 		var stackId = defaultedProps.stackId;
 		if (defaultedProps.hide) return result;
 		var axisId = defaultedProps[numericAxisId];
@@ -46944,20 +46999,20 @@ var getStackGroupsByAxisId = function getStackGroupsByAxisId$1(data, _items, num
 			cateAxisId,
 			items: [item]
 		};
-		return _objectSpread$26(_objectSpread$26({}, result), {}, _defineProperty$29({}, axisId, parentGroup));
+		return _objectSpread$28(_objectSpread$28({}, result), {}, _defineProperty$32({}, axisId, parentGroup));
 	}, {});
 	return Object.keys(stackGroups).reduce(function(result, axisId) {
 		var group = stackGroups[axisId];
 		if (group.hasStack) group.stackGroups = Object.keys(group.stackGroups).reduce(function(res, stackId) {
 			var g = group.stackGroups[stackId];
-			return _objectSpread$26(_objectSpread$26({}, res), {}, _defineProperty$29({}, stackId, {
+			return _objectSpread$28(_objectSpread$28({}, res), {}, _defineProperty$32({}, stackId, {
 				numericAxisId,
 				cateAxisId,
 				items: g.items,
 				stackedData: getStackedData(data, g.items, offsetType)
 			}));
 		}, {});
-		return _objectSpread$26(_objectSpread$26({}, result), {}, _defineProperty$29({}, axisId, group));
+		return _objectSpread$28(_objectSpread$28({}, result), {}, _defineProperty$32({}, axisId, group));
 	}, {});
 };
 var getTicksOfScale = function getTicksOfScale$1(scale, opts) {
@@ -46968,7 +47023,7 @@ var getTicksOfScale = function getTicksOfScale$1(scale, opts) {
 		var domain = scale.domain();
 		if (!domain.length) return null;
 		var tickValues = getNiceTickValues(domain, tickCount, allowDecimals);
-		scale.domain([(0, import_min.default)(tickValues), (0, import_max.default)(tickValues)]);
+		scale.domain([(0, import_min.default)(tickValues), (0, import_max$1.default)(tickValues)]);
 		return { niceTicks: tickValues };
 	}
 	if (tickCount && type === "number") return { niceTicks: getTickValuesFixedDomain(scale.domain(), tickCount, allowDecimals) };
@@ -46977,20 +47032,20 @@ var getTicksOfScale = function getTicksOfScale$1(scale, opts) {
 function getCateCoordinateOfLine(_ref5) {
 	var axis = _ref5.axis, ticks$1 = _ref5.ticks, bandSize = _ref5.bandSize, entry = _ref5.entry, index$1 = _ref5.index, dataKey = _ref5.dataKey;
 	if (axis.type === "category") {
-		if (!axis.allowDuplicatedCategory && axis.dataKey && !(0, import_isNil$6.default)(entry[axis.dataKey])) {
+		if (!axis.allowDuplicatedCategory && axis.dataKey && !(0, import_isNil$8.default)(entry[axis.dataKey])) {
 			var matchedTick = findEntryInArray(ticks$1, "value", entry[axis.dataKey]);
 			if (matchedTick) return matchedTick.coordinate + bandSize / 2;
 		}
 		return ticks$1[index$1] ? ticks$1[index$1].coordinate + bandSize / 2 : null;
 	}
-	var value = getValueByDataKey(entry, !(0, import_isNil$6.default)(dataKey) ? dataKey : axis.dataKey);
-	return !(0, import_isNil$6.default)(value) ? axis.scale(value) : null;
+	var value = getValueByDataKey(entry, !(0, import_isNil$8.default)(dataKey) ? dataKey : axis.dataKey);
+	return !(0, import_isNil$8.default)(value) ? axis.scale(value) : null;
 }
 var getCateCoordinateOfBar = function getCateCoordinateOfBar$1(_ref6) {
 	var axis = _ref6.axis, ticks$1 = _ref6.ticks, offset$3 = _ref6.offset, bandSize = _ref6.bandSize, entry = _ref6.entry, index$1 = _ref6.index;
 	if (axis.type === "category") return ticks$1[index$1] ? ticks$1[index$1].coordinate + offset$3 : null;
 	var value = getValueByDataKey(entry, axis.dataKey, axis.domain[index$1]);
-	return !(0, import_isNil$6.default)(value) ? axis.scale(value) - bandSize / 2 + offset$3 : null;
+	return !(0, import_isNil$8.default)(value) ? axis.scale(value) - bandSize / 2 + offset$3 : null;
 };
 var getBaseValueOfBar = function getBaseValueOfBar$1(_ref7) {
 	var numericAxis = _ref7.numericAxis;
@@ -47006,7 +47061,7 @@ var getBaseValueOfBar = function getBaseValueOfBar$1(_ref7) {
 };
 var getStackedDataOfItem = function getStackedDataOfItem$1(item, stackGroups) {
 	var _item$type3;
-	var stackId = ((_item$type3 = item.type) !== null && _item$type3 !== void 0 && _item$type3.defaultProps ? _objectSpread$26(_objectSpread$26({}, item.type.defaultProps), item.props) : item.props).stackId;
+	var stackId = ((_item$type3 = item.type) !== null && _item$type3 !== void 0 && _item$type3.defaultProps ? _objectSpread$28(_objectSpread$28({}, item.type.defaultProps), item.props) : item.props).stackId;
 	if (isNumOrStr(stackId)) {
 		var group = stackGroups[stackId];
 		if (group) {
@@ -47018,7 +47073,7 @@ var getStackedDataOfItem = function getStackedDataOfItem$1(item, stackGroups) {
 };
 var getDomainOfSingle = function getDomainOfSingle$1(data) {
 	return data.reduce(function(result, entry) {
-		return [(0, import_min.default)(entry.concat([result[0]]).filter(isNumber)), (0, import_max.default)(entry.concat([result[1]]).filter(isNumber))];
+		return [(0, import_min.default)(entry.concat([result[0]]).filter(isNumber)), (0, import_max$1.default)(entry.concat([result[1]]).filter(isNumber))];
 	}, [Infinity, -Infinity]);
 };
 var getDomainOfStackGroups = function getDomainOfStackGroups$1(stackGroups, startIndex, endIndex) {
@@ -47035,20 +47090,20 @@ var getDomainOfStackGroups = function getDomainOfStackGroups$1(stackGroups, star
 var MIN_VALUE_REG = /^dataMin[\s]*-[\s]*([0-9]+([.]{1}[0-9]+){0,1})$/;
 var MAX_VALUE_REG = /^dataMax[\s]*\+[\s]*([0-9]+([.]{1}[0-9]+){0,1})$/;
 var parseSpecifiedDomain = function parseSpecifiedDomain$1(specifiedDomain, dataDomain, allowDataOverflow) {
-	if ((0, import_isFunction$14.default)(specifiedDomain)) return specifiedDomain(dataDomain, allowDataOverflow);
+	if ((0, import_isFunction$16.default)(specifiedDomain)) return specifiedDomain(dataDomain, allowDataOverflow);
 	if (!Array.isArray(specifiedDomain)) return dataDomain;
 	var domain = [];
 	if (isNumber(specifiedDomain[0])) domain[0] = allowDataOverflow ? specifiedDomain[0] : Math.min(specifiedDomain[0], dataDomain[0]);
 	else if (MIN_VALUE_REG.test(specifiedDomain[0])) {
 		var value = +MIN_VALUE_REG.exec(specifiedDomain[0])[1];
 		domain[0] = dataDomain[0] - value;
-	} else if ((0, import_isFunction$14.default)(specifiedDomain[0])) domain[0] = specifiedDomain[0](dataDomain[0]);
+	} else if ((0, import_isFunction$16.default)(specifiedDomain[0])) domain[0] = specifiedDomain[0](dataDomain[0]);
 	else domain[0] = dataDomain[0];
 	if (isNumber(specifiedDomain[1])) domain[1] = allowDataOverflow ? specifiedDomain[1] : Math.max(specifiedDomain[1], dataDomain[1]);
 	else if (MAX_VALUE_REG.test(specifiedDomain[1])) {
 		var _value = +MAX_VALUE_REG.exec(specifiedDomain[1])[1];
 		domain[1] = dataDomain[1] + _value;
-	} else if ((0, import_isFunction$14.default)(specifiedDomain[1])) domain[1] = specifiedDomain[1](dataDomain[1]);
+	} else if ((0, import_isFunction$16.default)(specifiedDomain[1])) domain[1] = specifiedDomain[1](dataDomain[1]);
 	else domain[1] = dataDomain[1];
 	return domain;
 };
@@ -47073,13 +47128,13 @@ var getBandSizeOfAxis = function getBandSizeOfAxis$1(axis, ticks$1, isBar) {
 };
 var parseDomainOfCategoryAxis = function parseDomainOfCategoryAxis$1(specifiedDomain, calculatedDomain, axisChild) {
 	if (!specifiedDomain || !specifiedDomain.length) return calculatedDomain;
-	if ((0, import_isEqual$3.default)(specifiedDomain, (0, import_get$2.default)(axisChild, "type.defaultProps.domain"))) return calculatedDomain;
+	if ((0, import_isEqual$5.default)(specifiedDomain, (0, import_get$2.default)(axisChild, "type.defaultProps.domain"))) return calculatedDomain;
 	return specifiedDomain;
 };
 var getTooltipItem = function getTooltipItem$1(graphicalItem, payload) {
-	var defaultedProps = graphicalItem.type.defaultProps ? _objectSpread$26(_objectSpread$26({}, graphicalItem.type.defaultProps), graphicalItem.props) : graphicalItem.props;
+	var defaultedProps = graphicalItem.type.defaultProps ? _objectSpread$28(_objectSpread$28({}, graphicalItem.type.defaultProps), graphicalItem.props) : graphicalItem.props;
 	var dataKey = defaultedProps.dataKey, name = defaultedProps.name, unit$1 = defaultedProps.unit, formatter = defaultedProps.formatter, tooltipType = defaultedProps.tooltipType, chartType = defaultedProps.chartType, hide$3 = defaultedProps.hide;
-	return _objectSpread$26(_objectSpread$26({}, filterProps(graphicalItem, false)), {}, {
+	return _objectSpread$28(_objectSpread$28({}, filterProps(graphicalItem, false)), {}, {
 		dataKey,
 		unit: unit$1,
 		formatter,
@@ -47094,15 +47149,15 @@ var getTooltipItem = function getTooltipItem$1(graphicalItem, payload) {
 };
 require_isNil();
 require_isFunction();
-function _typeof$30(o$1) {
+function _typeof$33(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$30 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$33 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$30(o$1);
+	}, _typeof$33(o$1);
 }
-function ownKeys$25(e, r$2) {
+function ownKeys$27(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -47112,19 +47167,19 @@ function ownKeys$25(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$25(e) {
+function _objectSpread$27(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$25(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$28(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$25(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$27(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$31(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$27(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$28(obj, key, value) {
-	key = _toPropertyKey$28(key);
+function _defineProperty$31(obj, key, value) {
+	key = _toPropertyKey$31(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -47134,16 +47189,16 @@ function _defineProperty$28(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$28(t$1) {
-	var i$2 = _toPrimitive$28(t$1, "string");
-	return "symbol" == _typeof$30(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$31(t$1) {
+	var i$2 = _toPrimitive$31(t$1, "string");
+	return "symbol" == _typeof$33(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$28(t$1, r$2) {
-	if ("object" != _typeof$30(t$1) || !t$1) return t$1;
+function _toPrimitive$31(t$1, r$2) {
+	if ("object" != _typeof$33(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$30(i$2)) return i$2;
+		if ("object" != _typeof$33(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -47220,24 +47275,24 @@ var inRangeOfSector = function inRangeOfSector$1(_ref5, sector) {
 		while (formatAngle < endAngle) formatAngle += 360;
 		inRange = formatAngle >= endAngle && formatAngle <= startAngle;
 	}
-	if (inRange) return _objectSpread$25(_objectSpread$25({}, sector), {}, {
+	if (inRange) return _objectSpread$27(_objectSpread$27({}, sector), {}, {
 		radius,
 		angle: reverseFormatAngleOfSetor(formatAngle, sector)
 	});
 	return null;
 };
-var import_isNil$4 = /* @__PURE__ */ __toESM(require_isNil());
-var import_isFunction$12 = /* @__PURE__ */ __toESM(require_isFunction());
+var import_isNil$6 = /* @__PURE__ */ __toESM(require_isNil());
+var import_isFunction$14 = /* @__PURE__ */ __toESM(require_isFunction());
 var import_isObject$1 = /* @__PURE__ */ __toESM(require_isObject());
-function _typeof$29(o$1) {
+function _typeof$32(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$29 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$32 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$29(o$1);
+	}, _typeof$32(o$1);
 }
-var _excluded$10 = ["offset"];
+var _excluded$12 = ["offset"];
 function _toConsumableArray$7(arr) {
 	return _arrayWithoutHoles$7(arr) || _iterableToArray$8(arr) || _unsupportedIterableToArray$11(arr) || _nonIterableSpread$7();
 }
@@ -47263,9 +47318,9 @@ function _arrayLikeToArray$11(arr, len) {
 	for (var i$2 = 0, arr2 = new Array(len); i$2 < len; i$2++) arr2[i$2] = arr[i$2];
 	return arr2;
 }
-function _objectWithoutProperties$10(source, excluded) {
+function _objectWithoutProperties$12(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$10(source, excluded);
+	var target = _objectWithoutPropertiesLoose$12(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -47278,7 +47333,7 @@ function _objectWithoutProperties$10(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$10(source, excluded) {
+function _objectWithoutPropertiesLoose$12(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -47287,7 +47342,7 @@ function _objectWithoutPropertiesLoose$10(source, excluded) {
 	}
 	return target;
 }
-function ownKeys$24(e, r$2) {
+function ownKeys$26(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -47297,19 +47352,19 @@ function ownKeys$24(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$24(e) {
+function _objectSpread$26(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$24(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$27(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$24(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$26(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$30(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$26(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$27(obj, key, value) {
-	key = _toPropertyKey$27(key);
+function _defineProperty$30(obj, key, value) {
+	key = _toPropertyKey$30(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -47319,34 +47374,34 @@ function _defineProperty$27(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$27(t$1) {
-	var i$2 = _toPrimitive$27(t$1, "string");
-	return "symbol" == _typeof$29(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$30(t$1) {
+	var i$2 = _toPrimitive$30(t$1, "string");
+	return "symbol" == _typeof$32(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$27(t$1, r$2) {
-	if ("object" != _typeof$29(t$1) || !t$1) return t$1;
+function _toPrimitive$30(t$1, r$2) {
+	if ("object" != _typeof$32(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$29(i$2)) return i$2;
+		if ("object" != _typeof$32(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
 }
-function _extends$19() {
-	_extends$19 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$22() {
+	_extends$22 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$19.apply(this, arguments);
+	return _extends$22.apply(this, arguments);
 }
 var getLabel = function getLabel$1(props) {
 	var value = props.value, formatter = props.formatter;
-	var label = (0, import_isNil$4.default)(props.children) ? value : props.children;
-	if ((0, import_isFunction$12.default)(formatter)) return formatter(label);
+	var label = (0, import_isNil$6.default)(props.children) ? value : props.children;
+	if ((0, import_isFunction$14.default)(formatter)) return formatter(label);
 	return label;
 };
 var getDeltaAngle$1 = function getDeltaAngle$2(startAngle, endAngle) {
@@ -47373,8 +47428,8 @@ var renderRadialLabel = function renderRadialLabel$1(labelProps, label, attrs) {
 	var startPoint = polarToCartesian(cx$1, cy, radius, labelAngle);
 	var endPoint = polarToCartesian(cx$1, cy, radius, labelAngle + (direction ? 1 : -1) * 359);
 	var path$1 = "M".concat(startPoint.x, ",").concat(startPoint.y, "\n    A").concat(radius, ",").concat(radius, ",0,1,").concat(direction ? 0 : 1, ",\n    ").concat(endPoint.x, ",").concat(endPoint.y);
-	var id = (0, import_isNil$4.default)(labelProps.id) ? uniqueId("recharts-radial-line-") : labelProps.id;
-	return /* @__PURE__ */ import_react.createElement("text", _extends$19({}, attrs, {
+	var id = (0, import_isNil$6.default)(labelProps.id) ? uniqueId("recharts-radial-line-") : labelProps.id;
+	return /* @__PURE__ */ import_react.createElement("text", _extends$22({}, attrs, {
 		dominantBaseline: "central",
 		className: clsx_default("recharts-radial-bar-label", className)
 	}), /* @__PURE__ */ import_react.createElement("defs", null, /* @__PURE__ */ import_react.createElement("path", {
@@ -47432,7 +47487,7 @@ var getAttrsOfCartesianLabel = function getAttrsOfCartesianLabel$1(props) {
 	var horizontalOffset = horizontalSign * offset$3;
 	var horizontalEnd = horizontalSign > 0 ? "end" : "start";
 	var horizontalStart = horizontalSign > 0 ? "start" : "end";
-	if (position === "top") return _objectSpread$24(_objectSpread$24({}, {
+	if (position === "top") return _objectSpread$26(_objectSpread$26({}, {
 		x: x$2 + width / 2,
 		y: y$1 - verticalSign * offset$3,
 		textAnchor: "middle",
@@ -47441,7 +47496,7 @@ var getAttrsOfCartesianLabel = function getAttrsOfCartesianLabel$1(props) {
 		height: Math.max(y$1 - parentViewBox.y, 0),
 		width
 	} : {});
-	if (position === "bottom") return _objectSpread$24(_objectSpread$24({}, {
+	if (position === "bottom") return _objectSpread$26(_objectSpread$26({}, {
 		x: x$2 + width / 2,
 		y: y$1 + height + verticalOffset,
 		textAnchor: "middle",
@@ -47457,7 +47512,7 @@ var getAttrsOfCartesianLabel = function getAttrsOfCartesianLabel$1(props) {
 			textAnchor: horizontalEnd,
 			verticalAnchor: "middle"
 		};
-		return _objectSpread$24(_objectSpread$24({}, _attrs2), parentViewBox ? {
+		return _objectSpread$26(_objectSpread$26({}, _attrs2), parentViewBox ? {
 			width: Math.max(_attrs2.x - parentViewBox.x, 0),
 			height
 		} : {});
@@ -47469,7 +47524,7 @@ var getAttrsOfCartesianLabel = function getAttrsOfCartesianLabel$1(props) {
 			textAnchor: horizontalStart,
 			verticalAnchor: "middle"
 		};
-		return _objectSpread$24(_objectSpread$24({}, _attrs3), parentViewBox ? {
+		return _objectSpread$26(_objectSpread$26({}, _attrs3), parentViewBox ? {
 			width: Math.max(parentViewBox.x + parentViewBox.width - _attrs3.x, 0),
 			height
 		} : {});
@@ -47478,61 +47533,61 @@ var getAttrsOfCartesianLabel = function getAttrsOfCartesianLabel$1(props) {
 		width,
 		height
 	} : {};
-	if (position === "insideLeft") return _objectSpread$24({
+	if (position === "insideLeft") return _objectSpread$26({
 		x: x$2 + horizontalOffset,
 		y: y$1 + height / 2,
 		textAnchor: horizontalStart,
 		verticalAnchor: "middle"
 	}, sizeAttrs);
-	if (position === "insideRight") return _objectSpread$24({
+	if (position === "insideRight") return _objectSpread$26({
 		x: x$2 + width - horizontalOffset,
 		y: y$1 + height / 2,
 		textAnchor: horizontalEnd,
 		verticalAnchor: "middle"
 	}, sizeAttrs);
-	if (position === "insideTop") return _objectSpread$24({
+	if (position === "insideTop") return _objectSpread$26({
 		x: x$2 + width / 2,
 		y: y$1 + verticalOffset,
 		textAnchor: "middle",
 		verticalAnchor: verticalStart
 	}, sizeAttrs);
-	if (position === "insideBottom") return _objectSpread$24({
+	if (position === "insideBottom") return _objectSpread$26({
 		x: x$2 + width / 2,
 		y: y$1 + height - verticalOffset,
 		textAnchor: "middle",
 		verticalAnchor: verticalEnd
 	}, sizeAttrs);
-	if (position === "insideTopLeft") return _objectSpread$24({
+	if (position === "insideTopLeft") return _objectSpread$26({
 		x: x$2 + horizontalOffset,
 		y: y$1 + verticalOffset,
 		textAnchor: horizontalStart,
 		verticalAnchor: verticalStart
 	}, sizeAttrs);
-	if (position === "insideTopRight") return _objectSpread$24({
+	if (position === "insideTopRight") return _objectSpread$26({
 		x: x$2 + width - horizontalOffset,
 		y: y$1 + verticalOffset,
 		textAnchor: horizontalEnd,
 		verticalAnchor: verticalStart
 	}, sizeAttrs);
-	if (position === "insideBottomLeft") return _objectSpread$24({
+	if (position === "insideBottomLeft") return _objectSpread$26({
 		x: x$2 + horizontalOffset,
 		y: y$1 + height - verticalOffset,
 		textAnchor: horizontalStart,
 		verticalAnchor: verticalEnd
 	}, sizeAttrs);
-	if (position === "insideBottomRight") return _objectSpread$24({
+	if (position === "insideBottomRight") return _objectSpread$26({
 		x: x$2 + width - horizontalOffset,
 		y: y$1 + height - verticalOffset,
 		textAnchor: horizontalEnd,
 		verticalAnchor: verticalEnd
 	}, sizeAttrs);
-	if ((0, import_isObject$1.default)(position) && (isNumber(position.x) || isPercent(position.x)) && (isNumber(position.y) || isPercent(position.y))) return _objectSpread$24({
+	if ((0, import_isObject$1.default)(position) && (isNumber(position.x) || isPercent(position.x)) && (isNumber(position.y) || isPercent(position.y))) return _objectSpread$26({
 		x: x$2 + getPercentValue(position.x, width),
 		y: y$1 + getPercentValue(position.y, height),
 		textAnchor: "end",
 		verticalAnchor: "end"
 	}, sizeAttrs);
-	return _objectSpread$24({
+	return _objectSpread$26({
 		x: x$2 + width / 2,
 		y: y$1 + height / 2,
 		textAnchor: "middle",
@@ -47543,13 +47598,13 @@ var isPolar = function isPolar$1(viewBox) {
 	return "cx" in viewBox && isNumber(viewBox.cx);
 };
 function Label(_ref4) {
-	var _ref4$offset = _ref4.offset, offset$3 = _ref4$offset === void 0 ? 5 : _ref4$offset, restProps = _objectWithoutProperties$10(_ref4, _excluded$10);
-	var props = _objectSpread$24({ offset: offset$3 }, restProps);
+	var _ref4$offset = _ref4.offset, offset$3 = _ref4$offset === void 0 ? 5 : _ref4$offset, restProps = _objectWithoutProperties$12(_ref4, _excluded$12);
+	var props = _objectSpread$26({ offset: offset$3 }, restProps);
 	var viewBox = props.viewBox, position = props.position, value = props.value, children = props.children, content = props.content, _props$className = props.className, className = _props$className === void 0 ? "" : _props$className, textBreakAll = props.textBreakAll;
-	if (!viewBox || (0, import_isNil$4.default)(value) && (0, import_isNil$4.default)(children) && !/* @__PURE__ */ (0, import_react.isValidElement)(content) && !(0, import_isFunction$12.default)(content)) return null;
+	if (!viewBox || (0, import_isNil$6.default)(value) && (0, import_isNil$6.default)(children) && !/* @__PURE__ */ (0, import_react.isValidElement)(content) && !(0, import_isFunction$14.default)(content)) return null;
 	if (/* @__PURE__ */ (0, import_react.isValidElement)(content)) return /* @__PURE__ */ (0, import_react.cloneElement)(content, props);
 	var label;
-	if ((0, import_isFunction$12.default)(content)) {
+	if ((0, import_isFunction$14.default)(content)) {
 		label = /* @__PURE__ */ (0, import_react.createElement)(content, props);
 		if (/* @__PURE__ */ (0, import_react.isValidElement)(label)) return label;
 	} else label = getLabel(props);
@@ -47557,7 +47612,7 @@ function Label(_ref4) {
 	var attrs = filterProps(props, true);
 	if (isPolarLabel && (position === "insideStart" || position === "insideEnd" || position === "end")) return renderRadialLabel(props, label, attrs);
 	var positionAttrs = isPolarLabel ? getAttrsOfPolarLabel(props) : getAttrsOfCartesianLabel(props);
-	return /* @__PURE__ */ import_react.createElement(Text, _extends$19({ className: clsx_default("recharts-label", className) }, attrs, positionAttrs, { breakAll: textBreakAll }), label);
+	return /* @__PURE__ */ import_react.createElement(Text, _extends$22({ className: clsx_default("recharts-label", className) }, attrs, positionAttrs, { breakAll: textBreakAll }), label);
 }
 Label.displayName = "Label";
 var parseViewBox = function parseViewBox$1(props) {
@@ -47617,12 +47672,12 @@ var parseLabel = function parseLabel$1(label, viewBox) {
 			viewBox
 		});
 	}
-	if ((0, import_isFunction$12.default)(label)) return /* @__PURE__ */ import_react.createElement(Label, {
+	if ((0, import_isFunction$14.default)(label)) return /* @__PURE__ */ import_react.createElement(Label, {
 		key: "label-implicit",
 		content: label,
 		viewBox
 	});
-	if ((0, import_isObject$1.default)(label)) return /* @__PURE__ */ import_react.createElement(Label, _extends$19({ viewBox }, label, { key: "label-implicit" }));
+	if ((0, import_isObject$1.default)(label)) return /* @__PURE__ */ import_react.createElement(Label, _extends$22({ viewBox }, label, { key: "label-implicit" }));
 	return null;
 };
 var renderCallByParent$1 = function renderCallByParent$2(parentProps, viewBox) {
@@ -47648,19 +47703,19 @@ var require_last = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports = last$1;
 }));
-var import_isNil$3 = /* @__PURE__ */ __toESM(require_isNil());
+var import_isNil$5 = /* @__PURE__ */ __toESM(require_isNil());
 var import_isObject = /* @__PURE__ */ __toESM(require_isObject());
-var import_isFunction$11 = /* @__PURE__ */ __toESM(require_isFunction());
+var import_isFunction$13 = /* @__PURE__ */ __toESM(require_isFunction());
 var import_last = /* @__PURE__ */ __toESM(require_last());
-function _typeof$28(o$1) {
+function _typeof$31(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$28 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$31 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$28(o$1);
+	}, _typeof$31(o$1);
 }
-var _excluded$9 = ["valueAccessor"], _excluded2$4 = [
+var _excluded$11 = ["valueAccessor"], _excluded2$5 = [
 	"data",
 	"dataKey",
 	"clockWise",
@@ -47692,17 +47747,17 @@ function _arrayLikeToArray$10(arr, len) {
 	for (var i$2 = 0, arr2 = new Array(len); i$2 < len; i$2++) arr2[i$2] = arr[i$2];
 	return arr2;
 }
-function _extends$18() {
-	_extends$18 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$21() {
+	_extends$21 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$18.apply(this, arguments);
+	return _extends$21.apply(this, arguments);
 }
-function ownKeys$23(e, r$2) {
+function ownKeys$25(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -47712,19 +47767,19 @@ function ownKeys$23(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$23(e) {
+function _objectSpread$25(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$23(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$26(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$23(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$25(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$29(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$25(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$26(obj, key, value) {
-	key = _toPropertyKey$26(key);
+function _defineProperty$29(obj, key, value) {
+	key = _toPropertyKey$29(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -47734,23 +47789,23 @@ function _defineProperty$26(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$26(t$1) {
-	var i$2 = _toPrimitive$26(t$1, "string");
-	return "symbol" == _typeof$28(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$29(t$1) {
+	var i$2 = _toPrimitive$29(t$1, "string");
+	return "symbol" == _typeof$31(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$26(t$1, r$2) {
-	if ("object" != _typeof$28(t$1) || !t$1) return t$1;
+function _toPrimitive$29(t$1, r$2) {
+	if ("object" != _typeof$31(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$28(i$2)) return i$2;
+		if ("object" != _typeof$31(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
 }
-function _objectWithoutProperties$9(source, excluded) {
+function _objectWithoutProperties$11(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$9(source, excluded);
+	var target = _objectWithoutPropertiesLoose$11(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -47763,7 +47818,7 @@ function _objectWithoutProperties$9(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$9(source, excluded) {
+function _objectWithoutPropertiesLoose$11(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -47776,17 +47831,17 @@ var defaultAccessor = function defaultAccessor$1(entry) {
 	return Array.isArray(entry.value) ? (0, import_last.default)(entry.value) : entry.value;
 };
 function LabelList(_ref) {
-	var _ref$valueAccessor = _ref.valueAccessor, valueAccessor = _ref$valueAccessor === void 0 ? defaultAccessor : _ref$valueAccessor, restProps = _objectWithoutProperties$9(_ref, _excluded$9);
-	var data = restProps.data, dataKey = restProps.dataKey, clockWise = restProps.clockWise, id = restProps.id, textBreakAll = restProps.textBreakAll, others = _objectWithoutProperties$9(restProps, _excluded2$4);
+	var _ref$valueAccessor = _ref.valueAccessor, valueAccessor = _ref$valueAccessor === void 0 ? defaultAccessor : _ref$valueAccessor, restProps = _objectWithoutProperties$11(_ref, _excluded$11);
+	var data = restProps.data, dataKey = restProps.dataKey, clockWise = restProps.clockWise, id = restProps.id, textBreakAll = restProps.textBreakAll, others = _objectWithoutProperties$11(restProps, _excluded2$5);
 	if (!data || !data.length) return null;
 	return /* @__PURE__ */ import_react.createElement(Layer, { className: "recharts-label-list" }, data.map(function(entry, index$1) {
-		var value = (0, import_isNil$3.default)(dataKey) ? valueAccessor(entry, index$1) : getValueByDataKey(entry && entry.payload, dataKey);
-		var idProps = (0, import_isNil$3.default)(id) ? {} : { id: "".concat(id, "-").concat(index$1) };
-		return /* @__PURE__ */ import_react.createElement(Label, _extends$18({}, filterProps(entry, true), others, idProps, {
+		var value = (0, import_isNil$5.default)(dataKey) ? valueAccessor(entry, index$1) : getValueByDataKey(entry && entry.payload, dataKey);
+		var idProps = (0, import_isNil$5.default)(id) ? {} : { id: "".concat(id, "-").concat(index$1) };
+		return /* @__PURE__ */ import_react.createElement(Label, _extends$21({}, filterProps(entry, true), others, idProps, {
 			parentViewBox: entry.parentViewBox,
 			value,
 			textBreakAll,
-			viewBox: Label.parseViewBox((0, import_isNil$3.default)(clockWise) ? entry : _objectSpread$23(_objectSpread$23({}, entry), {}, { clockWise })),
+			viewBox: Label.parseViewBox((0, import_isNil$5.default)(clockWise) ? entry : _objectSpread$25(_objectSpread$25({}, entry), {}, { clockWise })),
 			key: "label-".concat(index$1),
 			index: index$1
 		}));
@@ -47799,12 +47854,12 @@ function parseLabelList(label, data) {
 		key: "labelList-implicit",
 		data
 	});
-	if (/* @__PURE__ */ import_react.isValidElement(label) || (0, import_isFunction$11.default)(label)) return /* @__PURE__ */ import_react.createElement(LabelList, {
+	if (/* @__PURE__ */ import_react.isValidElement(label) || (0, import_isFunction$13.default)(label)) return /* @__PURE__ */ import_react.createElement(LabelList, {
 		key: "labelList-implicit",
 		data,
 		content: label
 	});
-	if ((0, import_isObject.default)(label)) return /* @__PURE__ */ import_react.createElement(LabelList, _extends$18({ data }, label, { key: "labelList-implicit" }));
+	if ((0, import_isObject.default)(label)) return /* @__PURE__ */ import_react.createElement(LabelList, _extends$21({ data }, label, { key: "labelList-implicit" }));
 	return null;
 }
 function renderCallByParent(parentProps, data) {
@@ -47821,25 +47876,25 @@ function renderCallByParent(parentProps, data) {
 	return [parseLabelList(parentProps.label, data)].concat(_toConsumableArray$6(explicitChildren));
 }
 LabelList.renderCallByParent = renderCallByParent;
-function _typeof$27(o$1) {
+function _typeof$30(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$27 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$30 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$27(o$1);
+	}, _typeof$30(o$1);
 }
-function _extends$17() {
-	_extends$17 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$20() {
+	_extends$20 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$17.apply(this, arguments);
+	return _extends$20.apply(this, arguments);
 }
-function ownKeys$22(e, r$2) {
+function ownKeys$24(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -47849,19 +47904,19 @@ function ownKeys$22(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$22(e) {
+function _objectSpread$24(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$22(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$25(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$22(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$24(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$28(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$24(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$25(obj, key, value) {
-	key = _toPropertyKey$25(key);
+function _defineProperty$28(obj, key, value) {
+	key = _toPropertyKey$28(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -47871,16 +47926,16 @@ function _defineProperty$25(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$25(t$1) {
-	var i$2 = _toPrimitive$25(t$1, "string");
-	return "symbol" == _typeof$27(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$28(t$1) {
+	var i$2 = _toPrimitive$28(t$1, "string");
+	return "symbol" == _typeof$30(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$25(t$1, r$2) {
-	if ("object" != _typeof$27(t$1) || !t$1) return t$1;
+function _toPrimitive$28(t$1, r$2) {
+	if ("object" != _typeof$30(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$27(i$2)) return i$2;
+		if ("object" != _typeof$30(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -47990,7 +48045,7 @@ var defaultProps$3 = {
 	cornerIsExternal: false
 };
 var Sector = function Sector$1(sectorProps) {
-	var props = _objectSpread$22(_objectSpread$22({}, defaultProps$3), sectorProps);
+	var props = _objectSpread$24(_objectSpread$24({}, defaultProps$3), sectorProps);
 	var cx$1 = props.cx, cy = props.cy, innerRadius = props.innerRadius, outerRadius = props.outerRadius, cornerRadius = props.cornerRadius, forceCornerRadius = props.forceCornerRadius, cornerIsExternal = props.cornerIsExternal, startAngle = props.startAngle, endAngle = props.endAngle, className = props.className;
 	if (outerRadius < innerRadius || startAngle === endAngle) return null;
 	var layerClass = clsx_default("recharts-sector", className);
@@ -48016,33 +48071,33 @@ var Sector = function Sector$1(sectorProps) {
 		startAngle,
 		endAngle
 	});
-	return /* @__PURE__ */ import_react.createElement("path", _extends$17({}, filterProps(props, true), {
+	return /* @__PURE__ */ import_react.createElement("path", _extends$20({}, filterProps(props, true), {
 		className: layerClass,
 		d: path$1,
 		role: "img"
 	}));
 };
 var import_upperFirst = /* @__PURE__ */ __toESM(require_upperFirst());
-var import_isFunction$10 = /* @__PURE__ */ __toESM(require_isFunction());
-function _typeof$26(o$1) {
+var import_isFunction$12 = /* @__PURE__ */ __toESM(require_isFunction());
+function _typeof$29(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$26 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$29 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$26(o$1);
+	}, _typeof$29(o$1);
 }
-function _extends$16() {
-	_extends$16 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$19() {
+	_extends$19 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$16.apply(this, arguments);
+	return _extends$19.apply(this, arguments);
 }
-function ownKeys$21(e, r$2) {
+function ownKeys$23(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -48052,19 +48107,19 @@ function ownKeys$21(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$21(e) {
+function _objectSpread$23(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$21(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$24(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$21(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$23(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$27(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$23(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$24(obj, key, value) {
-	key = _toPropertyKey$24(key);
+function _defineProperty$27(obj, key, value) {
+	key = _toPropertyKey$27(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -48074,16 +48129,16 @@ function _defineProperty$24(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$24(t$1) {
-	var i$2 = _toPrimitive$24(t$1, "string");
-	return "symbol" == _typeof$26(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$27(t$1) {
+	var i$2 = _toPrimitive$27(t$1, "string");
+	return "symbol" == _typeof$29(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$24(t$1, r$2) {
-	if ("object" != _typeof$26(t$1) || !t$1) return t$1;
+function _toPrimitive$27(t$1, r$2) {
+	if ("object" != _typeof$29(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$26(i$2)) return i$2;
+		if ("object" != _typeof$29(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -48113,7 +48168,7 @@ var getY = function getY$1(p) {
 	return p.y;
 };
 var getCurveFactory = function getCurveFactory$1(type, layout) {
-	if ((0, import_isFunction$10.default)(type)) return type;
+	if ((0, import_isFunction$12.default)(type)) return type;
 	var name = "curve".concat((0, import_upperFirst.default)(type));
 	if ((name === "curveMonotone" || name === "curveBump") && layout) return CURVE_FACTORIES["".concat(name).concat(layout === "vertical" ? "Y" : "X")];
 	return CURVE_FACTORIES[name] || linear_default;
@@ -48130,7 +48185,7 @@ var getPath$1 = function getPath$2(_ref) {
 			return defined(base);
 		}) : baseLine;
 		var areaPoints = formatPoints.map(function(entry, index$1) {
-			return _objectSpread$21(_objectSpread$21({}, entry), {}, { base: formatBaseLine[index$1] });
+			return _objectSpread$23(_objectSpread$23({}, entry), {}, { base: formatBaseLine[index$1] });
 		});
 		if (layout === "vertical") lineFunction = area_default().y(getY).x1(getX).x0(function(d) {
 			return d.base.x;
@@ -48151,7 +48206,7 @@ var Curve = function Curve$1(props) {
 	var className = props.className, points = props.points, path$1 = props.path, pathRef = props.pathRef;
 	if ((!points || !points.length) && !path$1) return null;
 	var realPath = points && points.length ? getPath$1(props) : path$1;
-	return /* @__PURE__ */ import_react.createElement("path", _extends$16({}, filterProps(props, false), adaptEventHandlers(props), {
+	return /* @__PURE__ */ import_react.createElement("path", _extends$19({}, filterProps(props, false), adaptEventHandlers(props), {
 		className: clsx_default("recharts-curve", className),
 		d: realPath,
 		ref: pathRef
@@ -48721,7 +48776,7 @@ var require_prop_types = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var { getOwnPropertyNames, getOwnPropertySymbols } = Object;
 var { hasOwnProperty: hasOwnProperty$1 } = Object.prototype;
 function combineComparators(comparatorA, comparatorB) {
-	return function isEqual$5(a$2, b$1, state) {
+	return function isEqual$7(a$2, b$1, state) {
 		return comparatorA(a$2, b$1, state) && comparatorB(a$2, b$1, state);
 	};
 }
@@ -48986,7 +49041,7 @@ function createInternalEqualityComparator(compare) {
 	};
 }
 function createIsEqual({ circular, comparator, createState, equals, strict }) {
-	if (createState) return function isEqual$5(a$2, b$1) {
+	if (createState) return function isEqual$7(a$2, b$1) {
 		const { cache = circular ? /* @__PURE__ */ new WeakMap() : void 0, meta: meta$2 } = createState();
 		return comparator(a$2, b$1, {
 			cache,
@@ -48995,7 +49050,7 @@ function createIsEqual({ circular, comparator, createState, equals, strict }) {
 			strict
 		});
 	};
-	if (circular) return function isEqual$5(a$2, b$1) {
+	if (circular) return function isEqual$7(a$2, b$1) {
 		return comparator(a$2, b$1, {
 			cache: /* @__PURE__ */ new WeakMap(),
 			equals,
@@ -49009,7 +49064,7 @@ function createIsEqual({ circular, comparator, createState, equals, strict }) {
 		meta: void 0,
 		strict
 	};
-	return function isEqual$5(a$2, b$1) {
+	return function isEqual$7(a$2, b$1) {
 		return comparator(a$2, b$1, state);
 	};
 }
@@ -49059,13 +49114,13 @@ function setRafTimeout(callback) {
 		} else safeRequestAnimationFrame(shouldUpdate);
 	});
 }
-function _typeof$25(o$1) {
+function _typeof$28(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$25 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$28 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$25(o$1);
+	}, _typeof$28(o$1);
 }
 function _toArray(arr) {
 	return _arrayWithHoles$6(arr) || _iterableToArray$6(arr) || _unsupportedIterableToArray$9(arr) || _nonIterableRest$6();
@@ -49111,7 +49166,7 @@ function createAnimateManager() {
 			setRafTimeout(setStyle$1.bind(null, restStyles));
 			return;
 		}
-		if (_typeof$25(_style) === "object") {
+		if (_typeof$28(_style) === "object") {
 			currStyle = _style;
 			handleChange(currStyle);
 		}
@@ -49135,15 +49190,15 @@ function createAnimateManager() {
 		}
 	};
 }
-function _typeof$24(o$1) {
+function _typeof$27(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$24 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$27 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$24(o$1);
+	}, _typeof$27(o$1);
 }
-function ownKeys$20(e, r$2) {
+function ownKeys$22(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -49153,19 +49208,19 @@ function ownKeys$20(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$20(e) {
+function _objectSpread$22(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$20(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$23(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$20(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$22(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$26(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$22(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$23(obj, key, value) {
-	key = _toPropertyKey$23(key);
+function _defineProperty$26(obj, key, value) {
+	key = _toPropertyKey$26(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -49175,16 +49230,16 @@ function _defineProperty$23(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$23(arg) {
-	var key = _toPrimitive$23(arg, "string");
-	return _typeof$24(key) === "symbol" ? key : String(key);
+function _toPropertyKey$26(arg) {
+	var key = _toPrimitive$26(arg, "string");
+	return _typeof$27(key) === "symbol" ? key : String(key);
 }
-function _toPrimitive$23(input, hint) {
-	if (_typeof$24(input) !== "object" || input === null) return input;
+function _toPrimitive$26(input, hint) {
+	if (_typeof$27(input) !== "object" || input === null) return input;
 	var prim = input[Symbol.toPrimitive];
 	if (prim !== void 0) {
 		var res = prim.call(input, hint || "default");
-		if (_typeof$24(res) !== "object") return res;
+		if (_typeof$27(res) !== "object") return res;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return (hint === "string" ? String : Number)(input);
@@ -49206,7 +49261,7 @@ var getDashCase = function getDashCase$1(name) {
 };
 var mapObject = function mapObject$1(fn, obj) {
 	return Object.keys(obj).reduce(function(res, key) {
-		return _objectSpread$20(_objectSpread$20({}, res), {}, _defineProperty$23({}, key, fn(key, obj[key])));
+		return _objectSpread$22(_objectSpread$22({}, res), {}, _defineProperty$26({}, key, fn(key, obj[key])));
 	}, {});
 };
 var getTransitionVal = function getTransitionVal$1(props, duration$2, easing) {
@@ -49426,13 +49481,13 @@ var configEasing = function configEasing$1() {
 	warn$1(false, "[configEasing]: first argument type should be function or string, instead received %s", args);
 	return null;
 };
-function _typeof$23(o$1) {
+function _typeof$26(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$23 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$26 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$23(o$1);
+	}, _typeof$26(o$1);
 }
 function _toConsumableArray$4(arr) {
 	return _arrayWithoutHoles$4(arr) || _iterableToArray$4(arr) || _unsupportedIterableToArray$7(arr) || _nonIterableSpread$4();
@@ -49446,7 +49501,7 @@ function _iterableToArray$4(iter) {
 function _arrayWithoutHoles$4(arr) {
 	if (Array.isArray(arr)) return _arrayLikeToArray$7(arr);
 }
-function ownKeys$19(e, r$2) {
+function ownKeys$21(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -49456,19 +49511,19 @@ function ownKeys$19(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$19(e) {
+function _objectSpread$21(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$19(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$22(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$19(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$21(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$25(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$21(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$22(obj, key, value) {
-	key = _toPropertyKey$22(key);
+function _defineProperty$25(obj, key, value) {
+	key = _toPropertyKey$25(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -49478,16 +49533,16 @@ function _defineProperty$22(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$22(arg) {
-	var key = _toPrimitive$22(arg, "string");
-	return _typeof$23(key) === "symbol" ? key : String(key);
+function _toPropertyKey$25(arg) {
+	var key = _toPrimitive$25(arg, "string");
+	return _typeof$26(key) === "symbol" ? key : String(key);
 }
-function _toPrimitive$22(input, hint) {
-	if (_typeof$23(input) !== "object" || input === null) return input;
+function _toPrimitive$25(input, hint) {
+	if (_typeof$26(input) !== "object" || input === null) return input;
 	var prim = input[Symbol.toPrimitive];
 	if (prim !== void 0) {
 		var res = prim.call(input, hint || "default");
-		if (_typeof$23(res) !== "object") return res;
+		if (_typeof$26(res) !== "object") return res;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return (hint === "string" ? String : Number)(input);
@@ -49545,7 +49600,7 @@ var calStepperVals = function calStepperVals$1(easing, preVals, steps) {
 	var nextStepVals = mapObject(function(key, val) {
 		if (needContinue(val)) {
 			var _easing2 = _slicedToArray$4(easing(val.from, val.to, val.velocity), 2), newX = _easing2[0], newV = _easing2[1];
-			return _objectSpread$19(_objectSpread$19({}, val), {}, {
+			return _objectSpread$21(_objectSpread$21({}, val), {}, {
 				from: newX,
 				velocity: newV
 			});
@@ -49553,7 +49608,7 @@ var calStepperVals = function calStepperVals$1(easing, preVals, steps) {
 		return val;
 	}, preVals);
 	if (steps < 1) return mapObject(function(key, val) {
-		if (needContinue(val)) return _objectSpread$19(_objectSpread$19({}, val), {}, {
+		if (needContinue(val)) return _objectSpread$21(_objectSpread$21({}, val), {}, {
 			velocity: alpha(val.velocity, nextStepVals[key].velocity, steps),
 			from: alpha(val.from, nextStepVals[key].from, steps)
 		});
@@ -49564,10 +49619,10 @@ var calStepperVals = function calStepperVals$1(easing, preVals, steps) {
 var configUpdate_default = (function(from, to, easing, duration$2, render) {
 	var interKeys = getIntersectionKeys(from, to);
 	var timingStyle = interKeys.reduce(function(res, key) {
-		return _objectSpread$19(_objectSpread$19({}, res), {}, _defineProperty$22({}, key, [from[key], to[key]]));
+		return _objectSpread$21(_objectSpread$21({}, res), {}, _defineProperty$25({}, key, [from[key], to[key]]));
 	}, {});
 	var stepperStyle = interKeys.reduce(function(res, key) {
-		return _objectSpread$19(_objectSpread$19({}, res), {}, _defineProperty$22({}, key, {
+		return _objectSpread$21(_objectSpread$21({}, res), {}, _defineProperty$25({}, key, {
 			from: from[key],
 			velocity: 0,
 			to: to[key]
@@ -49591,7 +49646,7 @@ var configUpdate_default = (function(from, to, easing, duration$2, render) {
 		if (!preTime) preTime = now$2;
 		var steps = (now$2 - preTime) / easing.dt;
 		stepperStyle = calStepperVals(easing, stepperStyle, steps);
-		render(_objectSpread$19(_objectSpread$19(_objectSpread$19({}, from), to), getCurrStyle(stepperStyle)));
+		render(_objectSpread$21(_objectSpread$21(_objectSpread$21({}, from), to), getCurrStyle(stepperStyle)));
 		preTime = now$2;
 		if (!shouldStopAnimation()) cafId = requestAnimationFrame(update);
 	} : function timingUpdate(now$2) {
@@ -49600,13 +49655,13 @@ var configUpdate_default = (function(from, to, easing, duration$2, render) {
 		var currStyle = mapObject(function(key, val) {
 			return alpha.apply(void 0, _toConsumableArray$4(val).concat([easing(t$1)]));
 		}, timingStyle);
-		render(_objectSpread$19(_objectSpread$19(_objectSpread$19({}, from), to), currStyle));
+		render(_objectSpread$21(_objectSpread$21(_objectSpread$21({}, from), to), currStyle));
 		if (t$1 < 1) cafId = requestAnimationFrame(update);
 		else {
 			var finalStyle = mapObject(function(key, val) {
 				return alpha.apply(void 0, _toConsumableArray$4(val).concat([easing(1)]));
 			}, timingStyle);
-			render(_objectSpread$19(_objectSpread$19(_objectSpread$19({}, from), to), finalStyle));
+			render(_objectSpread$21(_objectSpread$21(_objectSpread$21({}, from), to), finalStyle));
 		}
 	};
 	return function() {
@@ -49617,15 +49672,15 @@ var configUpdate_default = (function(from, to, easing, duration$2, render) {
 	};
 });
 var import_prop_types = /* @__PURE__ */ __toESM(require_prop_types());
-function _typeof$22(o$1) {
+function _typeof$25(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$22 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$25 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$22(o$1);
+	}, _typeof$25(o$1);
 }
-var _excluded$8 = [
+var _excluded$10 = [
 	"children",
 	"begin",
 	"duration",
@@ -49640,9 +49695,9 @@ var _excluded$8 = [
 	"shouldReAnimate",
 	"onAnimationReStart"
 ];
-function _objectWithoutProperties$8(source, excluded) {
+function _objectWithoutProperties$10(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$8(source, excluded);
+	var target = _objectWithoutPropertiesLoose$10(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -49655,7 +49710,7 @@ function _objectWithoutProperties$8(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$8(source, excluded) {
+function _objectWithoutPropertiesLoose$10(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	var sourceKeys = Object.keys(source);
@@ -49692,7 +49747,7 @@ function _arrayLikeToArray$6(arr, len) {
 	for (var i$2 = 0, arr2 = new Array(len); i$2 < len; i$2++) arr2[i$2] = arr[i$2];
 	return arr2;
 }
-function ownKeys$18(e, r$2) {
+function ownKeys$20(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -49702,19 +49757,19 @@ function ownKeys$18(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$18(e) {
+function _objectSpread$20(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$18(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$21(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$18(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$20(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$24(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$20(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$21(obj, key, value) {
-	key = _toPropertyKey$21(key);
+function _defineProperty$24(obj, key, value) {
+	key = _toPropertyKey$24(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -49724,39 +49779,39 @@ function _defineProperty$21(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _classCallCheck$12(instance, Constructor) {
+function _classCallCheck$15(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$12(target, props) {
+function _defineProperties$15(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$21(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$24(descriptor.key), descriptor);
 	}
 }
-function _createClass$12(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$12(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$12(Constructor, staticProps);
+function _createClass$15(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$15(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$15(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _toPropertyKey$21(arg) {
-	var key = _toPrimitive$21(arg, "string");
-	return _typeof$22(key) === "symbol" ? key : String(key);
+function _toPropertyKey$24(arg) {
+	var key = _toPrimitive$24(arg, "string");
+	return _typeof$25(key) === "symbol" ? key : String(key);
 }
-function _toPrimitive$21(input, hint) {
-	if (_typeof$22(input) !== "object" || input === null) return input;
+function _toPrimitive$24(input, hint) {
+	if (_typeof$25(input) !== "object" || input === null) return input;
 	var prim = input[Symbol.toPrimitive];
 	if (prim !== void 0) {
 		var res = prim.call(input, hint || "default");
-		if (_typeof$22(res) !== "object") return res;
+		if (_typeof$25(res) !== "object") return res;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return (hint === "string" ? String : Number)(input);
 }
-function _inherits$10(subClass, superClass) {
+function _inherits$13(subClass, superClass) {
 	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
 	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
 		value: subClass,
@@ -49764,36 +49819,36 @@ function _inherits$10(subClass, superClass) {
 		configurable: true
 	} });
 	Object.defineProperty(subClass, "prototype", { writable: false });
-	if (superClass) _setPrototypeOf$10(subClass, superClass);
+	if (superClass) _setPrototypeOf$13(subClass, superClass);
 }
-function _setPrototypeOf$10(o$1, p) {
-	_setPrototypeOf$10 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+function _setPrototypeOf$13(o$1, p) {
+	_setPrototypeOf$13 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
-	return _setPrototypeOf$10(o$1, p);
+	return _setPrototypeOf$13(o$1, p);
 }
 function _createSuper(Derived) {
-	var hasNativeReflectConstruct = _isNativeReflectConstruct$10();
+	var hasNativeReflectConstruct = _isNativeReflectConstruct$13();
 	return function _createSuperInternal() {
-		var Super = _getPrototypeOf$10(Derived), result;
+		var Super = _getPrototypeOf$13(Derived), result;
 		if (hasNativeReflectConstruct) {
-			var NewTarget = _getPrototypeOf$10(this).constructor;
+			var NewTarget = _getPrototypeOf$13(this).constructor;
 			result = Reflect.construct(Super, arguments, NewTarget);
 		} else result = Super.apply(this, arguments);
-		return _possibleConstructorReturn$10(this, result);
+		return _possibleConstructorReturn$13(this, result);
 	};
 }
-function _possibleConstructorReturn$10(self$1, call) {
-	if (call && (_typeof$22(call) === "object" || typeof call === "function")) return call;
+function _possibleConstructorReturn$13(self$1, call) {
+	if (call && (_typeof$25(call) === "object" || typeof call === "function")) return call;
 	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-	return _assertThisInitialized$10(self$1);
+	return _assertThisInitialized$13(self$1);
 }
-function _assertThisInitialized$10(self$1) {
+function _assertThisInitialized$13(self$1) {
 	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return self$1;
 }
-function _isNativeReflectConstruct$10() {
+function _isNativeReflectConstruct$13() {
 	if (typeof Reflect === "undefined" || !Reflect.construct) return false;
 	if (Reflect.construct.sham) return false;
 	if (typeof Proxy === "function") return true;
@@ -49804,38 +49859,38 @@ function _isNativeReflectConstruct$10() {
 		return false;
 	}
 }
-function _getPrototypeOf$10(o$1) {
-	_getPrototypeOf$10 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+function _getPrototypeOf$13(o$1) {
+	_getPrototypeOf$13 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
-	return _getPrototypeOf$10(o$1);
+	return _getPrototypeOf$13(o$1);
 }
 var Animate = /* @__PURE__ */ function(_PureComponent) {
-	_inherits$10(Animate$1, _PureComponent);
+	_inherits$13(Animate$1, _PureComponent);
 	var _super = _createSuper(Animate$1);
 	function Animate$1(props, context) {
 		var _this;
-		_classCallCheck$12(this, Animate$1);
+		_classCallCheck$15(this, Animate$1);
 		_this = _super.call(this, props, context);
 		var _this$props = _this.props, isActive = _this$props.isActive, attributeName = _this$props.attributeName, from = _this$props.from, to = _this$props.to, steps = _this$props.steps, children = _this$props.children, duration$2 = _this$props.duration;
-		_this.handleStyleChange = _this.handleStyleChange.bind(_assertThisInitialized$10(_this));
-		_this.changeStyle = _this.changeStyle.bind(_assertThisInitialized$10(_this));
+		_this.handleStyleChange = _this.handleStyleChange.bind(_assertThisInitialized$13(_this));
+		_this.changeStyle = _this.changeStyle.bind(_assertThisInitialized$13(_this));
 		if (!isActive || duration$2 <= 0) {
 			_this.state = { style: {} };
 			if (typeof children === "function") _this.state = { style: to };
-			return _possibleConstructorReturn$10(_this);
+			return _possibleConstructorReturn$13(_this);
 		}
 		if (steps && steps.length) _this.state = { style: steps[0].style };
 		else if (from) {
 			if (typeof children === "function") {
 				_this.state = { style: from };
-				return _possibleConstructorReturn$10(_this);
+				return _possibleConstructorReturn$13(_this);
 			}
-			_this.state = { style: attributeName ? _defineProperty$21({}, attributeName, from) : from };
+			_this.state = { style: attributeName ? _defineProperty$24({}, attributeName, from) : from };
 		} else _this.state = { style: {} };
 		return _this;
 	}
-	_createClass$12(Animate$1, [
+	_createClass$15(Animate$1, [
 		{
 			key: "componentDidMount",
 			value: function componentDidMount() {
@@ -49852,7 +49907,7 @@ var Animate = /* @__PURE__ */ function(_PureComponent) {
 				var style = this.state.style;
 				if (!canBegin) return;
 				if (!isActive) {
-					var newState = { style: attributeName ? _defineProperty$21({}, attributeName, to) : to };
+					var newState = { style: attributeName ? _defineProperty$24({}, attributeName, to) : to };
 					if (this.state && style) {
 						if (attributeName && style[attributeName] !== to || !attributeName && style !== to) this.setState(newState);
 					}
@@ -49864,10 +49919,10 @@ var Animate = /* @__PURE__ */ function(_PureComponent) {
 				if (this.stopJSAnimation) this.stopJSAnimation();
 				var from = isTriggered || shouldReAnimate ? currentFrom : prevProps.to;
 				if (this.state && style) {
-					var _newState = { style: attributeName ? _defineProperty$21({}, attributeName, from) : from };
+					var _newState = { style: attributeName ? _defineProperty$24({}, attributeName, from) : from };
 					if (attributeName && style[attributeName] !== from || !attributeName && style !== from) this.setState(_newState);
 				}
-				this.runAnimation(_objectSpread$18(_objectSpread$18({}, this.props), {}, {
+				this.runAnimation(_objectSpread$20(_objectSpread$20({}, this.props), {}, {
 					from,
 					begin: 0
 				}));
@@ -49934,7 +49989,7 @@ var Animate = /* @__PURE__ */ function(_PureComponent) {
 						easing
 					}), duration$2]);
 					var transition = getTransitionVal(properties, duration$2, easing);
-					var newStyle = _objectSpread$18(_objectSpread$18(_objectSpread$18({}, preItem.style), style), {}, { transition });
+					var newStyle = _objectSpread$20(_objectSpread$20(_objectSpread$20({}, preItem.style), style), {}, { transition });
 					return [].concat(_toConsumableArray$3(sequence), [
 						newStyle,
 						duration$2,
@@ -49958,12 +50013,12 @@ var Animate = /* @__PURE__ */ function(_PureComponent) {
 					this.runStepAnimation(props);
 					return;
 				}
-				var to = attributeName ? _defineProperty$21({}, attributeName, propsTo) : propsTo;
+				var to = attributeName ? _defineProperty$24({}, attributeName, propsTo) : propsTo;
 				var transition = getTransitionVal(Object.keys(to), duration$2, easing);
 				manager.start([
 					onAnimationStart,
 					begin,
-					_objectSpread$18(_objectSpread$18({}, to), {}, { transition }),
+					_objectSpread$20(_objectSpread$20({}, to), {}, { transition }),
 					duration$2,
 					onAnimationEnd
 				]);
@@ -49985,15 +50040,15 @@ var Animate = /* @__PURE__ */ function(_PureComponent) {
 				_this$props4.onAnimationEnd;
 				_this$props4.shouldReAnimate;
 				_this$props4.onAnimationReStart;
-				var others = _objectWithoutProperties$8(_this$props4, _excluded$8);
+				var others = _objectWithoutProperties$10(_this$props4, _excluded$10);
 				var count$3 = import_react.Children.count(children);
 				var stateStyle = this.state.style;
 				if (typeof children === "function") return children(stateStyle);
 				if (!isActive || count$3 === 0 || duration$2 <= 0) return children;
 				var cloneContainer = function cloneContainer$1(container) {
 					var _container$props = container.props, _container$props$styl = _container$props.style, style = _container$props$styl === void 0 ? {} : _container$props$styl, className = _container$props.className;
-					return /* @__PURE__ */ (0, import_react.cloneElement)(container, _objectSpread$18(_objectSpread$18({}, others), {}, {
-						style: _objectSpread$18(_objectSpread$18({}, style), stateStyle),
+					return /* @__PURE__ */ (0, import_react.cloneElement)(container, _objectSpread$20(_objectSpread$20({}, others), {}, {
+						style: _objectSpread$20(_objectSpread$20({}, style), stateStyle),
 						className
 					}));
 				};
@@ -50049,23 +50104,23 @@ Animate.propTypes = {
 	onAnimationReStart: import_prop_types.default.func
 };
 var es6_default = Animate;
-function _typeof$21(o$1) {
+function _typeof$24(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$21 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$24 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$21(o$1);
+	}, _typeof$24(o$1);
 }
-function _extends$15() {
-	_extends$15 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$18() {
+	_extends$18 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$15.apply(this, arguments);
+	return _extends$18.apply(this, arguments);
 }
 function _slicedToArray$3(arr, i$2) {
 	return _arrayWithHoles$3(arr) || _iterableToArrayLimit$3(arr, i$2) || _unsupportedIterableToArray$5(arr, i$2) || _nonIterableRest$3();
@@ -50110,7 +50165,7 @@ function _iterableToArrayLimit$3(r$2, l) {
 function _arrayWithHoles$3(arr) {
 	if (Array.isArray(arr)) return arr;
 }
-function ownKeys$17(e, r$2) {
+function ownKeys$19(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -50120,19 +50175,19 @@ function ownKeys$17(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$17(e) {
+function _objectSpread$19(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$17(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$20(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$17(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$19(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$23(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$19(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$20(obj, key, value) {
-	key = _toPropertyKey$20(key);
+function _defineProperty$23(obj, key, value) {
+	key = _toPropertyKey$23(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -50142,16 +50197,16 @@ function _defineProperty$20(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$20(t$1) {
-	var i$2 = _toPrimitive$20(t$1, "string");
-	return "symbol" == _typeof$21(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$23(t$1) {
+	var i$2 = _toPrimitive$23(t$1, "string");
+	return "symbol" == _typeof$24(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$20(t$1, r$2) {
-	if ("object" != _typeof$21(t$1) || !t$1) return t$1;
+function _toPrimitive$23(t$1, r$2) {
+	if ("object" != _typeof$24(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$21(i$2)) return i$2;
+		if ("object" != _typeof$24(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -50211,7 +50266,7 @@ var defaultProps$2 = {
 	animationEasing: "ease"
 };
 var Rectangle = function Rectangle$1(rectangleProps) {
-	var props = _objectSpread$17(_objectSpread$17({}, defaultProps$2), rectangleProps);
+	var props = _objectSpread$19(_objectSpread$19({}, defaultProps$2), rectangleProps);
 	var pathRef = (0, import_react.useRef)();
 	var _useState2 = _slicedToArray$3((0, import_react.useState)(-1), 2), totalLength = _useState2[0], setTotalLength = _useState2[1];
 	(0, import_react.useEffect)(function() {
@@ -50224,7 +50279,7 @@ var Rectangle = function Rectangle$1(rectangleProps) {
 	var animationEasing = props.animationEasing, animationDuration = props.animationDuration, animationBegin = props.animationBegin, isAnimationActive = props.isAnimationActive, isUpdateAnimationActive = props.isUpdateAnimationActive;
 	if (x$2 !== +x$2 || y$1 !== +y$1 || width !== +width || height !== +height || width === 0 || height === 0) return null;
 	var layerClass = clsx_default("recharts-rectangle", className);
-	if (!isUpdateAnimationActive) return /* @__PURE__ */ import_react.createElement("path", _extends$15({}, filterProps(props, true), {
+	if (!isUpdateAnimationActive) return /* @__PURE__ */ import_react.createElement("path", _extends$18({}, filterProps(props, true), {
 		className: layerClass,
 		d: getRectanglePath(x$2, y$1, width, height, radius)
 	}));
@@ -50256,27 +50311,27 @@ var Rectangle = function Rectangle$1(rectangleProps) {
 			duration: animationDuration,
 			isActive: isAnimationActive,
 			easing: animationEasing
-		}, /* @__PURE__ */ import_react.createElement("path", _extends$15({}, filterProps(props, true), {
+		}, /* @__PURE__ */ import_react.createElement("path", _extends$18({}, filterProps(props, true), {
 			className: layerClass,
 			d: getRectanglePath(currX, currY, currWidth, currHeight, radius),
 			ref: pathRef
 		})));
 	});
 };
-function _extends$14() {
-	_extends$14 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$17() {
+	_extends$17 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$14.apply(this, arguments);
+	return _extends$17.apply(this, arguments);
 }
 var Dot = function Dot$1(props) {
 	var cx$1 = props.cx, cy = props.cy, r$2 = props.r, className = props.className;
 	var layerClass = clsx_default("recharts-dot", className);
-	if (cx$1 === +cx$1 && cy === +cy && r$2 === +r$2) return /* @__PURE__ */ import_react.createElement("circle", _extends$14({}, filterProps(props, false), adaptEventHandlers(props), {
+	if (cx$1 === +cx$1 && cy === +cy && r$2 === +r$2) return /* @__PURE__ */ import_react.createElement("circle", _extends$17({}, filterProps(props, false), adaptEventHandlers(props), {
 		className: layerClass,
 		cx: cx$1,
 		cy,
@@ -50284,15 +50339,15 @@ var Dot = function Dot$1(props) {
 	}));
 	return null;
 };
-function _typeof$20(o$1) {
+function _typeof$23(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$20 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$23 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$20(o$1);
+	}, _typeof$23(o$1);
 }
-var _excluded$7 = [
+var _excluded$9 = [
 	"x",
 	"y",
 	"top",
@@ -50301,17 +50356,17 @@ var _excluded$7 = [
 	"height",
 	"className"
 ];
-function _extends$13() {
-	_extends$13 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$16() {
+	_extends$16 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$13.apply(this, arguments);
+	return _extends$16.apply(this, arguments);
 }
-function ownKeys$16(e, r$2) {
+function ownKeys$18(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -50321,19 +50376,19 @@ function ownKeys$16(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$16(e) {
+function _objectSpread$18(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$16(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$19(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$16(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$18(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$22(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$18(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$19(obj, key, value) {
-	key = _toPropertyKey$19(key);
+function _defineProperty$22(obj, key, value) {
+	key = _toPropertyKey$22(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -50343,23 +50398,23 @@ function _defineProperty$19(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$19(t$1) {
-	var i$2 = _toPrimitive$19(t$1, "string");
-	return "symbol" == _typeof$20(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$22(t$1) {
+	var i$2 = _toPrimitive$22(t$1, "string");
+	return "symbol" == _typeof$23(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$19(t$1, r$2) {
-	if ("object" != _typeof$20(t$1) || !t$1) return t$1;
+function _toPrimitive$22(t$1, r$2) {
+	if ("object" != _typeof$23(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$20(i$2)) return i$2;
+		if ("object" != _typeof$23(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
 }
-function _objectWithoutProperties$7(source, excluded) {
+function _objectWithoutProperties$9(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$7(source, excluded);
+	var target = _objectWithoutPropertiesLoose$9(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -50372,7 +50427,7 @@ function _objectWithoutProperties$7(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$7(source, excluded) {
+function _objectWithoutPropertiesLoose$9(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -50385,8 +50440,8 @@ var getPath = function getPath$2(x$2, y$1, width, height, top, left) {
 	return "M".concat(x$2, ",").concat(top, "v").concat(height, "M").concat(left, ",").concat(y$1, "h").concat(width);
 };
 var Cross = function Cross$1(_ref) {
-	var _ref$x = _ref.x, x$2 = _ref$x === void 0 ? 0 : _ref$x, _ref$y = _ref.y, y$1 = _ref$y === void 0 ? 0 : _ref$y, _ref$top = _ref.top, top = _ref$top === void 0 ? 0 : _ref$top, _ref$left = _ref.left, left = _ref$left === void 0 ? 0 : _ref$left, _ref$width = _ref.width, width = _ref$width === void 0 ? 0 : _ref$width, _ref$height = _ref.height, height = _ref$height === void 0 ? 0 : _ref$height, className = _ref.className, rest = _objectWithoutProperties$7(_ref, _excluded$7);
-	var props = _objectSpread$16({
+	var _ref$x = _ref.x, x$2 = _ref$x === void 0 ? 0 : _ref$x, _ref$y = _ref.y, y$1 = _ref$y === void 0 ? 0 : _ref$y, _ref$top = _ref.top, top = _ref$top === void 0 ? 0 : _ref$top, _ref$left = _ref.left, left = _ref$left === void 0 ? 0 : _ref$left, _ref$width = _ref.width, width = _ref$width === void 0 ? 0 : _ref$width, _ref$height = _ref.height, height = _ref$height === void 0 ? 0 : _ref$height, className = _ref.className, rest = _objectWithoutProperties$9(_ref, _excluded$9);
+	var props = _objectSpread$18({
 		x: x$2,
 		y: y$1,
 		top,
@@ -50395,7 +50450,7 @@ var Cross = function Cross$1(_ref) {
 		height
 	}, rest);
 	if (!isNumber(x$2) || !isNumber(y$1) || !isNumber(width) || !isNumber(height) || !isNumber(top) || !isNumber(left)) return null;
-	return /* @__PURE__ */ import_react.createElement("path", _extends$13({}, filterProps(props, true), {
+	return /* @__PURE__ */ import_react.createElement("path", _extends$16({}, filterProps(props, true), {
 		className: clsx_default("recharts-cross", className),
 		d: getPath(x$2, y$1, width, height, top, left)
 	}));
@@ -50427,23 +50482,23 @@ var require_isBoolean = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports = isBoolean$1;
 }));
-function _typeof$19(o$1) {
+function _typeof$22(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$19 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$22 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$19(o$1);
+	}, _typeof$22(o$1);
 }
-function _extends$12() {
-	_extends$12 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$15() {
+	_extends$15 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$12.apply(this, arguments);
+	return _extends$15.apply(this, arguments);
 }
 function _slicedToArray$2(arr, i$2) {
 	return _arrayWithHoles$2(arr) || _iterableToArrayLimit$2(arr, i$2) || _unsupportedIterableToArray$4(arr, i$2) || _nonIterableRest$2();
@@ -50488,7 +50543,7 @@ function _iterableToArrayLimit$2(r$2, l) {
 function _arrayWithHoles$2(arr) {
 	if (Array.isArray(arr)) return arr;
 }
-function ownKeys$15(e, r$2) {
+function ownKeys$17(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -50498,19 +50553,19 @@ function ownKeys$15(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$15(e) {
+function _objectSpread$17(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$15(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$18(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$15(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$17(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$21(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$17(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$18(obj, key, value) {
-	key = _toPropertyKey$18(key);
+function _defineProperty$21(obj, key, value) {
+	key = _toPropertyKey$21(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -50520,16 +50575,16 @@ function _defineProperty$18(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$18(t$1) {
-	var i$2 = _toPrimitive$18(t$1, "string");
-	return "symbol" == _typeof$19(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$21(t$1) {
+	var i$2 = _toPrimitive$21(t$1, "string");
+	return "symbol" == _typeof$22(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$18(t$1, r$2) {
-	if ("object" != _typeof$19(t$1) || !t$1) return t$1;
+function _toPrimitive$21(t$1, r$2) {
+	if ("object" != _typeof$22(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$19(i$2)) return i$2;
+		if ("object" != _typeof$22(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -50555,7 +50610,7 @@ var defaultProps$1 = {
 	animationEasing: "ease"
 };
 var Trapezoid = function Trapezoid$1(props) {
-	var trapezoidProps = _objectSpread$15(_objectSpread$15({}, defaultProps$1), props);
+	var trapezoidProps = _objectSpread$17(_objectSpread$17({}, defaultProps$1), props);
 	var pathRef = (0, import_react.useRef)();
 	var _useState2 = _slicedToArray$2((0, import_react.useState)(-1), 2), totalLength = _useState2[0], setTotalLength = _useState2[1];
 	(0, import_react.useEffect)(function() {
@@ -50568,7 +50623,7 @@ var Trapezoid = function Trapezoid$1(props) {
 	var animationEasing = trapezoidProps.animationEasing, animationDuration = trapezoidProps.animationDuration, animationBegin = trapezoidProps.animationBegin, isUpdateAnimationActive = trapezoidProps.isUpdateAnimationActive;
 	if (x$2 !== +x$2 || y$1 !== +y$1 || upperWidth !== +upperWidth || lowerWidth !== +lowerWidth || height !== +height || upperWidth === 0 && lowerWidth === 0 || height === 0) return null;
 	var layerClass = clsx_default("recharts-trapezoid", className);
-	if (!isUpdateAnimationActive) return /* @__PURE__ */ import_react.createElement("g", null, /* @__PURE__ */ import_react.createElement("path", _extends$12({}, filterProps(trapezoidProps, true), {
+	if (!isUpdateAnimationActive) return /* @__PURE__ */ import_react.createElement("g", null, /* @__PURE__ */ import_react.createElement("path", _extends$15({}, filterProps(trapezoidProps, true), {
 		className: layerClass,
 		d: getTrapezoidPath(x$2, y$1, upperWidth, lowerWidth, height)
 	})));
@@ -50601,35 +50656,35 @@ var Trapezoid = function Trapezoid$1(props) {
 			begin: animationBegin,
 			duration: animationDuration,
 			easing: animationEasing
-		}, /* @__PURE__ */ import_react.createElement("path", _extends$12({}, filterProps(trapezoidProps, true), {
+		}, /* @__PURE__ */ import_react.createElement("path", _extends$15({}, filterProps(trapezoidProps, true), {
 			className: layerClass,
 			d: getTrapezoidPath(currX, currY, currUpperWidth, currLowerWidth, currHeight),
 			ref: pathRef
 		})));
 	});
 };
-var import_isFunction$9 = /* @__PURE__ */ __toESM(require_isFunction());
+var import_isFunction$11 = /* @__PURE__ */ __toESM(require_isFunction());
 var import_isPlainObject = /* @__PURE__ */ __toESM(require_isPlainObject());
 var import_isBoolean = /* @__PURE__ */ __toESM(require_isBoolean());
-var import_isEqual$2 = /* @__PURE__ */ __toESM(require_isEqual());
-var _excluded$6 = [
+var import_isEqual$4 = /* @__PURE__ */ __toESM(require_isEqual());
+var _excluded$8 = [
 	"option",
 	"shapeType",
 	"propTransformer",
 	"activeClassName",
 	"isActive"
 ];
-function _typeof$18(o$1) {
+function _typeof$21(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$18 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$21 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$18(o$1);
+	}, _typeof$21(o$1);
 }
-function _objectWithoutProperties$6(source, excluded) {
+function _objectWithoutProperties$8(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$6(source, excluded);
+	var target = _objectWithoutPropertiesLoose$8(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -50642,7 +50697,7 @@ function _objectWithoutProperties$6(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$6(source, excluded) {
+function _objectWithoutPropertiesLoose$8(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -50651,7 +50706,7 @@ function _objectWithoutPropertiesLoose$6(source, excluded) {
 	}
 	return target;
 }
-function ownKeys$14(e, r$2) {
+function ownKeys$16(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -50661,19 +50716,19 @@ function ownKeys$14(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$14(e) {
+function _objectSpread$16(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$14(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$17(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$14(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$16(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$20(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$16(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$17(obj, key, value) {
-	key = _toPropertyKey$17(key);
+function _defineProperty$20(obj, key, value) {
+	key = _toPropertyKey$20(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -50683,22 +50738,22 @@ function _defineProperty$17(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$17(t$1) {
-	var i$2 = _toPrimitive$17(t$1, "string");
-	return "symbol" == _typeof$18(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$20(t$1) {
+	var i$2 = _toPrimitive$20(t$1, "string");
+	return "symbol" == _typeof$21(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$17(t$1, r$2) {
-	if ("object" != _typeof$18(t$1) || !t$1) return t$1;
+function _toPrimitive$20(t$1, r$2) {
+	if ("object" != _typeof$21(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$18(i$2)) return i$2;
+		if ("object" != _typeof$21(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
 }
 function defaultPropTransformer(option, props) {
-	return _objectSpread$14(_objectSpread$14({}, props), option);
+	return _objectSpread$16(_objectSpread$16({}, props), option);
 }
 function isSymbolsProps(shapeType, _elementProps) {
 	return shapeType === "symbols";
@@ -50720,10 +50775,10 @@ function getPropsFromShapeOption(option) {
 	return option;
 }
 function Shape(_ref2) {
-	var option = _ref2.option, shapeType = _ref2.shapeType, _ref2$propTransformer = _ref2.propTransformer, propTransformer = _ref2$propTransformer === void 0 ? defaultPropTransformer : _ref2$propTransformer, _ref2$activeClassName = _ref2.activeClassName, activeClassName = _ref2$activeClassName === void 0 ? "recharts-active-shape" : _ref2$activeClassName, isActive = _ref2.isActive, props = _objectWithoutProperties$6(_ref2, _excluded$6);
+	var option = _ref2.option, shapeType = _ref2.shapeType, _ref2$propTransformer = _ref2.propTransformer, propTransformer = _ref2$propTransformer === void 0 ? defaultPropTransformer : _ref2$propTransformer, _ref2$activeClassName = _ref2.activeClassName, activeClassName = _ref2$activeClassName === void 0 ? "recharts-active-shape" : _ref2$activeClassName, isActive = _ref2.isActive, props = _objectWithoutProperties$8(_ref2, _excluded$8);
 	var shape;
-	if (/* @__PURE__ */ (0, import_react.isValidElement)(option)) shape = /* @__PURE__ */ (0, import_react.cloneElement)(option, _objectSpread$14(_objectSpread$14({}, props), getPropsFromShapeOption(option)));
-	else if ((0, import_isFunction$9.default)(option)) shape = option(props);
+	if (/* @__PURE__ */ (0, import_react.isValidElement)(option)) shape = /* @__PURE__ */ (0, import_react.cloneElement)(option, _objectSpread$16(_objectSpread$16({}, props), getPropsFromShapeOption(option)));
+	else if ((0, import_isFunction$11.default)(option)) shape = option(props);
 	else if ((0, import_isPlainObject.default)(option) && !(0, import_isBoolean.default)(option)) {
 		var nextProps = propTransformer(option, props);
 		shape = /* @__PURE__ */ import_react.createElement(ShapeSelector, {
@@ -50797,7 +50852,7 @@ function getActiveShapeIndexForTooltip(_ref3) {
 	var shapeKey = getShapeDataKey(graphicalItem, activeTooltipItem);
 	var tooltipPayload = getActiveShapeTooltipPayload(graphicalItem, activeTooltipItem);
 	var activeItemMatches = itemData.filter(function(datum, dataIndex) {
-		var valuesMatch = (0, import_isEqual$2.default)(tooltipPayload, datum);
+		var valuesMatch = (0, import_isEqual$4.default)(tooltipPayload, datum);
 		var mouseCoordinateMatches = graphicalItem.props[shapeKey].filter(function(shapeData) {
 			return getComparisonFn(graphicalItem, activeTooltipItem)(shapeData, activeTooltipItem);
 		});
@@ -50848,15 +50903,15 @@ var require__createRange = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var require_range = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require__createRange()();
 }));
-function _typeof$17(o$1) {
+function _typeof$20(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$17 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$20 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$17(o$1);
+	}, _typeof$20(o$1);
 }
-function ownKeys$13(e, r$2) {
+function ownKeys$15(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -50866,19 +50921,19 @@ function ownKeys$13(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$13(e) {
+function _objectSpread$15(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$13(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$16(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$13(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$15(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$19(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$15(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$16(obj, key, value) {
-	key = _toPropertyKey$16(key);
+function _defineProperty$19(obj, key, value) {
+	key = _toPropertyKey$19(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -50888,16 +50943,16 @@ function _defineProperty$16(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$16(t$1) {
-	var i$2 = _toPrimitive$16(t$1, "string");
-	return "symbol" == _typeof$17(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$19(t$1) {
+	var i$2 = _toPrimitive$19(t$1, "string");
+	return "symbol" == _typeof$20(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$16(t$1, r$2) {
-	if ("object" != _typeof$17(t$1) || !t$1) return t$1;
+function _toPrimitive$19(t$1, r$2) {
+	if ("object" != _typeof$20(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$17(i$2)) return i$2;
+		if ("object" != _typeof$20(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -50914,32 +50969,32 @@ var generatePrefixStyle = function generatePrefixStyle$1(name, value) {
 		return v.toUpperCase();
 	});
 	var result = PREFIX_LIST.reduce(function(res, entry) {
-		return _objectSpread$13(_objectSpread$13({}, res), {}, _defineProperty$16({}, entry + camelName, value));
+		return _objectSpread$15(_objectSpread$15({}, res), {}, _defineProperty$19({}, entry + camelName, value));
 	}, {});
 	result[name] = value;
 	return result;
 };
-var import_isFunction$8 = /* @__PURE__ */ __toESM(require_isFunction());
+var import_isFunction$10 = /* @__PURE__ */ __toESM(require_isFunction());
 var import_range$1 = /* @__PURE__ */ __toESM(require_range());
-function _typeof$16(o$1) {
+function _typeof$19(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$16 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$19 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$16(o$1);
+	}, _typeof$19(o$1);
 }
-function _extends$11() {
-	_extends$11 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$14() {
+	_extends$14 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$11.apply(this, arguments);
+	return _extends$14.apply(this, arguments);
 }
-function ownKeys$12(e, r$2) {
+function ownKeys$14(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -50949,62 +51004,62 @@ function ownKeys$12(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$12(e) {
+function _objectSpread$14(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$12(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$15(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$12(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$14(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$18(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$14(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _classCallCheck$11(instance, Constructor) {
+function _classCallCheck$14(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$11(target, props) {
+function _defineProperties$14(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$15(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$18(descriptor.key), descriptor);
 	}
 }
-function _createClass$11(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$11(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$11(Constructor, staticProps);
+function _createClass$14(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$14(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$14(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _callSuper$9(t$1, o$1, e) {
-	return o$1 = _getPrototypeOf$9(o$1), _possibleConstructorReturn$9(t$1, _isNativeReflectConstruct$9() ? Reflect.construct(o$1, e || [], _getPrototypeOf$9(t$1).constructor) : o$1.apply(t$1, e));
+function _callSuper$12(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$12(o$1), _possibleConstructorReturn$12(t$1, _isNativeReflectConstruct$12() ? Reflect.construct(o$1, e || [], _getPrototypeOf$12(t$1).constructor) : o$1.apply(t$1, e));
 }
-function _possibleConstructorReturn$9(self$1, call) {
-	if (call && (_typeof$16(call) === "object" || typeof call === "function")) return call;
+function _possibleConstructorReturn$12(self$1, call) {
+	if (call && (_typeof$19(call) === "object" || typeof call === "function")) return call;
 	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-	return _assertThisInitialized$9(self$1);
+	return _assertThisInitialized$12(self$1);
 }
-function _assertThisInitialized$9(self$1) {
+function _assertThisInitialized$12(self$1) {
 	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return self$1;
 }
-function _isNativeReflectConstruct$9() {
+function _isNativeReflectConstruct$12() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$9 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$12 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
-function _getPrototypeOf$9(o$1) {
-	_getPrototypeOf$9 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+function _getPrototypeOf$12(o$1) {
+	_getPrototypeOf$12 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
-	return _getPrototypeOf$9(o$1);
+	return _getPrototypeOf$12(o$1);
 }
-function _inherits$9(subClass, superClass) {
+function _inherits$12(subClass, superClass) {
 	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
 	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
 		value: subClass,
@@ -51012,17 +51067,17 @@ function _inherits$9(subClass, superClass) {
 		configurable: true
 	} });
 	Object.defineProperty(subClass, "prototype", { writable: false });
-	if (superClass) _setPrototypeOf$9(subClass, superClass);
+	if (superClass) _setPrototypeOf$12(subClass, superClass);
 }
-function _setPrototypeOf$9(o$1, p) {
-	_setPrototypeOf$9 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+function _setPrototypeOf$12(o$1, p) {
+	_setPrototypeOf$12 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
-	return _setPrototypeOf$9(o$1, p);
+	return _setPrototypeOf$12(o$1, p);
 }
-function _defineProperty$15(obj, key, value) {
-	key = _toPropertyKey$15(key);
+function _defineProperty$18(obj, key, value) {
+	key = _toPropertyKey$18(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -51032,16 +51087,16 @@ function _defineProperty$15(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$15(t$1) {
-	var i$2 = _toPrimitive$15(t$1, "string");
-	return "symbol" == _typeof$16(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$18(t$1) {
+	var i$2 = _toPrimitive$18(t$1, "string");
+	return "symbol" == _typeof$19(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$15(t$1, r$2) {
-	if ("object" != _typeof$16(t$1) || !t$1) return t$1;
+function _toPrimitive$18(t$1, r$2) {
+	if ("object" != _typeof$19(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$16(i$2)) return i$2;
+		if ("object" != _typeof$19(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -51071,9 +51126,9 @@ var isTouch = function isTouch$1(e) {
 var Brush = /* @__PURE__ */ function(_PureComponent) {
 	function Brush$1(props) {
 		var _this;
-		_classCallCheck$11(this, Brush$1);
-		_this = _callSuper$9(this, Brush$1, [props]);
-		_defineProperty$15(_this, "handleDrag", function(e) {
+		_classCallCheck$14(this, Brush$1);
+		_this = _callSuper$12(this, Brush$1, [props]);
+		_defineProperty$18(_this, "handleDrag", function(e) {
 			if (_this.leaveTimer) {
 				clearTimeout(_this.leaveTimer);
 				_this.leaveTimer = null;
@@ -51081,10 +51136,10 @@ var Brush = /* @__PURE__ */ function(_PureComponent) {
 			if (_this.state.isTravellerMoving) _this.handleTravellerMove(e);
 			else if (_this.state.isSlideMoving) _this.handleSlideDrag(e);
 		});
-		_defineProperty$15(_this, "handleTouchMove", function(e) {
+		_defineProperty$18(_this, "handleTouchMove", function(e) {
 			if (e.changedTouches != null && e.changedTouches.length > 0) _this.handleDrag(e.changedTouches[0]);
 		});
-		_defineProperty$15(_this, "handleDragEnd", function() {
+		_defineProperty$18(_this, "handleDragEnd", function() {
 			_this.setState({
 				isTravellerMoving: false,
 				isSlideMoving: false
@@ -51097,16 +51152,16 @@ var Brush = /* @__PURE__ */ function(_PureComponent) {
 			});
 			_this.detachDragEndListener();
 		});
-		_defineProperty$15(_this, "handleLeaveWrapper", function() {
+		_defineProperty$18(_this, "handleLeaveWrapper", function() {
 			if (_this.state.isTravellerMoving || _this.state.isSlideMoving) _this.leaveTimer = window.setTimeout(_this.handleDragEnd, _this.props.leaveTimeOut);
 		});
-		_defineProperty$15(_this, "handleEnterSlideOrTraveller", function() {
+		_defineProperty$18(_this, "handleEnterSlideOrTraveller", function() {
 			_this.setState({ isTextActive: true });
 		});
-		_defineProperty$15(_this, "handleLeaveSlideOrTraveller", function() {
+		_defineProperty$18(_this, "handleLeaveSlideOrTraveller", function() {
 			_this.setState({ isTextActive: false });
 		});
-		_defineProperty$15(_this, "handleSlideDragStart", function(e) {
+		_defineProperty$18(_this, "handleSlideDragStart", function(e) {
 			var event = isTouch(e) ? e.changedTouches[0] : e;
 			_this.setState({
 				isTravellerMoving: false,
@@ -51122,8 +51177,8 @@ var Brush = /* @__PURE__ */ function(_PureComponent) {
 		_this.state = {};
 		return _this;
 	}
-	_inherits$9(Brush$1, _PureComponent);
-	return _createClass$11(Brush$1, [
+	_inherits$12(Brush$1, _PureComponent);
+	return _createClass$14(Brush$1, [
 		{
 			key: "componentWillUnmount",
 			value: function componentWillUnmount() {
@@ -51142,9 +51197,9 @@ var Brush = /* @__PURE__ */ function(_PureComponent) {
 				var _this$props2 = this.props, gap = _this$props2.gap;
 				var lastIndex = _this$props2.data.length - 1;
 				var min$4 = Math.min(startX, endX);
-				var max$4 = Math.max(startX, endX);
+				var max$5 = Math.max(startX, endX);
 				var minIndex = Brush$1.getIndexInRange(scaleValues, min$4);
-				var maxIndex = Brush$1.getIndexInRange(scaleValues, max$4);
+				var maxIndex = Brush$1.getIndexInRange(scaleValues, max$5);
 				return {
 					startIndex: minIndex - minIndex % gap,
 					endIndex: maxIndex === lastIndex ? lastIndex : maxIndex - maxIndex % gap
@@ -51156,7 +51211,7 @@ var Brush = /* @__PURE__ */ function(_PureComponent) {
 			value: function getTextOfTick(index$1) {
 				var _this$props3 = this.props, data = _this$props3.data, tickFormatter = _this$props3.tickFormatter, dataKey = _this$props3.dataKey;
 				var text = getValueByDataKey(data[index$1], dataKey, index$1);
-				return (0, import_isFunction$8.default)(tickFormatter) ? tickFormatter(text, index$1) : text;
+				return (0, import_isFunction$10.default)(tickFormatter) ? tickFormatter(text, index$1) : text;
 			}
 		},
 		{
@@ -51229,7 +51284,7 @@ var Brush = /* @__PURE__ */ function(_PureComponent) {
 					if (movingTravellerId === "startX" && (endX > startX ? startIndex % gap === 0 : endIndex % gap === 0) || endX < startX && endIndex === lastIndex || movingTravellerId === "endX" && (endX > startX ? endIndex % gap === 0 : startIndex % gap === 0) || endX > startX && endIndex === lastIndex) return true;
 					return false;
 				};
-				this.setState(_defineProperty$15(_defineProperty$15({}, movingTravellerId, prevValue + delta), "brushMoveStartX", e.pageX), function() {
+				this.setState(_defineProperty$18(_defineProperty$18({}, movingTravellerId, prevValue + delta), "brushMoveStartX", e.pageX), function() {
 					if (onChange) {
 						if (isFullGap()) onChange(newIndex);
 					}
@@ -51248,7 +51303,7 @@ var Brush = /* @__PURE__ */ function(_PureComponent) {
 				if (newIndex === -1 || newIndex >= scaleValues.length) return;
 				var newScaleValue = scaleValues[newIndex];
 				if (id === "startX" && newScaleValue >= endX || id === "endX" && newScaleValue <= startX) return;
-				this.setState(_defineProperty$15({}, id, newScaleValue), function() {
+				this.setState(_defineProperty$18({}, id, newScaleValue), function() {
 					_this2.props.onChange(_this2.getIndex({
 						startX: _this2.state.startX,
 						endX: _this2.state.endX
@@ -51293,7 +51348,7 @@ var Brush = /* @__PURE__ */ function(_PureComponent) {
 				var _data$startIndex, _data$endIndex, _this3 = this;
 				var _this$props8 = this.props, y$1 = _this$props8.y, travellerWidth = _this$props8.travellerWidth, height = _this$props8.height, traveller = _this$props8.traveller, ariaLabel = _this$props8.ariaLabel, data = _this$props8.data, startIndex = _this$props8.startIndex, endIndex = _this$props8.endIndex;
 				var x$2 = Math.max(travellerX, this.props.x);
-				var travellerProps = _objectSpread$12(_objectSpread$12({}, filterProps(this.props, false)), {}, {
+				var travellerProps = _objectSpread$14(_objectSpread$14({}, filterProps(this.props, false)), {}, {
 					x: x$2,
 					y: y$1,
 					width: travellerWidth,
@@ -51359,12 +51414,12 @@ var Brush = /* @__PURE__ */ function(_PureComponent) {
 					pointerEvents: "none",
 					fill: stroke
 				};
-				return /* @__PURE__ */ import_react.createElement(Layer, { className: "recharts-brush-texts" }, /* @__PURE__ */ import_react.createElement(Text, _extends$11({
+				return /* @__PURE__ */ import_react.createElement(Layer, { className: "recharts-brush-texts" }, /* @__PURE__ */ import_react.createElement(Text, _extends$14({
 					textAnchor: "end",
 					verticalAnchor: "middle",
 					x: Math.min(startX, endX) - offset$3,
 					y: y$1 + height / 2
-				}, attrs), this.getTextOfTick(startIndex)), /* @__PURE__ */ import_react.createElement(Text, _extends$11({
+				}, attrs), this.getTextOfTick(startIndex)), /* @__PURE__ */ import_react.createElement(Text, _extends$14({
 					textAnchor: "start",
 					verticalAnchor: "middle",
 					x: Math.max(startX, endX) + travellerWidth + offset$3,
@@ -51424,7 +51479,7 @@ var Brush = /* @__PURE__ */ function(_PureComponent) {
 			value: function renderTraveller(option, props) {
 				var rectangle;
 				if (/* @__PURE__ */ import_react.isValidElement(option)) rectangle = /* @__PURE__ */ import_react.cloneElement(option, props);
-				else if ((0, import_isFunction$8.default)(option)) rectangle = option(props);
+				else if ((0, import_isFunction$10.default)(option)) rectangle = option(props);
 				else rectangle = Brush$1.renderDefaultTraveller(props);
 				return rectangle;
 			}
@@ -51433,7 +51488,7 @@ var Brush = /* @__PURE__ */ function(_PureComponent) {
 			key: "getDerivedStateFromProps",
 			value: function getDerivedStateFromProps(nextProps, prevState) {
 				var data = nextProps.data, width = nextProps.width, x$2 = nextProps.x, travellerWidth = nextProps.travellerWidth, updateId = nextProps.updateId, startIndex = nextProps.startIndex, endIndex = nextProps.endIndex;
-				if (data !== prevState.prevData || updateId !== prevState.prevUpdateId) return _objectSpread$12({
+				if (data !== prevState.prevData || updateId !== prevState.prevUpdateId) return _objectSpread$14({
 					prevData: data,
 					prevTravellerWidth: travellerWidth,
 					prevUpdateId: updateId,
@@ -51485,8 +51540,8 @@ var Brush = /* @__PURE__ */ function(_PureComponent) {
 		}
 	]);
 }(import_react.PureComponent);
-_defineProperty$15(Brush, "displayName", "Brush");
-_defineProperty$15(Brush, "defaultProps", {
+_defineProperty$18(Brush, "displayName", "Brush");
+_defineProperty$18(Brush, "defaultProps", {
 	height: 40,
 	travellerWidth: 5,
 	gap: 1,
@@ -51582,26 +51637,26 @@ var require_every = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports = every$2;
 }));
-var _excluded$5 = ["x", "y"];
-function _typeof$15(o$1) {
+var _excluded$7 = ["x", "y"];
+function _typeof$18(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$15 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$18 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$15(o$1);
+	}, _typeof$18(o$1);
 }
-function _extends$10() {
-	_extends$10 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$13() {
+	_extends$13 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$10.apply(this, arguments);
+	return _extends$13.apply(this, arguments);
 }
-function ownKeys$11(e, r$2) {
+function ownKeys$13(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -51611,19 +51666,19 @@ function ownKeys$11(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$11(e) {
+function _objectSpread$13(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$11(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$14(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$11(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$13(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$17(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$13(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$14(obj, key, value) {
-	key = _toPropertyKey$14(key);
+function _defineProperty$17(obj, key, value) {
+	key = _toPropertyKey$17(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -51633,23 +51688,23 @@ function _defineProperty$14(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$14(t$1) {
-	var i$2 = _toPrimitive$14(t$1, "string");
-	return "symbol" == _typeof$15(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$17(t$1) {
+	var i$2 = _toPrimitive$17(t$1, "string");
+	return "symbol" == _typeof$18(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$14(t$1, r$2) {
-	if ("object" != _typeof$15(t$1) || !t$1) return t$1;
+function _toPrimitive$17(t$1, r$2) {
+	if ("object" != _typeof$18(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$15(i$2)) return i$2;
+		if ("object" != _typeof$18(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
 }
-function _objectWithoutProperties$5(source, excluded) {
+function _objectWithoutProperties$7(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$5(source, excluded);
+	var target = _objectWithoutPropertiesLoose$7(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -51662,7 +51717,7 @@ function _objectWithoutProperties$5(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$5(source, excluded) {
+function _objectWithoutPropertiesLoose$7(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -51672,7 +51727,7 @@ function _objectWithoutPropertiesLoose$5(source, excluded) {
 	return target;
 }
 function typeguardBarRectangleProps(_ref, props) {
-	var xProp = _ref.x, yProp = _ref.y, option = _objectWithoutProperties$5(_ref, _excluded$5);
+	var xProp = _ref.x, yProp = _ref.y, option = _objectWithoutProperties$7(_ref, _excluded$7);
 	var xValue = "".concat(xProp);
 	var x$2 = parseInt(xValue, 10);
 	var yValue = "".concat(yProp);
@@ -51681,7 +51736,7 @@ function typeguardBarRectangleProps(_ref, props) {
 	var height = parseInt(heightValue, 10);
 	var widthValue = "".concat(props.width || option.width);
 	var width = parseInt(widthValue, 10);
-	return _objectSpread$11(_objectSpread$11(_objectSpread$11(_objectSpread$11(_objectSpread$11({}, props), option), x$2 ? { x: x$2 } : {}), y$1 ? { y: y$1 } : {}), {}, {
+	return _objectSpread$13(_objectSpread$13(_objectSpread$13(_objectSpread$13(_objectSpread$13({}, props), option), x$2 ? { x: x$2 } : {}), y$1 ? { y: y$1 } : {}), {}, {
 		height,
 		width,
 		name: props.name,
@@ -51689,7 +51744,7 @@ function typeguardBarRectangleProps(_ref, props) {
 	});
 }
 function BarRectangle(props) {
-	return /* @__PURE__ */ import_react.createElement(Shape, _extends$10({
+	return /* @__PURE__ */ import_react.createElement(Shape, _extends$13({
 		shapeType: "rectangle",
 		propTransformer: typeguardBarRectangleProps,
 		activeClassName: "recharts-active-bar"
@@ -51701,25 +51756,25 @@ var minPointSizeCallback = function minPointSizeCallback$1(minPointSize) {
 		if (typeof minPointSize === "number") return minPointSize;
 		var isValueNumberOrNil = isNumber(value) || isNullish(value);
 		if (isValueNumberOrNil) return minPointSize(value, index$1);
-		!isValueNumberOrNil && invariant(false, "minPointSize callback function received a value with type of ".concat(_typeof$15(value), ". Currently only numbers or null/undefined are supported."));
+		!isValueNumberOrNil && invariant(false, "minPointSize callback function received a value with type of ".concat(_typeof$18(value), ". Currently only numbers or null/undefined are supported."));
 		return defaultValue;
 	};
 };
-var import_isEqual$1 = /* @__PURE__ */ __toESM(require_isEqual());
-var import_isNil$2 = /* @__PURE__ */ __toESM(require_isNil());
-var _excluded$4 = ["value", "background"];
+var import_isEqual$3 = /* @__PURE__ */ __toESM(require_isEqual());
+var import_isNil$4 = /* @__PURE__ */ __toESM(require_isNil());
+var _excluded$6 = ["value", "background"];
 var _Bar;
-function _typeof$14(o$1) {
+function _typeof$17(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$14 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$17 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$14(o$1);
+	}, _typeof$17(o$1);
 }
-function _objectWithoutProperties$4(source, excluded) {
+function _objectWithoutProperties$6(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$4(source, excluded);
+	var target = _objectWithoutPropertiesLoose$6(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -51732,7 +51787,7 @@ function _objectWithoutProperties$4(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$4(source, excluded) {
+function _objectWithoutPropertiesLoose$6(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -51741,17 +51796,17 @@ function _objectWithoutPropertiesLoose$4(source, excluded) {
 	}
 	return target;
 }
-function _extends$9() {
-	_extends$9 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$12() {
+	_extends$12 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$9.apply(this, arguments);
+	return _extends$12.apply(this, arguments);
 }
-function ownKeys$10(e, r$2) {
+function ownKeys$12(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -51761,62 +51816,62 @@ function ownKeys$10(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$10(e) {
+function _objectSpread$12(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$10(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$13(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$10(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$12(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$16(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$12(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _classCallCheck$10(instance, Constructor) {
+function _classCallCheck$13(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$10(target, props) {
+function _defineProperties$13(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$13(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$16(descriptor.key), descriptor);
 	}
 }
-function _createClass$10(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$10(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$10(Constructor, staticProps);
+function _createClass$13(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$13(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$13(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _callSuper$8(t$1, o$1, e) {
-	return o$1 = _getPrototypeOf$8(o$1), _possibleConstructorReturn$8(t$1, _isNativeReflectConstruct$8() ? Reflect.construct(o$1, e || [], _getPrototypeOf$8(t$1).constructor) : o$1.apply(t$1, e));
+function _callSuper$11(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$11(o$1), _possibleConstructorReturn$11(t$1, _isNativeReflectConstruct$11() ? Reflect.construct(o$1, e || [], _getPrototypeOf$11(t$1).constructor) : o$1.apply(t$1, e));
 }
-function _possibleConstructorReturn$8(self$1, call) {
-	if (call && (_typeof$14(call) === "object" || typeof call === "function")) return call;
+function _possibleConstructorReturn$11(self$1, call) {
+	if (call && (_typeof$17(call) === "object" || typeof call === "function")) return call;
 	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-	return _assertThisInitialized$8(self$1);
+	return _assertThisInitialized$11(self$1);
 }
-function _assertThisInitialized$8(self$1) {
+function _assertThisInitialized$11(self$1) {
 	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return self$1;
 }
-function _isNativeReflectConstruct$8() {
+function _isNativeReflectConstruct$11() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$8 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$11 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
-function _getPrototypeOf$8(o$1) {
-	_getPrototypeOf$8 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+function _getPrototypeOf$11(o$1) {
+	_getPrototypeOf$11 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
-	return _getPrototypeOf$8(o$1);
+	return _getPrototypeOf$11(o$1);
 }
-function _inherits$8(subClass, superClass) {
+function _inherits$11(subClass, superClass) {
 	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
 	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
 		value: subClass,
@@ -51824,17 +51879,17 @@ function _inherits$8(subClass, superClass) {
 		configurable: true
 	} });
 	Object.defineProperty(subClass, "prototype", { writable: false });
-	if (superClass) _setPrototypeOf$8(subClass, superClass);
+	if (superClass) _setPrototypeOf$11(subClass, superClass);
 }
-function _setPrototypeOf$8(o$1, p) {
-	_setPrototypeOf$8 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+function _setPrototypeOf$11(o$1, p) {
+	_setPrototypeOf$11 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
-	return _setPrototypeOf$8(o$1, p);
+	return _setPrototypeOf$11(o$1, p);
 }
-function _defineProperty$13(obj, key, value) {
-	key = _toPropertyKey$13(key);
+function _defineProperty$16(obj, key, value) {
+	key = _toPropertyKey$16(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -51844,16 +51899,16 @@ function _defineProperty$13(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$13(t$1) {
-	var i$2 = _toPrimitive$13(t$1, "string");
-	return "symbol" == _typeof$14(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$16(t$1) {
+	var i$2 = _toPrimitive$16(t$1, "string");
+	return "symbol" == _typeof$17(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$13(t$1, r$2) {
-	if ("object" != _typeof$14(t$1) || !t$1) return t$1;
+function _toPrimitive$16(t$1, r$2) {
+	if ("object" != _typeof$17(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$14(i$2)) return i$2;
+		if ("object" != _typeof$17(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -51861,25 +51916,25 @@ function _toPrimitive$13(t$1, r$2) {
 var Bar = /* @__PURE__ */ function(_PureComponent) {
 	function Bar$1() {
 		var _this;
-		_classCallCheck$10(this, Bar$1);
+		_classCallCheck$13(this, Bar$1);
 		for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) args[_key] = arguments[_key];
-		_this = _callSuper$8(this, Bar$1, [].concat(args));
-		_defineProperty$13(_this, "state", { isAnimationFinished: false });
-		_defineProperty$13(_this, "id", uniqueId("recharts-bar-"));
-		_defineProperty$13(_this, "handleAnimationEnd", function() {
+		_this = _callSuper$11(this, Bar$1, [].concat(args));
+		_defineProperty$16(_this, "state", { isAnimationFinished: false });
+		_defineProperty$16(_this, "id", uniqueId("recharts-bar-"));
+		_defineProperty$16(_this, "handleAnimationEnd", function() {
 			var onAnimationEnd = _this.props.onAnimationEnd;
 			_this.setState({ isAnimationFinished: true });
 			if (onAnimationEnd) onAnimationEnd();
 		});
-		_defineProperty$13(_this, "handleAnimationStart", function() {
+		_defineProperty$16(_this, "handleAnimationStart", function() {
 			var onAnimationStart = _this.props.onAnimationStart;
 			_this.setState({ isAnimationFinished: false });
 			if (onAnimationStart) onAnimationStart();
 		});
 		return _this;
 	}
-	_inherits$8(Bar$1, _PureComponent);
-	return _createClass$10(Bar$1, [
+	_inherits$11(Bar$1, _PureComponent);
+	return _createClass$13(Bar$1, [
 		{
 			key: "renderRectanglesStatically",
 			value: function renderRectanglesStatically(data) {
@@ -51889,7 +51944,7 @@ var Bar = /* @__PURE__ */ function(_PureComponent) {
 				return data && data.map(function(entry, i$2) {
 					var isActive = i$2 === activeIndex;
 					var option = isActive ? activeBar : shape;
-					var props = _objectSpread$10(_objectSpread$10(_objectSpread$10({}, baseProps), entry), {}, {
+					var props = _objectSpread$12(_objectSpread$12(_objectSpread$12({}, baseProps), entry), {}, {
 						isActive,
 						option,
 						index: i$2,
@@ -51897,7 +51952,7 @@ var Bar = /* @__PURE__ */ function(_PureComponent) {
 						onAnimationStart: _this2.handleAnimationStart,
 						onAnimationEnd: _this2.handleAnimationEnd
 					});
-					return /* @__PURE__ */ import_react.createElement(Layer, _extends$9({ className: "recharts-bar-rectangle" }, adaptEventsOfChild(_this2.props, entry, i$2), { key: "rectangle-".concat(entry === null || entry === void 0 ? void 0 : entry.x, "-").concat(entry === null || entry === void 0 ? void 0 : entry.y, "-").concat(entry === null || entry === void 0 ? void 0 : entry.value, "-").concat(i$2) }), /* @__PURE__ */ import_react.createElement(BarRectangle, props));
+					return /* @__PURE__ */ import_react.createElement(Layer, _extends$12({ className: "recharts-bar-rectangle" }, adaptEventsOfChild(_this2.props, entry, i$2), { key: "rectangle-".concat(entry === null || entry === void 0 ? void 0 : entry.x, "-").concat(entry === null || entry === void 0 ? void 0 : entry.y, "-").concat(entry === null || entry === void 0 ? void 0 : entry.value, "-").concat(i$2) }), /* @__PURE__ */ import_react.createElement(BarRectangle, props));
 				});
 			}
 		},
@@ -51926,7 +51981,7 @@ var Bar = /* @__PURE__ */ function(_PureComponent) {
 							var interpolatorY = interpolateNumber(prev.y, entry.y);
 							var interpolatorWidth = interpolateNumber(prev.width, entry.width);
 							var interpolatorHeight = interpolateNumber(prev.height, entry.height);
-							return _objectSpread$10(_objectSpread$10({}, entry), {}, {
+							return _objectSpread$12(_objectSpread$12({}, entry), {}, {
 								x: interpolatorX(t$1),
 								y: interpolatorY(t$1),
 								width: interpolatorWidth(t$1),
@@ -51935,13 +51990,13 @@ var Bar = /* @__PURE__ */ function(_PureComponent) {
 						}
 						if (layout === "horizontal") {
 							var h = interpolateNumber(0, entry.height)(t$1);
-							return _objectSpread$10(_objectSpread$10({}, entry), {}, {
+							return _objectSpread$12(_objectSpread$12({}, entry), {}, {
 								y: entry.y + entry.height - h,
 								height: h
 							});
 						}
 						var w = interpolateNumber(0, entry.width)(t$1);
-						return _objectSpread$10(_objectSpread$10({}, entry), {}, { width: w });
+						return _objectSpread$12(_objectSpread$12({}, entry), {}, { width: w });
 					});
 					return /* @__PURE__ */ import_react.createElement(Layer, null, _this3.renderRectanglesStatically(stepData));
 				});
@@ -51952,7 +52007,7 @@ var Bar = /* @__PURE__ */ function(_PureComponent) {
 			value: function renderRectangles() {
 				var _this$props3 = this.props, data = _this$props3.data, isAnimationActive = _this$props3.isAnimationActive;
 				var prevData = this.state.prevData;
-				if (isAnimationActive && data && data.length && (!prevData || !(0, import_isEqual$1.default)(prevData, data))) return this.renderRectanglesWithAnimation();
+				if (isAnimationActive && data && data.length && (!prevData || !(0, import_isEqual$3.default)(prevData, data))) return this.renderRectanglesWithAnimation();
 				return this.renderRectanglesStatically(data);
 			}
 		},
@@ -51964,16 +52019,16 @@ var Bar = /* @__PURE__ */ function(_PureComponent) {
 				var backgroundProps = filterProps(this.props.background, false);
 				return data.map(function(entry, i$2) {
 					entry.value;
-					var background = entry.background, rest = _objectWithoutProperties$4(entry, _excluded$4);
+					var background = entry.background, rest = _objectWithoutProperties$6(entry, _excluded$6);
 					if (!background) return null;
-					var props = _objectSpread$10(_objectSpread$10(_objectSpread$10(_objectSpread$10(_objectSpread$10({}, rest), {}, { fill: "#eee" }, background), backgroundProps), adaptEventsOfChild(_this4.props, entry, i$2)), {}, {
+					var props = _objectSpread$12(_objectSpread$12(_objectSpread$12(_objectSpread$12(_objectSpread$12({}, rest), {}, { fill: "#eee" }, background), backgroundProps), adaptEventsOfChild(_this4.props, entry, i$2)), {}, {
 						onAnimationStart: _this4.handleAnimationStart,
 						onAnimationEnd: _this4.handleAnimationEnd,
 						dataKey,
 						index: i$2,
 						className: "recharts-bar-background-rectangle"
 					});
-					return /* @__PURE__ */ import_react.createElement(BarRectangle, _extends$9({
+					return /* @__PURE__ */ import_react.createElement(BarRectangle, _extends$12({
 						key: "background-bar-".concat(i$2),
 						option: _this4.props.background,
 						isActive: i$2 === activeIndex
@@ -52022,7 +52077,7 @@ var Bar = /* @__PURE__ */ function(_PureComponent) {
 				var needClipX = xAxis && xAxis.allowDataOverflow;
 				var needClipY = yAxis && yAxis.allowDataOverflow;
 				var needClip = needClipX || needClipY;
-				var clipPathId = (0, import_isNil$2.default)(id) ? this.id : id;
+				var clipPathId = (0, import_isNil$4.default)(id) ? this.id : id;
 				return /* @__PURE__ */ import_react.createElement(Layer, { className: layerClass }, needClipX || needClipY ? /* @__PURE__ */ import_react.createElement("defs", null, /* @__PURE__ */ import_react.createElement("clipPath", { id: "clipPath-".concat(clipPathId) }, /* @__PURE__ */ import_react.createElement("rect", {
 					x: needClipX ? left : left - width / 2,
 					y: needClipY ? top : top - height / 2,
@@ -52048,8 +52103,8 @@ var Bar = /* @__PURE__ */ function(_PureComponent) {
 	}]);
 }(import_react.PureComponent);
 _Bar = Bar;
-_defineProperty$13(Bar, "displayName", "Bar");
-_defineProperty$13(Bar, "defaultProps", {
+_defineProperty$16(Bar, "displayName", "Bar");
+_defineProperty$16(Bar, "defaultProps", {
 	xAxisId: 0,
 	yAxisId: 0,
 	legendType: "rect",
@@ -52063,19 +52118,19 @@ _defineProperty$13(Bar, "defaultProps", {
 	animationDuration: 400,
 	animationEasing: "ease"
 });
-_defineProperty$13(Bar, "getComposedData", function(_ref2) {
+_defineProperty$16(Bar, "getComposedData", function(_ref2) {
 	var props = _ref2.props, item = _ref2.item, barPosition = _ref2.barPosition, bandSize = _ref2.bandSize, xAxis = _ref2.xAxis, yAxis = _ref2.yAxis, xAxisTicks = _ref2.xAxisTicks, yAxisTicks = _ref2.yAxisTicks, stackedData = _ref2.stackedData, dataStartIndex = _ref2.dataStartIndex, displayedData = _ref2.displayedData, offset$3 = _ref2.offset;
 	var pos = findPositionOfBar(barPosition, item);
 	if (!pos) return null;
 	var layout = props.layout;
 	var itemDefaultProps = item.type.defaultProps;
-	var itemProps = itemDefaultProps !== void 0 ? _objectSpread$10(_objectSpread$10({}, itemDefaultProps), item.props) : item.props;
+	var itemProps = itemDefaultProps !== void 0 ? _objectSpread$12(_objectSpread$12({}, itemDefaultProps), item.props) : item.props;
 	var dataKey = itemProps.dataKey, children = itemProps.children, minPointSizeProp = itemProps.minPointSize;
 	var numericAxis = layout === "horizontal" ? yAxis : xAxis;
 	var stackedDomain = stackedData ? numericAxis.scale.domain() : null;
 	var baseValue = getBaseValueOfBar({ numericAxis });
 	var cells = findAllByType(children, Cell);
-	return _objectSpread$10({
+	return _objectSpread$12({
 		data: displayedData.map(function(entry, index$1) {
 			var value, x$2, y$1, width, height, background;
 			if (stackedData) value = truncateByDomain(stackedData[dataStartIndex + index$1], stackedDomain);
@@ -52134,7 +52189,7 @@ _defineProperty$13(Bar, "getComposedData", function(_ref2) {
 					width += _delta;
 				}
 			}
-			return _objectSpread$10(_objectSpread$10(_objectSpread$10({}, entry), {}, {
+			return _objectSpread$12(_objectSpread$12(_objectSpread$12({}, entry), {}, {
 				x: x$2,
 				y: y$1,
 				width,
@@ -52155,33 +52210,33 @@ _defineProperty$13(Bar, "getComposedData", function(_ref2) {
 });
 var import_mapValues = /* @__PURE__ */ __toESM(require_mapValues());
 var import_every$1 = /* @__PURE__ */ __toESM(require_every());
-function _typeof$13(o$1) {
+function _typeof$16(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$13 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$16 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$13(o$1);
+	}, _typeof$16(o$1);
 }
-function _classCallCheck$9(instance, Constructor) {
+function _classCallCheck$12(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$9(target, props) {
+function _defineProperties$12(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$12(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$15(descriptor.key), descriptor);
 	}
 }
-function _createClass$9(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$9(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$9(Constructor, staticProps);
+function _createClass$12(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$12(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$12(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function ownKeys$9(e, r$2) {
+function ownKeys$11(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -52191,19 +52246,19 @@ function ownKeys$9(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$9(e) {
+function _objectSpread$11(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$9(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$12(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$9(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$11(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$15(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$11(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$12(obj, key, value) {
-	key = _toPropertyKey$12(key);
+function _defineProperty$15(obj, key, value) {
+	key = _toPropertyKey$15(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -52213,16 +52268,16 @@ function _defineProperty$12(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$12(t$1) {
-	var i$2 = _toPrimitive$12(t$1, "string");
-	return "symbol" == _typeof$13(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$15(t$1) {
+	var i$2 = _toPrimitive$15(t$1, "string");
+	return "symbol" == _typeof$16(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$12(t$1, r$2) {
-	if ("object" != _typeof$13(t$1) || !t$1) return t$1;
+function _toPrimitive$15(t$1, r$2) {
+	if ("object" != _typeof$16(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$13(i$2)) return i$2;
+		if ("object" != _typeof$16(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -52271,7 +52326,7 @@ var formatAxisMap = function formatAxisMap$1(props, axisMap, offset$3, axisType,
 		var _parseScale = parseScale(axis, chartName, hasBar), scale = _parseScale.scale, realScaleType = _parseScale.realScaleType;
 		scale.domain(domain).range(range$5);
 		checkDomainOfScale(scale);
-		var ticks$1 = getTicksOfScale(scale, _objectSpread$9(_objectSpread$9({}, axis), {}, { realScaleType }));
+		var ticks$1 = getTicksOfScale(scale, _objectSpread$11(_objectSpread$11({}, axis), {}, { realScaleType }));
 		if (axisType === "xAxis") {
 			needSpace = orientation === "top" && !mirror || orientation === "bottom" && mirror;
 			x$2 = offset$3.left;
@@ -52281,7 +52336,7 @@ var formatAxisMap = function formatAxisMap$1(props, axisMap, offset$3, axisType,
 			x$2 = steps[offsetKey] - needSpace * axis.width;
 			y$1 = offset$3.top;
 		}
-		var finalAxis = _objectSpread$9(_objectSpread$9(_objectSpread$9({}, axis), ticks$1), {}, {
+		var finalAxis = _objectSpread$11(_objectSpread$11(_objectSpread$11({}, axis), ticks$1), {}, {
 			realScaleType,
 			x: x$2,
 			y: y$1,
@@ -52292,7 +52347,7 @@ var formatAxisMap = function formatAxisMap$1(props, axisMap, offset$3, axisType,
 		finalAxis.bandSize = getBandSizeOfAxis(finalAxis, ticks$1);
 		if (!axis.hide && axisType === "xAxis") steps[offsetKey] += (needSpace ? -1 : 1) * finalAxis.height;
 		else if (!axis.hide) steps[offsetKey] += (needSpace ? -1 : 1) * finalAxis.width;
-		return _objectSpread$9(_objectSpread$9({}, result), {}, _defineProperty$12({}, id, finalAxis));
+		return _objectSpread$11(_objectSpread$11({}, result), {}, _defineProperty$15({}, id, finalAxis));
 	}, {});
 };
 var rectWithPoints = function rectWithPoints$1(_ref, _ref2) {
@@ -52317,10 +52372,10 @@ var rectWithCoords = function rectWithCoords$1(_ref3) {
 };
 var ScaleHelper = /* @__PURE__ */ function() {
 	function ScaleHelper$1(scale) {
-		_classCallCheck$9(this, ScaleHelper$1);
+		_classCallCheck$12(this, ScaleHelper$1);
 		this.scale = scale;
 	}
-	return _createClass$9(ScaleHelper$1, [
+	return _createClass$12(ScaleHelper$1, [
 		{
 			key: "domain",
 			get: function get$8() {
@@ -52389,12 +52444,12 @@ var ScaleHelper = /* @__PURE__ */ function() {
 		}
 	}]);
 }();
-_defineProperty$12(ScaleHelper, "EPS", 1e-4);
+_defineProperty$15(ScaleHelper, "EPS", 1e-4);
 var createLabeledScales = function createLabeledScales$1(options$1) {
 	var scales = Object.keys(options$1).reduce(function(res, key) {
-		return _objectSpread$9(_objectSpread$9({}, res), {}, _defineProperty$12({}, key, ScaleHelper.create(options$1[key])));
+		return _objectSpread$11(_objectSpread$11({}, res), {}, _defineProperty$15({}, key, ScaleHelper.create(options$1[key])));
 	}, {});
-	return _objectSpread$9(_objectSpread$9({}, scales), {}, {
+	return _objectSpread$11(_objectSpread$11({}, scales), {}, {
 		apply: function apply$2(coord) {
 			var _ref5 = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, bandAware = _ref5.bandAware, position = _ref5.position;
 			return (0, import_mapValues.default)(coord, function(value, label) {
@@ -52483,13 +52538,13 @@ var calculateViewBox = (0, (/* @__PURE__ */ __toESM(require_memoize())).default)
 });
 var import_find = /* @__PURE__ */ __toESM(require_find());
 var import_every = /* @__PURE__ */ __toESM(require_every());
-function _typeof$12(o$1) {
+function _typeof$15(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$12 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$15 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$12(o$1);
+	}, _typeof$15(o$1);
 }
 var XAxisContext = /* @__PURE__ */ (0, import_react.createContext)(void 0);
 var YAxisContext = /* @__PURE__ */ (0, import_react.createContext)(void 0);
@@ -52515,7 +52570,7 @@ var useXAxisOrThrow = function useXAxisOrThrow$1(xAxisId) {
 	var xAxisMap = (0, import_react.useContext)(XAxisContext);
 	!(xAxisMap != null) && invariant(false, "Could not find Recharts context; are you sure this is rendered inside a Recharts wrapper component?");
 	var xAxis = xAxisMap[xAxisId];
-	!(xAxis != null) && invariant(false, "Could not find xAxis by id \"".concat(xAxisId, "\" [").concat(_typeof$12(xAxisId), "]. ").concat(getKeysForDebug(xAxisMap)));
+	!(xAxis != null) && invariant(false, "Could not find xAxis by id \"".concat(xAxisId, "\" [").concat(_typeof$15(xAxisId), "]. ").concat(getKeysForDebug(xAxisMap)));
 	return xAxis;
 };
 var useArbitraryXAxis = function useArbitraryXAxis$1() {
@@ -52531,7 +52586,7 @@ var useYAxisOrThrow = function useYAxisOrThrow$1(yAxisId) {
 	var yAxisMap = (0, import_react.useContext)(YAxisContext);
 	!(yAxisMap != null) && invariant(false, "Could not find Recharts context; are you sure this is rendered inside a Recharts wrapper component?");
 	var yAxis = yAxisMap[yAxisId];
-	!(yAxis != null) && invariant(false, "Could not find yAxis by id \"".concat(yAxisId, "\" [").concat(_typeof$12(yAxisId), "]. ").concat(getKeysForDebug(yAxisMap)));
+	!(yAxis != null) && invariant(false, "Could not find yAxis by id \"".concat(yAxisId, "\" [").concat(_typeof$15(yAxisId), "]. ").concat(getKeysForDebug(yAxisMap)));
 	return yAxis;
 };
 var useViewBox = function useViewBox$1() {
@@ -52546,61 +52601,61 @@ var useChartWidth = function useChartWidth$1() {
 var useChartHeight = function useChartHeight$1() {
 	return (0, import_react.useContext)(ChartHeightContext);
 };
-var import_isFunction$7 = /* @__PURE__ */ __toESM(require_isFunction());
+var import_isFunction$9 = /* @__PURE__ */ __toESM(require_isFunction());
 var import_some = /* @__PURE__ */ __toESM(require_some());
-function _typeof$11(o$1) {
+function _typeof$14(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$11 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$14 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$11(o$1);
+	}, _typeof$14(o$1);
 }
-function _classCallCheck$8(instance, Constructor) {
+function _classCallCheck$11(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$8(target, props) {
+function _defineProperties$11(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$11(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$14(descriptor.key), descriptor);
 	}
 }
-function _createClass$8(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$8(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$8(Constructor, staticProps);
+function _createClass$11(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$11(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$11(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _callSuper$7(t$1, o$1, e) {
-	return o$1 = _getPrototypeOf$7(o$1), _possibleConstructorReturn$7(t$1, _isNativeReflectConstruct$7() ? Reflect.construct(o$1, e || [], _getPrototypeOf$7(t$1).constructor) : o$1.apply(t$1, e));
+function _callSuper$10(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$10(o$1), _possibleConstructorReturn$10(t$1, _isNativeReflectConstruct$10() ? Reflect.construct(o$1, e || [], _getPrototypeOf$10(t$1).constructor) : o$1.apply(t$1, e));
 }
-function _possibleConstructorReturn$7(self$1, call) {
-	if (call && (_typeof$11(call) === "object" || typeof call === "function")) return call;
+function _possibleConstructorReturn$10(self$1, call) {
+	if (call && (_typeof$14(call) === "object" || typeof call === "function")) return call;
 	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-	return _assertThisInitialized$7(self$1);
+	return _assertThisInitialized$10(self$1);
 }
-function _assertThisInitialized$7(self$1) {
+function _assertThisInitialized$10(self$1) {
 	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return self$1;
 }
-function _isNativeReflectConstruct$7() {
+function _isNativeReflectConstruct$10() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$7 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$10 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
-function _getPrototypeOf$7(o$1) {
-	_getPrototypeOf$7 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+function _getPrototypeOf$10(o$1) {
+	_getPrototypeOf$10 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
-	return _getPrototypeOf$7(o$1);
+	return _getPrototypeOf$10(o$1);
 }
-function _inherits$7(subClass, superClass) {
+function _inherits$10(subClass, superClass) {
 	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
 	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
 		value: subClass,
@@ -52608,16 +52663,16 @@ function _inherits$7(subClass, superClass) {
 		configurable: true
 	} });
 	Object.defineProperty(subClass, "prototype", { writable: false });
-	if (superClass) _setPrototypeOf$7(subClass, superClass);
+	if (superClass) _setPrototypeOf$10(subClass, superClass);
 }
-function _setPrototypeOf$7(o$1, p) {
-	_setPrototypeOf$7 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+function _setPrototypeOf$10(o$1, p) {
+	_setPrototypeOf$10 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
-	return _setPrototypeOf$7(o$1, p);
+	return _setPrototypeOf$10(o$1, p);
 }
-function ownKeys$8(e, r$2) {
+function ownKeys$10(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -52627,19 +52682,19 @@ function ownKeys$8(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$8(e) {
+function _objectSpread$10(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$8(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$11(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$8(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$10(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$14(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$10(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$11(obj, key, value) {
-	key = _toPropertyKey$11(key);
+function _defineProperty$14(obj, key, value) {
+	key = _toPropertyKey$14(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -52649,16 +52704,16 @@ function _defineProperty$11(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$11(t$1) {
-	var i$2 = _toPrimitive$11(t$1, "string");
-	return "symbol" == _typeof$11(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$14(t$1) {
+	var i$2 = _toPrimitive$14(t$1, "string");
+	return "symbol" == _typeof$14(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$11(t$1, r$2) {
-	if ("object" != _typeof$11(t$1) || !t$1) return t$1;
+function _toPrimitive$14(t$1, r$2) {
+	if ("object" != _typeof$14(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$11(i$2)) return i$2;
+		if ("object" != _typeof$14(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -52706,21 +52761,21 @@ function _iterableToArrayLimit$1(r$2, l) {
 function _arrayWithHoles$1(arr) {
 	if (Array.isArray(arr)) return arr;
 }
-function _extends$8() {
-	_extends$8 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$11() {
+	_extends$11 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$8.apply(this, arguments);
+	return _extends$11.apply(this, arguments);
 }
 var renderLine = function renderLine$1(option, props) {
 	var line;
 	if (/* @__PURE__ */ import_react.isValidElement(option)) line = /* @__PURE__ */ import_react.cloneElement(option, props);
-	else if ((0, import_isFunction$7.default)(option)) line = option(props);
-	else line = /* @__PURE__ */ import_react.createElement("line", _extends$8({}, props, { className: "recharts-reference-line-line" }));
+	else if ((0, import_isFunction$9.default)(option)) line = option(props);
+	else line = /* @__PURE__ */ import_react.createElement("line", _extends$11({}, props, { className: "recharts-reference-line-line" }));
 	return line;
 };
 var getEndPoints = function getEndPoints$1(scales, isFixedX, isFixedY, isSegment, viewBox, position, xAxisOrientation, yAxisOrientation, props) {
@@ -52776,7 +52831,7 @@ function ReferenceLineImpl(props) {
 	}), isNumOrStr(fixedX), isNumOrStr(fixedY), segment && segment.length === 2, viewBox, props.position, xAxis.orientation, yAxis.orientation, props);
 	if (!endPoints) return null;
 	var _endPoints = _slicedToArray$1(endPoints, 2), _endPoints$ = _endPoints[0], x1 = _endPoints$.x, y1 = _endPoints$.y, _endPoints$2 = _endPoints[1], x2 = _endPoints$2.x, y2 = _endPoints$2.y;
-	var lineProps = _objectSpread$8(_objectSpread$8({ clipPath: ifOverflowMatches(props, "hidden") ? "url(#".concat(clipPathId, ")") : void 0 }, filterProps(props, true)), {}, {
+	var lineProps = _objectSpread$10(_objectSpread$10({ clipPath: ifOverflowMatches(props, "hidden") ? "url(#".concat(clipPathId, ")") : void 0 }, filterProps(props, true)), {}, {
 		x1,
 		y1,
 		x2,
@@ -52791,19 +52846,19 @@ function ReferenceLineImpl(props) {
 }
 var ReferenceLine = /* @__PURE__ */ function(_React$Component) {
 	function ReferenceLine$1() {
-		_classCallCheck$8(this, ReferenceLine$1);
-		return _callSuper$7(this, ReferenceLine$1, arguments);
+		_classCallCheck$11(this, ReferenceLine$1);
+		return _callSuper$10(this, ReferenceLine$1, arguments);
 	}
-	_inherits$7(ReferenceLine$1, _React$Component);
-	return _createClass$8(ReferenceLine$1, [{
+	_inherits$10(ReferenceLine$1, _React$Component);
+	return _createClass$11(ReferenceLine$1, [{
 		key: "render",
 		value: function render() {
 			return /* @__PURE__ */ import_react.createElement(ReferenceLineImpl, this.props);
 		}
 	}]);
 }(import_react.Component);
-_defineProperty$11(ReferenceLine, "displayName", "ReferenceLine");
-_defineProperty$11(ReferenceLine, "defaultProps", {
+_defineProperty$14(ReferenceLine, "displayName", "ReferenceLine");
+_defineProperty$14(ReferenceLine, "defaultProps", {
 	isFront: false,
 	ifOverflow: "discard",
 	xAxisId: 0,
@@ -52814,26 +52869,26 @@ _defineProperty$11(ReferenceLine, "defaultProps", {
 	strokeWidth: 1,
 	position: "middle"
 });
-var import_isFunction$6 = /* @__PURE__ */ __toESM(require_isFunction());
-function _extends$7() {
-	_extends$7 = Object.assign ? Object.assign.bind() : function(target) {
+var import_isFunction$8 = /* @__PURE__ */ __toESM(require_isFunction());
+function _extends$10() {
+	_extends$10 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$7.apply(this, arguments);
+	return _extends$10.apply(this, arguments);
 }
-function _typeof$10(o$1) {
+function _typeof$13(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$10 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$13 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$10(o$1);
+	}, _typeof$13(o$1);
 }
-function ownKeys$7(e, r$2) {
+function ownKeys$9(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -52843,62 +52898,62 @@ function ownKeys$7(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$7(e) {
+function _objectSpread$9(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$7(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$10(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$7(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$9(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$13(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$9(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _classCallCheck$7(instance, Constructor) {
+function _classCallCheck$10(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$7(target, props) {
+function _defineProperties$10(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$10(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$13(descriptor.key), descriptor);
 	}
 }
-function _createClass$7(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$7(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$7(Constructor, staticProps);
+function _createClass$10(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$10(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$10(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _callSuper$6(t$1, o$1, e) {
-	return o$1 = _getPrototypeOf$6(o$1), _possibleConstructorReturn$6(t$1, _isNativeReflectConstruct$6() ? Reflect.construct(o$1, e || [], _getPrototypeOf$6(t$1).constructor) : o$1.apply(t$1, e));
+function _callSuper$9(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$9(o$1), _possibleConstructorReturn$9(t$1, _isNativeReflectConstruct$9() ? Reflect.construct(o$1, e || [], _getPrototypeOf$9(t$1).constructor) : o$1.apply(t$1, e));
 }
-function _possibleConstructorReturn$6(self$1, call) {
-	if (call && (_typeof$10(call) === "object" || typeof call === "function")) return call;
+function _possibleConstructorReturn$9(self$1, call) {
+	if (call && (_typeof$13(call) === "object" || typeof call === "function")) return call;
 	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-	return _assertThisInitialized$6(self$1);
+	return _assertThisInitialized$9(self$1);
 }
-function _assertThisInitialized$6(self$1) {
+function _assertThisInitialized$9(self$1) {
 	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return self$1;
 }
-function _isNativeReflectConstruct$6() {
+function _isNativeReflectConstruct$9() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$6 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$9 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
-function _getPrototypeOf$6(o$1) {
-	_getPrototypeOf$6 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+function _getPrototypeOf$9(o$1) {
+	_getPrototypeOf$9 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
-	return _getPrototypeOf$6(o$1);
+	return _getPrototypeOf$9(o$1);
 }
-function _inherits$6(subClass, superClass) {
+function _inherits$9(subClass, superClass) {
 	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
 	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
 		value: subClass,
@@ -52906,17 +52961,17 @@ function _inherits$6(subClass, superClass) {
 		configurable: true
 	} });
 	Object.defineProperty(subClass, "prototype", { writable: false });
-	if (superClass) _setPrototypeOf$6(subClass, superClass);
+	if (superClass) _setPrototypeOf$9(subClass, superClass);
 }
-function _setPrototypeOf$6(o$1, p) {
-	_setPrototypeOf$6 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+function _setPrototypeOf$9(o$1, p) {
+	_setPrototypeOf$9 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
-	return _setPrototypeOf$6(o$1, p);
+	return _setPrototypeOf$9(o$1, p);
 }
-function _defineProperty$10(obj, key, value) {
-	key = _toPropertyKey$10(key);
+function _defineProperty$13(obj, key, value) {
+	key = _toPropertyKey$13(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -52926,16 +52981,16 @@ function _defineProperty$10(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$10(t$1) {
-	var i$2 = _toPrimitive$10(t$1, "string");
-	return "symbol" == _typeof$10(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$13(t$1) {
+	var i$2 = _toPrimitive$13(t$1, "string");
+	return "symbol" == _typeof$13(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$10(t$1, r$2) {
-	if ("object" != _typeof$10(t$1) || !t$1) return t$1;
+function _toPrimitive$13(t$1, r$2) {
+	if ("object" != _typeof$13(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$10(i$2)) return i$2;
+		if ("object" != _typeof$13(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -52955,11 +53010,11 @@ var getCoordinate = function getCoordinate$1(props) {
 };
 var ReferenceDot = /* @__PURE__ */ function(_React$Component) {
 	function ReferenceDot$1() {
-		_classCallCheck$7(this, ReferenceDot$1);
-		return _callSuper$6(this, ReferenceDot$1, arguments);
+		_classCallCheck$10(this, ReferenceDot$1);
+		return _callSuper$9(this, ReferenceDot$1, arguments);
 	}
-	_inherits$6(ReferenceDot$1, _React$Component);
-	return _createClass$7(ReferenceDot$1, [{
+	_inherits$9(ReferenceDot$1, _React$Component);
+	return _createClass$10(ReferenceDot$1, [{
 		key: "render",
 		value: function render() {
 			var _this$props = this.props, x$2 = _this$props.x, y$1 = _this$props.y, r$2 = _this$props.r, alwaysShow = _this$props.alwaysShow, clipPathId = _this$props.clipPathId;
@@ -52971,7 +53026,7 @@ var ReferenceDot = /* @__PURE__ */ function(_React$Component) {
 			if (!coordinate) return null;
 			var cx$1 = coordinate.x, cy = coordinate.y;
 			var _this$props2 = this.props, shape = _this$props2.shape, className = _this$props2.className;
-			var dotProps = _objectSpread$7(_objectSpread$7({ clipPath: ifOverflowMatches(this.props, "hidden") ? "url(#".concat(clipPathId, ")") : void 0 }, filterProps(this.props, true)), {}, {
+			var dotProps = _objectSpread$9(_objectSpread$9({ clipPath: ifOverflowMatches(this.props, "hidden") ? "url(#".concat(clipPathId, ")") : void 0 }, filterProps(this.props, true)), {}, {
 				cx: cx$1,
 				cy
 			});
@@ -52984,8 +53039,8 @@ var ReferenceDot = /* @__PURE__ */ function(_React$Component) {
 		}
 	}]);
 }(import_react.Component);
-_defineProperty$10(ReferenceDot, "displayName", "ReferenceDot");
-_defineProperty$10(ReferenceDot, "defaultProps", {
+_defineProperty$13(ReferenceDot, "displayName", "ReferenceDot");
+_defineProperty$13(ReferenceDot, "defaultProps", {
 	isFront: false,
 	ifOverflow: "discard",
 	xAxisId: 0,
@@ -52996,37 +53051,37 @@ _defineProperty$10(ReferenceDot, "defaultProps", {
 	fillOpacity: 1,
 	strokeWidth: 1
 });
-_defineProperty$10(ReferenceDot, "renderDot", function(option, props) {
+_defineProperty$13(ReferenceDot, "renderDot", function(option, props) {
 	var dot;
 	if (/* @__PURE__ */ import_react.isValidElement(option)) dot = /* @__PURE__ */ import_react.cloneElement(option, props);
-	else if ((0, import_isFunction$6.default)(option)) dot = option(props);
-	else dot = /* @__PURE__ */ import_react.createElement(Dot, _extends$7({}, props, {
+	else if ((0, import_isFunction$8.default)(option)) dot = option(props);
+	else dot = /* @__PURE__ */ import_react.createElement(Dot, _extends$10({}, props, {
 		cx: props.cx,
 		cy: props.cy,
 		className: "recharts-reference-dot-dot"
 	}));
 	return dot;
 });
-var import_isFunction$5 = /* @__PURE__ */ __toESM(require_isFunction());
-function _extends$6() {
-	_extends$6 = Object.assign ? Object.assign.bind() : function(target) {
+var import_isFunction$7 = /* @__PURE__ */ __toESM(require_isFunction());
+function _extends$9() {
+	_extends$9 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$6.apply(this, arguments);
+	return _extends$9.apply(this, arguments);
 }
-function _typeof$9(o$1) {
+function _typeof$12(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$9 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$12 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$9(o$1);
+	}, _typeof$12(o$1);
 }
-function ownKeys$6(e, r$2) {
+function ownKeys$8(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -53036,62 +53091,62 @@ function ownKeys$6(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$6(e) {
+function _objectSpread$8(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$6(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$9(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$6(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$8(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$12(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$8(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _classCallCheck$6(instance, Constructor) {
+function _classCallCheck$9(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$6(target, props) {
+function _defineProperties$9(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$9(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$12(descriptor.key), descriptor);
 	}
 }
-function _createClass$6(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$6(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$6(Constructor, staticProps);
+function _createClass$9(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$9(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$9(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _callSuper$5(t$1, o$1, e) {
-	return o$1 = _getPrototypeOf$5(o$1), _possibleConstructorReturn$5(t$1, _isNativeReflectConstruct$5() ? Reflect.construct(o$1, e || [], _getPrototypeOf$5(t$1).constructor) : o$1.apply(t$1, e));
+function _callSuper$8(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$8(o$1), _possibleConstructorReturn$8(t$1, _isNativeReflectConstruct$8() ? Reflect.construct(o$1, e || [], _getPrototypeOf$8(t$1).constructor) : o$1.apply(t$1, e));
 }
-function _possibleConstructorReturn$5(self$1, call) {
-	if (call && (_typeof$9(call) === "object" || typeof call === "function")) return call;
+function _possibleConstructorReturn$8(self$1, call) {
+	if (call && (_typeof$12(call) === "object" || typeof call === "function")) return call;
 	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-	return _assertThisInitialized$5(self$1);
+	return _assertThisInitialized$8(self$1);
 }
-function _assertThisInitialized$5(self$1) {
+function _assertThisInitialized$8(self$1) {
 	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return self$1;
 }
-function _isNativeReflectConstruct$5() {
+function _isNativeReflectConstruct$8() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$5 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$8 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
-function _getPrototypeOf$5(o$1) {
-	_getPrototypeOf$5 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+function _getPrototypeOf$8(o$1) {
+	_getPrototypeOf$8 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
-	return _getPrototypeOf$5(o$1);
+	return _getPrototypeOf$8(o$1);
 }
-function _inherits$5(subClass, superClass) {
+function _inherits$8(subClass, superClass) {
 	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
 	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
 		value: subClass,
@@ -53099,17 +53154,17 @@ function _inherits$5(subClass, superClass) {
 		configurable: true
 	} });
 	Object.defineProperty(subClass, "prototype", { writable: false });
-	if (superClass) _setPrototypeOf$5(subClass, superClass);
+	if (superClass) _setPrototypeOf$8(subClass, superClass);
 }
-function _setPrototypeOf$5(o$1, p) {
-	_setPrototypeOf$5 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+function _setPrototypeOf$8(o$1, p) {
+	_setPrototypeOf$8 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
-	return _setPrototypeOf$5(o$1, p);
+	return _setPrototypeOf$8(o$1, p);
 }
-function _defineProperty$9(obj, key, value) {
-	key = _toPropertyKey$9(key);
+function _defineProperty$12(obj, key, value) {
+	key = _toPropertyKey$12(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -53119,16 +53174,16 @@ function _defineProperty$9(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$9(t$1) {
-	var i$2 = _toPrimitive$9(t$1, "string");
-	return "symbol" == _typeof$9(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$12(t$1) {
+	var i$2 = _toPrimitive$12(t$1, "string");
+	return "symbol" == _typeof$12(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$9(t$1, r$2) {
-	if ("object" != _typeof$9(t$1) || !t$1) return t$1;
+function _toPrimitive$12(t$1, r$2) {
+	if ("object" != _typeof$12(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$9(i$2)) return i$2;
+		if ("object" != _typeof$12(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -53153,11 +53208,11 @@ var getRect = function getRect$1(hasX1, hasX2, hasY1, hasY2, props) {
 };
 var ReferenceArea = /* @__PURE__ */ function(_React$Component) {
 	function ReferenceArea$1() {
-		_classCallCheck$6(this, ReferenceArea$1);
-		return _callSuper$5(this, ReferenceArea$1, arguments);
+		_classCallCheck$9(this, ReferenceArea$1);
+		return _callSuper$8(this, ReferenceArea$1, arguments);
 	}
-	_inherits$5(ReferenceArea$1, _React$Component);
-	return _createClass$6(ReferenceArea$1, [{
+	_inherits$8(ReferenceArea$1, _React$Component);
+	return _createClass$9(ReferenceArea$1, [{
 		key: "render",
 		value: function render() {
 			var _this$props = this.props, x1 = _this$props.x1, x2 = _this$props.x2, y1 = _this$props.y1, y2 = _this$props.y2, className = _this$props.className, alwaysShow = _this$props.alwaysShow, clipPathId = _this$props.clipPathId;
@@ -53171,12 +53226,12 @@ var ReferenceArea = /* @__PURE__ */ function(_React$Component) {
 			var rect = getRect(hasX1, hasX2, hasY1, hasY2, this.props);
 			if (!rect && !shape) return null;
 			var clipPath = ifOverflowMatches(this.props, "hidden") ? "url(#".concat(clipPathId, ")") : void 0;
-			return /* @__PURE__ */ import_react.createElement(Layer, { className: clsx_default("recharts-reference-area", className) }, ReferenceArea$1.renderRect(shape, _objectSpread$6(_objectSpread$6({ clipPath }, filterProps(this.props, true)), rect)), Label.renderCallByParent(this.props, rect));
+			return /* @__PURE__ */ import_react.createElement(Layer, { className: clsx_default("recharts-reference-area", className) }, ReferenceArea$1.renderRect(shape, _objectSpread$8(_objectSpread$8({ clipPath }, filterProps(this.props, true)), rect)), Label.renderCallByParent(this.props, rect));
 		}
 	}]);
 }(import_react.Component);
-_defineProperty$9(ReferenceArea, "displayName", "ReferenceArea");
-_defineProperty$9(ReferenceArea, "defaultProps", {
+_defineProperty$12(ReferenceArea, "displayName", "ReferenceArea");
+_defineProperty$12(ReferenceArea, "defaultProps", {
 	isFront: false,
 	ifOverflow: "discard",
 	xAxisId: 0,
@@ -53187,11 +53242,11 @@ _defineProperty$9(ReferenceArea, "defaultProps", {
 	stroke: "none",
 	strokeWidth: 1
 });
-_defineProperty$9(ReferenceArea, "renderRect", function(option, props) {
+_defineProperty$12(ReferenceArea, "renderRect", function(option, props) {
 	var rect;
 	if (/* @__PURE__ */ import_react.isValidElement(option)) rect = /* @__PURE__ */ import_react.cloneElement(option, props);
-	else if ((0, import_isFunction$5.default)(option)) rect = option(props);
-	else rect = /* @__PURE__ */ import_react.createElement(Rectangle, _extends$6({}, props, { className: "recharts-reference-area-rect" }));
+	else if ((0, import_isFunction$7.default)(option)) rect = option(props);
+	else rect = /* @__PURE__ */ import_react.createElement(Rectangle, _extends$9({}, props, { className: "recharts-reference-area-rect" }));
 	return rect;
 });
 function getEveryNthWithCondition(array$1, n$1, isValid$1) {
@@ -53261,16 +53316,16 @@ function getEquidistantTicks(sign$1, boundaries, getTickSize, ticks$1, minTickGa
 	}
 	return [];
 }
-var import_isFunction$4 = /* @__PURE__ */ __toESM(require_isFunction());
-function _typeof$8(o$1) {
+var import_isFunction$6 = /* @__PURE__ */ __toESM(require_isFunction());
+function _typeof$11(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$8 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$11 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$8(o$1);
+	}, _typeof$11(o$1);
 }
-function ownKeys$5(e, r$2) {
+function ownKeys$7(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -53280,19 +53335,19 @@ function ownKeys$5(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$5(e) {
+function _objectSpread$7(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$5(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$8(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$5(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$7(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$11(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$7(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$8(obj, key, value) {
-	key = _toPropertyKey$8(key);
+function _defineProperty$11(obj, key, value) {
+	key = _toPropertyKey$11(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -53302,16 +53357,16 @@ function _defineProperty$8(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$8(t$1) {
-	var i$2 = _toPrimitive$8(t$1, "string");
-	return "symbol" == _typeof$8(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$11(t$1) {
+	var i$2 = _toPrimitive$11(t$1, "string");
+	return "symbol" == _typeof$11(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$8(t$1, r$2) {
-	if ("object" != _typeof$8(t$1) || !t$1) return t$1;
+function _toPrimitive$11(t$1, r$2) {
+	if ("object" != _typeof$11(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$8(i$2)) return i$2;
+		if ("object" != _typeof$11(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -53330,11 +53385,11 @@ function getTicksEnd(sign$1, boundaries, getTickSize, ticks$1, minTickGap) {
 		};
 		if (i$3 === len - 1) {
 			var gap = sign$1 * (entry.coordinate + sign$1 * getSize() / 2 - end);
-			result[i$3] = entry = _objectSpread$5(_objectSpread$5({}, entry), {}, { tickCoord: gap > 0 ? entry.coordinate - gap * sign$1 : entry.coordinate });
-		} else result[i$3] = entry = _objectSpread$5(_objectSpread$5({}, entry), {}, { tickCoord: entry.coordinate });
+			result[i$3] = entry = _objectSpread$7(_objectSpread$7({}, entry), {}, { tickCoord: gap > 0 ? entry.coordinate - gap * sign$1 : entry.coordinate });
+		} else result[i$3] = entry = _objectSpread$7(_objectSpread$7({}, entry), {}, { tickCoord: entry.coordinate });
 		if (isVisible(sign$1, entry.tickCoord, getSize, start, end)) {
 			end = entry.tickCoord - sign$1 * (getSize() / 2 + minTickGap);
-			result[i$3] = _objectSpread$5(_objectSpread$5({}, entry), {}, { isShow: true });
+			result[i$3] = _objectSpread$7(_objectSpread$7({}, entry), {}, { isShow: true });
 		}
 	};
 	for (var i$2 = len - 1; i$2 >= 0; i$2--) _loop(i$2);
@@ -53348,12 +53403,12 @@ function getTicksStart(sign$1, boundaries, getTickSize, ticks$1, minTickGap, pre
 		var tail = ticks$1[len - 1];
 		var tailSize = getTickSize(tail, len - 1);
 		var tailGap = sign$1 * (tail.coordinate + sign$1 * tailSize / 2 - end);
-		result[len - 1] = tail = _objectSpread$5(_objectSpread$5({}, tail), {}, { tickCoord: tailGap > 0 ? tail.coordinate - tailGap * sign$1 : tail.coordinate });
+		result[len - 1] = tail = _objectSpread$7(_objectSpread$7({}, tail), {}, { tickCoord: tailGap > 0 ? tail.coordinate - tailGap * sign$1 : tail.coordinate });
 		if (isVisible(sign$1, tail.tickCoord, function() {
 			return tailSize;
 		}, start, end)) {
 			end = tail.tickCoord - sign$1 * (tailSize / 2 + minTickGap);
-			result[len - 1] = _objectSpread$5(_objectSpread$5({}, tail), {}, { isShow: true });
+			result[len - 1] = _objectSpread$7(_objectSpread$7({}, tail), {}, { isShow: true });
 		}
 	}
 	var count$3 = preserveEnd ? len - 1 : len;
@@ -53366,11 +53421,11 @@ function getTicksStart(sign$1, boundaries, getTickSize, ticks$1, minTickGap, pre
 		};
 		if (i$3 === 0) {
 			var gap = sign$1 * (entry.coordinate - sign$1 * getSize() / 2 - start);
-			result[i$3] = entry = _objectSpread$5(_objectSpread$5({}, entry), {}, { tickCoord: gap < 0 ? entry.coordinate - gap * sign$1 : entry.coordinate });
-		} else result[i$3] = entry = _objectSpread$5(_objectSpread$5({}, entry), {}, { tickCoord: entry.coordinate });
+			result[i$3] = entry = _objectSpread$7(_objectSpread$7({}, entry), {}, { tickCoord: gap < 0 ? entry.coordinate - gap * sign$1 : entry.coordinate });
+		} else result[i$3] = entry = _objectSpread$7(_objectSpread$7({}, entry), {}, { tickCoord: entry.coordinate });
 		if (isVisible(sign$1, entry.tickCoord, getSize, start, end)) {
 			start = entry.tickCoord + sign$1 * (getSize() / 2 + minTickGap);
-			result[i$3] = _objectSpread$5(_objectSpread$5({}, entry), {}, { isShow: true });
+			result[i$3] = _objectSpread$7(_objectSpread$7({}, entry), {}, { isShow: true });
 		}
 	};
 	for (var i$2 = 0; i$2 < count$3; i$2++) _loop2(i$2);
@@ -53390,7 +53445,7 @@ function getTicks(props, fontSize, letterSpacing) {
 		height: 0
 	};
 	var getTickSize = function getTickSize$1(content, index$1) {
-		var value = (0, import_isFunction$4.default)(tickFormatter) ? tickFormatter(content.value, index$1) : content.value;
+		var value = (0, import_isFunction$6.default)(tickFormatter) ? tickFormatter(content.value, index$1) : content.value;
 		return sizeKey === "width" ? getAngledTickWidth(getStringSize(value, {
 			fontSize,
 			letterSpacing
@@ -53408,28 +53463,28 @@ function getTicks(props, fontSize, letterSpacing) {
 		return entry.isShow;
 	});
 }
-var import_isFunction$3 = /* @__PURE__ */ __toESM(require_isFunction());
+var import_isFunction$5 = /* @__PURE__ */ __toESM(require_isFunction());
 var import_get$1 = /* @__PURE__ */ __toESM(require_get());
-var _excluded$3 = ["viewBox"], _excluded2$3 = ["viewBox"], _excluded3 = ["ticks"];
-function _typeof$7(o$1) {
+var _excluded$5 = ["viewBox"], _excluded2$4 = ["viewBox"], _excluded3 = ["ticks"];
+function _typeof$10(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$7 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$10 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$7(o$1);
+	}, _typeof$10(o$1);
 }
-function _extends$5() {
-	_extends$5 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$8() {
+	_extends$8 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$5.apply(this, arguments);
+	return _extends$8.apply(this, arguments);
 }
-function ownKeys$4(e, r$2) {
+function ownKeys$6(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -53439,20 +53494,20 @@ function ownKeys$4(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$4(e) {
+function _objectSpread$6(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$4(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$7(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$4(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$6(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$10(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$6(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _objectWithoutProperties$3(source, excluded) {
+function _objectWithoutProperties$5(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$3(source, excluded);
+	var target = _objectWithoutPropertiesLoose$5(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -53465,7 +53520,7 @@ function _objectWithoutProperties$3(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$3(source, excluded) {
+function _objectWithoutPropertiesLoose$5(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -53474,51 +53529,51 @@ function _objectWithoutPropertiesLoose$3(source, excluded) {
 	}
 	return target;
 }
-function _classCallCheck$5(instance, Constructor) {
+function _classCallCheck$8(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$5(target, props) {
+function _defineProperties$8(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$7(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$10(descriptor.key), descriptor);
 	}
 }
-function _createClass$5(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$5(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$5(Constructor, staticProps);
+function _createClass$8(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$8(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$8(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _callSuper$4(t$1, o$1, e) {
-	return o$1 = _getPrototypeOf$4(o$1), _possibleConstructorReturn$4(t$1, _isNativeReflectConstruct$4() ? Reflect.construct(o$1, e || [], _getPrototypeOf$4(t$1).constructor) : o$1.apply(t$1, e));
+function _callSuper$7(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$7(o$1), _possibleConstructorReturn$7(t$1, _isNativeReflectConstruct$7() ? Reflect.construct(o$1, e || [], _getPrototypeOf$7(t$1).constructor) : o$1.apply(t$1, e));
 }
-function _possibleConstructorReturn$4(self$1, call) {
-	if (call && (_typeof$7(call) === "object" || typeof call === "function")) return call;
+function _possibleConstructorReturn$7(self$1, call) {
+	if (call && (_typeof$10(call) === "object" || typeof call === "function")) return call;
 	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-	return _assertThisInitialized$4(self$1);
+	return _assertThisInitialized$7(self$1);
 }
-function _assertThisInitialized$4(self$1) {
+function _assertThisInitialized$7(self$1) {
 	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return self$1;
 }
-function _isNativeReflectConstruct$4() {
+function _isNativeReflectConstruct$7() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$4 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$7 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
-function _getPrototypeOf$4(o$1) {
-	_getPrototypeOf$4 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+function _getPrototypeOf$7(o$1) {
+	_getPrototypeOf$7 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
-	return _getPrototypeOf$4(o$1);
+	return _getPrototypeOf$7(o$1);
 }
-function _inherits$4(subClass, superClass) {
+function _inherits$7(subClass, superClass) {
 	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
 	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
 		value: subClass,
@@ -53526,17 +53581,17 @@ function _inherits$4(subClass, superClass) {
 		configurable: true
 	} });
 	Object.defineProperty(subClass, "prototype", { writable: false });
-	if (superClass) _setPrototypeOf$4(subClass, superClass);
+	if (superClass) _setPrototypeOf$7(subClass, superClass);
 }
-function _setPrototypeOf$4(o$1, p) {
-	_setPrototypeOf$4 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+function _setPrototypeOf$7(o$1, p) {
+	_setPrototypeOf$7 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
-	return _setPrototypeOf$4(o$1, p);
+	return _setPrototypeOf$7(o$1, p);
 }
-function _defineProperty$7(obj, key, value) {
-	key = _toPropertyKey$7(key);
+function _defineProperty$10(obj, key, value) {
+	key = _toPropertyKey$10(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -53546,16 +53601,16 @@ function _defineProperty$7(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$7(t$1) {
-	var i$2 = _toPrimitive$7(t$1, "string");
-	return "symbol" == _typeof$7(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$10(t$1) {
+	var i$2 = _toPrimitive$10(t$1, "string");
+	return "symbol" == _typeof$10(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$7(t$1, r$2) {
-	if ("object" != _typeof$7(t$1) || !t$1) return t$1;
+function _toPrimitive$10(t$1, r$2) {
+	if ("object" != _typeof$10(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$7(i$2)) return i$2;
+		if ("object" != _typeof$10(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -53563,21 +53618,21 @@ function _toPrimitive$7(t$1, r$2) {
 var CartesianAxis = /* @__PURE__ */ function(_Component) {
 	function CartesianAxis$1(props) {
 		var _this;
-		_classCallCheck$5(this, CartesianAxis$1);
-		_this = _callSuper$4(this, CartesianAxis$1, [props]);
+		_classCallCheck$8(this, CartesianAxis$1);
+		_this = _callSuper$7(this, CartesianAxis$1, [props]);
 		_this.state = {
 			fontSize: "",
 			letterSpacing: ""
 		};
 		return _this;
 	}
-	_inherits$4(CartesianAxis$1, _Component);
-	return _createClass$5(CartesianAxis$1, [
+	_inherits$7(CartesianAxis$1, _Component);
+	return _createClass$8(CartesianAxis$1, [
 		{
 			key: "shouldComponentUpdate",
 			value: function shouldComponentUpdate(_ref, nextState) {
-				var viewBox = _ref.viewBox, restProps = _objectWithoutProperties$3(_ref, _excluded$3);
-				var _this$props = this.props, viewBoxOld = _this$props.viewBox, restPropsOld = _objectWithoutProperties$3(_this$props, _excluded2$3);
+				var viewBox = _ref.viewBox, restProps = _objectWithoutProperties$5(_ref, _excluded$5);
+				var _this$props = this.props, viewBoxOld = _this$props.viewBox, restPropsOld = _objectWithoutProperties$5(_this$props, _excluded2$4);
 				return !shallowEqual(viewBox, viewBoxOld) || !shallowEqual(restProps, restPropsOld) || !shallowEqual(nextState, this.state);
 			}
 		},
@@ -53688,10 +53743,10 @@ var CartesianAxis = /* @__PURE__ */ function(_Component) {
 			key: "renderAxisLine",
 			value: function renderAxisLine() {
 				var _this$props5 = this.props, x$2 = _this$props5.x, y$1 = _this$props5.y, width = _this$props5.width, height = _this$props5.height, orientation = _this$props5.orientation, mirror = _this$props5.mirror, axisLine = _this$props5.axisLine;
-				var props = _objectSpread$4(_objectSpread$4(_objectSpread$4({}, filterProps(this.props, false)), filterProps(axisLine, false)), {}, { fill: "none" });
+				var props = _objectSpread$6(_objectSpread$6(_objectSpread$6({}, filterProps(this.props, false)), filterProps(axisLine, false)), {}, { fill: "none" });
 				if (orientation === "top" || orientation === "bottom") {
 					var needHeight = +(orientation === "top" && !mirror || orientation === "bottom" && mirror);
-					props = _objectSpread$4(_objectSpread$4({}, props), {}, {
+					props = _objectSpread$6(_objectSpread$6({}, props), {}, {
 						x1: x$2,
 						y1: y$1 + needHeight * height,
 						x2: x$2 + width,
@@ -53699,14 +53754,14 @@ var CartesianAxis = /* @__PURE__ */ function(_Component) {
 					});
 				} else {
 					var needWidth = +(orientation === "left" && !mirror || orientation === "right" && mirror);
-					props = _objectSpread$4(_objectSpread$4({}, props), {}, {
+					props = _objectSpread$6(_objectSpread$6({}, props), {}, {
 						x1: x$2 + needWidth * width,
 						y1: y$1,
 						x2: x$2 + needWidth * width,
 						y2: y$1 + height
 					});
 				}
-				return /* @__PURE__ */ import_react.createElement("line", _extends$5({}, props, { className: clsx_default("recharts-cartesian-axis-line", (0, import_get$1.default)(axisLine, "className")) }));
+				return /* @__PURE__ */ import_react.createElement("line", _extends$8({}, props, { className: clsx_default("recharts-cartesian-axis-line", (0, import_get$1.default)(axisLine, "className")) }));
 			}
 		},
 		{
@@ -53714,15 +53769,15 @@ var CartesianAxis = /* @__PURE__ */ function(_Component) {
 			value: function renderTicks(ticks$1, fontSize, letterSpacing) {
 				var _this2 = this;
 				var _this$props6 = this.props, tickLine = _this$props6.tickLine, stroke = _this$props6.stroke, tick = _this$props6.tick, tickFormatter = _this$props6.tickFormatter, unit$1 = _this$props6.unit;
-				var finalTicks = getTicks(_objectSpread$4(_objectSpread$4({}, this.props), {}, { ticks: ticks$1 }), fontSize, letterSpacing);
+				var finalTicks = getTicks(_objectSpread$6(_objectSpread$6({}, this.props), {}, { ticks: ticks$1 }), fontSize, letterSpacing);
 				var textAnchor = this.getTickTextAnchor();
 				var verticalAnchor = this.getTickVerticalAnchor();
 				var axisProps = filterProps(this.props, false);
 				var customTickProps = filterProps(tick, false);
-				var tickLineProps = _objectSpread$4(_objectSpread$4({}, axisProps), {}, { fill: "none" }, filterProps(tickLine, false));
+				var tickLineProps = _objectSpread$6(_objectSpread$6({}, axisProps), {}, { fill: "none" }, filterProps(tickLine, false));
 				var items = finalTicks.map(function(entry, i$2) {
 					var _this2$getTickLineCoo = _this2.getTickLineCoord(entry), lineCoord = _this2$getTickLineCoo.line, tickCoord = _this2$getTickLineCoo.tick;
-					var tickProps = _objectSpread$4(_objectSpread$4(_objectSpread$4(_objectSpread$4({
+					var tickProps = _objectSpread$6(_objectSpread$6(_objectSpread$6(_objectSpread$6({
 						textAnchor,
 						verticalAnchor
 					}, axisProps), {}, {
@@ -53734,10 +53789,10 @@ var CartesianAxis = /* @__PURE__ */ function(_Component) {
 						visibleTicksCount: finalTicks.length,
 						tickFormatter
 					});
-					return /* @__PURE__ */ import_react.createElement(Layer, _extends$5({
+					return /* @__PURE__ */ import_react.createElement(Layer, _extends$8({
 						className: "recharts-cartesian-axis-tick",
 						key: "tick-".concat(entry.value, "-").concat(entry.coordinate, "-").concat(entry.tickCoord)
-					}, adaptEventsOfChild(_this2.props, entry, i$2)), tickLine && /* @__PURE__ */ import_react.createElement("line", _extends$5({}, tickLineProps, lineCoord, { className: clsx_default("recharts-cartesian-axis-tick-line", (0, import_get$1.default)(tickLine, "className")) })), tick && CartesianAxis$1.renderTickItem(tick, tickProps, "".concat((0, import_isFunction$3.default)(tickFormatter) ? tickFormatter(entry.value, i$2) : entry.value).concat(unit$1 || "")));
+					}, adaptEventsOfChild(_this2.props, entry, i$2)), tickLine && /* @__PURE__ */ import_react.createElement("line", _extends$8({}, tickLineProps, lineCoord, { className: clsx_default("recharts-cartesian-axis-tick-line", (0, import_get$1.default)(tickLine, "className")) })), tick && CartesianAxis$1.renderTickItem(tick, tickProps, "".concat((0, import_isFunction$5.default)(tickFormatter) ? tickFormatter(entry.value, i$2) : entry.value).concat(unit$1 || "")));
 				});
 				return /* @__PURE__ */ import_react.createElement("g", { className: "recharts-cartesian-axis-ticks" }, items);
 			}
@@ -53748,9 +53803,9 @@ var CartesianAxis = /* @__PURE__ */ function(_Component) {
 				var _this3 = this;
 				var _this$props7 = this.props, axisLine = _this$props7.axisLine, width = _this$props7.width, height = _this$props7.height, ticksGenerator = _this$props7.ticksGenerator, className = _this$props7.className;
 				if (_this$props7.hide) return null;
-				var _this$props8 = this.props, ticks$1 = _this$props8.ticks, noTicksProps = _objectWithoutProperties$3(_this$props8, _excluded3);
+				var _this$props8 = this.props, ticks$1 = _this$props8.ticks, noTicksProps = _objectWithoutProperties$5(_this$props8, _excluded3);
 				var finalTicks = ticks$1;
-				if ((0, import_isFunction$3.default)(ticksGenerator)) finalTicks = ticks$1 && ticks$1.length > 0 ? ticksGenerator(this.props) : ticksGenerator(noTicksProps);
+				if ((0, import_isFunction$5.default)(ticksGenerator)) finalTicks = ticks$1 && ticks$1.length > 0 ? ticksGenerator(this.props) : ticksGenerator(noTicksProps);
 				if (width <= 0 || height <= 0 || !finalTicks || !finalTicks.length) return null;
 				return /* @__PURE__ */ import_react.createElement(Layer, {
 					className: clsx_default("recharts-cartesian-axis", className),
@@ -53765,15 +53820,15 @@ var CartesianAxis = /* @__PURE__ */ function(_Component) {
 		value: function renderTickItem(option, props, value) {
 			var tickItem;
 			var combinedClassName = clsx_default(props.className, "recharts-cartesian-axis-tick-value");
-			if (/* @__PURE__ */ import_react.isValidElement(option)) tickItem = /* @__PURE__ */ import_react.cloneElement(option, _objectSpread$4(_objectSpread$4({}, props), {}, { className: combinedClassName }));
-			else if ((0, import_isFunction$3.default)(option)) tickItem = option(_objectSpread$4(_objectSpread$4({}, props), {}, { className: combinedClassName }));
-			else tickItem = /* @__PURE__ */ import_react.createElement(Text, _extends$5({}, props, { className: "recharts-cartesian-axis-tick-value" }), value);
+			if (/* @__PURE__ */ import_react.isValidElement(option)) tickItem = /* @__PURE__ */ import_react.cloneElement(option, _objectSpread$6(_objectSpread$6({}, props), {}, { className: combinedClassName }));
+			else if ((0, import_isFunction$5.default)(option)) tickItem = option(_objectSpread$6(_objectSpread$6({}, props), {}, { className: combinedClassName }));
+			else tickItem = /* @__PURE__ */ import_react.createElement(Text, _extends$8({}, props, { className: "recharts-cartesian-axis-tick-value" }), value);
 			return tickItem;
 		}
 	}]);
 }(import_react.Component);
-_defineProperty$7(CartesianAxis, "displayName", "CartesianAxis");
-_defineProperty$7(CartesianAxis, "defaultProps", {
+_defineProperty$10(CartesianAxis, "displayName", "CartesianAxis");
+_defineProperty$10(CartesianAxis, "defaultProps", {
 	x: 0,
 	y: 0,
 	width: 0,
@@ -53796,23 +53851,23 @@ _defineProperty$7(CartesianAxis, "defaultProps", {
 	tickMargin: 2,
 	interval: "preserveEnd"
 });
-var import_isFunction$2 = /* @__PURE__ */ __toESM(require_isFunction());
-var _excluded$2 = [
+var import_isFunction$4 = /* @__PURE__ */ __toESM(require_isFunction());
+var _excluded$4 = [
 	"x1",
 	"y1",
 	"x2",
 	"y2",
 	"key"
-], _excluded2$2 = ["offset"];
-function _typeof$6(o$1) {
+], _excluded2$3 = ["offset"];
+function _typeof$9(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$6 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$9 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$6(o$1);
+	}, _typeof$9(o$1);
 }
-function ownKeys$3(e, r$2) {
+function ownKeys$5(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -53822,19 +53877,19 @@ function ownKeys$3(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$3(e) {
+function _objectSpread$5(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$3(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$6(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$3(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$5(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$9(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$5(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
 	return e;
 }
-function _defineProperty$6(obj, key, value) {
-	key = _toPropertyKey$6(key);
+function _defineProperty$9(obj, key, value) {
+	key = _toPropertyKey$9(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -53844,33 +53899,33 @@ function _defineProperty$6(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$6(t$1) {
-	var i$2 = _toPrimitive$6(t$1, "string");
-	return "symbol" == _typeof$6(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$9(t$1) {
+	var i$2 = _toPrimitive$9(t$1, "string");
+	return "symbol" == _typeof$9(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$6(t$1, r$2) {
-	if ("object" != _typeof$6(t$1) || !t$1) return t$1;
+function _toPrimitive$9(t$1, r$2) {
+	if ("object" != _typeof$9(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$6(i$2)) return i$2;
+		if ("object" != _typeof$9(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
 }
-function _extends$4() {
-	_extends$4 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$7() {
+	_extends$7 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$4.apply(this, arguments);
+	return _extends$7.apply(this, arguments);
 }
-function _objectWithoutProperties$2(source, excluded) {
+function _objectWithoutProperties$4(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$2(source, excluded);
+	var target = _objectWithoutPropertiesLoose$4(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -53883,7 +53938,7 @@ function _objectWithoutProperties$2(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$2(source, excluded) {
+function _objectWithoutPropertiesLoose$4(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -53911,12 +53966,12 @@ var Background = function Background$1(props) {
 function renderLineItem(option, props) {
 	var lineItem;
 	if (/* @__PURE__ */ import_react.isValidElement(option)) lineItem = /* @__PURE__ */ import_react.cloneElement(option, props);
-	else if ((0, import_isFunction$2.default)(option)) lineItem = option(props);
+	else if ((0, import_isFunction$4.default)(option)) lineItem = option(props);
 	else {
-		var x1 = props.x1, y1 = props.y1, x2 = props.x2, y2 = props.y2, key = props.key, _filterProps = filterProps(_objectWithoutProperties$2(props, _excluded$2), false);
+		var x1 = props.x1, y1 = props.y1, x2 = props.x2, y2 = props.y2, key = props.key, _filterProps = filterProps(_objectWithoutProperties$4(props, _excluded$4), false);
 		_filterProps.offset;
-		var restOfFilteredProps = _objectWithoutProperties$2(_filterProps, _excluded2$2);
-		lineItem = /* @__PURE__ */ import_react.createElement("line", _extends$4({}, restOfFilteredProps, {
+		var restOfFilteredProps = _objectWithoutProperties$4(_filterProps, _excluded2$3);
+		lineItem = /* @__PURE__ */ import_react.createElement("line", _extends$7({}, restOfFilteredProps, {
 			x1,
 			y1,
 			x2,
@@ -53931,7 +53986,7 @@ function HorizontalGridLines(props) {
 	var x$2 = props.x, width = props.width, _props$horizontal = props.horizontal, horizontal = _props$horizontal === void 0 ? true : _props$horizontal, horizontalPoints = props.horizontalPoints;
 	if (!horizontal || !horizontalPoints || !horizontalPoints.length) return null;
 	var items = horizontalPoints.map(function(entry, i$2) {
-		return renderLineItem(horizontal, _objectSpread$3(_objectSpread$3({}, props), {}, {
+		return renderLineItem(horizontal, _objectSpread$5(_objectSpread$5({}, props), {}, {
 			x1: x$2,
 			y1: entry,
 			x2: x$2 + width,
@@ -53946,7 +54001,7 @@ function VerticalGridLines(props) {
 	var y$1 = props.y, height = props.height, _props$vertical = props.vertical, vertical = _props$vertical === void 0 ? true : _props$vertical, verticalPoints = props.verticalPoints;
 	if (!vertical || !verticalPoints || !verticalPoints.length) return null;
 	var items = verticalPoints.map(function(entry, i$2) {
-		return renderLineItem(vertical, _objectSpread$3(_objectSpread$3({}, props), {}, {
+		return renderLineItem(vertical, _objectSpread$5(_objectSpread$5({}, props), {}, {
 			x1: entry,
 			y1: y$1,
 			x2: entry,
@@ -54013,7 +54068,7 @@ function VerticalStripes(props) {
 }
 var defaultVerticalCoordinatesGenerator = function defaultVerticalCoordinatesGenerator$1(_ref, syncWithTicks) {
 	var xAxis = _ref.xAxis, width = _ref.width, height = _ref.height, offset$3 = _ref.offset;
-	return getCoordinatesOfGrid(getTicks(_objectSpread$3(_objectSpread$3(_objectSpread$3({}, CartesianAxis.defaultProps), xAxis), {}, {
+	return getCoordinatesOfGrid(getTicks(_objectSpread$5(_objectSpread$5(_objectSpread$5({}, CartesianAxis.defaultProps), xAxis), {}, {
 		ticks: getTicksOfAxis(xAxis, true),
 		viewBox: {
 			x: 0,
@@ -54025,7 +54080,7 @@ var defaultVerticalCoordinatesGenerator = function defaultVerticalCoordinatesGen
 };
 var defaultHorizontalCoordinatesGenerator = function defaultHorizontalCoordinatesGenerator$1(_ref2, syncWithTicks) {
 	var yAxis = _ref2.yAxis, width = _ref2.width, height = _ref2.height, offset$3 = _ref2.offset;
-	return getCoordinatesOfGrid(getTicks(_objectSpread$3(_objectSpread$3(_objectSpread$3({}, CartesianAxis.defaultProps), yAxis), {}, {
+	return getCoordinatesOfGrid(getTicks(_objectSpread$5(_objectSpread$5(_objectSpread$5({}, CartesianAxis.defaultProps), yAxis), {}, {
 		ticks: getTicksOfAxis(yAxis, true),
 		viewBox: {
 			x: 0,
@@ -54050,7 +54105,7 @@ function CartesianGrid(props) {
 	var chartWidth = useChartWidth();
 	var chartHeight = useChartHeight();
 	var offset$3 = useOffset();
-	var propsIncludingDefaults = _objectSpread$3(_objectSpread$3({}, props), {}, {
+	var propsIncludingDefaults = _objectSpread$5(_objectSpread$5({}, props), {}, {
 		stroke: (_props$stroke = props.stroke) !== null && _props$stroke !== void 0 ? _props$stroke : defaultProps.stroke,
 		fill: (_props$fill = props.fill) !== null && _props$fill !== void 0 ? _props$fill : defaultProps.fill,
 		horizontal: (_props$horizontal3 = props.horizontal) !== null && _props$horizontal3 !== void 0 ? _props$horizontal3 : defaultProps.horizontal,
@@ -54069,26 +54124,26 @@ function CartesianGrid(props) {
 	var verticalCoordinatesGenerator = propsIncludingDefaults.verticalCoordinatesGenerator || defaultVerticalCoordinatesGenerator;
 	var horizontalCoordinatesGenerator = propsIncludingDefaults.horizontalCoordinatesGenerator || defaultHorizontalCoordinatesGenerator;
 	var horizontalPoints = propsIncludingDefaults.horizontalPoints, verticalPoints = propsIncludingDefaults.verticalPoints;
-	if ((!horizontalPoints || !horizontalPoints.length) && (0, import_isFunction$2.default)(horizontalCoordinatesGenerator)) {
+	if ((!horizontalPoints || !horizontalPoints.length) && (0, import_isFunction$4.default)(horizontalCoordinatesGenerator)) {
 		var isHorizontalValues = horizontalValues && horizontalValues.length;
 		var generatorResult = horizontalCoordinatesGenerator({
-			yAxis: yAxis ? _objectSpread$3(_objectSpread$3({}, yAxis), {}, { ticks: isHorizontalValues ? horizontalValues : yAxis.ticks }) : void 0,
+			yAxis: yAxis ? _objectSpread$5(_objectSpread$5({}, yAxis), {}, { ticks: isHorizontalValues ? horizontalValues : yAxis.ticks }) : void 0,
 			width: chartWidth,
 			height: chartHeight,
 			offset: offset$3
 		}, isHorizontalValues ? true : syncWithTicks);
-		warn(Array.isArray(generatorResult), "horizontalCoordinatesGenerator should return Array but instead it returned [".concat(_typeof$6(generatorResult), "]"));
+		warn(Array.isArray(generatorResult), "horizontalCoordinatesGenerator should return Array but instead it returned [".concat(_typeof$9(generatorResult), "]"));
 		if (Array.isArray(generatorResult)) horizontalPoints = generatorResult;
 	}
-	if ((!verticalPoints || !verticalPoints.length) && (0, import_isFunction$2.default)(verticalCoordinatesGenerator)) {
+	if ((!verticalPoints || !verticalPoints.length) && (0, import_isFunction$4.default)(verticalCoordinatesGenerator)) {
 		var isVerticalValues = verticalValues && verticalValues.length;
 		var _generatorResult = verticalCoordinatesGenerator({
-			xAxis: xAxis ? _objectSpread$3(_objectSpread$3({}, xAxis), {}, { ticks: isVerticalValues ? verticalValues : xAxis.ticks }) : void 0,
+			xAxis: xAxis ? _objectSpread$5(_objectSpread$5({}, xAxis), {}, { ticks: isVerticalValues ? verticalValues : xAxis.ticks }) : void 0,
 			width: chartWidth,
 			height: chartHeight,
 			offset: offset$3
 		}, isVerticalValues ? true : syncWithTicks);
-		warn(Array.isArray(_generatorResult), "verticalCoordinatesGenerator should return Array but instead it returned [".concat(_typeof$6(_generatorResult), "]"));
+		warn(Array.isArray(_generatorResult), "verticalCoordinatesGenerator should return Array but instead it returned [".concat(_typeof$9(_generatorResult), "]"));
 		if (Array.isArray(_generatorResult)) verticalPoints = _generatorResult;
 	}
 	return /* @__PURE__ */ import_react.createElement("g", { className: "recharts-cartesian-grid" }, /* @__PURE__ */ import_react.createElement(Background, {
@@ -54099,39 +54154,39 @@ function CartesianGrid(props) {
 		width: propsIncludingDefaults.width,
 		height: propsIncludingDefaults.height,
 		ry: propsIncludingDefaults.ry
-	}), /* @__PURE__ */ import_react.createElement(HorizontalGridLines, _extends$4({}, propsIncludingDefaults, {
+	}), /* @__PURE__ */ import_react.createElement(HorizontalGridLines, _extends$7({}, propsIncludingDefaults, {
 		offset: offset$3,
 		horizontalPoints,
 		xAxis,
 		yAxis
-	})), /* @__PURE__ */ import_react.createElement(VerticalGridLines, _extends$4({}, propsIncludingDefaults, {
+	})), /* @__PURE__ */ import_react.createElement(VerticalGridLines, _extends$7({}, propsIncludingDefaults, {
 		offset: offset$3,
 		verticalPoints,
 		xAxis,
 		yAxis
-	})), /* @__PURE__ */ import_react.createElement(HorizontalStripes, _extends$4({}, propsIncludingDefaults, { horizontalPoints })), /* @__PURE__ */ import_react.createElement(VerticalStripes, _extends$4({}, propsIncludingDefaults, { verticalPoints })));
+	})), /* @__PURE__ */ import_react.createElement(HorizontalStripes, _extends$7({}, propsIncludingDefaults, { horizontalPoints })), /* @__PURE__ */ import_react.createElement(VerticalStripes, _extends$7({}, propsIncludingDefaults, { verticalPoints })));
 }
 CartesianGrid.displayName = "CartesianGrid";
-var import_isFunction$1 = /* @__PURE__ */ __toESM(require_isFunction());
-var import_isNil$1 = /* @__PURE__ */ __toESM(require_isNil());
-var import_isEqual = /* @__PURE__ */ __toESM(require_isEqual());
-var _excluded$1 = [
+var import_isFunction$3 = /* @__PURE__ */ __toESM(require_isFunction());
+var import_isNil$3 = /* @__PURE__ */ __toESM(require_isNil());
+var import_isEqual$2 = /* @__PURE__ */ __toESM(require_isEqual());
+var _excluded$3 = [
 	"type",
 	"layout",
 	"connectNulls",
 	"ref"
-], _excluded2$1 = ["key"];
-function _typeof$5(o$1) {
+], _excluded2$2 = ["key"];
+function _typeof$8(o$1) {
 	"@babel/helpers - typeof";
-	return _typeof$5 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+	return _typeof$8 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
 		return typeof o$2;
 	} : function(o$2) {
 		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
-	}, _typeof$5(o$1);
+	}, _typeof$8(o$1);
 }
-function _objectWithoutProperties$1(source, excluded) {
+function _objectWithoutProperties$3(source, excluded) {
 	if (source == null) return {};
-	var target = _objectWithoutPropertiesLoose$1(source, excluded);
+	var target = _objectWithoutPropertiesLoose$3(source, excluded);
 	var key, i$2;
 	if (Object.getOwnPropertySymbols) {
 		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
@@ -54144,7 +54199,7 @@ function _objectWithoutProperties$1(source, excluded) {
 	}
 	return target;
 }
-function _objectWithoutPropertiesLoose$1(source, excluded) {
+function _objectWithoutPropertiesLoose$3(source, excluded) {
 	if (source == null) return {};
 	var target = {};
 	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
@@ -54153,17 +54208,17 @@ function _objectWithoutPropertiesLoose$1(source, excluded) {
 	}
 	return target;
 }
-function _extends$3() {
-	_extends$3 = Object.assign ? Object.assign.bind() : function(target) {
+function _extends$6() {
+	_extends$6 = Object.assign ? Object.assign.bind() : function(target) {
 		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
 			var source = arguments[i$2];
 			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
 		}
 		return target;
 	};
-	return _extends$3.apply(this, arguments);
+	return _extends$6.apply(this, arguments);
 }
-function ownKeys$2(e, r$2) {
+function ownKeys$4(e, r$2) {
 	var t$1 = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var o$1 = Object.getOwnPropertySymbols(e);
@@ -54173,12 +54228,12 @@ function ownKeys$2(e, r$2) {
 	}
 	return t$1;
 }
-function _objectSpread$2(e) {
+function _objectSpread$4(e) {
 	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
 		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
-		r$2 % 2 ? ownKeys$2(Object(t$1), !0).forEach(function(r$3) {
-			_defineProperty$5(e, r$3, t$1[r$3]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$2(Object(t$1)).forEach(function(r$3) {
+		r$2 % 2 ? ownKeys$4(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$8(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$4(Object(t$1)).forEach(function(r$3) {
 			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
 		});
 	}
@@ -54209,51 +54264,51 @@ function _arrayLikeToArray$2(arr, len) {
 	for (var i$2 = 0, arr2 = new Array(len); i$2 < len; i$2++) arr2[i$2] = arr[i$2];
 	return arr2;
 }
-function _classCallCheck$4(instance, Constructor) {
+function _classCallCheck$7(instance, Constructor) {
 	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties$4(target, props) {
+function _defineProperties$7(target, props) {
 	for (var i$2 = 0; i$2 < props.length; i$2++) {
 		var descriptor = props[i$2];
 		descriptor.enumerable = descriptor.enumerable || false;
 		descriptor.configurable = true;
 		if ("value" in descriptor) descriptor.writable = true;
-		Object.defineProperty(target, _toPropertyKey$5(descriptor.key), descriptor);
+		Object.defineProperty(target, _toPropertyKey$8(descriptor.key), descriptor);
 	}
 }
-function _createClass$4(Constructor, protoProps, staticProps) {
-	if (protoProps) _defineProperties$4(Constructor.prototype, protoProps);
-	if (staticProps) _defineProperties$4(Constructor, staticProps);
+function _createClass$7(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$7(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$7(Constructor, staticProps);
 	Object.defineProperty(Constructor, "prototype", { writable: false });
 	return Constructor;
 }
-function _callSuper$3(t$1, o$1, e) {
-	return o$1 = _getPrototypeOf$3(o$1), _possibleConstructorReturn$3(t$1, _isNativeReflectConstruct$3() ? Reflect.construct(o$1, e || [], _getPrototypeOf$3(t$1).constructor) : o$1.apply(t$1, e));
+function _callSuper$6(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$6(o$1), _possibleConstructorReturn$6(t$1, _isNativeReflectConstruct$6() ? Reflect.construct(o$1, e || [], _getPrototypeOf$6(t$1).constructor) : o$1.apply(t$1, e));
 }
-function _possibleConstructorReturn$3(self$1, call) {
-	if (call && (_typeof$5(call) === "object" || typeof call === "function")) return call;
+function _possibleConstructorReturn$6(self$1, call) {
+	if (call && (_typeof$8(call) === "object" || typeof call === "function")) return call;
 	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-	return _assertThisInitialized$3(self$1);
+	return _assertThisInitialized$6(self$1);
 }
-function _assertThisInitialized$3(self$1) {
+function _assertThisInitialized$6(self$1) {
 	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return self$1;
 }
-function _isNativeReflectConstruct$3() {
+function _isNativeReflectConstruct$6() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$3 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$6 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
-function _getPrototypeOf$3(o$1) {
-	_getPrototypeOf$3 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+function _getPrototypeOf$6(o$1) {
+	_getPrototypeOf$6 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
-	return _getPrototypeOf$3(o$1);
+	return _getPrototypeOf$6(o$1);
 }
-function _inherits$3(subClass, superClass) {
+function _inherits$6(subClass, superClass) {
 	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
 	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
 		value: subClass,
@@ -54261,17 +54316,17 @@ function _inherits$3(subClass, superClass) {
 		configurable: true
 	} });
 	Object.defineProperty(subClass, "prototype", { writable: false });
-	if (superClass) _setPrototypeOf$3(subClass, superClass);
+	if (superClass) _setPrototypeOf$6(subClass, superClass);
 }
-function _setPrototypeOf$3(o$1, p) {
-	_setPrototypeOf$3 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+function _setPrototypeOf$6(o$1, p) {
+	_setPrototypeOf$6 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
-	return _setPrototypeOf$3(o$1, p);
+	return _setPrototypeOf$6(o$1, p);
 }
-function _defineProperty$5(obj, key, value) {
-	key = _toPropertyKey$5(key);
+function _defineProperty$8(obj, key, value) {
+	key = _toPropertyKey$8(key);
 	if (key in obj) Object.defineProperty(obj, key, {
 		value,
 		enumerable: true,
@@ -54281,16 +54336,16 @@ function _defineProperty$5(obj, key, value) {
 	else obj[key] = value;
 	return obj;
 }
-function _toPropertyKey$5(t$1) {
-	var i$2 = _toPrimitive$5(t$1, "string");
-	return "symbol" == _typeof$5(i$2) ? i$2 : i$2 + "";
+function _toPropertyKey$8(t$1) {
+	var i$2 = _toPrimitive$8(t$1, "string");
+	return "symbol" == _typeof$8(i$2) ? i$2 : i$2 + "";
 }
-function _toPrimitive$5(t$1, r$2) {
-	if ("object" != _typeof$5(t$1) || !t$1) return t$1;
+function _toPrimitive$8(t$1, r$2) {
+	if ("object" != _typeof$8(t$1) || !t$1) return t$1;
 	var e = t$1[Symbol.toPrimitive];
 	if (void 0 !== e) {
 		var i$2 = e.call(t$1, r$2 || "default");
-		if ("object" != _typeof$5(i$2)) return i$2;
+		if ("object" != _typeof$8(i$2)) return i$2;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return ("string" === r$2 ? String : Number)(t$1);
@@ -54298,17 +54353,17 @@ function _toPrimitive$5(t$1, r$2) {
 var Line = /* @__PURE__ */ function(_PureComponent) {
 	function Line$1() {
 		var _this;
-		_classCallCheck$4(this, Line$1);
+		_classCallCheck$7(this, Line$1);
 		for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) args[_key] = arguments[_key];
-		_this = _callSuper$3(this, Line$1, [].concat(args));
-		_defineProperty$5(_this, "state", {
+		_this = _callSuper$6(this, Line$1, [].concat(args));
+		_defineProperty$8(_this, "state", {
 			isAnimationFinished: true,
 			totalLength: 0
 		});
-		_defineProperty$5(_this, "generateSimpleStrokeDasharray", function(totalLength, length) {
+		_defineProperty$8(_this, "generateSimpleStrokeDasharray", function(totalLength, length) {
 			return "".concat(length, "px ").concat(totalLength - length, "px");
 		});
-		_defineProperty$5(_this, "getStrokeDasharray", function(length, totalLength, lines) {
+		_defineProperty$8(_this, "getStrokeDasharray", function(length, totalLength, lines) {
 			var lineLength = lines.reduce(function(pre, next) {
 				return pre + next;
 			});
@@ -54326,22 +54381,22 @@ var Line = /* @__PURE__ */ function(_PureComponent) {
 				return "".concat(line, "px");
 			}).join(", ");
 		});
-		_defineProperty$5(_this, "id", uniqueId("recharts-line-"));
-		_defineProperty$5(_this, "pathRef", function(node) {
+		_defineProperty$8(_this, "id", uniqueId("recharts-line-"));
+		_defineProperty$8(_this, "pathRef", function(node) {
 			_this.mainCurve = node;
 		});
-		_defineProperty$5(_this, "handleAnimationEnd", function() {
+		_defineProperty$8(_this, "handleAnimationEnd", function() {
 			_this.setState({ isAnimationFinished: true });
 			if (_this.props.onAnimationEnd) _this.props.onAnimationEnd();
 		});
-		_defineProperty$5(_this, "handleAnimationStart", function() {
+		_defineProperty$8(_this, "handleAnimationStart", function() {
 			_this.setState({ isAnimationFinished: false });
 			if (_this.props.onAnimationStart) _this.props.onAnimationStart();
 		});
 		return _this;
 	}
-	_inherits$3(Line$1, _PureComponent);
-	return _createClass$4(Line$1, [
+	_inherits$6(Line$1, _PureComponent);
+	return _createClass$7(Line$1, [
 		{
 			key: "componentDidMount",
 			value: function componentDidMount() {
@@ -54405,7 +54460,7 @@ var Line = /* @__PURE__ */ function(_PureComponent) {
 				var lineProps = filterProps(this.props, false);
 				var customDotProps = filterProps(dot, true);
 				var dots = points.map(function(entry, i$2) {
-					var dotProps = _objectSpread$2(_objectSpread$2(_objectSpread$2({
+					var dotProps = _objectSpread$4(_objectSpread$4(_objectSpread$4({
 						key: "dot-".concat(i$2),
 						r: 3
 					}, lineProps), customDotProps), {}, {
@@ -54420,7 +54475,7 @@ var Line = /* @__PURE__ */ function(_PureComponent) {
 					return Line$1.renderDotItem(dot, dotProps);
 				});
 				var dotsProps = { clipPath: needClip ? "url(#clipPath-".concat(clipDot ? "" : "dots-").concat(clipPathId, ")") : null };
-				return /* @__PURE__ */ import_react.createElement(Layer, _extends$3({
+				return /* @__PURE__ */ import_react.createElement(Layer, _extends$6({
 					className: "recharts-line-dots",
 					key: "dots"
 				}, dotsProps), dots);
@@ -54431,7 +54486,7 @@ var Line = /* @__PURE__ */ function(_PureComponent) {
 			value: function renderCurveStatically(points, needClip, clipPathId, props) {
 				var _this$props3 = this.props, type = _this$props3.type, layout = _this$props3.layout, connectNulls = _this$props3.connectNulls;
 				_this$props3.ref;
-				var curveProps = _objectSpread$2(_objectSpread$2(_objectSpread$2({}, filterProps(_objectWithoutProperties$1(_this$props3, _excluded$1), true)), {}, {
+				var curveProps = _objectSpread$4(_objectSpread$4(_objectSpread$4({}, filterProps(_objectWithoutProperties$3(_this$props3, _excluded$3), true)), {}, {
 					fill: "none",
 					className: "recharts-line-curve",
 					clipPath: needClip ? "url(#clipPath-".concat(clipPathId, ")") : null,
@@ -54441,7 +54496,7 @@ var Line = /* @__PURE__ */ function(_PureComponent) {
 					layout,
 					connectNulls
 				});
-				return /* @__PURE__ */ import_react.createElement(Curve, _extends$3({}, curveProps, { pathRef: this.pathRef }));
+				return /* @__PURE__ */ import_react.createElement(Curve, _extends$6({}, curveProps, { pathRef: this.pathRef }));
 			}
 		},
 		{
@@ -54470,7 +54525,7 @@ var Line = /* @__PURE__ */ function(_PureComponent) {
 								var prev = prevPoints[prevPointIndex];
 								var interpolatorX = interpolateNumber(prev.x, entry.x);
 								var interpolatorY = interpolateNumber(prev.y, entry.y);
-								return _objectSpread$2(_objectSpread$2({}, entry), {}, {
+								return _objectSpread$4(_objectSpread$4({}, entry), {}, {
 									x: interpolatorX(t$1),
 									y: interpolatorY(t$1)
 								});
@@ -54478,12 +54533,12 @@ var Line = /* @__PURE__ */ function(_PureComponent) {
 							if (animateNewValues) {
 								var _interpolatorX = interpolateNumber(width * 2, entry.x);
 								var _interpolatorY = interpolateNumber(height / 2, entry.y);
-								return _objectSpread$2(_objectSpread$2({}, entry), {}, {
+								return _objectSpread$4(_objectSpread$4({}, entry), {}, {
 									x: _interpolatorX(t$1),
 									y: _interpolatorY(t$1)
 								});
 							}
-							return _objectSpread$2(_objectSpread$2({}, entry), {}, {
+							return _objectSpread$4(_objectSpread$4({}, entry), {}, {
 								x: entry.x,
 								y: entry.y
 							});
@@ -54507,7 +54562,7 @@ var Line = /* @__PURE__ */ function(_PureComponent) {
 			value: function renderCurve(needClip, clipPathId) {
 				var _this$props5 = this.props, points = _this$props5.points, isAnimationActive = _this$props5.isAnimationActive;
 				var _this$state2 = this.state, prevPoints = _this$state2.prevPoints, totalLength = _this$state2.totalLength;
-				if (isAnimationActive && points && points.length && (!prevPoints && totalLength > 0 || !(0, import_isEqual.default)(prevPoints, points))) return this.renderCurveWithAnimation(needClip, clipPathId);
+				if (isAnimationActive && points && points.length && (!prevPoints && totalLength > 0 || !(0, import_isEqual$2.default)(prevPoints, points))) return this.renderCurveWithAnimation(needClip, clipPathId);
 				return this.renderCurveStatically(points, needClip, clipPathId);
 			}
 		},
@@ -54523,7 +54578,7 @@ var Line = /* @__PURE__ */ function(_PureComponent) {
 				var needClipX = xAxis && xAxis.allowDataOverflow;
 				var needClipY = yAxis && yAxis.allowDataOverflow;
 				var needClip = needClipX || needClipY;
-				var clipPathId = (0, import_isNil$1.default)(id) ? this.id : id;
+				var clipPathId = (0, import_isNil$3.default)(id) ? this.id : id;
 				var _ref2 = (_filterProps = filterProps(dot, false)) !== null && _filterProps !== void 0 ? _filterProps : {
 					r: 3,
 					strokeWidth: 2
@@ -54570,19 +54625,19 @@ var Line = /* @__PURE__ */ function(_PureComponent) {
 			value: function renderDotItem(option, props) {
 				var dotItem;
 				if (/* @__PURE__ */ import_react.isValidElement(option)) dotItem = /* @__PURE__ */ import_react.cloneElement(option, props);
-				else if ((0, import_isFunction$1.default)(option)) dotItem = option(props);
+				else if ((0, import_isFunction$3.default)(option)) dotItem = option(props);
 				else {
-					var key = props.key, dotProps = _objectWithoutProperties$1(props, _excluded2$1);
+					var key = props.key, dotProps = _objectWithoutProperties$3(props, _excluded2$2);
 					var className = clsx_default("recharts-line-dot", typeof option !== "boolean" ? option.className : "");
-					dotItem = /* @__PURE__ */ import_react.createElement(Dot, _extends$3({ key }, dotProps, { className }));
+					dotItem = /* @__PURE__ */ import_react.createElement(Dot, _extends$6({ key }, dotProps, { className }));
 				}
 				return dotItem;
 			}
 		}
 	]);
 }(import_react.PureComponent);
-_defineProperty$5(Line, "displayName", "Line");
-_defineProperty$5(Line, "defaultProps", {
+_defineProperty$8(Line, "displayName", "Line");
+_defineProperty$8(Line, "defaultProps", {
 	xAxisId: 0,
 	yAxisId: 0,
 	connectNulls: false,
@@ -54601,10 +54656,10 @@ _defineProperty$5(Line, "defaultProps", {
 	hide: false,
 	label: false
 });
-_defineProperty$5(Line, "getComposedData", function(_ref4) {
+_defineProperty$8(Line, "getComposedData", function(_ref4) {
 	var props = _ref4.props, xAxis = _ref4.xAxis, yAxis = _ref4.yAxis, xAxisTicks = _ref4.xAxisTicks, yAxisTicks = _ref4.yAxisTicks, dataKey = _ref4.dataKey, bandSize = _ref4.bandSize, displayedData = _ref4.displayedData, offset$3 = _ref4.offset;
 	var layout = props.layout;
-	return _objectSpread$2({
+	return _objectSpread$4({
 		points: displayedData.map(function(entry, index$1) {
 			var value = getValueByDataKey(entry, dataKey);
 			if (layout === "horizontal") return {
@@ -54615,12 +54670,12 @@ _defineProperty$5(Line, "getComposedData", function(_ref4) {
 					entry,
 					index: index$1
 				}),
-				y: (0, import_isNil$1.default)(value) ? null : yAxis.scale(value),
+				y: (0, import_isNil$3.default)(value) ? null : yAxis.scale(value),
 				value,
 				payload: entry
 			};
 			return {
-				x: (0, import_isNil$1.default)(value) ? null : xAxis.scale(value),
+				x: (0, import_isNil$3.default)(value) ? null : xAxis.scale(value),
 				y: getCateCoordinateOfLine({
 					axis: yAxis,
 					ticks: yAxisTicks,
@@ -54634,6 +54689,1102 @@ _defineProperty$5(Line, "getComposedData", function(_ref4) {
 		}),
 		layout
 	}, offset$3);
+});
+var import_isFunction$2 = /* @__PURE__ */ __toESM(require_isFunction());
+var import_max = /* @__PURE__ */ __toESM(require_max());
+var import_isNil$2 = /* @__PURE__ */ __toESM(require_isNil());
+var import_isNaN = /* @__PURE__ */ __toESM(require_isNaN());
+var import_isEqual$1 = /* @__PURE__ */ __toESM(require_isEqual());
+var _excluded$2 = [
+	"layout",
+	"type",
+	"stroke",
+	"connectNulls",
+	"isRange",
+	"ref"
+], _excluded2$1 = ["key"];
+var _Area;
+function _typeof$7(o$1) {
+	"@babel/helpers - typeof";
+	return _typeof$7 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+		return typeof o$2;
+	} : function(o$2) {
+		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
+	}, _typeof$7(o$1);
+}
+function _objectWithoutProperties$2(source, excluded) {
+	if (source == null) return {};
+	var target = _objectWithoutPropertiesLoose$2(source, excluded);
+	var key, i$2;
+	if (Object.getOwnPropertySymbols) {
+		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
+		for (i$2 = 0; i$2 < sourceSymbolKeys.length; i$2++) {
+			key = sourceSymbolKeys[i$2];
+			if (excluded.indexOf(key) >= 0) continue;
+			if (!Object.prototype.propertyIsEnumerable.call(source, key)) continue;
+			target[key] = source[key];
+		}
+	}
+	return target;
+}
+function _objectWithoutPropertiesLoose$2(source, excluded) {
+	if (source == null) return {};
+	var target = {};
+	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
+		if (excluded.indexOf(key) >= 0) continue;
+		target[key] = source[key];
+	}
+	return target;
+}
+function _extends$5() {
+	_extends$5 = Object.assign ? Object.assign.bind() : function(target) {
+		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
+			var source = arguments[i$2];
+			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
+		}
+		return target;
+	};
+	return _extends$5.apply(this, arguments);
+}
+function ownKeys$3(e, r$2) {
+	var t$1 = Object.keys(e);
+	if (Object.getOwnPropertySymbols) {
+		var o$1 = Object.getOwnPropertySymbols(e);
+		r$2 && (o$1 = o$1.filter(function(r$3) {
+			return Object.getOwnPropertyDescriptor(e, r$3).enumerable;
+		})), t$1.push.apply(t$1, o$1);
+	}
+	return t$1;
+}
+function _objectSpread$3(e) {
+	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
+		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
+		r$2 % 2 ? ownKeys$3(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$7(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$3(Object(t$1)).forEach(function(r$3) {
+			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
+		});
+	}
+	return e;
+}
+function _classCallCheck$6(instance, Constructor) {
+	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
+}
+function _defineProperties$6(target, props) {
+	for (var i$2 = 0; i$2 < props.length; i$2++) {
+		var descriptor = props[i$2];
+		descriptor.enumerable = descriptor.enumerable || false;
+		descriptor.configurable = true;
+		if ("value" in descriptor) descriptor.writable = true;
+		Object.defineProperty(target, _toPropertyKey$7(descriptor.key), descriptor);
+	}
+}
+function _createClass$6(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$6(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$6(Constructor, staticProps);
+	Object.defineProperty(Constructor, "prototype", { writable: false });
+	return Constructor;
+}
+function _callSuper$5(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$5(o$1), _possibleConstructorReturn$5(t$1, _isNativeReflectConstruct$5() ? Reflect.construct(o$1, e || [], _getPrototypeOf$5(t$1).constructor) : o$1.apply(t$1, e));
+}
+function _possibleConstructorReturn$5(self$1, call) {
+	if (call && (_typeof$7(call) === "object" || typeof call === "function")) return call;
+	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
+	return _assertThisInitialized$5(self$1);
+}
+function _assertThisInitialized$5(self$1) {
+	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+	return self$1;
+}
+function _isNativeReflectConstruct$5() {
+	try {
+		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
+	} catch (t$2) {}
+	return (_isNativeReflectConstruct$5 = function _isNativeReflectConstruct$19() {
+		return !!t$1;
+	})();
+}
+function _getPrototypeOf$5(o$1) {
+	_getPrototypeOf$5 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
+		return o$2.__proto__ || Object.getPrototypeOf(o$2);
+	};
+	return _getPrototypeOf$5(o$1);
+}
+function _inherits$5(subClass, superClass) {
+	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
+	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
+		value: subClass,
+		writable: true,
+		configurable: true
+	} });
+	Object.defineProperty(subClass, "prototype", { writable: false });
+	if (superClass) _setPrototypeOf$5(subClass, superClass);
+}
+function _setPrototypeOf$5(o$1, p) {
+	_setPrototypeOf$5 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
+		o$2.__proto__ = p$1;
+		return o$2;
+	};
+	return _setPrototypeOf$5(o$1, p);
+}
+function _defineProperty$7(obj, key, value) {
+	key = _toPropertyKey$7(key);
+	if (key in obj) Object.defineProperty(obj, key, {
+		value,
+		enumerable: true,
+		configurable: true,
+		writable: true
+	});
+	else obj[key] = value;
+	return obj;
+}
+function _toPropertyKey$7(t$1) {
+	var i$2 = _toPrimitive$7(t$1, "string");
+	return "symbol" == _typeof$7(i$2) ? i$2 : i$2 + "";
+}
+function _toPrimitive$7(t$1, r$2) {
+	if ("object" != _typeof$7(t$1) || !t$1) return t$1;
+	var e = t$1[Symbol.toPrimitive];
+	if (void 0 !== e) {
+		var i$2 = e.call(t$1, r$2 || "default");
+		if ("object" != _typeof$7(i$2)) return i$2;
+		throw new TypeError("@@toPrimitive must return a primitive value.");
+	}
+	return ("string" === r$2 ? String : Number)(t$1);
+}
+var Area = /* @__PURE__ */ function(_PureComponent) {
+	function Area$1() {
+		var _this;
+		_classCallCheck$6(this, Area$1);
+		for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) args[_key] = arguments[_key];
+		_this = _callSuper$5(this, Area$1, [].concat(args));
+		_defineProperty$7(_this, "state", { isAnimationFinished: true });
+		_defineProperty$7(_this, "id", uniqueId("recharts-area-"));
+		_defineProperty$7(_this, "handleAnimationEnd", function() {
+			var onAnimationEnd = _this.props.onAnimationEnd;
+			_this.setState({ isAnimationFinished: true });
+			if ((0, import_isFunction$2.default)(onAnimationEnd)) onAnimationEnd();
+		});
+		_defineProperty$7(_this, "handleAnimationStart", function() {
+			var onAnimationStart = _this.props.onAnimationStart;
+			_this.setState({ isAnimationFinished: false });
+			if ((0, import_isFunction$2.default)(onAnimationStart)) onAnimationStart();
+		});
+		return _this;
+	}
+	_inherits$5(Area$1, _PureComponent);
+	return _createClass$6(Area$1, [
+		{
+			key: "renderDots",
+			value: function renderDots(needClip, clipDot, clipPathId) {
+				var isAnimationActive = this.props.isAnimationActive;
+				var isAnimationFinished = this.state.isAnimationFinished;
+				if (isAnimationActive && !isAnimationFinished) return null;
+				var _this$props = this.props, dot = _this$props.dot, points = _this$props.points, dataKey = _this$props.dataKey;
+				var areaProps = filterProps(this.props, false);
+				var customDotProps = filterProps(dot, true);
+				var dots = points.map(function(entry, i$2) {
+					var dotProps = _objectSpread$3(_objectSpread$3(_objectSpread$3({
+						key: "dot-".concat(i$2),
+						r: 3
+					}, areaProps), customDotProps), {}, {
+						index: i$2,
+						cx: entry.x,
+						cy: entry.y,
+						dataKey,
+						value: entry.value,
+						payload: entry.payload,
+						points
+					});
+					return Area$1.renderDotItem(dot, dotProps);
+				});
+				var dotsProps = { clipPath: needClip ? "url(#clipPath-".concat(clipDot ? "" : "dots-").concat(clipPathId, ")") : null };
+				return /* @__PURE__ */ import_react.createElement(Layer, _extends$5({ className: "recharts-area-dots" }, dotsProps), dots);
+			}
+		},
+		{
+			key: "renderHorizontalRect",
+			value: function renderHorizontalRect(alpha$1) {
+				var _this$props2 = this.props, baseLine = _this$props2.baseLine, points = _this$props2.points, strokeWidth = _this$props2.strokeWidth;
+				var startX = points[0].x;
+				var endX = points[points.length - 1].x;
+				var width = alpha$1 * Math.abs(startX - endX);
+				var maxY = (0, import_max.default)(points.map(function(entry) {
+					return entry.y || 0;
+				}));
+				if (isNumber(baseLine) && typeof baseLine === "number") maxY = Math.max(baseLine, maxY);
+				else if (baseLine && Array.isArray(baseLine) && baseLine.length) maxY = Math.max((0, import_max.default)(baseLine.map(function(entry) {
+					return entry.y || 0;
+				})), maxY);
+				if (isNumber(maxY)) return /* @__PURE__ */ import_react.createElement("rect", {
+					x: startX < endX ? startX : startX - width,
+					y: 0,
+					width,
+					height: Math.floor(maxY + (strokeWidth ? parseInt("".concat(strokeWidth), 10) : 1))
+				});
+				return null;
+			}
+		},
+		{
+			key: "renderVerticalRect",
+			value: function renderVerticalRect(alpha$1) {
+				var _this$props3 = this.props, baseLine = _this$props3.baseLine, points = _this$props3.points, strokeWidth = _this$props3.strokeWidth;
+				var startY = points[0].y;
+				var endY = points[points.length - 1].y;
+				var height = alpha$1 * Math.abs(startY - endY);
+				var maxX = (0, import_max.default)(points.map(function(entry) {
+					return entry.x || 0;
+				}));
+				if (isNumber(baseLine) && typeof baseLine === "number") maxX = Math.max(baseLine, maxX);
+				else if (baseLine && Array.isArray(baseLine) && baseLine.length) maxX = Math.max((0, import_max.default)(baseLine.map(function(entry) {
+					return entry.x || 0;
+				})), maxX);
+				if (isNumber(maxX)) return /* @__PURE__ */ import_react.createElement("rect", {
+					x: 0,
+					y: startY < endY ? startY : startY - height,
+					width: maxX + (strokeWidth ? parseInt("".concat(strokeWidth), 10) : 1),
+					height: Math.floor(height)
+				});
+				return null;
+			}
+		},
+		{
+			key: "renderClipRect",
+			value: function renderClipRect(alpha$1) {
+				if (this.props.layout === "vertical") return this.renderVerticalRect(alpha$1);
+				return this.renderHorizontalRect(alpha$1);
+			}
+		},
+		{
+			key: "renderAreaStatically",
+			value: function renderAreaStatically(points, baseLine, needClip, clipPathId) {
+				var _this$props4 = this.props, layout = _this$props4.layout, type = _this$props4.type, stroke = _this$props4.stroke, connectNulls = _this$props4.connectNulls, isRange = _this$props4.isRange;
+				_this$props4.ref;
+				var others = _objectWithoutProperties$2(_this$props4, _excluded$2);
+				return /* @__PURE__ */ import_react.createElement(Layer, { clipPath: needClip ? "url(#clipPath-".concat(clipPathId, ")") : null }, /* @__PURE__ */ import_react.createElement(Curve, _extends$5({}, filterProps(others, true), {
+					points,
+					connectNulls,
+					type,
+					baseLine,
+					layout,
+					stroke: "none",
+					className: "recharts-area-area"
+				})), stroke !== "none" && /* @__PURE__ */ import_react.createElement(Curve, _extends$5({}, filterProps(this.props, false), {
+					className: "recharts-area-curve",
+					layout,
+					type,
+					connectNulls,
+					fill: "none",
+					points
+				})), stroke !== "none" && isRange && /* @__PURE__ */ import_react.createElement(Curve, _extends$5({}, filterProps(this.props, false), {
+					className: "recharts-area-curve",
+					layout,
+					type,
+					connectNulls,
+					fill: "none",
+					points: baseLine
+				})));
+			}
+		},
+		{
+			key: "renderAreaWithAnimation",
+			value: function renderAreaWithAnimation(needClip, clipPathId) {
+				var _this2 = this;
+				var _this$props5 = this.props, points = _this$props5.points, baseLine = _this$props5.baseLine, isAnimationActive = _this$props5.isAnimationActive, animationBegin = _this$props5.animationBegin, animationDuration = _this$props5.animationDuration, animationEasing = _this$props5.animationEasing, animationId = _this$props5.animationId;
+				var _this$state = this.state, prevPoints = _this$state.prevPoints, prevBaseLine = _this$state.prevBaseLine;
+				return /* @__PURE__ */ import_react.createElement(es6_default, {
+					begin: animationBegin,
+					duration: animationDuration,
+					isActive: isAnimationActive,
+					easing: animationEasing,
+					from: { t: 0 },
+					to: { t: 1 },
+					key: "area-".concat(animationId),
+					onAnimationEnd: this.handleAnimationEnd,
+					onAnimationStart: this.handleAnimationStart
+				}, function(_ref) {
+					var t$1 = _ref.t;
+					if (prevPoints) {
+						var prevPointsDiffFactor = prevPoints.length / points.length;
+						var stepPoints = points.map(function(entry, index$1) {
+							var prevPointIndex = Math.floor(index$1 * prevPointsDiffFactor);
+							if (prevPoints[prevPointIndex]) {
+								var prev = prevPoints[prevPointIndex];
+								var interpolatorX = interpolateNumber(prev.x, entry.x);
+								var interpolatorY = interpolateNumber(prev.y, entry.y);
+								return _objectSpread$3(_objectSpread$3({}, entry), {}, {
+									x: interpolatorX(t$1),
+									y: interpolatorY(t$1)
+								});
+							}
+							return entry;
+						});
+						var stepBaseLine;
+						if (isNumber(baseLine) && typeof baseLine === "number") stepBaseLine = interpolateNumber(prevBaseLine, baseLine)(t$1);
+						else if ((0, import_isNil$2.default)(baseLine) || (0, import_isNaN.default)(baseLine)) stepBaseLine = interpolateNumber(prevBaseLine, 0)(t$1);
+						else stepBaseLine = baseLine.map(function(entry, index$1) {
+							var prevPointIndex = Math.floor(index$1 * prevPointsDiffFactor);
+							if (prevBaseLine[prevPointIndex]) {
+								var prev = prevBaseLine[prevPointIndex];
+								var interpolatorX = interpolateNumber(prev.x, entry.x);
+								var interpolatorY = interpolateNumber(prev.y, entry.y);
+								return _objectSpread$3(_objectSpread$3({}, entry), {}, {
+									x: interpolatorX(t$1),
+									y: interpolatorY(t$1)
+								});
+							}
+							return entry;
+						});
+						return _this2.renderAreaStatically(stepPoints, stepBaseLine, needClip, clipPathId);
+					}
+					return /* @__PURE__ */ import_react.createElement(Layer, null, /* @__PURE__ */ import_react.createElement("defs", null, /* @__PURE__ */ import_react.createElement("clipPath", { id: "animationClipPath-".concat(clipPathId) }, _this2.renderClipRect(t$1))), /* @__PURE__ */ import_react.createElement(Layer, { clipPath: "url(#animationClipPath-".concat(clipPathId, ")") }, _this2.renderAreaStatically(points, baseLine, needClip, clipPathId)));
+				});
+			}
+		},
+		{
+			key: "renderArea",
+			value: function renderArea(needClip, clipPathId) {
+				var _this$props6 = this.props, points = _this$props6.points, baseLine = _this$props6.baseLine, isAnimationActive = _this$props6.isAnimationActive;
+				var _this$state2 = this.state, prevPoints = _this$state2.prevPoints, prevBaseLine = _this$state2.prevBaseLine, totalLength = _this$state2.totalLength;
+				if (isAnimationActive && points && points.length && (!prevPoints && totalLength > 0 || !(0, import_isEqual$1.default)(prevPoints, points) || !(0, import_isEqual$1.default)(prevBaseLine, baseLine))) return this.renderAreaWithAnimation(needClip, clipPathId);
+				return this.renderAreaStatically(points, baseLine, needClip, clipPathId);
+			}
+		},
+		{
+			key: "render",
+			value: function render() {
+				var _filterProps;
+				var _this$props7 = this.props, hide$3 = _this$props7.hide, dot = _this$props7.dot, points = _this$props7.points, className = _this$props7.className, top = _this$props7.top, left = _this$props7.left, xAxis = _this$props7.xAxis, yAxis = _this$props7.yAxis, width = _this$props7.width, height = _this$props7.height, isAnimationActive = _this$props7.isAnimationActive, id = _this$props7.id;
+				if (hide$3 || !points || !points.length) return null;
+				var isAnimationFinished = this.state.isAnimationFinished;
+				var hasSinglePoint = points.length === 1;
+				var layerClass = clsx_default("recharts-area", className);
+				var needClipX = xAxis && xAxis.allowDataOverflow;
+				var needClipY = yAxis && yAxis.allowDataOverflow;
+				var needClip = needClipX || needClipY;
+				var clipPathId = (0, import_isNil$2.default)(id) ? this.id : id;
+				var _ref2 = (_filterProps = filterProps(dot, false)) !== null && _filterProps !== void 0 ? _filterProps : {
+					r: 3,
+					strokeWidth: 2
+				}, _ref2$r = _ref2.r, r$2 = _ref2$r === void 0 ? 3 : _ref2$r, _ref2$strokeWidth = _ref2.strokeWidth, strokeWidth = _ref2$strokeWidth === void 0 ? 2 : _ref2$strokeWidth;
+				var _ref3$clipDot = (hasClipDot(dot) ? dot : {}).clipDot, clipDot = _ref3$clipDot === void 0 ? true : _ref3$clipDot;
+				var dotSize = r$2 * 2 + strokeWidth;
+				return /* @__PURE__ */ import_react.createElement(Layer, { className: layerClass }, needClipX || needClipY ? /* @__PURE__ */ import_react.createElement("defs", null, /* @__PURE__ */ import_react.createElement("clipPath", { id: "clipPath-".concat(clipPathId) }, /* @__PURE__ */ import_react.createElement("rect", {
+					x: needClipX ? left : left - width / 2,
+					y: needClipY ? top : top - height / 2,
+					width: needClipX ? width : width * 2,
+					height: needClipY ? height : height * 2
+				})), !clipDot && /* @__PURE__ */ import_react.createElement("clipPath", { id: "clipPath-dots-".concat(clipPathId) }, /* @__PURE__ */ import_react.createElement("rect", {
+					x: left - dotSize / 2,
+					y: top - dotSize / 2,
+					width: width + dotSize,
+					height: height + dotSize
+				}))) : null, !hasSinglePoint ? this.renderArea(needClip, clipPathId) : null, (dot || hasSinglePoint) && this.renderDots(needClip, clipDot, clipPathId), (!isAnimationActive || isAnimationFinished) && LabelList.renderCallByParent(this.props, points));
+			}
+		}
+	], [{
+		key: "getDerivedStateFromProps",
+		value: function getDerivedStateFromProps(nextProps, prevState) {
+			if (nextProps.animationId !== prevState.prevAnimationId) return {
+				prevAnimationId: nextProps.animationId,
+				curPoints: nextProps.points,
+				curBaseLine: nextProps.baseLine,
+				prevPoints: prevState.curPoints,
+				prevBaseLine: prevState.curBaseLine
+			};
+			if (nextProps.points !== prevState.curPoints || nextProps.baseLine !== prevState.curBaseLine) return {
+				curPoints: nextProps.points,
+				curBaseLine: nextProps.baseLine
+			};
+			return null;
+		}
+	}]);
+}(import_react.PureComponent);
+_Area = Area;
+_defineProperty$7(Area, "displayName", "Area");
+_defineProperty$7(Area, "defaultProps", {
+	stroke: "#3182bd",
+	fill: "#3182bd",
+	fillOpacity: .6,
+	xAxisId: 0,
+	yAxisId: 0,
+	legendType: "line",
+	connectNulls: false,
+	points: [],
+	dot: false,
+	activeDot: true,
+	hide: false,
+	isAnimationActive: !Global.isSsr,
+	animationBegin: 0,
+	animationDuration: 1500,
+	animationEasing: "ease"
+});
+_defineProperty$7(Area, "getBaseValue", function(props, item, xAxis, yAxis) {
+	var layout = props.layout, chartBaseValue = props.baseValue;
+	var itemBaseValue = item.props.baseValue;
+	var baseValue = itemBaseValue !== null && itemBaseValue !== void 0 ? itemBaseValue : chartBaseValue;
+	if (isNumber(baseValue) && typeof baseValue === "number") return baseValue;
+	var numericAxis = layout === "horizontal" ? yAxis : xAxis;
+	var domain = numericAxis.scale.domain();
+	if (numericAxis.type === "number") {
+		var domainMax = Math.max(domain[0], domain[1]);
+		var domainMin = Math.min(domain[0], domain[1]);
+		if (baseValue === "dataMin") return domainMin;
+		if (baseValue === "dataMax") return domainMax;
+		return domainMax < 0 ? domainMax : Math.max(Math.min(domain[0], domain[1]), 0);
+	}
+	if (baseValue === "dataMin") return domain[0];
+	if (baseValue === "dataMax") return domain[1];
+	return domain[0];
+});
+_defineProperty$7(Area, "getComposedData", function(_ref4) {
+	var props = _ref4.props, item = _ref4.item, xAxis = _ref4.xAxis, yAxis = _ref4.yAxis, xAxisTicks = _ref4.xAxisTicks, yAxisTicks = _ref4.yAxisTicks, bandSize = _ref4.bandSize, dataKey = _ref4.dataKey, stackedData = _ref4.stackedData, dataStartIndex = _ref4.dataStartIndex, displayedData = _ref4.displayedData, offset$3 = _ref4.offset;
+	var layout = props.layout;
+	var hasStack = stackedData && stackedData.length;
+	var baseValue = _Area.getBaseValue(props, item, xAxis, yAxis);
+	var isHorizontalLayout = layout === "horizontal";
+	var isRange = false;
+	var points = displayedData.map(function(entry, index$1) {
+		var value;
+		if (hasStack) value = stackedData[dataStartIndex + index$1];
+		else {
+			value = getValueByDataKey(entry, dataKey);
+			if (!Array.isArray(value)) value = [baseValue, value];
+			else isRange = true;
+		}
+		var isBreakPoint = value[1] == null || hasStack && getValueByDataKey(entry, dataKey) == null;
+		if (isHorizontalLayout) return {
+			x: getCateCoordinateOfLine({
+				axis: xAxis,
+				ticks: xAxisTicks,
+				bandSize,
+				entry,
+				index: index$1
+			}),
+			y: isBreakPoint ? null : yAxis.scale(value[1]),
+			value,
+			payload: entry
+		};
+		return {
+			x: isBreakPoint ? null : xAxis.scale(value[1]),
+			y: getCateCoordinateOfLine({
+				axis: yAxis,
+				ticks: yAxisTicks,
+				bandSize,
+				entry,
+				index: index$1
+			}),
+			value,
+			payload: entry
+		};
+	});
+	var baseLine;
+	if (hasStack || isRange) baseLine = points.map(function(entry) {
+		var x$2 = Array.isArray(entry.value) ? entry.value[0] : null;
+		if (isHorizontalLayout) return {
+			x: entry.x,
+			y: x$2 != null && entry.y != null ? yAxis.scale(x$2) : null
+		};
+		return {
+			x: x$2 != null ? xAxis.scale(x$2) : null,
+			y: entry.y
+		};
+	});
+	else baseLine = isHorizontalLayout ? yAxis.scale(baseValue) : xAxis.scale(baseValue);
+	return _objectSpread$3({
+		points,
+		baseLine,
+		layout,
+		isRange
+	}, offset$3);
+});
+_defineProperty$7(Area, "renderDotItem", function(option, props) {
+	var dotItem;
+	if (/* @__PURE__ */ import_react.isValidElement(option)) dotItem = /* @__PURE__ */ import_react.cloneElement(option, props);
+	else if ((0, import_isFunction$2.default)(option)) dotItem = option(props);
+	else {
+		var className = clsx_default("recharts-area-dot", typeof option !== "boolean" ? option.className : "");
+		var key = props.key, rest = _objectWithoutProperties$2(props, _excluded2$1);
+		dotItem = /* @__PURE__ */ import_react.createElement(Dot, _extends$5({}, rest, {
+			key,
+			className
+		}));
+	}
+	return dotItem;
+});
+function _typeof$6(o$1) {
+	"@babel/helpers - typeof";
+	return _typeof$6 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+		return typeof o$2;
+	} : function(o$2) {
+		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
+	}, _typeof$6(o$1);
+}
+function _classCallCheck$5(instance, Constructor) {
+	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
+}
+function _defineProperties$5(target, props) {
+	for (var i$2 = 0; i$2 < props.length; i$2++) {
+		var descriptor = props[i$2];
+		descriptor.enumerable = descriptor.enumerable || false;
+		descriptor.configurable = true;
+		if ("value" in descriptor) descriptor.writable = true;
+		Object.defineProperty(target, _toPropertyKey$6(descriptor.key), descriptor);
+	}
+}
+function _createClass$5(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$5(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$5(Constructor, staticProps);
+	Object.defineProperty(Constructor, "prototype", { writable: false });
+	return Constructor;
+}
+function _callSuper$4(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$4(o$1), _possibleConstructorReturn$4(t$1, _isNativeReflectConstruct$4() ? Reflect.construct(o$1, e || [], _getPrototypeOf$4(t$1).constructor) : o$1.apply(t$1, e));
+}
+function _possibleConstructorReturn$4(self$1, call) {
+	if (call && (_typeof$6(call) === "object" || typeof call === "function")) return call;
+	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
+	return _assertThisInitialized$4(self$1);
+}
+function _assertThisInitialized$4(self$1) {
+	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+	return self$1;
+}
+function _isNativeReflectConstruct$4() {
+	try {
+		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
+	} catch (t$2) {}
+	return (_isNativeReflectConstruct$4 = function _isNativeReflectConstruct$19() {
+		return !!t$1;
+	})();
+}
+function _getPrototypeOf$4(o$1) {
+	_getPrototypeOf$4 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
+		return o$2.__proto__ || Object.getPrototypeOf(o$2);
+	};
+	return _getPrototypeOf$4(o$1);
+}
+function _inherits$4(subClass, superClass) {
+	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
+	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
+		value: subClass,
+		writable: true,
+		configurable: true
+	} });
+	Object.defineProperty(subClass, "prototype", { writable: false });
+	if (superClass) _setPrototypeOf$4(subClass, superClass);
+}
+function _setPrototypeOf$4(o$1, p) {
+	_setPrototypeOf$4 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
+		o$2.__proto__ = p$1;
+		return o$2;
+	};
+	return _setPrototypeOf$4(o$1, p);
+}
+function _defineProperty$6(obj, key, value) {
+	key = _toPropertyKey$6(key);
+	if (key in obj) Object.defineProperty(obj, key, {
+		value,
+		enumerable: true,
+		configurable: true,
+		writable: true
+	});
+	else obj[key] = value;
+	return obj;
+}
+function _toPropertyKey$6(t$1) {
+	var i$2 = _toPrimitive$6(t$1, "string");
+	return "symbol" == _typeof$6(i$2) ? i$2 : i$2 + "";
+}
+function _toPrimitive$6(t$1, r$2) {
+	if ("object" != _typeof$6(t$1) || !t$1) return t$1;
+	var e = t$1[Symbol.toPrimitive];
+	if (void 0 !== e) {
+		var i$2 = e.call(t$1, r$2 || "default");
+		if ("object" != _typeof$6(i$2)) return i$2;
+		throw new TypeError("@@toPrimitive must return a primitive value.");
+	}
+	return ("string" === r$2 ? String : Number)(t$1);
+}
+var ZAxis = /* @__PURE__ */ function(_React$Component) {
+	function ZAxis$1() {
+		_classCallCheck$5(this, ZAxis$1);
+		return _callSuper$4(this, ZAxis$1, arguments);
+	}
+	_inherits$4(ZAxis$1, _React$Component);
+	return _createClass$5(ZAxis$1, [{
+		key: "render",
+		value: function render() {
+			return null;
+		}
+	}]);
+}(import_react.Component);
+_defineProperty$6(ZAxis, "displayName", "ZAxis");
+_defineProperty$6(ZAxis, "defaultProps", {
+	zAxisId: 0,
+	range: [64, 64],
+	scale: "auto",
+	type: "number"
+});
+var _excluded$1 = ["option", "isActive"];
+function _extends$4() {
+	_extends$4 = Object.assign ? Object.assign.bind() : function(target) {
+		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
+			var source = arguments[i$2];
+			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
+		}
+		return target;
+	};
+	return _extends$4.apply(this, arguments);
+}
+function _objectWithoutProperties$1(source, excluded) {
+	if (source == null) return {};
+	var target = _objectWithoutPropertiesLoose$1(source, excluded);
+	var key, i$2;
+	if (Object.getOwnPropertySymbols) {
+		var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
+		for (i$2 = 0; i$2 < sourceSymbolKeys.length; i$2++) {
+			key = sourceSymbolKeys[i$2];
+			if (excluded.indexOf(key) >= 0) continue;
+			if (!Object.prototype.propertyIsEnumerable.call(source, key)) continue;
+			target[key] = source[key];
+		}
+	}
+	return target;
+}
+function _objectWithoutPropertiesLoose$1(source, excluded) {
+	if (source == null) return {};
+	var target = {};
+	for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) {
+		if (excluded.indexOf(key) >= 0) continue;
+		target[key] = source[key];
+	}
+	return target;
+}
+function ScatterSymbol(_ref) {
+	var option = _ref.option, isActive = _ref.isActive, props = _objectWithoutProperties$1(_ref, _excluded$1);
+	if (typeof option === "string") return /* @__PURE__ */ import_react.createElement(Shape, _extends$4({
+		option: /* @__PURE__ */ import_react.createElement(Symbols, _extends$4({ type: option }, props)),
+		isActive,
+		shapeType: "symbols"
+	}, props));
+	return /* @__PURE__ */ import_react.createElement(Shape, _extends$4({
+		option,
+		isActive,
+		shapeType: "symbols"
+	}, props));
+}
+var import_isNil$1 = /* @__PURE__ */ __toESM(require_isNil());
+var import_isEqual = /* @__PURE__ */ __toESM(require_isEqual());
+var import_isFunction$1 = /* @__PURE__ */ __toESM(require_isFunction());
+function _typeof$5(o$1) {
+	"@babel/helpers - typeof";
+	return _typeof$5 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$2) {
+		return typeof o$2;
+	} : function(o$2) {
+		return o$2 && "function" == typeof Symbol && o$2.constructor === Symbol && o$2 !== Symbol.prototype ? "symbol" : typeof o$2;
+	}, _typeof$5(o$1);
+}
+function _extends$3() {
+	_extends$3 = Object.assign ? Object.assign.bind() : function(target) {
+		for (var i$2 = 1; i$2 < arguments.length; i$2++) {
+			var source = arguments[i$2];
+			for (var key in source) if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
+		}
+		return target;
+	};
+	return _extends$3.apply(this, arguments);
+}
+function ownKeys$2(e, r$2) {
+	var t$1 = Object.keys(e);
+	if (Object.getOwnPropertySymbols) {
+		var o$1 = Object.getOwnPropertySymbols(e);
+		r$2 && (o$1 = o$1.filter(function(r$3) {
+			return Object.getOwnPropertyDescriptor(e, r$3).enumerable;
+		})), t$1.push.apply(t$1, o$1);
+	}
+	return t$1;
+}
+function _objectSpread$2(e) {
+	for (var r$2 = 1; r$2 < arguments.length; r$2++) {
+		var t$1 = null != arguments[r$2] ? arguments[r$2] : {};
+		r$2 % 2 ? ownKeys$2(Object(t$1), !0).forEach(function(r$3) {
+			_defineProperty$5(e, r$3, t$1[r$3]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t$1)) : ownKeys$2(Object(t$1)).forEach(function(r$3) {
+			Object.defineProperty(e, r$3, Object.getOwnPropertyDescriptor(t$1, r$3));
+		});
+	}
+	return e;
+}
+function _classCallCheck$4(instance, Constructor) {
+	if (!(instance instanceof Constructor)) throw new TypeError("Cannot call a class as a function");
+}
+function _defineProperties$4(target, props) {
+	for (var i$2 = 0; i$2 < props.length; i$2++) {
+		var descriptor = props[i$2];
+		descriptor.enumerable = descriptor.enumerable || false;
+		descriptor.configurable = true;
+		if ("value" in descriptor) descriptor.writable = true;
+		Object.defineProperty(target, _toPropertyKey$5(descriptor.key), descriptor);
+	}
+}
+function _createClass$4(Constructor, protoProps, staticProps) {
+	if (protoProps) _defineProperties$4(Constructor.prototype, protoProps);
+	if (staticProps) _defineProperties$4(Constructor, staticProps);
+	Object.defineProperty(Constructor, "prototype", { writable: false });
+	return Constructor;
+}
+function _callSuper$3(t$1, o$1, e) {
+	return o$1 = _getPrototypeOf$3(o$1), _possibleConstructorReturn$3(t$1, _isNativeReflectConstruct$3() ? Reflect.construct(o$1, e || [], _getPrototypeOf$3(t$1).constructor) : o$1.apply(t$1, e));
+}
+function _possibleConstructorReturn$3(self$1, call) {
+	if (call && (_typeof$5(call) === "object" || typeof call === "function")) return call;
+	else if (call !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
+	return _assertThisInitialized$3(self$1);
+}
+function _assertThisInitialized$3(self$1) {
+	if (self$1 === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+	return self$1;
+}
+function _isNativeReflectConstruct$3() {
+	try {
+		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
+	} catch (t$2) {}
+	return (_isNativeReflectConstruct$3 = function _isNativeReflectConstruct$19() {
+		return !!t$1;
+	})();
+}
+function _getPrototypeOf$3(o$1) {
+	_getPrototypeOf$3 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
+		return o$2.__proto__ || Object.getPrototypeOf(o$2);
+	};
+	return _getPrototypeOf$3(o$1);
+}
+function _inherits$3(subClass, superClass) {
+	if (typeof superClass !== "function" && superClass !== null) throw new TypeError("Super expression must either be null or a function");
+	subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: {
+		value: subClass,
+		writable: true,
+		configurable: true
+	} });
+	Object.defineProperty(subClass, "prototype", { writable: false });
+	if (superClass) _setPrototypeOf$3(subClass, superClass);
+}
+function _setPrototypeOf$3(o$1, p) {
+	_setPrototypeOf$3 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
+		o$2.__proto__ = p$1;
+		return o$2;
+	};
+	return _setPrototypeOf$3(o$1, p);
+}
+function _defineProperty$5(obj, key, value) {
+	key = _toPropertyKey$5(key);
+	if (key in obj) Object.defineProperty(obj, key, {
+		value,
+		enumerable: true,
+		configurable: true,
+		writable: true
+	});
+	else obj[key] = value;
+	return obj;
+}
+function _toPropertyKey$5(t$1) {
+	var i$2 = _toPrimitive$5(t$1, "string");
+	return "symbol" == _typeof$5(i$2) ? i$2 : i$2 + "";
+}
+function _toPrimitive$5(t$1, r$2) {
+	if ("object" != _typeof$5(t$1) || !t$1) return t$1;
+	var e = t$1[Symbol.toPrimitive];
+	if (void 0 !== e) {
+		var i$2 = e.call(t$1, r$2 || "default");
+		if ("object" != _typeof$5(i$2)) return i$2;
+		throw new TypeError("@@toPrimitive must return a primitive value.");
+	}
+	return ("string" === r$2 ? String : Number)(t$1);
+}
+var Scatter = /* @__PURE__ */ function(_PureComponent) {
+	function Scatter$1() {
+		var _this;
+		_classCallCheck$4(this, Scatter$1);
+		for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) args[_key] = arguments[_key];
+		_this = _callSuper$3(this, Scatter$1, [].concat(args));
+		_defineProperty$5(_this, "state", { isAnimationFinished: false });
+		_defineProperty$5(_this, "handleAnimationEnd", function() {
+			_this.setState({ isAnimationFinished: true });
+		});
+		_defineProperty$5(_this, "handleAnimationStart", function() {
+			_this.setState({ isAnimationFinished: false });
+		});
+		_defineProperty$5(_this, "id", uniqueId("recharts-scatter-"));
+		return _this;
+	}
+	_inherits$3(Scatter$1, _PureComponent);
+	return _createClass$4(Scatter$1, [
+		{
+			key: "renderSymbolsStatically",
+			value: function renderSymbolsStatically(points) {
+				var _this2 = this;
+				var _this$props = this.props, shape = _this$props.shape, activeShape = _this$props.activeShape, activeIndex = _this$props.activeIndex;
+				var baseProps = filterProps(this.props, false);
+				return points.map(function(entry, i$2) {
+					var isActive = activeIndex === i$2;
+					var option = isActive ? activeShape : shape;
+					var props = _objectSpread$2(_objectSpread$2({}, baseProps), entry);
+					return /* @__PURE__ */ import_react.createElement(Layer, _extends$3({
+						className: "recharts-scatter-symbol",
+						key: "symbol-".concat(entry === null || entry === void 0 ? void 0 : entry.cx, "-").concat(entry === null || entry === void 0 ? void 0 : entry.cy, "-").concat(entry === null || entry === void 0 ? void 0 : entry.size, "-").concat(i$2)
+					}, adaptEventsOfChild(_this2.props, entry, i$2), { role: "img" }), /* @__PURE__ */ import_react.createElement(ScatterSymbol, _extends$3({
+						option,
+						isActive,
+						key: "symbol-".concat(i$2)
+					}, props)));
+				});
+			}
+		},
+		{
+			key: "renderSymbolsWithAnimation",
+			value: function renderSymbolsWithAnimation() {
+				var _this3 = this;
+				var _this$props2 = this.props, points = _this$props2.points, isAnimationActive = _this$props2.isAnimationActive, animationBegin = _this$props2.animationBegin, animationDuration = _this$props2.animationDuration, animationEasing = _this$props2.animationEasing, animationId = _this$props2.animationId;
+				var prevPoints = this.state.prevPoints;
+				return /* @__PURE__ */ import_react.createElement(es6_default, {
+					begin: animationBegin,
+					duration: animationDuration,
+					isActive: isAnimationActive,
+					easing: animationEasing,
+					from: { t: 0 },
+					to: { t: 1 },
+					key: "pie-".concat(animationId),
+					onAnimationEnd: this.handleAnimationEnd,
+					onAnimationStart: this.handleAnimationStart
+				}, function(_ref) {
+					var t$1 = _ref.t;
+					var stepData = points.map(function(entry, index$1) {
+						var prev = prevPoints && prevPoints[index$1];
+						if (prev) {
+							var interpolatorCx = interpolateNumber(prev.cx, entry.cx);
+							var interpolatorCy = interpolateNumber(prev.cy, entry.cy);
+							var interpolatorSize = interpolateNumber(prev.size, entry.size);
+							return _objectSpread$2(_objectSpread$2({}, entry), {}, {
+								cx: interpolatorCx(t$1),
+								cy: interpolatorCy(t$1),
+								size: interpolatorSize(t$1)
+							});
+						}
+						var interpolator = interpolateNumber(0, entry.size);
+						return _objectSpread$2(_objectSpread$2({}, entry), {}, { size: interpolator(t$1) });
+					});
+					return /* @__PURE__ */ import_react.createElement(Layer, null, _this3.renderSymbolsStatically(stepData));
+				});
+			}
+		},
+		{
+			key: "renderSymbols",
+			value: function renderSymbols() {
+				var _this$props3 = this.props, points = _this$props3.points, isAnimationActive = _this$props3.isAnimationActive;
+				var prevPoints = this.state.prevPoints;
+				if (isAnimationActive && points && points.length && (!prevPoints || !(0, import_isEqual.default)(prevPoints, points))) return this.renderSymbolsWithAnimation();
+				return this.renderSymbolsStatically(points);
+			}
+		},
+		{
+			key: "renderErrorBar",
+			value: function renderErrorBar() {
+				if (this.props.isAnimationActive && !this.state.isAnimationFinished) return null;
+				var _this$props4 = this.props, points = _this$props4.points, xAxis = _this$props4.xAxis, yAxis = _this$props4.yAxis, children = _this$props4.children;
+				var errorBarItems = findAllByType(children, ErrorBar);
+				if (!errorBarItems) return null;
+				return errorBarItems.map(function(item, i$2) {
+					var _item$props = item.props, direction = _item$props.direction, errorDataKey = _item$props.dataKey;
+					return /* @__PURE__ */ import_react.cloneElement(item, {
+						key: "".concat(direction, "-").concat(errorDataKey, "-").concat(points[i$2]),
+						data: points,
+						xAxis,
+						yAxis,
+						layout: direction === "x" ? "vertical" : "horizontal",
+						dataPointFormatter: function dataPointFormatter(dataPoint, dataKey) {
+							return {
+								x: dataPoint.cx,
+								y: dataPoint.cy,
+								value: direction === "x" ? +dataPoint.node.x : +dataPoint.node.y,
+								errorVal: getValueByDataKey(dataPoint, dataKey)
+							};
+						}
+					});
+				});
+			}
+		},
+		{
+			key: "renderLine",
+			value: function renderLine$1() {
+				var _this$props5 = this.props, points = _this$props5.points, line = _this$props5.line, lineType = _this$props5.lineType, lineJointType = _this$props5.lineJointType;
+				var scatterProps = filterProps(this.props, false);
+				var customLineProps = filterProps(line, false);
+				var linePoints, lineItem;
+				if (lineType === "joint") linePoints = points.map(function(entry) {
+					return {
+						x: entry.cx,
+						y: entry.cy
+					};
+				});
+				else if (lineType === "fitting") {
+					var _getLinearRegression = getLinearRegression(points), xmin = _getLinearRegression.xmin, xmax = _getLinearRegression.xmax, a$2 = _getLinearRegression.a, b$1 = _getLinearRegression.b;
+					var linearExp = function linearExp$1(x$2) {
+						return a$2 * x$2 + b$1;
+					};
+					linePoints = [{
+						x: xmin,
+						y: linearExp(xmin)
+					}, {
+						x: xmax,
+						y: linearExp(xmax)
+					}];
+				}
+				var lineProps = _objectSpread$2(_objectSpread$2(_objectSpread$2({}, scatterProps), {}, {
+					fill: "none",
+					stroke: scatterProps && scatterProps.fill
+				}, customLineProps), {}, { points: linePoints });
+				if (/* @__PURE__ */ import_react.isValidElement(line)) lineItem = /* @__PURE__ */ import_react.cloneElement(line, lineProps);
+				else if ((0, import_isFunction$1.default)(line)) lineItem = line(lineProps);
+				else lineItem = /* @__PURE__ */ import_react.createElement(Curve, _extends$3({}, lineProps, { type: lineJointType }));
+				return /* @__PURE__ */ import_react.createElement(Layer, {
+					className: "recharts-scatter-line",
+					key: "recharts-scatter-line"
+				}, lineItem);
+			}
+		},
+		{
+			key: "render",
+			value: function render() {
+				var _this$props6 = this.props, hide$3 = _this$props6.hide, points = _this$props6.points, line = _this$props6.line, className = _this$props6.className, xAxis = _this$props6.xAxis, yAxis = _this$props6.yAxis, left = _this$props6.left, top = _this$props6.top, width = _this$props6.width, height = _this$props6.height, id = _this$props6.id, isAnimationActive = _this$props6.isAnimationActive;
+				if (hide$3 || !points || !points.length) return null;
+				var isAnimationFinished = this.state.isAnimationFinished;
+				var layerClass = clsx_default("recharts-scatter", className);
+				var needClipX = xAxis && xAxis.allowDataOverflow;
+				var needClipY = yAxis && yAxis.allowDataOverflow;
+				var needClip = needClipX || needClipY;
+				var clipPathId = (0, import_isNil$1.default)(id) ? this.id : id;
+				return /* @__PURE__ */ import_react.createElement(Layer, {
+					className: layerClass,
+					clipPath: needClip ? "url(#clipPath-".concat(clipPathId, ")") : null
+				}, needClipX || needClipY ? /* @__PURE__ */ import_react.createElement("defs", null, /* @__PURE__ */ import_react.createElement("clipPath", { id: "clipPath-".concat(clipPathId) }, /* @__PURE__ */ import_react.createElement("rect", {
+					x: needClipX ? left : left - width / 2,
+					y: needClipY ? top : top - height / 2,
+					width: needClipX ? width : width * 2,
+					height: needClipY ? height : height * 2
+				}))) : null, line && this.renderLine(), this.renderErrorBar(), /* @__PURE__ */ import_react.createElement(Layer, { key: "recharts-scatter-symbols" }, this.renderSymbols()), (!isAnimationActive || isAnimationFinished) && LabelList.renderCallByParent(this.props, points));
+			}
+		}
+	], [{
+		key: "getDerivedStateFromProps",
+		value: function getDerivedStateFromProps(nextProps, prevState) {
+			if (nextProps.animationId !== prevState.prevAnimationId) return {
+				prevAnimationId: nextProps.animationId,
+				curPoints: nextProps.points,
+				prevPoints: prevState.curPoints
+			};
+			if (nextProps.points !== prevState.curPoints) return { curPoints: nextProps.points };
+			return null;
+		}
+	}]);
+}(import_react.PureComponent);
+_defineProperty$5(Scatter, "displayName", "Scatter");
+_defineProperty$5(Scatter, "defaultProps", {
+	xAxisId: 0,
+	yAxisId: 0,
+	zAxisId: 0,
+	legendType: "circle",
+	lineType: "joint",
+	lineJointType: "linear",
+	data: [],
+	shape: "circle",
+	hide: false,
+	isAnimationActive: !Global.isSsr,
+	animationBegin: 0,
+	animationDuration: 400,
+	animationEasing: "linear"
+});
+_defineProperty$5(Scatter, "getComposedData", function(_ref2) {
+	var xAxis = _ref2.xAxis, yAxis = _ref2.yAxis, zAxis = _ref2.zAxis, item = _ref2.item, displayedData = _ref2.displayedData, xAxisTicks = _ref2.xAxisTicks, yAxisTicks = _ref2.yAxisTicks, offset$3 = _ref2.offset;
+	var tooltipType = item.props.tooltipType;
+	var cells = findAllByType(item.props.children, Cell);
+	var xAxisDataKey = (0, import_isNil$1.default)(xAxis.dataKey) ? item.props.dataKey : xAxis.dataKey;
+	var yAxisDataKey = (0, import_isNil$1.default)(yAxis.dataKey) ? item.props.dataKey : yAxis.dataKey;
+	var zAxisDataKey = zAxis && zAxis.dataKey;
+	var defaultRangeZ = zAxis ? zAxis.range : ZAxis.defaultProps.range;
+	var defaultZ = defaultRangeZ && defaultRangeZ[0];
+	var xBandSize = xAxis.scale.bandwidth ? xAxis.scale.bandwidth() : 0;
+	var yBandSize = yAxis.scale.bandwidth ? yAxis.scale.bandwidth() : 0;
+	return _objectSpread$2({ points: displayedData.map(function(entry, index$1) {
+		var x$2 = getValueByDataKey(entry, xAxisDataKey);
+		var y$1 = getValueByDataKey(entry, yAxisDataKey);
+		var z$1 = !(0, import_isNil$1.default)(zAxisDataKey) && getValueByDataKey(entry, zAxisDataKey) || "-";
+		var tooltipPayload = [{
+			name: (0, import_isNil$1.default)(xAxis.dataKey) ? item.props.name : xAxis.name || xAxis.dataKey,
+			unit: xAxis.unit || "",
+			value: x$2,
+			payload: entry,
+			dataKey: xAxisDataKey,
+			type: tooltipType
+		}, {
+			name: (0, import_isNil$1.default)(yAxis.dataKey) ? item.props.name : yAxis.name || yAxis.dataKey,
+			unit: yAxis.unit || "",
+			value: y$1,
+			payload: entry,
+			dataKey: yAxisDataKey,
+			type: tooltipType
+		}];
+		if (z$1 !== "-") tooltipPayload.push({
+			name: zAxis.name || zAxis.dataKey,
+			unit: zAxis.unit || "",
+			value: z$1,
+			payload: entry,
+			dataKey: zAxisDataKey,
+			type: tooltipType
+		});
+		var cx$1 = getCateCoordinateOfLine({
+			axis: xAxis,
+			ticks: xAxisTicks,
+			bandSize: xBandSize,
+			entry,
+			index: index$1,
+			dataKey: xAxisDataKey
+		});
+		var cy = getCateCoordinateOfLine({
+			axis: yAxis,
+			ticks: yAxisTicks,
+			bandSize: yBandSize,
+			entry,
+			index: index$1,
+			dataKey: yAxisDataKey
+		});
+		var size$3 = z$1 !== "-" ? zAxis.scale(z$1) : defaultZ;
+		var radius = Math.sqrt(Math.max(size$3, 0) / Math.PI);
+		return _objectSpread$2(_objectSpread$2({}, entry), {}, {
+			cx: cx$1,
+			cy,
+			x: cx$1 - radius,
+			y: cy - radius,
+			xAxis,
+			yAxis,
+			zAxis,
+			width: 2 * radius,
+			height: 2 * radius,
+			size: size$3,
+			node: {
+				x: x$2,
+				y: y$1,
+				z: z$1
+			},
+			tooltipPayload,
+			tooltipPosition: {
+				x: cx$1,
+				y: cy
+			},
+			payload: entry
+		}, cells && cells[index$1] && cells[index$1].props);
+	}) }, offset$3);
 });
 function _typeof$4(o$1) {
 	"@babel/helpers - typeof";
@@ -54677,12 +55828,12 @@ function _isNativeReflectConstruct$2() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$2 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$2 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
 function _getPrototypeOf$2(o$1) {
-	_getPrototypeOf$2 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+	_getPrototypeOf$2 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
 	return _getPrototypeOf$2(o$1);
@@ -54698,7 +55849,7 @@ function _inherits$2(subClass, superClass) {
 	if (superClass) _setPrototypeOf$2(subClass, superClass);
 }
 function _setPrototypeOf$2(o$1, p) {
-	_setPrototypeOf$2 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+	_setPrototypeOf$2 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
@@ -54833,12 +55984,12 @@ function _isNativeReflectConstruct$1() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct$1 = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct$1 = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
 function _getPrototypeOf$1(o$1) {
-	_getPrototypeOf$1 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+	_getPrototypeOf$1 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
 	return _getPrototypeOf$1(o$1);
@@ -54854,7 +56005,7 @@ function _inherits$1(subClass, superClass) {
 	if (superClass) _setPrototypeOf$1(subClass, superClass);
 }
 function _setPrototypeOf$1(o$1, p) {
-	_setPrototypeOf$1 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+	_setPrototypeOf$1 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
@@ -55531,12 +56682,12 @@ function _isNativeReflectConstruct() {
 	try {
 		var t$1 = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}));
 	} catch (t$2) {}
-	return (_isNativeReflectConstruct = function _isNativeReflectConstruct$16() {
+	return (_isNativeReflectConstruct = function _isNativeReflectConstruct$19() {
 		return !!t$1;
 	})();
 }
 function _getPrototypeOf(o$1) {
-	_getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$16(o$2) {
+	_getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf$19(o$2) {
 		return o$2.__proto__ || Object.getPrototypeOf(o$2);
 	};
 	return _getPrototypeOf(o$1);
@@ -55552,7 +56703,7 @@ function _inherits(subClass, superClass) {
 	if (superClass) _setPrototypeOf(subClass, superClass);
 }
 function _setPrototypeOf(o$1, p) {
-	_setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$16(o$2, p$1) {
+	_setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf$19(o$2, p$1) {
 		o$2.__proto__ = p$1;
 		return o$2;
 	};
@@ -56956,18 +58107,6 @@ var generateCategoricalChart = function generateCategoricalChart$1(_ref6) {
 	CategoricalChart.displayName = CategoricalChartWrapper.displayName;
 	return CategoricalChart;
 };
-var LineChart = generateCategoricalChart({
-	chartName: "LineChart",
-	GraphicalChild: Line,
-	axisComponents: [{
-		axisType: "xAxis",
-		AxisComp: XAxis
-	}, {
-		axisType: "yAxis",
-		AxisComp: YAxis
-	}],
-	formatAxisMap
-});
 var BarChart = generateCategoricalChart({
 	chartName: "BarChart",
 	GraphicalChild: Bar,
@@ -56980,6 +58119,30 @@ var BarChart = generateCategoricalChart({
 		axisType: "yAxis",
 		AxisComp: YAxis
 	}],
+	formatAxisMap
+});
+var ComposedChart = generateCategoricalChart({
+	chartName: "ComposedChart",
+	GraphicalChild: [
+		Line,
+		Area,
+		Bar,
+		Scatter
+	],
+	axisComponents: [
+		{
+			axisType: "xAxis",
+			AxisComp: XAxis
+		},
+		{
+			axisType: "yAxis",
+			AxisComp: YAxis
+		},
+		{
+			axisType: "zAxis",
+			AxisComp: ZAxis
+		}
+	],
 	formatAxisMap
 });
 var THEMES = {
@@ -57000,7 +58163,7 @@ var ChartContainer = import_react.forwardRef(({ id, className, children, config:
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			"data-chart": chartId,
 			ref,
-			className: cn$1("flex w-full h-full aspect-video justify-center text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none", className),
+			className: cn("flex w-full h-full aspect-video justify-center text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none", className),
 			...props,
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartStyle, {
 				id: chartId,
@@ -57031,12 +58194,12 @@ var ChartTooltipContent = import_react.forwardRef(({ active, payload, className,
 		const itemConfig = getPayloadConfigFromPayload(config$1, item, `${labelKey || item?.dataKey || item?.name || "value"}`);
 		const value = !labelKey && typeof label === "string" ? config$1[label]?.label || label : itemConfig?.label;
 		if (labelFormatter) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: cn$1("font-medium", labelClassName),
+			className: cn("font-medium", labelClassName),
 			children: labelFormatter(value, payload)
 		});
 		if (!value) return null;
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: cn$1("font-medium", labelClassName),
+			className: cn("font-medium", labelClassName),
 			children: value
 		});
 	}, [
@@ -57052,16 +58215,16 @@ var ChartTooltipContent = import_react.forwardRef(({ active, payload, className,
 	const nestLabel = payload.length === 1 && indicator !== "dot";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		ref,
-		className: cn$1("grid min-w-[8rem] items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl", className),
+		className: cn("grid min-w-[8rem] items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl", className),
 		children: [!nestLabel ? tooltipLabel : null, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			className: "grid gap-1.5",
 			children: payload.map((item, index$1) => {
 				const itemConfig = getPayloadConfigFromPayload(config$1, item, `${nameKey || item.name || item.dataKey || "value"}`);
 				const indicatorColor = color$1 || item.payload.fill || item.color;
 				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: cn$1("flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-muted-foreground", indicator === "dot" && "items-center"),
+					className: cn("flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-muted-foreground", indicator === "dot" && "items-center"),
 					children: formatter && item?.value !== void 0 && item.name ? formatter(item.value, item.name, item, index$1, item.payload) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [itemConfig?.icon ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(itemConfig.icon, {}) : !hideIndicator && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: cn$1("shrink-0 rounded-[2px] border-[--color-border] bg-[--color-bg]", {
+						className: cn("shrink-0 rounded-[2px] border-[--color-border] bg-[--color-bg]", {
 							"h-2.5 w-2.5": indicator === "dot",
 							"w-1": indicator === "line",
 							"w-0 border-[1.5px] border-dashed bg-transparent": indicator === "dashed",
@@ -57072,7 +58235,7 @@ var ChartTooltipContent = import_react.forwardRef(({ active, payload, className,
 							"--color-border": indicatorColor
 						}
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: cn$1("flex flex-1 justify-between leading-none", nestLabel ? "items-end" : "items-center"),
+						className: cn("flex flex-1 justify-between leading-none", nestLabel ? "items-end" : "items-center"),
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "grid gap-1.5",
 							children: [nestLabel ? tooltipLabel : null, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -57096,11 +58259,11 @@ var ChartLegendContent = import_react.forwardRef(({ className, hideIcon = false,
 	if (!payload?.length) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		ref,
-		className: cn$1("flex items-center justify-center gap-4", verticalAlign === "top" ? "pb-3" : "pt-3", className),
+		className: cn("flex items-center justify-center gap-4", verticalAlign === "top" ? "pb-3" : "pt-3", className),
 		children: payload.map((item) => {
 			const itemConfig = getPayloadConfigFromPayload(config$1, item, `${nameKey || item.dataKey || "value"}`);
 			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: cn$1("flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-muted-foreground"),
+				className: cn("flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-muted-foreground"),
 				children: [itemConfig?.icon && !hideIcon ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(itemConfig.icon, {}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "h-2 w-2 shrink-0 rounded-[2px]",
 					style: { backgroundColor: item.color }
@@ -57214,7 +58377,7 @@ function startOfYear(date$3, options$1) {
 	date_.setHours(0, 0, 0, 0);
 	return date_;
 }
-var formatDistanceLocale = {
+var formatDistanceLocale$1 = {
 	lessThanXSeconds: {
 		one: "less than a second",
 		other: "less than {{count}} seconds"
@@ -57277,9 +58440,9 @@ var formatDistanceLocale = {
 		other: "almost {{count}} years"
 	}
 };
-const formatDistance = (token, count$3, options$1) => {
+const formatDistance$1 = (token, count$3, options$1) => {
 	let result;
-	const tokenValue = formatDistanceLocale[token];
+	const tokenValue = formatDistanceLocale$1[token];
 	if (typeof tokenValue === "string") result = tokenValue;
 	else if (count$3 === 1) result = tokenValue.one;
 	else result = tokenValue.other.replace("{{count}}", count$3.toString());
@@ -57293,7 +58456,7 @@ function buildFormatLongFn(args) {
 		return args.formats[width] || args.formats[args.defaultWidth];
 	};
 }
-const formatLong = {
+const formatLong$1 = {
 	date: buildFormatLongFn({
 		formats: {
 			full: "EEEE, MMMM do, y",
@@ -57322,7 +58485,7 @@ const formatLong = {
 		defaultWidth: "full"
 	})
 };
-var formatRelativeLocale = {
+var formatRelativeLocale$1 = {
 	lastWeek: "'last' eeee 'at' p",
 	yesterday: "'yesterday at' p",
 	today: "'today at' p",
@@ -57330,7 +58493,7 @@ var formatRelativeLocale = {
 	nextWeek: "eeee 'at' p",
 	other: "P"
 };
-const formatRelative = (token, _date, _baseDate, _options) => formatRelativeLocale[token];
+const formatRelative$1 = (token, _date, _baseDate, _options) => formatRelativeLocale$1[token];
 function buildLocalizeFn(args) {
 	return (value, options$1) => {
 		const context = options$1?.context ? String(options$1.context) : "standalone";
@@ -57348,12 +58511,12 @@ function buildLocalizeFn(args) {
 		return valuesArray[index$1];
 	};
 }
-var eraValues = {
+var eraValues$1 = {
 	narrow: ["B", "A"],
 	abbreviated: ["BC", "AD"],
 	wide: ["Before Christ", "Anno Domini"]
 };
-var quarterValues = {
+var quarterValues$1 = {
 	narrow: [
 		"1",
 		"2",
@@ -57373,7 +58536,7 @@ var quarterValues = {
 		"4th quarter"
 	]
 };
-var monthValues = {
+var monthValues$1 = {
 	narrow: [
 		"J",
 		"F",
@@ -57417,7 +58580,7 @@ var monthValues = {
 		"December"
 	]
 };
-var dayValues = {
+var dayValues$1 = {
 	narrow: [
 		"S",
 		"M",
@@ -57455,7 +58618,7 @@ var dayValues = {
 		"Saturday"
 	]
 };
-var dayPeriodValues = {
+var dayPeriodValues$1 = {
 	narrow: {
 		am: "a",
 		pm: "p",
@@ -57487,7 +58650,7 @@ var dayPeriodValues = {
 		night: "night"
 	}
 };
-var formattingDayPeriodValues = {
+var formattingDayPeriodValues$1 = {
 	narrow: {
 		am: "a",
 		pm: "p",
@@ -57519,7 +58682,7 @@ var formattingDayPeriodValues = {
 		night: "at night"
 	}
 };
-var ordinalNumber = (dirtyNumber, _options) => {
+var ordinalNumber$1 = (dirtyNumber, _options) => {
 	const number$5 = Number(dirtyNumber);
 	const rem100 = number$5 % 100;
 	if (rem100 > 20 || rem100 < 10) switch (rem100 % 10) {
@@ -57529,29 +58692,29 @@ var ordinalNumber = (dirtyNumber, _options) => {
 	}
 	return number$5 + "th";
 };
-const localize = {
-	ordinalNumber,
+const localize$1 = {
+	ordinalNumber: ordinalNumber$1,
 	era: buildLocalizeFn({
-		values: eraValues,
+		values: eraValues$1,
 		defaultWidth: "wide"
 	}),
 	quarter: buildLocalizeFn({
-		values: quarterValues,
+		values: quarterValues$1,
 		defaultWidth: "wide",
 		argumentCallback: (quarter) => quarter - 1
 	}),
 	month: buildLocalizeFn({
-		values: monthValues,
+		values: monthValues$1,
 		defaultWidth: "wide"
 	}),
 	day: buildLocalizeFn({
-		values: dayValues,
+		values: dayValues$1,
 		defaultWidth: "wide"
 	}),
 	dayPeriod: buildLocalizeFn({
-		values: dayPeriodValues,
+		values: dayPeriodValues$1,
 		defaultWidth: "wide",
-		formattingValues: formattingDayPeriodValues,
+		formattingValues: formattingDayPeriodValues$1,
 		defaultFormattingWidth: "wide"
 	})
 };
@@ -57598,10 +58761,10 @@ function buildMatchPatternFn(args) {
 }
 const enUS = {
 	code: "en-US",
-	formatDistance,
-	formatLong,
-	formatRelative,
-	localize,
+	formatDistance: formatDistance$1,
+	formatLong: formatLong$1,
+	formatRelative: formatRelative$1,
+	localize: localize$1,
 	match: {
 		ordinalNumber: buildMatchPatternFn({
 			matchPattern: /^(\d+)(th|st|nd|rd)?/i,
@@ -57823,30 +58986,30 @@ var dayPeriodEnum = {
 	night: "night"
 };
 const formatters = {
-	G: function(date$3, token, localize$1) {
+	G: function(date$3, token, localize$2) {
 		const era = date$3.getFullYear() > 0 ? 1 : 0;
 		switch (token) {
 			case "G":
 			case "GG":
-			case "GGG": return localize$1.era(era, { width: "abbreviated" });
-			case "GGGGG": return localize$1.era(era, { width: "narrow" });
+			case "GGG": return localize$2.era(era, { width: "abbreviated" });
+			case "GGGGG": return localize$2.era(era, { width: "narrow" });
 			case "GGGG":
-			default: return localize$1.era(era, { width: "wide" });
+			default: return localize$2.era(era, { width: "wide" });
 		}
 	},
-	y: function(date$3, token, localize$1) {
+	y: function(date$3, token, localize$2) {
 		if (token === "yo") {
 			const signedYear = date$3.getFullYear();
 			const year = signedYear > 0 ? signedYear : 1 - signedYear;
-			return localize$1.ordinalNumber(year, { unit: "year" });
+			return localize$2.ordinalNumber(year, { unit: "year" });
 		}
 		return lightFormatters.y(date$3, token);
 	},
-	Y: function(date$3, token, localize$1, options$1) {
+	Y: function(date$3, token, localize$2, options$1) {
 		const signedWeekYear = getWeekYear(date$3, options$1);
 		const weekYear = signedWeekYear > 0 ? signedWeekYear : 1 - signedWeekYear;
 		if (token === "YY") return addLeadingZeros(weekYear % 100, 2);
-		if (token === "Yo") return localize$1.ordinalNumber(weekYear, { unit: "year" });
+		if (token === "Yo") return localize$2.ordinalNumber(weekYear, { unit: "year" });
 		return addLeadingZeros(weekYear, token.length);
 	},
 	R: function(date$3, token) {
@@ -57855,235 +59018,235 @@ const formatters = {
 	u: function(date$3, token) {
 		return addLeadingZeros(date$3.getFullYear(), token.length);
 	},
-	Q: function(date$3, token, localize$1) {
+	Q: function(date$3, token, localize$2) {
 		const quarter = Math.ceil((date$3.getMonth() + 1) / 3);
 		switch (token) {
 			case "Q": return String(quarter);
 			case "QQ": return addLeadingZeros(quarter, 2);
-			case "Qo": return localize$1.ordinalNumber(quarter, { unit: "quarter" });
-			case "QQQ": return localize$1.quarter(quarter, {
+			case "Qo": return localize$2.ordinalNumber(quarter, { unit: "quarter" });
+			case "QQQ": return localize$2.quarter(quarter, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "QQQQQ": return localize$1.quarter(quarter, {
+			case "QQQQQ": return localize$2.quarter(quarter, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "QQQQ":
-			default: return localize$1.quarter(quarter, {
+			default: return localize$2.quarter(quarter, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	q: function(date$3, token, localize$1) {
+	q: function(date$3, token, localize$2) {
 		const quarter = Math.ceil((date$3.getMonth() + 1) / 3);
 		switch (token) {
 			case "q": return String(quarter);
 			case "qq": return addLeadingZeros(quarter, 2);
-			case "qo": return localize$1.ordinalNumber(quarter, { unit: "quarter" });
-			case "qqq": return localize$1.quarter(quarter, {
+			case "qo": return localize$2.ordinalNumber(quarter, { unit: "quarter" });
+			case "qqq": return localize$2.quarter(quarter, {
 				width: "abbreviated",
 				context: "standalone"
 			});
-			case "qqqqq": return localize$1.quarter(quarter, {
+			case "qqqqq": return localize$2.quarter(quarter, {
 				width: "narrow",
 				context: "standalone"
 			});
 			case "qqqq":
-			default: return localize$1.quarter(quarter, {
+			default: return localize$2.quarter(quarter, {
 				width: "wide",
 				context: "standalone"
 			});
 		}
 	},
-	M: function(date$3, token, localize$1) {
+	M: function(date$3, token, localize$2) {
 		const month = date$3.getMonth();
 		switch (token) {
 			case "M":
 			case "MM": return lightFormatters.M(date$3, token);
-			case "Mo": return localize$1.ordinalNumber(month + 1, { unit: "month" });
-			case "MMM": return localize$1.month(month, {
+			case "Mo": return localize$2.ordinalNumber(month + 1, { unit: "month" });
+			case "MMM": return localize$2.month(month, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "MMMMM": return localize$1.month(month, {
+			case "MMMMM": return localize$2.month(month, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "MMMM":
-			default: return localize$1.month(month, {
+			default: return localize$2.month(month, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	L: function(date$3, token, localize$1) {
+	L: function(date$3, token, localize$2) {
 		const month = date$3.getMonth();
 		switch (token) {
 			case "L": return String(month + 1);
 			case "LL": return addLeadingZeros(month + 1, 2);
-			case "Lo": return localize$1.ordinalNumber(month + 1, { unit: "month" });
-			case "LLL": return localize$1.month(month, {
+			case "Lo": return localize$2.ordinalNumber(month + 1, { unit: "month" });
+			case "LLL": return localize$2.month(month, {
 				width: "abbreviated",
 				context: "standalone"
 			});
-			case "LLLLL": return localize$1.month(month, {
+			case "LLLLL": return localize$2.month(month, {
 				width: "narrow",
 				context: "standalone"
 			});
 			case "LLLL":
-			default: return localize$1.month(month, {
+			default: return localize$2.month(month, {
 				width: "wide",
 				context: "standalone"
 			});
 		}
 	},
-	w: function(date$3, token, localize$1, options$1) {
+	w: function(date$3, token, localize$2, options$1) {
 		const week = getWeek(date$3, options$1);
-		if (token === "wo") return localize$1.ordinalNumber(week, { unit: "week" });
+		if (token === "wo") return localize$2.ordinalNumber(week, { unit: "week" });
 		return addLeadingZeros(week, token.length);
 	},
-	I: function(date$3, token, localize$1) {
+	I: function(date$3, token, localize$2) {
 		const isoWeek = getISOWeek(date$3);
-		if (token === "Io") return localize$1.ordinalNumber(isoWeek, { unit: "week" });
+		if (token === "Io") return localize$2.ordinalNumber(isoWeek, { unit: "week" });
 		return addLeadingZeros(isoWeek, token.length);
 	},
-	d: function(date$3, token, localize$1) {
-		if (token === "do") return localize$1.ordinalNumber(date$3.getDate(), { unit: "date" });
+	d: function(date$3, token, localize$2) {
+		if (token === "do") return localize$2.ordinalNumber(date$3.getDate(), { unit: "date" });
 		return lightFormatters.d(date$3, token);
 	},
-	D: function(date$3, token, localize$1) {
+	D: function(date$3, token, localize$2) {
 		const dayOfYear = getDayOfYear(date$3);
-		if (token === "Do") return localize$1.ordinalNumber(dayOfYear, { unit: "dayOfYear" });
+		if (token === "Do") return localize$2.ordinalNumber(dayOfYear, { unit: "dayOfYear" });
 		return addLeadingZeros(dayOfYear, token.length);
 	},
-	E: function(date$3, token, localize$1) {
+	E: function(date$3, token, localize$2) {
 		const dayOfWeek = date$3.getDay();
 		switch (token) {
 			case "E":
 			case "EE":
-			case "EEE": return localize$1.day(dayOfWeek, {
+			case "EEE": return localize$2.day(dayOfWeek, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "EEEEE": return localize$1.day(dayOfWeek, {
+			case "EEEEE": return localize$2.day(dayOfWeek, {
 				width: "narrow",
 				context: "formatting"
 			});
-			case "EEEEEE": return localize$1.day(dayOfWeek, {
+			case "EEEEEE": return localize$2.day(dayOfWeek, {
 				width: "short",
 				context: "formatting"
 			});
 			case "EEEE":
-			default: return localize$1.day(dayOfWeek, {
+			default: return localize$2.day(dayOfWeek, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	e: function(date$3, token, localize$1, options$1) {
+	e: function(date$3, token, localize$2, options$1) {
 		const dayOfWeek = date$3.getDay();
 		const localDayOfWeek = (dayOfWeek - options$1.weekStartsOn + 8) % 7 || 7;
 		switch (token) {
 			case "e": return String(localDayOfWeek);
 			case "ee": return addLeadingZeros(localDayOfWeek, 2);
-			case "eo": return localize$1.ordinalNumber(localDayOfWeek, { unit: "day" });
-			case "eee": return localize$1.day(dayOfWeek, {
+			case "eo": return localize$2.ordinalNumber(localDayOfWeek, { unit: "day" });
+			case "eee": return localize$2.day(dayOfWeek, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "eeeee": return localize$1.day(dayOfWeek, {
+			case "eeeee": return localize$2.day(dayOfWeek, {
 				width: "narrow",
 				context: "formatting"
 			});
-			case "eeeeee": return localize$1.day(dayOfWeek, {
+			case "eeeeee": return localize$2.day(dayOfWeek, {
 				width: "short",
 				context: "formatting"
 			});
 			case "eeee":
-			default: return localize$1.day(dayOfWeek, {
+			default: return localize$2.day(dayOfWeek, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	c: function(date$3, token, localize$1, options$1) {
+	c: function(date$3, token, localize$2, options$1) {
 		const dayOfWeek = date$3.getDay();
 		const localDayOfWeek = (dayOfWeek - options$1.weekStartsOn + 8) % 7 || 7;
 		switch (token) {
 			case "c": return String(localDayOfWeek);
 			case "cc": return addLeadingZeros(localDayOfWeek, token.length);
-			case "co": return localize$1.ordinalNumber(localDayOfWeek, { unit: "day" });
-			case "ccc": return localize$1.day(dayOfWeek, {
+			case "co": return localize$2.ordinalNumber(localDayOfWeek, { unit: "day" });
+			case "ccc": return localize$2.day(dayOfWeek, {
 				width: "abbreviated",
 				context: "standalone"
 			});
-			case "ccccc": return localize$1.day(dayOfWeek, {
+			case "ccccc": return localize$2.day(dayOfWeek, {
 				width: "narrow",
 				context: "standalone"
 			});
-			case "cccccc": return localize$1.day(dayOfWeek, {
+			case "cccccc": return localize$2.day(dayOfWeek, {
 				width: "short",
 				context: "standalone"
 			});
 			case "cccc":
-			default: return localize$1.day(dayOfWeek, {
+			default: return localize$2.day(dayOfWeek, {
 				width: "wide",
 				context: "standalone"
 			});
 		}
 	},
-	i: function(date$3, token, localize$1) {
+	i: function(date$3, token, localize$2) {
 		const dayOfWeek = date$3.getDay();
 		const isoDayOfWeek = dayOfWeek === 0 ? 7 : dayOfWeek;
 		switch (token) {
 			case "i": return String(isoDayOfWeek);
 			case "ii": return addLeadingZeros(isoDayOfWeek, token.length);
-			case "io": return localize$1.ordinalNumber(isoDayOfWeek, { unit: "day" });
-			case "iii": return localize$1.day(dayOfWeek, {
+			case "io": return localize$2.ordinalNumber(isoDayOfWeek, { unit: "day" });
+			case "iii": return localize$2.day(dayOfWeek, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "iiiii": return localize$1.day(dayOfWeek, {
+			case "iiiii": return localize$2.day(dayOfWeek, {
 				width: "narrow",
 				context: "formatting"
 			});
-			case "iiiiii": return localize$1.day(dayOfWeek, {
+			case "iiiiii": return localize$2.day(dayOfWeek, {
 				width: "short",
 				context: "formatting"
 			});
 			case "iiii":
-			default: return localize$1.day(dayOfWeek, {
+			default: return localize$2.day(dayOfWeek, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	a: function(date$3, token, localize$1) {
+	a: function(date$3, token, localize$2) {
 		const dayPeriodEnumValue = date$3.getHours() / 12 >= 1 ? "pm" : "am";
 		switch (token) {
 			case "a":
-			case "aa": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "aa": return localize$2.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "aaa": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "aaa": return localize$2.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			}).toLowerCase();
-			case "aaaaa": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "aaaaa": return localize$2.dayPeriod(dayPeriodEnumValue, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "aaaa":
-			default: return localize$1.dayPeriod(dayPeriodEnumValue, {
+			default: return localize$2.dayPeriod(dayPeriodEnumValue, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	b: function(date$3, token, localize$1) {
+	b: function(date$3, token, localize$2) {
 		const hours = date$3.getHours();
 		let dayPeriodEnumValue;
 		if (hours === 12) dayPeriodEnumValue = dayPeriodEnum.noon;
@@ -58091,26 +59254,26 @@ const formatters = {
 		else dayPeriodEnumValue = hours / 12 >= 1 ? "pm" : "am";
 		switch (token) {
 			case "b":
-			case "bb": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "bb": return localize$2.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "bbb": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "bbb": return localize$2.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			}).toLowerCase();
-			case "bbbbb": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "bbbbb": return localize$2.dayPeriod(dayPeriodEnumValue, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "bbbb":
-			default: return localize$1.dayPeriod(dayPeriodEnumValue, {
+			default: return localize$2.dayPeriod(dayPeriodEnumValue, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	B: function(date$3, token, localize$1) {
+	B: function(date$3, token, localize$2) {
 		const hours = date$3.getHours();
 		let dayPeriodEnumValue;
 		if (hours >= 17) dayPeriodEnumValue = dayPeriodEnum.evening;
@@ -58120,50 +59283,50 @@ const formatters = {
 		switch (token) {
 			case "B":
 			case "BB":
-			case "BBB": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "BBB": return localize$2.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "BBBBB": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "BBBBB": return localize$2.dayPeriod(dayPeriodEnumValue, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "BBBB":
-			default: return localize$1.dayPeriod(dayPeriodEnumValue, {
+			default: return localize$2.dayPeriod(dayPeriodEnumValue, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	h: function(date$3, token, localize$1) {
+	h: function(date$3, token, localize$2) {
 		if (token === "ho") {
 			let hours = date$3.getHours() % 12;
 			if (hours === 0) hours = 12;
-			return localize$1.ordinalNumber(hours, { unit: "hour" });
+			return localize$2.ordinalNumber(hours, { unit: "hour" });
 		}
 		return lightFormatters.h(date$3, token);
 	},
-	H: function(date$3, token, localize$1) {
-		if (token === "Ho") return localize$1.ordinalNumber(date$3.getHours(), { unit: "hour" });
+	H: function(date$3, token, localize$2) {
+		if (token === "Ho") return localize$2.ordinalNumber(date$3.getHours(), { unit: "hour" });
 		return lightFormatters.H(date$3, token);
 	},
-	K: function(date$3, token, localize$1) {
+	K: function(date$3, token, localize$2) {
 		const hours = date$3.getHours() % 12;
-		if (token === "Ko") return localize$1.ordinalNumber(hours, { unit: "hour" });
+		if (token === "Ko") return localize$2.ordinalNumber(hours, { unit: "hour" });
 		return addLeadingZeros(hours, token.length);
 	},
-	k: function(date$3, token, localize$1) {
+	k: function(date$3, token, localize$2) {
 		let hours = date$3.getHours();
 		if (hours === 0) hours = 24;
-		if (token === "ko") return localize$1.ordinalNumber(hours, { unit: "hour" });
+		if (token === "ko") return localize$2.ordinalNumber(hours, { unit: "hour" });
 		return addLeadingZeros(hours, token.length);
 	},
-	m: function(date$3, token, localize$1) {
-		if (token === "mo") return localize$1.ordinalNumber(date$3.getMinutes(), { unit: "minute" });
+	m: function(date$3, token, localize$2) {
+		if (token === "mo") return localize$2.ordinalNumber(date$3.getMinutes(), { unit: "minute" });
 		return lightFormatters.m(date$3, token);
 	},
-	s: function(date$3, token, localize$1) {
-		if (token === "so") return localize$1.ordinalNumber(date$3.getSeconds(), { unit: "second" });
+	s: function(date$3, token, localize$2) {
+		if (token === "so") return localize$2.ordinalNumber(date$3.getSeconds(), { unit: "second" });
 		return lightFormatters.s(date$3, token);
 	},
 	S: function(date$3, token) {
@@ -58238,46 +59401,46 @@ function formatTimezone(offset$3, delimiter = "") {
 	const minutes = addLeadingZeros(absOffset % 60, 2);
 	return sign$1 + hours + delimiter + minutes;
 }
-var dateLongFormatter = (pattern, formatLong$1) => {
+var dateLongFormatter = (pattern, formatLong$2) => {
 	switch (pattern) {
-		case "P": return formatLong$1.date({ width: "short" });
-		case "PP": return formatLong$1.date({ width: "medium" });
-		case "PPP": return formatLong$1.date({ width: "long" });
+		case "P": return formatLong$2.date({ width: "short" });
+		case "PP": return formatLong$2.date({ width: "medium" });
+		case "PPP": return formatLong$2.date({ width: "long" });
 		case "PPPP":
-		default: return formatLong$1.date({ width: "full" });
+		default: return formatLong$2.date({ width: "full" });
 	}
 };
-var timeLongFormatter = (pattern, formatLong$1) => {
+var timeLongFormatter = (pattern, formatLong$2) => {
 	switch (pattern) {
-		case "p": return formatLong$1.time({ width: "short" });
-		case "pp": return formatLong$1.time({ width: "medium" });
-		case "ppp": return formatLong$1.time({ width: "long" });
+		case "p": return formatLong$2.time({ width: "short" });
+		case "pp": return formatLong$2.time({ width: "medium" });
+		case "ppp": return formatLong$2.time({ width: "long" });
 		case "pppp":
-		default: return formatLong$1.time({ width: "full" });
+		default: return formatLong$2.time({ width: "full" });
 	}
 };
-var dateTimeLongFormatter = (pattern, formatLong$1) => {
+var dateTimeLongFormatter = (pattern, formatLong$2) => {
 	const matchResult = pattern.match(/(P+)(p+)?/) || [];
 	const datePattern = matchResult[1];
 	const timePattern = matchResult[2];
-	if (!timePattern) return dateLongFormatter(pattern, formatLong$1);
+	if (!timePattern) return dateLongFormatter(pattern, formatLong$2);
 	let dateTimeFormat;
 	switch (datePattern) {
 		case "P":
-			dateTimeFormat = formatLong$1.dateTime({ width: "short" });
+			dateTimeFormat = formatLong$2.dateTime({ width: "short" });
 			break;
 		case "PP":
-			dateTimeFormat = formatLong$1.dateTime({ width: "medium" });
+			dateTimeFormat = formatLong$2.dateTime({ width: "medium" });
 			break;
 		case "PPP":
-			dateTimeFormat = formatLong$1.dateTime({ width: "long" });
+			dateTimeFormat = formatLong$2.dateTime({ width: "long" });
 			break;
 		case "PPPP":
 		default:
-			dateTimeFormat = formatLong$1.dateTime({ width: "full" });
+			dateTimeFormat = formatLong$2.dateTime({ width: "full" });
 			break;
 	}
-	return dateTimeFormat.replace("{{date}}", dateLongFormatter(datePattern, formatLong$1)).replace("{{time}}", timeLongFormatter(timePattern, formatLong$1));
+	return dateTimeFormat.replace("{{date}}", dateLongFormatter(datePattern, formatLong$2)).replace("{{time}}", timeLongFormatter(timePattern, formatLong$2));
 };
 const longFormatters = {
 	p: timeLongFormatter,
@@ -58524,122 +59687,702 @@ function validateTime(hours, minutes, seconds$1) {
 function validateTimezone(_hours, minutes) {
 	return minutes >= 0 && minutes <= 59;
 }
+var formatDistanceLocale = {
+	lessThanXSeconds: {
+		one: "menos de um segundo",
+		other: "menos de {{count}} segundos"
+	},
+	xSeconds: {
+		one: "1 segundo",
+		other: "{{count}} segundos"
+	},
+	halfAMinute: "meio minuto",
+	lessThanXMinutes: {
+		one: "menos de um minuto",
+		other: "menos de {{count}} minutos"
+	},
+	xMinutes: {
+		one: "1 minuto",
+		other: "{{count}} minutos"
+	},
+	aboutXHours: {
+		one: "cerca de 1 hora",
+		other: "cerca de {{count}} horas"
+	},
+	xHours: {
+		one: "1 hora",
+		other: "{{count}} horas"
+	},
+	xDays: {
+		one: "1 dia",
+		other: "{{count}} dias"
+	},
+	aboutXWeeks: {
+		one: "cerca de 1 semana",
+		other: "cerca de {{count}} semanas"
+	},
+	xWeeks: {
+		one: "1 semana",
+		other: "{{count}} semanas"
+	},
+	aboutXMonths: {
+		one: "cerca de 1 mês",
+		other: "cerca de {{count}} meses"
+	},
+	xMonths: {
+		one: "1 mês",
+		other: "{{count}} meses"
+	},
+	aboutXYears: {
+		one: "cerca de 1 ano",
+		other: "cerca de {{count}} anos"
+	},
+	xYears: {
+		one: "1 ano",
+		other: "{{count}} anos"
+	},
+	overXYears: {
+		one: "mais de 1 ano",
+		other: "mais de {{count}} anos"
+	},
+	almostXYears: {
+		one: "quase 1 ano",
+		other: "quase {{count}} anos"
+	}
+};
+const formatDistance = (token, count$3, options$1) => {
+	let result;
+	const tokenValue = formatDistanceLocale[token];
+	if (typeof tokenValue === "string") result = tokenValue;
+	else if (count$3 === 1) result = tokenValue.one;
+	else result = tokenValue.other.replace("{{count}}", String(count$3));
+	if (options$1?.addSuffix) if (options$1.comparison && options$1.comparison > 0) return "em " + result;
+	else return "há " + result;
+	return result;
+};
+const formatLong = {
+	date: buildFormatLongFn({
+		formats: {
+			full: "EEEE, d 'de' MMMM 'de' y",
+			long: "d 'de' MMMM 'de' y",
+			medium: "d MMM y",
+			short: "dd/MM/yyyy"
+		},
+		defaultWidth: "full"
+	}),
+	time: buildFormatLongFn({
+		formats: {
+			full: "HH:mm:ss zzzz",
+			long: "HH:mm:ss z",
+			medium: "HH:mm:ss",
+			short: "HH:mm"
+		},
+		defaultWidth: "full"
+	}),
+	dateTime: buildFormatLongFn({
+		formats: {
+			full: "{{date}} 'às' {{time}}",
+			long: "{{date}} 'às' {{time}}",
+			medium: "{{date}}, {{time}}",
+			short: "{{date}}, {{time}}"
+		},
+		defaultWidth: "full"
+	})
+};
+var formatRelativeLocale = {
+	lastWeek: (date$3) => {
+		const weekday = date$3.getDay();
+		return "'" + (weekday === 0 || weekday === 6 ? "último" : "última") + "' eeee 'às' p";
+	},
+	yesterday: "'ontem às' p",
+	today: "'hoje às' p",
+	tomorrow: "'amanhã às' p",
+	nextWeek: "eeee 'às' p",
+	other: "P"
+};
+const formatRelative = (token, date$3, _baseDate, _options) => {
+	const format$2 = formatRelativeLocale[token];
+	if (typeof format$2 === "function") return format$2(date$3);
+	return format$2;
+};
+var eraValues = {
+	narrow: ["AC", "DC"],
+	abbreviated: ["AC", "DC"],
+	wide: ["antes de cristo", "depois de cristo"]
+};
+var quarterValues = {
+	narrow: [
+		"1",
+		"2",
+		"3",
+		"4"
+	],
+	abbreviated: [
+		"T1",
+		"T2",
+		"T3",
+		"T4"
+	],
+	wide: [
+		"1º trimestre",
+		"2º trimestre",
+		"3º trimestre",
+		"4º trimestre"
+	]
+};
+var monthValues = {
+	narrow: [
+		"j",
+		"f",
+		"m",
+		"a",
+		"m",
+		"j",
+		"j",
+		"a",
+		"s",
+		"o",
+		"n",
+		"d"
+	],
+	abbreviated: [
+		"jan",
+		"fev",
+		"mar",
+		"abr",
+		"mai",
+		"jun",
+		"jul",
+		"ago",
+		"set",
+		"out",
+		"nov",
+		"dez"
+	],
+	wide: [
+		"janeiro",
+		"fevereiro",
+		"março",
+		"abril",
+		"maio",
+		"junho",
+		"julho",
+		"agosto",
+		"setembro",
+		"outubro",
+		"novembro",
+		"dezembro"
+	]
+};
+var dayValues = {
+	narrow: [
+		"D",
+		"S",
+		"T",
+		"Q",
+		"Q",
+		"S",
+		"S"
+	],
+	short: [
+		"dom",
+		"seg",
+		"ter",
+		"qua",
+		"qui",
+		"sex",
+		"sab"
+	],
+	abbreviated: [
+		"domingo",
+		"segunda",
+		"terça",
+		"quarta",
+		"quinta",
+		"sexta",
+		"sábado"
+	],
+	wide: [
+		"domingo",
+		"segunda-feira",
+		"terça-feira",
+		"quarta-feira",
+		"quinta-feira",
+		"sexta-feira",
+		"sábado"
+	]
+};
+var dayPeriodValues = {
+	narrow: {
+		am: "a",
+		pm: "p",
+		midnight: "mn",
+		noon: "md",
+		morning: "manhã",
+		afternoon: "tarde",
+		evening: "tarde",
+		night: "noite"
+	},
+	abbreviated: {
+		am: "AM",
+		pm: "PM",
+		midnight: "meia-noite",
+		noon: "meio-dia",
+		morning: "manhã",
+		afternoon: "tarde",
+		evening: "tarde",
+		night: "noite"
+	},
+	wide: {
+		am: "a.m.",
+		pm: "p.m.",
+		midnight: "meia-noite",
+		noon: "meio-dia",
+		morning: "manhã",
+		afternoon: "tarde",
+		evening: "tarde",
+		night: "noite"
+	}
+};
+var formattingDayPeriodValues = {
+	narrow: {
+		am: "a",
+		pm: "p",
+		midnight: "mn",
+		noon: "md",
+		morning: "da manhã",
+		afternoon: "da tarde",
+		evening: "da tarde",
+		night: "da noite"
+	},
+	abbreviated: {
+		am: "AM",
+		pm: "PM",
+		midnight: "meia-noite",
+		noon: "meio-dia",
+		morning: "da manhã",
+		afternoon: "da tarde",
+		evening: "da tarde",
+		night: "da noite"
+	},
+	wide: {
+		am: "a.m.",
+		pm: "p.m.",
+		midnight: "meia-noite",
+		noon: "meio-dia",
+		morning: "da manhã",
+		afternoon: "da tarde",
+		evening: "da tarde",
+		night: "da noite"
+	}
+};
+var ordinalNumber = (dirtyNumber, options$1) => {
+	const number$5 = Number(dirtyNumber);
+	if (options$1?.unit === "week") return number$5 + "ª";
+	return number$5 + "º";
+};
+const ptBR = {
+	code: "pt-BR",
+	formatDistance,
+	formatLong,
+	formatRelative,
+	localize: {
+		ordinalNumber,
+		era: buildLocalizeFn({
+			values: eraValues,
+			defaultWidth: "wide"
+		}),
+		quarter: buildLocalizeFn({
+			values: quarterValues,
+			defaultWidth: "wide",
+			argumentCallback: (quarter) => quarter - 1
+		}),
+		month: buildLocalizeFn({
+			values: monthValues,
+			defaultWidth: "wide"
+		}),
+		day: buildLocalizeFn({
+			values: dayValues,
+			defaultWidth: "wide"
+		}),
+		dayPeriod: buildLocalizeFn({
+			values: dayPeriodValues,
+			defaultWidth: "wide",
+			formattingValues: formattingDayPeriodValues,
+			defaultFormattingWidth: "wide"
+		})
+	},
+	match: {
+		ordinalNumber: buildMatchPatternFn({
+			matchPattern: /^(\d+)[ºªo]?/i,
+			parsePattern: /\d+/i,
+			valueCallback: (value) => parseInt(value, 10)
+		}),
+		era: buildMatchFn({
+			matchPatterns: {
+				narrow: /^(ac|dc|a|d)/i,
+				abbreviated: /^(a\.?\s?c\.?|d\.?\s?c\.?)/i,
+				wide: /^(antes de cristo|depois de cristo)/i
+			},
+			defaultMatchWidth: "wide",
+			parsePatterns: {
+				any: [/^ac/i, /^dc/i],
+				wide: [/^antes de cristo/i, /^depois de cristo/i]
+			},
+			defaultParseWidth: "any"
+		}),
+		quarter: buildMatchFn({
+			matchPatterns: {
+				narrow: /^[1234]/i,
+				abbreviated: /^T[1234]/i,
+				wide: /^[1234](º)? trimestre/i
+			},
+			defaultMatchWidth: "wide",
+			parsePatterns: { any: [
+				/1/i,
+				/2/i,
+				/3/i,
+				/4/i
+			] },
+			defaultParseWidth: "any",
+			valueCallback: (index$1) => index$1 + 1
+		}),
+		month: buildMatchFn({
+			matchPatterns: {
+				narrow: /^[jfmajsond]/i,
+				abbreviated: /^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)/i,
+				wide: /^(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)/i
+			},
+			defaultMatchWidth: "wide",
+			parsePatterns: {
+				narrow: [
+					/^j/i,
+					/^f/i,
+					/^m/i,
+					/^a/i,
+					/^m/i,
+					/^j/i,
+					/^j/i,
+					/^a/i,
+					/^s/i,
+					/^o/i,
+					/^n/i,
+					/^d/i
+				],
+				any: [
+					/^ja/i,
+					/^fev/i,
+					/^mar/i,
+					/^abr/i,
+					/^mai/i,
+					/^jun/i,
+					/^jul/i,
+					/^ago/i,
+					/^set/i,
+					/^out/i,
+					/^nov/i,
+					/^dez/i
+				]
+			},
+			defaultParseWidth: "any"
+		}),
+		day: buildMatchFn({
+			matchPatterns: {
+				narrow: /^(dom|[23456]ª?|s[aá]b)/i,
+				short: /^(dom|[23456]ª?|s[aá]b)/i,
+				abbreviated: /^(dom|seg|ter|qua|qui|sex|s[aá]b)/i,
+				wide: /^(domingo|(segunda|ter[cç]a|quarta|quinta|sexta)([- ]feira)?|s[aá]bado)/i
+			},
+			defaultMatchWidth: "wide",
+			parsePatterns: {
+				short: [
+					/^d/i,
+					/^2/i,
+					/^3/i,
+					/^4/i,
+					/^5/i,
+					/^6/i,
+					/^s[aá]/i
+				],
+				narrow: [
+					/^d/i,
+					/^2/i,
+					/^3/i,
+					/^4/i,
+					/^5/i,
+					/^6/i,
+					/^s[aá]/i
+				],
+				any: [
+					/^d/i,
+					/^seg/i,
+					/^t/i,
+					/^qua/i,
+					/^qui/i,
+					/^sex/i,
+					/^s[aá]b/i
+				]
+			},
+			defaultParseWidth: "any"
+		}),
+		dayPeriod: buildMatchFn({
+			matchPatterns: {
+				narrow: /^(a|p|mn|md|(da) (manhã|tarde|noite))/i,
+				any: /^([ap]\.?\s?m\.?|meia[-\s]noite|meio[-\s]dia|(da) (manhã|tarde|noite))/i
+			},
+			defaultMatchWidth: "any",
+			parsePatterns: { any: {
+				am: /^a/i,
+				pm: /^p/i,
+				midnight: /^mn|^meia[-\s]noite/i,
+				noon: /^md|^meio[-\s]dia/i,
+				morning: /manhã/i,
+				afternoon: /tarde/i,
+				evening: /tarde/i,
+				night: /noite/i
+			} },
+			defaultParseWidth: "any"
+		})
+	},
+	options: {
+		weekStartsOn: 0,
+		firstWeekContainsDate: 1
+	}
+};
 function OrderReports() {
 	const { orders } = orderStore_default();
-	const currentYear = (/* @__PURE__ */ new Date()).getFullYear();
-	const monthlyDataMap = {};
-	[
-		"Jan",
-		"Feb",
-		"Mar",
-		"Apr",
-		"May",
-		"Jun",
-		"Jul",
-		"Aug",
-		"Sep",
-		"Oct",
-		"Nov",
-		"Dec"
-	].forEach((m, i$2) => {
-		monthlyDataMap[m] = {
-			month: m,
-			revenueUSD: 0,
-			revenueRMB: 0,
-			profitRMB: 0,
-			expensesRMB: 0
-		};
-	});
-	orders.forEach((order) => {
-		order.customer_payments.forEach((payment) => {
-			try {
+	const [selectedYear, setSelectedYear] = (0, import_react.useState)((/* @__PURE__ */ new Date()).getFullYear().toString());
+	const availableYears = (0, import_react.useMemo)(() => {
+		const years = /* @__PURE__ */ new Set();
+		years.add((/* @__PURE__ */ new Date()).getFullYear().toString());
+		orders.forEach((o$1) => {
+			if (o$1.order_date) years.add(o$1.order_date.split("-")[0]);
+			o$1.customer_payments.forEach((p) => p.date && years.add(p.date.split("-")[0]));
+		});
+		return Array.from(years).sort().reverse();
+	}, [orders]);
+	const reportData = (0, import_react.useMemo)(() => {
+		const data = Array.from({ length: 12 }, (_$1, i$2) => {
+			const monthDate = new Date(parseInt(selectedYear), i$2, 1);
+			return {
+				monthIdx: i$2,
+				monthName: format(monthDate, "MMM", { locale: ptBR }),
+				fullMonthName: format(monthDate, "MMMM", { locale: ptBR }),
+				revenueUSD: 0,
+				revenueRMB: 0,
+				expensesRMB: 0,
+				profitRMB: 0
+			};
+		});
+		orders.forEach((order) => {
+			order.customer_payments.forEach((payment) => {
 				if (!payment.date) return;
 				const date$3 = parseISO(payment.date);
-				if (isValid(date$3) && date$3.getFullYear() === currentYear) {
-					const key = format(date$3, "MMM");
-					if (monthlyDataMap[key]) {
-						monthlyDataMap[key].revenueUSD += payment.amount;
-						const rate = payment.exchange_rate || 0;
-						monthlyDataMap[key].revenueRMB += payment.amount * rate;
-					}
+				if (isValid(date$3) && date$3.getFullYear().toString() === selectedYear) {
+					const monthIdx = date$3.getMonth();
+					data[monthIdx].revenueUSD += payment.amount;
+					const rate = payment.exchange_rate || 0;
+					data[monthIdx].revenueRMB += payment.amount * rate;
 				}
-			} catch (e) {
-				console.error(e);
-			}
-		});
-		order.suppliers.forEach((supplier) => {
-			supplier.payments.forEach((p) => {
-				try {
+			});
+			order.suppliers.forEach((supplier) => {
+				supplier.payments.forEach((p) => {
 					if (!p.date) return;
 					const date$3 = parseISO(p.date);
-					if (isValid(date$3) && date$3.getFullYear() === currentYear) {
-						const key = format(date$3, "MMM");
-						if (monthlyDataMap[key]) {
-							const amountRMB = p.currency === "RMB" ? p.amount : p.amount * 7.2;
-							monthlyDataMap[key].expensesRMB += amountRMB;
-						}
+					if (isValid(date$3) && date$3.getFullYear().toString() === selectedYear) {
+						const monthIdx = date$3.getMonth();
+						const amountRMB = p.currency === "RMB" ? p.amount : p.amount * (p.exchange_rate || 7.2);
+						data[monthIdx].expensesRMB += amountRMB;
 					}
-				} catch (e) {}
-			});
-			supplier.extra_costs.forEach((c$1) => {
-				try {
+				});
+				supplier.extra_costs.forEach((c$1) => {
 					if (!c$1.date) return;
 					const date$3 = parseISO(c$1.date);
-					if (isValid(date$3) && date$3.getFullYear() === currentYear) {
-						const key = format(date$3, "MMM");
-						if (monthlyDataMap[key]) {
-							const amountRMB = c$1.currency === "RMB" ? c$1.amount : c$1.amount * 7.2;
-							monthlyDataMap[key].expensesRMB += amountRMB;
-						}
+					if (isValid(date$3) && date$3.getFullYear().toString() === selectedYear) {
+						const monthIdx = date$3.getMonth();
+						const amountRMB = c$1.currency === "RMB" ? c$1.amount : c$1.amount * 7.2;
+						data[monthIdx].expensesRMB += amountRMB;
 					}
-				} catch (e) {}
+				});
 			});
 		});
-	});
-	Object.keys(monthlyDataMap).forEach((key) => {
-		monthlyDataMap[key].profitRMB = monthlyDataMap[key].revenueRMB - monthlyDataMap[key].expensesRMB;
-	});
-	const chartData = Object.values(monthlyDataMap);
+		data.forEach((item) => {
+			item.profitRMB = item.revenueRMB - item.expensesRMB;
+		});
+		return data;
+	}, [orders, selectedYear]);
+	const totals = (0, import_react.useMemo)(() => {
+		return reportData.reduce((acc, curr) => ({
+			revenueUSD: acc.revenueUSD + curr.revenueUSD,
+			revenueRMB: acc.revenueRMB + curr.revenueRMB,
+			expensesRMB: acc.expensesRMB + curr.expensesRMB,
+			profitRMB: acc.profitRMB + curr.profitRMB
+		}), {
+			revenueUSD: 0,
+			revenueRMB: 0,
+			expensesRMB: 0,
+			profitRMB: 0
+		});
+	}, [reportData]);
+	const chartConfig = {
+		revenueUSD: {
+			label: "Faturamento (USD)",
+			color: "hsl(var(--chart-1))"
+		},
+		revenueRMB: {
+			label: "Faturamento (RMB)",
+			color: "hsl(var(--chart-2))"
+		},
+		expensesRMB: {
+			label: "Despesas (RMB)",
+			color: "hsl(var(--chart-5))"
+		},
+		profitRMB: {
+			label: "Lucro Líquido (RMB)",
+			color: "hsl(var(--chart-3))"
+		}
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-8 animate-in fade-in duration-500",
+		className: "space-y-8 animate-in fade-in duration-500 pb-10",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-				className: "text-3xl font-bold tracking-tight",
-				children: "Relatórios Financeiros"
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-				className: "text-muted-foreground mt-1",
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+					className: "text-3xl font-bold tracking-tight",
+					children: "Relatórios Financeiros"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-muted-foreground mt-1",
+					children: "Análise de fluxo de caixa baseada em pagamentos efetivados (Cash Basis)."
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "w-[180px]",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+						value: selectedYear,
+						onValueChange: setSelectedYear,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Ano" }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: availableYears.map((year) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+							value: year,
+							children: year
+						}, year)) })]
+					})
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid gap-4 md:grid-cols-2 lg:grid-cols-4",
 				children: [
-					"Análise de fluxo de caixa baseada em pagamentos reais em ",
-					currentYear,
-					"."
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+						className: "bg-blue-50/50 border-blue-100",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+							className: "pb-2 p-4",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+								className: "text-sm font-medium text-blue-800 uppercase tracking-wider",
+								children: "Total Faturado (USD)"
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+							className: "p-4 pt-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-2xl font-bold text-blue-900",
+								children: ["$ ", totals.revenueUSD.toLocaleString()]
+							})
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+						className: "bg-indigo-50/50 border-indigo-100",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+							className: "pb-2 p-4",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+								className: "text-sm font-medium text-indigo-800 uppercase tracking-wider",
+								children: "Total Faturado (RMB)"
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+							className: "p-4 pt-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-2xl font-bold text-indigo-900",
+								children: [
+									"¥",
+									" ",
+									totals.revenueRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+								]
+							})
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+						className: "bg-orange-50/50 border-orange-100",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+							className: "pb-2 p-4",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+								className: "text-sm font-medium text-orange-800 uppercase tracking-wider",
+								children: "Total Despesas (RMB)"
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+							className: "p-4 pt-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-2xl font-bold text-orange-900",
+								children: [
+									"¥",
+									" ",
+									totals.expensesRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+								]
+							})
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+						className: `border-l-4 ${totals.profitRMB >= 0 ? "border-l-green-500 bg-green-50/50 border-green-100" : "border-l-red-500 bg-red-50/50 border-red-100"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+							className: "pb-2 p-4",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+								className: `text-sm font-medium uppercase tracking-wider ${totals.profitRMB >= 0 ? "text-green-800" : "text-red-800"}`,
+								children: "Lucro Líquido (RMB)"
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+							className: "p-4 pt-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: `text-2xl font-bold ${totals.profitRMB >= 0 ? "text-green-900" : "text-red-900"}`,
+								children: [
+									"¥",
+									" ",
+									totals.profitRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-xs text-muted-foreground mt-1",
+								children: [
+									"Margem:",
+									" ",
+									totals.revenueRMB > 0 ? (totals.profitRMB / totals.revenueRMB * 100).toFixed(1) : 0,
+									"%"
+								]
+							})]
+						})]
+					})
 				]
-			})] }),
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid gap-6 md:grid-cols-2",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Faturamento Mensal" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Entradas confirmadas (USD vs RMB)" })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
-					config: {
-						revenueUSD: {
-							label: "Faturamento (USD)",
-							color: "hsl(var(--chart-1))"
-						},
-						revenueRMB: {
-							label: "Faturamento (RMB)",
-							color: "hsl(var(--chart-2))"
-						}
-					},
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Faturamento Mensal (USD)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Entradas confirmadas em Dólar" })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
+					config: chartConfig,
 					className: "min-h-[300px] w-full",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(BarChart, {
-						data: chartData,
+						data: reportData,
+						margin: {
+							top: 20,
+							right: 30,
+							left: 20,
+							bottom: 5
+						},
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CartesianGrid, { vertical: false }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CartesianGrid, {
+								vertical: false,
+								strokeDasharray: "3 3"
+							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(XAxis, {
-								dataKey: "month",
+								dataKey: "monthName",
 								tickLine: false,
 								tickMargin: 10,
 								axisLine: false
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltip, { content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltipContent, {}) }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartLegend, { content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartLegendContent, {}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(YAxis, { hide: true }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltip, {
+								cursor: { fill: "transparent" },
+								content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltipContent, {})
+							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bar, {
 								dataKey: "revenueUSD",
 								fill: "var(--color-revenueUSD)",
@@ -58649,10 +60392,41 @@ function OrderReports() {
 									0,
 									0
 								],
-								name: "USD"
+								children: reportData.map((entry, index$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cell, { fill: entry.revenueUSD > 0 ? "var(--color-revenueUSD)" : "transparent" }, `cell-${index$1}`))
+							})
+						]
+					})
+				}) })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Fluxo de Caixa (RMB)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Comparativo: Receita vs Despesas vs Lucro" })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
+					config: chartConfig,
+					className: "min-h-[300px] w-full",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ComposedChart, {
+						data: reportData,
+						margin: {
+							top: 20,
+							right: 30,
+							left: 20,
+							bottom: 5
+						},
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CartesianGrid, {
+								vertical: false,
+								strokeDasharray: "3 3"
 							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(XAxis, {
+								dataKey: "monthName",
+								tickLine: false,
+								tickMargin: 10,
+								axisLine: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(YAxis, { hide: true }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltip, {
+								cursor: { fill: "transparent" },
+								content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltipContent, {})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartLegend, { content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartLegendContent, {}) }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bar, {
 								dataKey: "revenueRMB",
+								name: "Receita",
 								fill: "var(--color-revenueRMB)",
 								radius: [
 									4,
@@ -58660,55 +60434,24 @@ function OrderReports() {
 									0,
 									0
 								],
-								name: "RMB"
-							})
-						]
-					})
-				}) })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Fluxo de Caixa & Lucro" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Entradas, Saídas e Lucro Líquido (RMB)" })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
-					config: {
-						revenueRMB: {
-							label: "Entradas (RMB)",
-							color: "hsl(var(--chart-2))"
-						},
-						expensesRMB: {
-							label: "Saídas (RMB)",
-							color: "hsl(var(--chart-5))"
-						},
-						profitRMB: {
-							label: "Lucro Líquido (RMB)",
-							color: "hsl(var(--chart-3))"
-						}
-					},
-					className: "min-h-[300px] w-full",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(LineChart, {
-						data: chartData,
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CartesianGrid, { vertical: false }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(XAxis, {
-								dataKey: "month",
-								tickLine: false,
-								tickMargin: 10,
-								axisLine: false
+								stackId: "a"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltip, { content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltipContent, {}) }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartLegend, { content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartLegendContent, {}) }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Line, {
-								type: "monotone",
-								dataKey: "revenueRMB",
-								stroke: "var(--color-revenueRMB)",
-								strokeWidth: 2,
-								dot: false
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Line, {
-								type: "monotone",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bar, {
 								dataKey: "expensesRMB",
-								stroke: "var(--color-expensesRMB)",
-								strokeWidth: 2,
-								dot: false
+								name: "Despesas",
+								fill: "var(--color-expensesRMB)",
+								radius: [
+									4,
+									4,
+									0,
+									0
+								],
+								stackId: "b"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Line, {
 								type: "monotone",
 								dataKey: "profitRMB",
+								name: "Lucro Líquido",
 								stroke: "var(--color-profitRMB)",
 								strokeWidth: 3,
 								dot: { r: 4 }
@@ -58717,59 +60460,103 @@ function OrderReports() {
 					})
 				}) })] })]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid gap-4 md:grid-cols-3",
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Detalhamento Mensal" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Dados consolidados por mês de referência." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Mês" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+					className: "text-right",
+					children: "Faturamento (USD)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+					className: "text-right",
+					children: "Faturamento (RMB)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+					className: "text-right",
+					children: "Despesas (RMB)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+					className: "text-right",
+					children: "Lucro Líquido (RMB)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+					className: "text-right",
+					children: "Margem"
+				})
+			] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableBody, { children: [reportData.map((row) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+					className: "font-medium capitalize",
+					children: row.fullMonthName
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+					className: "text-right font-mono text-muted-foreground",
+					children: ["$ ", row.revenueUSD.toLocaleString()]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+					className: "text-right font-mono",
+					children: [
+						"¥",
+						" ",
+						row.revenueRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+					className: "text-right font-mono text-orange-600",
+					children: [
+						"¥",
+						" ",
+						row.expensesRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+					className: `text-right font-mono font-bold ${row.profitRMB >= 0 ? "text-green-600" : "text-red-600"}`,
+					children: [
+						"¥",
+						" ",
+						row.profitRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+					className: "text-right text-sm",
+					children: [row.revenueRMB > 0 ? (row.profitRMB / row.revenueRMB * 100).toFixed(1) : 0, "%"]
+				})
+			] }, row.monthIdx)), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
+				className: "bg-muted/50 font-bold",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						className: "bg-blue-50/50 border-blue-100",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-							className: "pb-2",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								className: "text-sm font-medium text-blue-800",
-								children: "Total Faturado (USD)"
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-2xl font-bold text-blue-900",
-							children: [
-								"$",
-								" ",
-								chartData.reduce((acc, c$1) => acc + c$1.revenueUSD, 0).toLocaleString()
-							]
-						}) })]
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: "TOTAL ANUAL" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+						className: "text-right font-mono",
+						children: ["$ ", totals.revenueUSD.toLocaleString()]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						className: cn("border-1", chartData.reduce((acc, c$1) => acc + c$1.profitRMB, 0) >= 0 ? "bg-green-50/50 border-green-100" : "bg-red-50/50 border-red-100"),
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-							className: "pb-2",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								className: "text-sm font-medium text-green-800",
-								children: "Lucro Líquido Acumulado (RMB)"
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: cn("text-2xl font-bold", chartData.reduce((acc, c$1) => acc + c$1.profitRMB, 0) >= 0 ? "text-green-900" : "text-red-900"),
-							children: [
-								"¥",
-								" ",
-								chartData.reduce((acc, c$1) => acc + c$1.profitRMB, 0).toLocaleString(void 0, { maximumFractionDigits: 0 })
-							]
-						}) })]
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+						className: "text-right font-mono",
+						children: [
+							"¥",
+							" ",
+							totals.revenueRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-						className: "pb-2",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-							className: "text-sm font-medium",
-							children: "Margem Líquida Média"
-						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "text-2xl font-bold text-primary",
-						children: [(() => {
-							const totalRev = chartData.reduce((acc, c$1) => acc + c$1.revenueRMB, 0);
-							const totalProf = chartData.reduce((acc, c$1) => acc + c$1.profitRMB, 0);
-							return totalRev > 0 ? (totalProf / totalRev * 100).toFixed(1) : 0;
-						})(), "%"]
-					}) })] })
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+						className: "text-right font-mono text-orange-700",
+						children: [
+							"¥",
+							" ",
+							totals.expensesRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+						className: `text-right font-mono ${totals.profitRMB >= 0 ? "text-green-700" : "text-red-700"}`,
+						children: [
+							"¥",
+							" ",
+							totals.profitRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+						className: "text-right",
+						children: [totals.revenueRMB > 0 ? (totals.profitRMB / totals.revenueRMB * 100).toFixed(1) : 0, "%"]
+					})
 				]
-			})
+			})] })] }) })] })
 		]
 	});
 }
@@ -58825,4 +60612,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-C6gY3rEz.js.map
+//# sourceMappingURL=index-T6KmBAOT.js.map

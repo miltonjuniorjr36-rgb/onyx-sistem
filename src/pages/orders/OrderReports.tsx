@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react'
 import {
   Card,
   CardContent,
@@ -17,303 +18,434 @@ import {
   BarChart,
   CartesianGrid,
   XAxis,
+  YAxis,
   Line,
-  LineChart,
-  ResponsiveContainer,
+  ComposedChart,
+  Cell,
 } from 'recharts'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import useOrderStore from '@/stores/orderStore'
 import { format, parseISO, isValid } from 'date-fns'
+import { ptBR } from 'date-fns/locale'
 
 export default function OrderReports() {
   const { orders } = useOrderStore()
+  const [selectedYear, setSelectedYear] = useState<string>(
+    new Date().getFullYear().toString(),
+  )
 
-  // Initialize monthly buckets
-  const currentYear = new Date().getFullYear()
-  const monthlyDataMap: Record<
-    string,
-    {
-      month: string
-      revenueUSD: number
-      revenueRMB: number
-      profitRMB: number
-      expensesRMB: number
-    }
-  > = {}
+  // Generate list of years available in data
+  const availableYears = useMemo(() => {
+    const years = new Set<string>()
+    years.add(new Date().getFullYear().toString())
+    orders.forEach((o) => {
+      if (o.order_date) years.add(o.order_date.split('-')[0])
+      o.customer_payments.forEach(
+        (p) => p.date && years.add(p.date.split('-')[0]),
+      )
+    })
+    return Array.from(years).sort().reverse()
+  }, [orders])
 
-  // Setup buckets
-  const monthNames = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ]
-  monthNames.forEach((m, i) => {
-    monthlyDataMap[m] = {
-      month: m,
-      revenueUSD: 0,
-      revenueRMB: 0,
-      profitRMB: 0,
-      expensesRMB: 0,
-    }
-  })
-
-  // Iterate orders to aggregate financial data
-  orders.forEach((order) => {
-    // 1. Gross Revenue (Income) - Based on Payment Dates
-    order.customer_payments.forEach((payment) => {
-      try {
-        if (!payment.date) return
-        const date = parseISO(payment.date)
-        if (isValid(date) && date.getFullYear() === currentYear) {
-          const key = format(date, 'MMM') // e.g., "Jan"
-          if (monthlyDataMap[key]) {
-            monthlyDataMap[key].revenueUSD += payment.amount
-            // RMB based on actual logged payment rate
-            const rate = payment.exchange_rate || 0
-            monthlyDataMap[key].revenueRMB += payment.amount * rate
-          }
-        }
-      } catch (e) {
-        console.error(e)
+  const reportData = useMemo(() => {
+    const data = Array.from({ length: 12 }, (_, i) => {
+      const monthDate = new Date(parseInt(selectedYear), i, 1)
+      return {
+        monthIdx: i,
+        monthName: format(monthDate, 'MMM', { locale: ptBR }),
+        fullMonthName: format(monthDate, 'MMMM', { locale: ptBR }),
+        revenueUSD: 0,
+        revenueRMB: 0,
+        expensesRMB: 0,
+        profitRMB: 0,
       }
     })
 
-    // 2. Expenses (Supplier Payments + Extra Costs)
-    order.suppliers.forEach((supplier) => {
-      // Supplier Payments
-      supplier.payments.forEach((p) => {
-        try {
+    orders.forEach((order) => {
+      // Revenue (Customer Payments)
+      order.customer_payments.forEach((payment) => {
+        if (!payment.date) return
+        const date = parseISO(payment.date)
+        if (isValid(date) && date.getFullYear().toString() === selectedYear) {
+          const monthIdx = date.getMonth()
+          data[monthIdx].revenueUSD += payment.amount
+          const rate = payment.exchange_rate || 0
+          data[monthIdx].revenueRMB += payment.amount * rate
+        }
+      })
+
+      // Expenses (Supplier Payments & Extra Costs)
+      order.suppliers.forEach((supplier) => {
+        supplier.payments.forEach((p) => {
           if (!p.date) return
           const date = parseISO(p.date)
-          if (isValid(date) && date.getFullYear() === currentYear) {
-            const key = format(date, 'MMM')
-            if (monthlyDataMap[key]) {
-              // Convert expense to RMB if USD
-              const amountRMB = p.currency === 'RMB' ? p.amount : p.amount * 7.2
-              monthlyDataMap[key].expensesRMB += amountRMB
-            }
+          if (isValid(date) && date.getFullYear().toString() === selectedYear) {
+            const monthIdx = date.getMonth()
+            const amountRMB =
+              p.currency === 'RMB'
+                ? p.amount
+                : p.amount * (p.exchange_rate || 7.2)
+            data[monthIdx].expensesRMB += amountRMB
           }
-        } catch (e) {
-          /* ignore */
-        }
-      })
+        })
 
-      // Extra Costs
-      supplier.extra_costs.forEach((c) => {
-        try {
+        supplier.extra_costs.forEach((c) => {
           if (!c.date) return
           const date = parseISO(c.date)
-          if (isValid(date) && date.getFullYear() === currentYear) {
-            const key = format(date, 'MMM')
-            if (monthlyDataMap[key]) {
-              const amountRMB = c.currency === 'RMB' ? c.amount : c.amount * 7.2
-              monthlyDataMap[key].expensesRMB += amountRMB
-            }
+          if (isValid(date) && date.getFullYear().toString() === selectedYear) {
+            const monthIdx = date.getMonth()
+            const amountRMB = c.currency === 'RMB' ? c.amount : c.amount * 7.2
+            data[monthIdx].expensesRMB += amountRMB
           }
-        } catch (e) {
-          /* ignore */
-        }
+        })
       })
     })
-  })
 
-  // Calculate Net Profit
-  Object.keys(monthlyDataMap).forEach((key) => {
-    monthlyDataMap[key].profitRMB =
-      monthlyDataMap[key].revenueRMB - monthlyDataMap[key].expensesRMB
-  })
+    // Calculate Profit
+    data.forEach((item) => {
+      item.profitRMB = item.revenueRMB - item.expensesRMB
+    })
 
-  const chartData = Object.values(monthlyDataMap)
+    return data
+  }, [orders, selectedYear])
 
-  const revenueConfig = {
+  const totals = useMemo(() => {
+    return reportData.reduce(
+      (acc, curr) => ({
+        revenueUSD: acc.revenueUSD + curr.revenueUSD,
+        revenueRMB: acc.revenueRMB + curr.revenueRMB,
+        expensesRMB: acc.expensesRMB + curr.expensesRMB,
+        profitRMB: acc.profitRMB + curr.profitRMB,
+      }),
+      { revenueUSD: 0, revenueRMB: 0, expensesRMB: 0, profitRMB: 0 },
+    )
+  }, [reportData])
+
+  const chartConfig = {
     revenueUSD: { label: 'Faturamento (USD)', color: 'hsl(var(--chart-1))' },
     revenueRMB: { label: 'Faturamento (RMB)', color: 'hsl(var(--chart-2))' },
-  }
-
-  const profitConfig = {
-    revenueRMB: { label: 'Entradas (RMB)', color: 'hsl(var(--chart-2))' },
-    expensesRMB: { label: 'Saídas (RMB)', color: 'hsl(var(--chart-5))' },
+    expensesRMB: { label: 'Despesas (RMB)', color: 'hsl(var(--chart-5))' },
     profitRMB: { label: 'Lucro Líquido (RMB)', color: 'hsl(var(--chart-3))' },
   }
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">
-          Relatórios Financeiros
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          Análise de fluxo de caixa baseada em pagamentos reais em {currentYear}
-          .
-        </p>
+    <div className="space-y-8 animate-in fade-in duration-500 pb-10">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Relatórios Financeiros
+          </h1>
+          <p className="text-muted-foreground mt-1">
+            Análise de fluxo de caixa baseada em pagamentos efetivados (Cash
+            Basis).
+          </p>
+        </div>
+        <div className="w-[180px]">
+          <Select value={selectedYear} onValueChange={setSelectedYear}>
+            <SelectTrigger>
+              <SelectValue placeholder="Ano" />
+            </SelectTrigger>
+            <SelectContent>
+              {availableYears.map((year) => (
+                <SelectItem key={year} value={year}>
+                  {year}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      {/* Summary Cards */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <Card className="bg-blue-50/50 border-blue-100">
+          <CardHeader className="pb-2 p-4">
+            <CardTitle className="text-sm font-medium text-blue-800 uppercase tracking-wider">
+              Total Faturado (USD)
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-4 pt-0">
+            <div className="text-2xl font-bold text-blue-900">
+              $ {totals.revenueUSD.toLocaleString()}
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="bg-indigo-50/50 border-indigo-100">
+          <CardHeader className="pb-2 p-4">
+            <CardTitle className="text-sm font-medium text-indigo-800 uppercase tracking-wider">
+              Total Faturado (RMB)
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-4 pt-0">
+            <div className="text-2xl font-bold text-indigo-900">
+              ¥{' '}
+              {totals.revenueRMB.toLocaleString(undefined, {
+                maximumFractionDigits: 0,
+              })}
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="bg-orange-50/50 border-orange-100">
+          <CardHeader className="pb-2 p-4">
+            <CardTitle className="text-sm font-medium text-orange-800 uppercase tracking-wider">
+              Total Despesas (RMB)
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-4 pt-0">
+            <div className="text-2xl font-bold text-orange-900">
+              ¥{' '}
+              {totals.expensesRMB.toLocaleString(undefined, {
+                maximumFractionDigits: 0,
+              })}
+            </div>
+          </CardContent>
+        </Card>
+        <Card
+          className={`border-l-4 ${totals.profitRMB >= 0 ? 'border-l-green-500 bg-green-50/50 border-green-100' : 'border-l-red-500 bg-red-50/50 border-red-100'}`}
+        >
+          <CardHeader className="pb-2 p-4">
+            <CardTitle
+              className={`text-sm font-medium uppercase tracking-wider ${totals.profitRMB >= 0 ? 'text-green-800' : 'text-red-800'}`}
+            >
+              Lucro Líquido (RMB)
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-4 pt-0">
+            <div
+              className={`text-2xl font-bold ${totals.profitRMB >= 0 ? 'text-green-900' : 'text-red-900'}`}
+            >
+              ¥{' '}
+              {totals.profitRMB.toLocaleString(undefined, {
+                maximumFractionDigits: 0,
+              })}
+            </div>
+            <p className="text-xs text-muted-foreground mt-1">
+              Margem:{' '}
+              {totals.revenueRMB > 0
+                ? ((totals.profitRMB / totals.revenueRMB) * 100).toFixed(1)
+                : 0}
+              %
+            </p>
+          </CardContent>
+        </Card>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
+        {/* Gross Revenue Chart */}
         <Card>
           <CardHeader>
-            <CardTitle>Faturamento Mensal</CardTitle>
-            <CardDescription>Entradas confirmadas (USD vs RMB)</CardDescription>
+            <CardTitle>Faturamento Mensal (USD)</CardTitle>
+            <CardDescription>Entradas confirmadas em Dólar</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer
-              config={revenueConfig}
+              config={chartConfig}
               className="min-h-[300px] w-full"
             >
-              <BarChart data={chartData}>
-                <CartesianGrid vertical={false} />
+              <BarChart
+                data={reportData}
+                margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+              >
+                <CartesianGrid vertical={false} strokeDasharray="3 3" />
                 <XAxis
-                  dataKey="month"
+                  dataKey="monthName"
                   tickLine={false}
                   tickMargin={10}
                   axisLine={false}
                 />
-                <ChartTooltip content={<ChartTooltipContent />} />
-                <ChartLegend content={<ChartLegendContent />} />
+                <YAxis hide />
+                <ChartTooltip
+                  cursor={{ fill: 'transparent' }}
+                  content={<ChartTooltipContent />}
+                />
                 <Bar
                   dataKey="revenueUSD"
                   fill="var(--color-revenueUSD)"
                   radius={[4, 4, 0, 0]}
-                  name="USD"
-                />
-                <Bar
-                  dataKey="revenueRMB"
-                  fill="var(--color-revenueRMB)"
-                  radius={[4, 4, 0, 0]}
-                  name="RMB"
-                />
+                >
+                  {reportData.map((entry, index) => (
+                    <Cell
+                      key={`cell-${index}`}
+                      fill={
+                        entry.revenueUSD > 0
+                          ? 'var(--color-revenueUSD)'
+                          : 'transparent'
+                      }
+                    />
+                  ))}
+                </Bar>
               </BarChart>
             </ChartContainer>
           </CardContent>
         </Card>
 
+        {/* Profitability Chart */}
         <Card>
           <CardHeader>
-            <CardTitle>Fluxo de Caixa & Lucro</CardTitle>
+            <CardTitle>Fluxo de Caixa (RMB)</CardTitle>
             <CardDescription>
-              Entradas, Saídas e Lucro Líquido (RMB)
+              Comparativo: Receita vs Despesas vs Lucro
             </CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer
-              config={profitConfig}
+              config={chartConfig}
               className="min-h-[300px] w-full"
             >
-              <LineChart data={chartData}>
-                <CartesianGrid vertical={false} />
+              <ComposedChart
+                data={reportData}
+                margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+              >
+                <CartesianGrid vertical={false} strokeDasharray="3 3" />
                 <XAxis
-                  dataKey="month"
+                  dataKey="monthName"
                   tickLine={false}
                   tickMargin={10}
                   axisLine={false}
                 />
-                <ChartTooltip content={<ChartTooltipContent />} />
-                <ChartLegend content={<ChartLegendContent />} />
-                <Line
-                  type="monotone"
-                  dataKey="revenueRMB"
-                  stroke="var(--color-revenueRMB)"
-                  strokeWidth={2}
-                  dot={false}
+                <YAxis hide />
+                <ChartTooltip
+                  cursor={{ fill: 'transparent' }}
+                  content={<ChartTooltipContent />}
                 />
-                <Line
-                  type="monotone"
+                <ChartLegend content={<ChartLegendContent />} />
+                <Bar
+                  dataKey="revenueRMB"
+                  name="Receita"
+                  fill="var(--color-revenueRMB)"
+                  radius={[4, 4, 0, 0]}
+                  stackId="a"
+                />
+                <Bar
                   dataKey="expensesRMB"
-                  stroke="var(--color-expensesRMB)"
-                  strokeWidth={2}
-                  dot={false}
+                  name="Despesas"
+                  fill="var(--color-expensesRMB)"
+                  radius={[4, 4, 0, 0]}
+                  stackId="b"
                 />
                 <Line
                   type="monotone"
                   dataKey="profitRMB"
+                  name="Lucro Líquido"
                   stroke="var(--color-profitRMB)"
                   strokeWidth={3}
                   dot={{ r: 4 }}
                 />
-              </LineChart>
+              </ComposedChart>
             </ChartContainer>
           </CardContent>
         </Card>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card className="bg-blue-50/50 border-blue-100">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-blue-800">
-              Total Faturado (USD)
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-blue-900">
-              ${' '}
-              {chartData
-                .reduce((acc, c) => acc + c.revenueUSD, 0)
-                .toLocaleString()}
-            </div>
-          </CardContent>
-        </Card>
-        <Card
-          className={cn(
-            'border-1',
-            chartData.reduce((acc, c) => acc + c.profitRMB, 0) >= 0
-              ? 'bg-green-50/50 border-green-100'
-              : 'bg-red-50/50 border-red-100',
-          )}
-        >
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-green-800">
-              Lucro Líquido Acumulado (RMB)
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div
-              className={cn(
-                'text-2xl font-bold',
-                chartData.reduce((acc, c) => acc + c.profitRMB, 0) >= 0
-                  ? 'text-green-900'
-                  : 'text-red-900',
-              )}
-            >
-              ¥{' '}
-              {chartData
-                .reduce((acc, c) => acc + c.profitRMB, 0)
-                .toLocaleString(undefined, { maximumFractionDigits: 0 })}
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">
-              Margem Líquida Média
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">
-              {(() => {
-                const totalRev = chartData.reduce(
-                  (acc, c) => acc + c.revenueRMB,
-                  0,
-                )
-                const totalProf = chartData.reduce(
-                  (acc, c) => acc + c.profitRMB,
-                  0,
-                )
-                return totalRev > 0
-                  ? ((totalProf / totalRev) * 100).toFixed(1)
-                  : 0
-              })()}
-              %
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+      {/* Detailed Table */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Detalhamento Mensal</CardTitle>
+          <CardDescription>
+            Dados consolidados por mês de referência.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Mês</TableHead>
+                <TableHead className="text-right">Faturamento (USD)</TableHead>
+                <TableHead className="text-right">Faturamento (RMB)</TableHead>
+                <TableHead className="text-right">Despesas (RMB)</TableHead>
+                <TableHead className="text-right">
+                  Lucro Líquido (RMB)
+                </TableHead>
+                <TableHead className="text-right">Margem</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {reportData.map((row) => (
+                <TableRow key={row.monthIdx}>
+                  <TableCell className="font-medium capitalize">
+                    {row.fullMonthName}
+                  </TableCell>
+                  <TableCell className="text-right font-mono text-muted-foreground">
+                    $ {row.revenueUSD.toLocaleString()}
+                  </TableCell>
+                  <TableCell className="text-right font-mono">
+                    ¥{' '}
+                    {row.revenueRMB.toLocaleString(undefined, {
+                      maximumFractionDigits: 0,
+                    })}
+                  </TableCell>
+                  <TableCell className="text-right font-mono text-orange-600">
+                    ¥{' '}
+                    {row.expensesRMB.toLocaleString(undefined, {
+                      maximumFractionDigits: 0,
+                    })}
+                  </TableCell>
+                  <TableCell
+                    className={`text-right font-mono font-bold ${row.profitRMB >= 0 ? 'text-green-600' : 'text-red-600'}`}
+                  >
+                    ¥{' '}
+                    {row.profitRMB.toLocaleString(undefined, {
+                      maximumFractionDigits: 0,
+                    })}
+                  </TableCell>
+                  <TableCell className="text-right text-sm">
+                    {row.revenueRMB > 0
+                      ? ((row.profitRMB / row.revenueRMB) * 100).toFixed(1)
+                      : 0}
+                    %
+                  </TableCell>
+                </TableRow>
+              ))}
+              <TableRow className="bg-muted/50 font-bold">
+                <TableCell>TOTAL ANUAL</TableCell>
+                <TableCell className="text-right font-mono">
+                  $ {totals.revenueUSD.toLocaleString()}
+                </TableCell>
+                <TableCell className="text-right font-mono">
+                  ¥{' '}
+                  {totals.revenueRMB.toLocaleString(undefined, {
+                    maximumFractionDigits: 0,
+                  })}
+                </TableCell>
+                <TableCell className="text-right font-mono text-orange-700">
+                  ¥{' '}
+                  {totals.expensesRMB.toLocaleString(undefined, {
+                    maximumFractionDigits: 0,
+                  })}
+                </TableCell>
+                <TableCell
+                  className={`text-right font-mono ${totals.profitRMB >= 0 ? 'text-green-700' : 'text-red-700'}`}
+                >
+                  ¥{' '}
+                  {totals.profitRMB.toLocaleString(undefined, {
+                    maximumFractionDigits: 0,
+                  })}
+                </TableCell>
+                <TableCell className="text-right">
+                  {totals.revenueRMB > 0
+                    ? ((totals.profitRMB / totals.revenueRMB) * 100).toFixed(1)
+                    : 0}
+                  %
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
     </div>
   )
 }

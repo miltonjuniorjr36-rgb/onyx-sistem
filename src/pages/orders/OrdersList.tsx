@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   Plus,
@@ -29,46 +30,65 @@ export default function OrdersList() {
   const { orders } = useOrderStore()
   const navigate = useNavigate()
 
-  // 1. Total To Receive (USD) = Sum of (Order.total_value - Sum(Order.payments))
-  const totalReceivableUSD = orders.reduce((acc, o) => {
-    const received = o.customer_payments.reduce((pAcc, p) => pAcc + p.amount, 0)
-    return acc + Math.max(0, o.total_value - received)
-  }, 0)
-
-  // Total Received USD (Cash In)
-  const totalReceivedUSD = orders.reduce(
-    (acc, o) =>
-      acc + o.customer_payments.reduce((pAcc, p) => pAcc + p.amount, 0),
-    0,
-  )
-
-  // Total Payables (Suppliers) in RMB (approx for USD suppliers)
-  const totalPayableRMB = orders.reduce(
-    (acc, o) =>
-      acc +
-      o.suppliers.reduce((sAcc, s) => {
-        const amount =
-          s.currency === 'RMB' ? s.total_payable : s.total_payable * 7.2
-        return sAcc + amount
-      }, 0),
-    0,
-  )
-
-  // Total Paid to Suppliers (RMB)
-  const totalPaidSupplierRMB = orders.reduce(
-    (acc, o) =>
-      acc +
-      o.suppliers.reduce((sAcc, s) => {
-        return (
-          sAcc +
-          s.payments.reduce((pAcc, p) => {
-            if (p.currency === 'RMB') return pAcc + p.amount
-            return pAcc + p.amount * 7.2
-          }, 0)
+  const financialSummary = useMemo(() => {
+    return orders.reduce(
+      (acc, order) => {
+        // 1. Customer Totals
+        const receivedUSD = order.customer_payments.reduce(
+          (sum, p) => sum + p.amount,
+          0,
         )
-      }, 0),
-    0,
-  )
+        const balanceUSD = Math.max(0, order.total_value - receivedUSD)
+
+        // 2. Supplier Totals
+        // Committed Payable (Total contract value with suppliers) - mostly in RMB but convert USD if needed for estimation
+        const committedPayableRMB = order.suppliers.reduce((sum, s) => {
+          const amount =
+            s.currency === 'RMB' ? s.total_payable : s.total_payable * 7.2
+          return sum + amount
+        }, 0)
+
+        // Paid to Suppliers (Actual Cash Out)
+        const paidSupplierRMB = order.suppliers.reduce((sum, s) => {
+          return (
+            sum +
+            s.payments.reduce((pSum, p) => {
+              const amountRMB =
+                p.currency === 'RMB'
+                  ? p.amount
+                  : p.amount * (p.exchange_rate || 7.2)
+              return pSum + amountRMB
+            }, 0)
+          )
+        }, 0)
+
+        // Extra Costs (Cash Out)
+        const extraCostsRMB = order.suppliers.reduce((sum, s) => {
+          return (
+            sum +
+            s.extra_costs.reduce((cSum, c) => {
+              const amountRMB = c.currency === 'RMB' ? c.amount : c.amount * 7.2
+              return cSum + amountRMB
+            }, 0)
+          )
+        }, 0)
+
+        return {
+          receivedUSD: acc.receivedUSD + receivedUSD,
+          receivableUSD: acc.receivableUSD + balanceUSD,
+          paidSupplierRMB:
+            acc.paidSupplierRMB + paidSupplierRMB + extraCostsRMB, // Including extra costs in "Paid"
+          committedPayableRMB: acc.committedPayableRMB + committedPayableRMB,
+        }
+      },
+      {
+        receivedUSD: 0,
+        receivableUSD: 0,
+        paidSupplierRMB: 0,
+        committedPayableRMB: 0,
+      },
+    )
+  }, [orders])
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -106,13 +126,13 @@ export default function OrdersList() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              $ {totalReceivedUSD.toLocaleString()}
+              $ {financialSummary.receivedUSD.toLocaleString()}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
               Cash In total acumulado
             </p>
             <div className="mt-3 text-xs font-medium text-blue-600 bg-blue-50 inline-block px-2 py-1 rounded">
-              A Receber: $ {totalReceivableUSD.toLocaleString()}
+              A Receber: $ {financialSummary.receivableUSD.toLocaleString()}
             </div>
           </CardContent>
         </Card>
@@ -120,19 +140,25 @@ export default function OrdersList() {
         <Card className="shadow-sm border-l-4 border-l-orange-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Pago a Fornecedores (RMB)
+              Saídas Totais (RMB)
             </CardTitle>
             <TrendingDown className="h-4 w-4 text-orange-500" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              ¥ {totalPaidSupplierRMB.toLocaleString()}
+              ¥{' '}
+              {financialSummary.paidSupplierRMB.toLocaleString(undefined, {
+                maximumFractionDigits: 0,
+              })}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
-              Cash Out total realizado
+              Fornecedores + Custos Extras
             </p>
             <div className="mt-3 text-xs font-medium text-orange-600 bg-orange-50 inline-block px-2 py-1 rounded">
-              Comprometido: ¥ {totalPayableRMB.toLocaleString()}
+              Comprometido Total: ¥{' '}
+              {financialSummary.committedPayableRMB.toLocaleString(undefined, {
+                maximumFractionDigits: 0,
+              })}
             </div>
           </CardContent>
         </Card>

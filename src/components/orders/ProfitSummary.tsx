@@ -7,16 +7,10 @@ interface ProfitSummaryProps {
 }
 
 export function ProfitSummary({ order }: ProfitSummaryProps) {
-  // Helper to convert to RMB
-  const toRMB = (amount: number, currency: string, rate: number = 1) => {
-    if (currency === 'RMB') return amount
-    // Fallback rate if none provided, though ideally we use transaction specific rates
-    return amount * (rate || 7.2)
-  }
-
   // 1. Customer Total Received (RMB) - Based on actual exchange rates logged in payments
   const customerReceivedRMB = order.customer_payments.reduce((acc, p) => {
-    return acc + p.amount * (p.exchange_rate || 0)
+    const rate = p.exchange_rate || 0
+    return acc + p.amount * rate
   }, 0)
 
   // 2. Total Paid to Suppliers (RMB)
@@ -25,9 +19,9 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
       acc +
       s.payments.reduce((pAcc, p) => {
         if (p.currency === 'RMB') return pAcc + p.amount
-        // If supplier paid in USD, we convert to RMB for uniformity in Profit Calc (using standard rate or stored rate if we had it)
-        // Here we assume standard rate 7.2 for display if no rate stored on payment (current type doesn't enforce rate on supplier payment)
-        return pAcc + p.amount * 7.2
+        // If supplier paid in USD, convert to RMB using stored rate or default
+        const rate = p.exchange_rate || 7.2
+        return pAcc + p.amount * rate
       }, 0)
     )
   }, 0)
@@ -38,6 +32,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
       acc +
       s.extra_costs.reduce((cAcc, c) => {
         if (c.currency === 'RMB') return cAcc + c.amount
+        // Costs in USD converted to RMB
         return cAcc + c.amount * 7.2
       }, 0)
     )
