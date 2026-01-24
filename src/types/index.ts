@@ -1,3 +1,5 @@
+import { type ClassValue } from 'clsx'
+
 export type Currency = 'USD' | 'RMB'
 
 export type OrderStatus =

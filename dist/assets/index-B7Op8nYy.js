@@ -30173,6 +30173,8 @@ function OrderDetail() {
 			navigate("/orders-amount");
 		}
 	};
+	const totalReceived = order.customer_payments.reduce((acc, p) => acc + p.amount, 0);
+	const remainingBalance = order.total_value - totalReceived;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8 pb-10 max-w-7xl mx-auto animate-in fade-in duration-500",
 		children: [
@@ -30288,6 +30290,26 @@ function OrderDetail() {
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: "font-medium",
 										children: ["$ ", order.total_value.toLocaleString()]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex justify-between py-2 border-b",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-muted-foreground",
+										children: "Valor Recebido"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "font-medium text-green-600",
+										children: ["$ ", totalReceived.toLocaleString()]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex justify-between py-2 border-b",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-muted-foreground",
+										children: "Saldo a Receber"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: cn("font-medium", remainingBalance > 0 ? "text-red-600" : "text-muted-foreground"),
+										children: ["$ ", remainingBalance.toLocaleString()]
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -60612,4 +60634,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-T6KmBAOT.js.map
+//# sourceMappingURL=index-B7Op8nYy.js.map

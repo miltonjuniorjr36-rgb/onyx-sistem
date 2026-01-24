@@ -6,6 +6,7 @@ import { ArrowLeft, Trash2, Edit } from 'lucide-react'
 import { ProfitSummary } from '@/components/orders/ProfitSummary'
 import { CustomerPaymentSection } from '@/components/orders/CustomerPaymentSection'
 import { SupplierSection } from '@/components/orders/SupplierSection'
+import { cn } from '@/lib/utils'
 
 export default function OrderDetail() {
   const { customer_invoice } = useParams<{ customer_invoice: string }>()
@@ -41,6 +42,12 @@ export default function OrderDetail() {
       navigate('/orders-amount')
     }
   }
+
+  const totalReceived = order.customer_payments.reduce(
+    (acc, p) => acc + p.amount,
+    0,
+  )
+  const remainingBalance = order.total_value - totalReceived
 
   return (
     <div className="space-y-8 pb-10 max-w-7xl mx-auto animate-in fade-in duration-500">
@@ -137,6 +144,27 @@ export default function OrderDetail() {
                   $ {order.total_value.toLocaleString()}
                 </span>
               </div>
+              {/* Added Financial Overview for immediate visibility */}
+              <div className="flex justify-between py-2 border-b">
+                <span className="text-muted-foreground">Valor Recebido</span>
+                <span className="font-medium text-green-600">
+                  $ {totalReceived.toLocaleString()}
+                </span>
+              </div>
+              <div className="flex justify-between py-2 border-b">
+                <span className="text-muted-foreground">Saldo a Receber</span>
+                <span
+                  className={cn(
+                    'font-medium',
+                    remainingBalance > 0
+                      ? 'text-red-600'
+                      : 'text-muted-foreground',
+                  )}
+                >
+                  $ {remainingBalance.toLocaleString()}
+                </span>
+              </div>
+
               <div className="flex justify-between py-2 border-b">
                 <span className="text-muted-foreground">
                   Fornecedores Vinculados

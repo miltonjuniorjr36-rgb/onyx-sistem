@@ -129,8 +129,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     } else if (totalReceived > 0) {
       newStatus = 'Paid Partial'
     } else {
-      // Only reset to Awaiting Payment if it was one of the auto-statuses or if it was manually set but now has no payments?
-      // We preserve manual status 'In Production' etc unless paid.
+      // If unpaid, revert to Awaiting Payment only if it was a payment status previously
       if (order.status === 'Paid Total' || order.status === 'Paid Partial') {
         newStatus = 'Awaiting Payment'
       }
