@@ -933,9 +933,6 @@ section[aria-label='Notifications alt+T'] {
 .min-h-0{
   min-height: 0px;
 }
-.min-h-\[300px\]{
-  min-height: 300px;
-}
 .min-h-\[80px\]{
   min-height: 80px;
 }
@@ -1058,8 +1055,17 @@ section[aria-label='Notifications alt+T'] {
 .min-w-\[--cell-size\]{
   min-width: var(--cell-size);
 }
+.min-w-\[100px\]{
+  min-width: 100px;
+}
+.min-w-\[120px\]{
+  min-width: 120px;
+}
 .min-w-\[12rem\]{
   min-width: 12rem;
+}
+.min-w-\[140px\]{
+  min-width: 140px;
 }
 .min-w-\[150px\]{
   min-width: 150px;
@@ -1229,6 +1235,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .items-stretch{
   align-items: stretch;
+}
+.justify-start{
+  justify-content: flex-start;
 }
 .justify-end{
   justify-content: flex-end;
@@ -1443,6 +1452,9 @@ section[aria-label='Notifications alt+T'] {
 .border-t{
   border-top-width: 1px;
 }
+.border-t-2{
+  border-top-width: 2px;
+}
 .border-dashed{
   border-style: dashed;
 }
@@ -1493,6 +1505,10 @@ section[aria-label='Notifications alt+T'] {
 }
 .border-sidebar-border{
   border-color: hsl(var(--sidebar-border));
+}
+.border-slate-200{
+  --tw-border-opacity: 1;
+  border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
 }
 .border-teal-100{
   --tw-border-opacity: 1;
@@ -1639,6 +1655,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .bg-sidebar-border{
   background-color: hsl(var(--sidebar-border));
+}
+.bg-slate-50\/80{
+  background-color: rgb(248 250 252 / 0.8);
 }
 .bg-teal-50\/50{
   background-color: rgb(240 253 250 / 0.5);
@@ -2039,6 +2058,14 @@ section[aria-label='Notifications alt+T'] {
 }
 .text-sidebar-foreground\/70{
   color: hsl(var(--sidebar-foreground) / 0.7);
+}
+.text-slate-700{
+  --tw-text-opacity: 1;
+  color: rgb(51 65 85 / var(--tw-text-opacity, 1));
+}
+.text-slate-800{
+  --tw-text-opacity: 1;
+  color: rgb(30 41 59 / var(--tw-text-opacity, 1));
 }
 .text-teal-600{
   --tw-text-opacity: 1;
@@ -3169,9 +3196,6 @@ section[aria-label='Notifications alt+T'] {
   }
   .sm\:flex-col{
     flex-direction: column;
-  }
-  .sm\:items-center{
-    align-items: center;
   }
   .sm\:justify-end{
     justify-content: flex-end;
