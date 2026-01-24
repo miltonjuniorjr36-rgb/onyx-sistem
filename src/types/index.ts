@@ -57,3 +57,19 @@ export interface Order {
   suppliers: Supplier[]
   invoice_attachment?: InvoiceAttachment
 }
+
+export interface ProductCategory {
+  id: string
+  name: string
+}
+
+export interface ProductFile {
+  id: string
+  categoryId: string
+  name: string
+  description?: string
+  date?: string
+  url: string
+  type: string
+  size?: number
+}

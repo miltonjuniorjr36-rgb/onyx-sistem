@@ -3,7 +3,6 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import Index from './pages/Index'
 import NotFound from './pages/NotFound'
 import Layout from './components/Layout'
 import OrdersList from './pages/orders/OrdersList'
@@ -11,6 +10,8 @@ import OrderDetail from './pages/orders/OrderDetail'
 import OrderForm from './pages/orders/OrderForm'
 import OrderImport from './pages/orders/OrderImport'
 import OrderReports from './pages/orders/OrderReports'
+import ProductCategories from './pages/products/ProductCategories'
+import CategoryDetail from './pages/products/CategoryDetail'
 
 const App = () => (
   <BrowserRouter
@@ -22,6 +23,8 @@ const App = () => (
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Navigate to="/orders-amount" replace />} />
+
+          {/* Orders Routes */}
           <Route path="/orders-amount" element={<OrdersList />} />
           <Route path="/orders-amount/new" element={<OrderForm />} />
           <Route path="/orders-amount/import" element={<OrderImport />} />
@@ -31,6 +34,10 @@ const App = () => (
             element={<OrderDetail />}
           />
           <Route path="/orders-amount/:id/edit" element={<OrderForm />} />
+
+          {/* Product Routes */}
+          <Route path="/products" element={<ProductCategories />} />
+          <Route path="/products/:categoryId" element={<CategoryDetail />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>

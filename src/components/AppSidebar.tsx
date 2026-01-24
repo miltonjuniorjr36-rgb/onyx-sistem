@@ -12,7 +12,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import { Link, useLocation } from 'react-router-dom'
-import { Home, FileInput, BarChart3, Clock } from 'lucide-react'
+import { Home, FileInput, BarChart3, Clock, Package } from 'lucide-react'
 import useOrderStore from '@/stores/orderStore'
 import { cn } from '@/lib/utils'
 
@@ -26,6 +26,7 @@ export function AppSidebar() {
     { label: 'Dashboard / Pedidos', icon: Home, path: '/orders-amount' },
     { label: 'Importar', icon: FileInput, path: '/orders-amount/import' },
     { label: 'Relatórios', icon: BarChart3, path: '/orders-amount/reports' },
+    { label: 'Produtos', icon: Package, path: '/products' },
   ]
 
   return (
@@ -53,7 +54,7 @@ export function AppSidebar() {
                 <SidebarMenuItem key={item.path}>
                   <SidebarMenuButton
                     asChild
-                    isActive={location.pathname === item.path}
+                    isActive={location.pathname.startsWith(item.path)}
                     tooltip={item.label}
                   >
                     <Link to={item.path}>
