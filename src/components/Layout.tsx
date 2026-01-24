@@ -7,6 +7,7 @@ import { ProductProvider } from '@/stores/productStore'
 import { UserProvider, useUserStore } from '@/stores/userStore'
 import { CustomerProvider } from '@/stores/customerStore'
 import { LogProvider } from '@/stores/logStore'
+import { QuotationProvider } from '@/stores/quotationStore'
 import { Toaster } from '@/components/ui/sonner'
 import { useEffect } from 'react'
 
@@ -45,17 +46,19 @@ export default function Layout() {
         <OrderProvider>
           <CustomerProvider>
             <ProductProvider>
-              <SidebarProvider>
-                <AppSidebar />
-                <SidebarInset>
-                  <Header />
-                  <main className="flex-1 overflow-auto bg-[#FAFAFA] dark:bg-zinc-950 p-4 md:p-8">
-                    <AccessControl />
-                    <Outlet />
-                  </main>
-                </SidebarInset>
-                <Toaster />
-              </SidebarProvider>
+              <QuotationProvider>
+                <SidebarProvider>
+                  <AppSidebar />
+                  <SidebarInset>
+                    <Header />
+                    <main className="flex-1 overflow-auto bg-[#FAFAFA] dark:bg-zinc-950 p-4 md:p-8">
+                      <AccessControl />
+                      <Outlet />
+                    </main>
+                  </SidebarInset>
+                  <Toaster />
+                </SidebarProvider>
+              </QuotationProvider>
             </ProductProvider>
           </CustomerProvider>
         </OrderProvider>

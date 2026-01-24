@@ -88,6 +88,18 @@ export interface ProductFile {
   size?: number
 }
 
+export interface Quotation {
+  id: string
+  title: string
+  customerId?: string
+  customerName?: string
+  date: string
+  notes?: string
+  attachmentUrl: string
+  attachmentName: string
+  attachmentType: string
+}
+
 export type Role = 'Admin' | 'Manager' | 'Staff' | 'Products Only'
 
 export interface User {

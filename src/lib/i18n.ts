@@ -201,7 +201,11 @@ export const translations = {
     },
     products: {
       title: 'Products',
-      subtitle: 'Manage product categories and files.',
+      subtitle: 'Manage product catalogs and sales quotations.',
+      tabs: {
+        catalogs: 'Catalogs',
+        quotations: 'Quotations',
+      },
       new_category: 'New Category',
       rename_category: 'Rename Category',
       category_name: 'Category Name',
@@ -220,6 +224,18 @@ export const translations = {
       attachment: 'Attachment',
       delete_file_confirm:
         'This action cannot be undone. The file will be permanently removed from this category.',
+    },
+    quotations: {
+      title: 'Sales Quotations',
+      subtitle: 'Manage and track sent quotations.',
+      new_quotation: 'New Quotation',
+      quotation_title: 'Quotation Title',
+      related_customer: 'Related Customer',
+      no_customer: 'No Customer (General)',
+      no_quotations: 'No quotations found.',
+      delete_confirm:
+        'This action cannot be undone. The quotation will be permanently deleted.',
+      sent_date: 'Sent Date',
     },
     users: {
       title: 'User Management',
@@ -450,7 +466,11 @@ export const translations = {
     },
     products: {
       title: 'Produtos',
-      subtitle: 'Gerencie categorias de produtos e arquivos.',
+      subtitle: 'Gerencie catálogos de produtos e orçamentos.',
+      tabs: {
+        catalogs: 'Catálogos',
+        quotations: 'Orçamentos',
+      },
       new_category: 'Nova Categoria',
       rename_category: 'Renomear Categoria',
       category_name: 'Nome da Categoria',
@@ -469,6 +489,18 @@ export const translations = {
       attachment: 'Anexo',
       delete_file_confirm:
         'Esta ação não pode ser desfeita. O arquivo será removido permanentemente desta categoria.',
+    },
+    quotations: {
+      title: 'Orçamentos de Venda',
+      subtitle: 'Gerencie e rastreie orçamentos enviados.',
+      new_quotation: 'Novo Orçamento',
+      quotation_title: 'Título do Orçamento',
+      related_customer: 'Cliente Relacionado',
+      no_customer: 'Sem Cliente (Geral)',
+      no_quotations: 'Nenhum orçamento encontrado.',
+      delete_confirm:
+        'Esta ação não pode ser desfeita. O orçamento será excluído permanentemente.',
+      sent_date: 'Data de Envio',
     },
     users: {
       title: 'Gestão de Usuários',
@@ -697,7 +729,11 @@ export const translations = {
     },
     products: {
       title: '产品',
-      subtitle: '管理产品类别和文件。',
+      subtitle: '管理产品目录和销售报价。',
+      tabs: {
+        catalogs: '目录',
+        quotations: '报价',
+      },
       new_category: '新类别',
       rename_category: '重命名类别',
       category_name: '类别名称',
@@ -714,6 +750,17 @@ export const translations = {
       reference_date: '参考日期',
       attachment: '附件',
       delete_file_confirm: '此操作无法撤销。文件将从此类别中永久删除。',
+    },
+    quotations: {
+      title: '销售报价',
+      subtitle: '管理和跟踪已发送的报价。',
+      new_quotation: '新报价',
+      quotation_title: '报价标题',
+      related_customer: '相关客户',
+      no_customer: '无客户（通用）',
+      no_quotations: '未找到报价。',
+      delete_confirm: '此操作无法撤销。报价将被永久删除。',
+      sent_date: '发送日期',
     },
     users: {
       title: '用户管理',
