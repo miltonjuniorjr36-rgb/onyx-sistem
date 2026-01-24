@@ -704,6 +704,10 @@ section[aria-label='Notifications alt+T'] {
   margin-left: -0.25rem;
   margin-right: -0.25rem;
 }
+.mx-1{
+  margin-left: 0.25rem;
+  margin-right: 0.25rem;
+}
 .mx-2{
   margin-left: 0.5rem;
   margin-right: 0.5rem;
@@ -745,20 +749,23 @@ section[aria-label='Notifications alt+T'] {
 .ml-1{
   margin-left: 0.25rem;
 }
-.ml-2{
-  margin-left: 0.5rem;
-}
-.ml-4{
-  margin-left: 1rem;
-}
 .ml-auto{
   margin-left: auto;
+}
+.mr-1{
+  margin-right: 0.25rem;
 }
 .mr-2{
   margin-right: 0.5rem;
 }
+.mt-1{
+  margin-top: 0.25rem;
+}
 .mt-1\.5{
   margin-top: 0.375rem;
+}
+.mt-10{
+  margin-top: 2.5rem;
 }
 .mt-2{
   margin-top: 0.5rem;
@@ -830,6 +837,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .h-4{
   height: 1rem;
+}
+.h-40{
+  height: 10rem;
 }
 .h-5{
   height: 1.25rem;
@@ -1019,17 +1029,14 @@ section[aria-label='Notifications alt+T'] {
 .min-w-\[var\(--radix-select-trigger-width\)\]{
   min-width: var(--radix-select-trigger-width);
 }
-.max-w-3xl{
-  max-width: 48rem;
-}
-.max-w-4xl{
-  max-width: 56rem;
+.max-w-2xl{
+  max-width: 42rem;
 }
 .max-w-\[--skeleton-width\]{
   max-width: var(--skeleton-width);
 }
-.max-w-\[200px\]{
-  max-width: 200px;
+.max-w-\[100px\]{
+  max-width: 100px;
 }
 .max-w-lg{
   max-width: 32rem;
@@ -1140,11 +1147,11 @@ section[aria-label='Notifications alt+T'] {
 .list-none{
   list-style-type: none;
 }
-.grid-cols-1{
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-}
 .grid-cols-2{
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-cols-3{
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .flex-row{
   flex-direction: row;
@@ -1207,6 +1214,11 @@ section[aria-label='Notifications alt+T'] {
   margin-right: calc(1rem * var(--tw-space-x-reverse));
   margin-left: calc(1rem * calc(1 - var(--tw-space-x-reverse)));
 }
+.space-y-0 > :not([hidden]) ~ :not([hidden]){
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0px * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0px * var(--tw-space-y-reverse));
+}
 .space-y-1 > :not([hidden]) ~ :not([hidden]){
   --tw-space-y-reverse: 0;
   margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
@@ -1232,14 +1244,16 @@ section[aria-label='Notifications alt+T'] {
   margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
   margin-bottom: calc(1.5rem * var(--tw-space-y-reverse));
 }
+.space-y-8 > :not([hidden]) ~ :not([hidden]){
+  --tw-space-y-reverse: 0;
+  margin-top: calc(2rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(2rem * var(--tw-space-y-reverse));
+}
 .overflow-auto{
   overflow: auto;
 }
 .overflow-hidden{
   overflow: hidden;
-}
-.overflow-x-auto{
-  overflow-x: auto;
 }
 .overflow-y-auto{
   overflow-y: auto;
@@ -1350,6 +1364,10 @@ section[aria-label='Notifications alt+T'] {
 .border-\[--color-border\]{
   border-color: var(--color-border);
 }
+.border-blue-100{
+  --tw-border-opacity: 1;
+  border-color: rgb(219 234 254 / var(--tw-border-opacity, 1));
+}
 .border-border\/50{
   border-color: hsl(var(--border) / 0.5);
 }
@@ -1358,6 +1376,10 @@ section[aria-label='Notifications alt+T'] {
 }
 .border-destructive\/50{
   border-color: hsl(var(--destructive) / 0.5);
+}
+.border-green-100{
+  --tw-border-opacity: 1;
+  border-color: rgb(220 252 231 / var(--tw-border-opacity, 1));
 }
 .border-green-500{
   --tw-border-opacity: 1;
@@ -1369,17 +1391,37 @@ section[aria-label='Notifications alt+T'] {
 .border-muted-foreground\/25{
   border-color: hsl(var(--muted-foreground) / 0.25);
 }
+.border-orange-100{
+  --tw-border-opacity: 1;
+  border-color: rgb(255 237 213 / var(--tw-border-opacity, 1));
+}
 .border-primary{
   border-color: hsl(var(--primary));
 }
 .border-primary\/20{
   border-color: hsl(var(--primary) / 0.2);
 }
+.border-purple-100{
+  --tw-border-opacity: 1;
+  border-color: rgb(243 232 255 / var(--tw-border-opacity, 1));
+}
+.border-red-100{
+  --tw-border-opacity: 1;
+  border-color: rgb(254 226 226 / var(--tw-border-opacity, 1));
+}
 .border-sidebar-border{
   border-color: hsl(var(--sidebar-border));
 }
 .border-transparent{
   border-color: transparent;
+}
+.border-l-green-500{
+  --tw-border-opacity: 1;
+  border-left-color: rgb(34 197 94 / var(--tw-border-opacity, 1));
+}
+.border-l-red-500{
+  --tw-border-opacity: 1;
+  border-left-color: rgb(239 68 68 / var(--tw-border-opacity, 1));
 }
 .border-l-transparent{
   border-left-color: transparent;
@@ -1407,6 +1449,13 @@ section[aria-label='Notifications alt+T'] {
   --tw-bg-opacity: 1;
   background-color: rgb(239 246 255 / var(--tw-bg-opacity, 1));
 }
+.bg-blue-50\/50{
+  background-color: rgb(239 246 255 / 0.5);
+}
+.bg-blue-500{
+  --tw-bg-opacity: 1;
+  background-color: rgb(59 130 246 / var(--tw-bg-opacity, 1));
+}
 .bg-border{
   background-color: hsl(var(--border));
 }
@@ -1423,6 +1472,10 @@ section[aria-label='Notifications alt+T'] {
   --tw-bg-opacity: 1;
   background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
 }
+.bg-gray-500{
+  --tw-bg-opacity: 1;
+  background-color: rgb(107 114 128 / var(--tw-bg-opacity, 1));
+}
 .bg-green-100{
   --tw-bg-opacity: 1;
   background-color: rgb(220 252 231 / var(--tw-bg-opacity, 1));
@@ -1431,14 +1484,27 @@ section[aria-label='Notifications alt+T'] {
   --tw-bg-opacity: 1;
   background-color: rgb(240 253 244 / var(--tw-bg-opacity, 1));
 }
+.bg-green-50\/50{
+  background-color: rgb(240 253 244 / 0.5);
+}
+.bg-green-500{
+  --tw-bg-opacity: 1;
+  background-color: rgb(34 197 94 / var(--tw-bg-opacity, 1));
+}
 .bg-muted{
   background-color: hsl(var(--muted));
 }
-.bg-muted\/10{
-  background-color: hsl(var(--muted) / 0.1);
+.bg-muted\/20{
+  background-color: hsl(var(--muted) / 0.2);
+}
+.bg-muted\/30{
+  background-color: hsl(var(--muted) / 0.3);
 }
 .bg-muted\/50{
   background-color: hsl(var(--muted) / 0.5);
+}
+.bg-orange-50\/50{
+  background-color: rgb(255 247 237 / 0.5);
 }
 .bg-popover{
   background-color: hsl(var(--popover));
@@ -1448,6 +1514,12 @@ section[aria-label='Notifications alt+T'] {
 }
 .bg-primary\/5{
   background-color: hsl(var(--primary) / 0.05);
+}
+.bg-purple-50\/50{
+  background-color: rgb(250 245 255 / 0.5);
+}
+.bg-red-50\/50{
+  background-color: rgb(254 242 242 / 0.5);
 }
 .bg-secondary{
   background-color: hsl(var(--secondary));
@@ -1460,10 +1532,6 @@ section[aria-label='Notifications alt+T'] {
 }
 .bg-transparent{
   background-color: transparent;
-}
-.bg-white{
-  --tw-bg-opacity: 1;
-  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
 }
 .fill-current{
   fill: currentColor;
@@ -1556,8 +1624,8 @@ section[aria-label='Notifications alt+T'] {
   padding-top: 2rem;
   padding-bottom: 2rem;
 }
-.pb-1{
-  padding-bottom: 0.25rem;
+.pb-10{
+  padding-bottom: 2.5rem;
 }
 .pb-2{
   padding-bottom: 0.5rem;
@@ -1567,6 +1635,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .pb-4{
   padding-bottom: 1rem;
+}
+.pb-6{
+  padding-bottom: 1.5rem;
 }
 .pl-2{
   padding-left: 0.5rem;
@@ -1589,11 +1660,17 @@ section[aria-label='Notifications alt+T'] {
 .pr-2\.5{
   padding-right: 0.625rem;
 }
+.pr-4{
+  padding-right: 1rem;
+}
 .pr-8{
   padding-right: 2rem;
 }
 .pt-0{
   padding-top: 0px;
+}
+.pt-2{
+  padding-top: 0.5rem;
 }
 .pt-3{
   padding-top: 0.75rem;
@@ -1631,9 +1708,6 @@ section[aria-label='Notifications alt+T'] {
 .text-\[0\.8rem\]{
   font-size: 0.8rem;
 }
-.text-\[10px\]{
-  font-size: 10px;
-}
 .text-base{
   font-size: 1rem;
   line-height: 1.5rem;
@@ -1666,9 +1740,6 @@ section[aria-label='Notifications alt+T'] {
 .font-semibold{
   font-weight: 600;
 }
-.italic{
-  font-style: italic;
-}
 .tabular-nums{
   --tw-numeric-spacing: tabular-nums;
   font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
@@ -1688,6 +1759,14 @@ section[aria-label='Notifications alt+T'] {
 .text-blue-500{
   --tw-text-opacity: 1;
   color: rgb(59 130 246 / var(--tw-text-opacity, 1));
+}
+.text-blue-600{
+  --tw-text-opacity: 1;
+  color: rgb(37 99 235 / var(--tw-text-opacity, 1));
+}
+.text-blue-700{
+  --tw-text-opacity: 1;
+  color: rgb(29 78 216 / var(--tw-text-opacity, 1));
 }
 .text-card-foreground{
   color: hsl(var(--card-foreground));
@@ -1711,9 +1790,17 @@ section[aria-label='Notifications alt+T'] {
   --tw-text-opacity: 1;
   color: rgb(75 85 99 / var(--tw-text-opacity, 1));
 }
+.text-green-500{
+  --tw-text-opacity: 1;
+  color: rgb(34 197 94 / var(--tw-text-opacity, 1));
+}
 .text-green-600{
   --tw-text-opacity: 1;
   color: rgb(22 163 74 / var(--tw-text-opacity, 1));
+}
+.text-green-700{
+  --tw-text-opacity: 1;
+  color: rgb(21 128 61 / var(--tw-text-opacity, 1));
 }
 .text-green-800{
   --tw-text-opacity: 1;
@@ -1721,6 +1808,14 @@ section[aria-label='Notifications alt+T'] {
 }
 .text-muted-foreground{
   color: hsl(var(--muted-foreground));
+}
+.text-orange-600{
+  --tw-text-opacity: 1;
+  color: rgb(234 88 12 / var(--tw-text-opacity, 1));
+}
+.text-orange-700{
+  --tw-text-opacity: 1;
+  color: rgb(194 65 12 / var(--tw-text-opacity, 1));
 }
 .text-popover-foreground{
   color: hsl(var(--popover-foreground));
@@ -1731,9 +1826,28 @@ section[aria-label='Notifications alt+T'] {
 .text-primary-foreground{
   color: hsl(var(--primary-foreground));
 }
+.text-primary\/80{
+  color: hsl(var(--primary) / 0.8);
+}
+.text-purple-600{
+  --tw-text-opacity: 1;
+  color: rgb(147 51 234 / var(--tw-text-opacity, 1));
+}
+.text-purple-700{
+  --tw-text-opacity: 1;
+  color: rgb(126 34 206 / var(--tw-text-opacity, 1));
+}
+.text-red-500{
+  --tw-text-opacity: 1;
+  color: rgb(239 68 68 / var(--tw-text-opacity, 1));
+}
 .text-red-600{
   --tw-text-opacity: 1;
   color: rgb(220 38 38 / var(--tw-text-opacity, 1));
+}
+.text-red-700{
+  --tw-text-opacity: 1;
+  color: rgb(185 28 28 / var(--tw-text-opacity, 1));
 }
 .text-secondary-foreground{
   color: hsl(var(--secondary-foreground));
@@ -1743,10 +1857,6 @@ section[aria-label='Notifications alt+T'] {
 }
 .text-sidebar-foreground\/70{
   color: hsl(var(--sidebar-foreground) / 0.7);
-}
-.text-white{
-  --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
 }
 .underline{
   text-decoration-line: underline;
@@ -1759,6 +1869,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .opacity-100{
   opacity: 1;
+}
+.opacity-20{
+  opacity: 0.2;
 }
 .opacity-50{
   opacity: 0.5;
@@ -2028,9 +2141,6 @@ section[aria-label='Notifications alt+T'] {
   border-top-right-radius: calc(var(--radius) - 2px);
   border-bottom-right-radius: calc(var(--radius) - 2px);
 }
-.last\:border-0:last-child{
-  border-width: 0px;
-}
 .hover\:bg-accent:hover{
   background-color: hsl(var(--accent));
 }
@@ -2042,9 +2152,6 @@ section[aria-label='Notifications alt+T'] {
 }
 .hover\:bg-muted:hover{
   background-color: hsl(var(--muted));
-}
-.hover\:bg-muted\/30:hover{
-  background-color: hsl(var(--muted) / 0.3);
 }
 .hover\:bg-muted\/50:hover{
   background-color: hsl(var(--muted) / 0.5);
@@ -2089,6 +2196,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .hover\:underline:hover{
   text-decoration-line: underline;
+}
+.hover\:no-underline:hover{
+  text-decoration-line: none;
 }
 .hover\:opacity-100:hover{
   opacity: 1;
@@ -2760,16 +2870,6 @@ section[aria-label='Notifications alt+T'] {
   border-color: hsl(var(--destructive));
 }
 @media (min-width: 640px){
-  .sm\:not-sr-only{
-    position: static;
-    width: auto;
-    height: auto;
-    padding: 0;
-    margin: 0;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
-  }
   .sm\:bottom-0{
     bottom: 0px;
   }
@@ -2781,6 +2881,9 @@ section[aria-label='Notifications alt+T'] {
   }
   .sm\:mt-0{
     margin-top: 0px;
+  }
+  .sm\:block{
+    display: block;
   }
   .sm\:flex{
     display: flex;
@@ -2804,9 +2907,6 @@ section[aria-label='Notifications alt+T'] {
     --tw-space-x-reverse: 0;
     margin-right: calc(0.5rem * var(--tw-space-x-reverse));
     margin-left: calc(0.5rem * calc(1 - var(--tw-space-x-reverse)));
-  }
-  .sm\:whitespace-nowrap{
-    white-space: nowrap;
   }
   .sm\:rounded-lg{
     border-radius: var(--radius);
@@ -2885,6 +2985,14 @@ section[aria-label='Notifications alt+T'] {
     --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
     --tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
     box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  }
+}
+@media (min-width: 1024px){
+  .lg\:col-span-2{
+    grid-column: span 2 / span 2;
+  }
+  .lg\:grid-cols-3{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 .\[\&\:first-child\[data-selected\=true\]_button\]\:rounded-l-md:first-child[data-selected=true] button{

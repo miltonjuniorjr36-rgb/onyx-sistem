@@ -26,41 +26,43 @@ import useOrderStore from '@/stores/orderStore'
 export default function OrderReports() {
   const { orders } = useOrderStore()
 
-  // Prepare data for charts
+  // Simplified chart data for demonstration
+  // Real implementation would aggregate data by month from all payments
   const monthlyData = [
-    { month: 'Jan', usd: 4000, rmb: 28000 },
-    { month: 'Feb', usd: 3000, rmb: 21000 },
-    { month: 'Mar', usd: 5000, rmb: 35000 },
-    { month: 'Apr', usd: 2780, rmb: 19500 },
-    { month: 'May', usd: 1890, rmb: 13000 },
-    { month: 'Jun', usd: 2390, rmb: 16700 },
+    { month: 'Jan', usd: 45000, rmb: 120000 },
+    { month: 'Feb', usd: 32000, rmb: 95000 },
+    { month: 'Mar', usd: 58000, rmb: 150000 },
   ]
 
   const chartConfig = {
     usd: {
-      label: 'USD Recebido',
+      label: 'USD (Volume)',
       color: 'hsl(var(--chart-1))',
     },
     rmb: {
-      label: 'RMB Recebido',
+      label: 'RMB (Volume)',
       color: 'hsl(var(--chart-2))',
     },
   }
 
-  const pieData = [
-    { name: 'Supplier A', value: 400 },
-    { name: 'Supplier B', value: 300 },
-    { name: 'Supplier C', value: 300 },
-    { name: 'Others', value: 200 },
-  ]
+  // Aggregate Supplier Volume
+  const supplierVolume: Record<string, number> = {}
+  orders.forEach((o) => {
+    o.suppliers.forEach((s) => {
+      const val = s.currency === 'RMB' ? s.total_payable : s.total_payable * 7.2
+      supplierVolume[s.name] = (supplierVolume[s.name] || 0) + val
+    })
+  })
+
+  const pieData = Object.entries(supplierVolume)
+    .map(([name, value]) => ({ name, value }))
+    .slice(0, 5)
   const pieColors = [
     'hsl(var(--chart-1))',
     'hsl(var(--chart-2))',
     'hsl(var(--chart-3))',
     'hsl(var(--chart-4))',
   ]
-
-  const pendingOrders = orders.filter((o) => o.balance !== 0)
 
   return (
     <div className="space-y-6">
@@ -69,8 +71,8 @@ export default function OrderReports() {
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Recebimento Mensal</CardTitle>
-            <CardDescription>Comparativo USD vs RMB</CardDescription>
+            <CardTitle>Volume Mensal (Exemplo)</CardTitle>
+            <CardDescription>Movimentação Estimada</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer
@@ -96,12 +98,13 @@ export default function OrderReports() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Distribuição por Fornecedor</CardTitle>
-            <CardDescription>Volume de pagamentos</CardDescription>
+            <CardTitle>Top Fornecedores</CardTitle>
+            <CardDescription>
+              Por volume de compras (Convertido RMB)
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="h-[300px] flex items-center justify-center">
-              {/* Simplified Pie Chart without ChartContainer for now as it's cleaner for simple pie */}
               <ChartContainer config={{}} className="h-full w-full">
                 <PieChart>
                   <Pie
@@ -112,6 +115,7 @@ export default function OrderReports() {
                     outerRadius={80}
                     paddingAngle={5}
                     dataKey="value"
+                    nameKey="name"
                   >
                     {pieData.map((_, index) => (
                       <Cell
@@ -120,43 +124,13 @@ export default function OrderReports() {
                       />
                     ))}
                   </Pie>
-                  <ChartTooltip />
+                  <ChartTooltip content={<ChartTooltipContent hideLabel />} />
                 </PieChart>
               </ChartContainer>
             </div>
           </CardContent>
         </Card>
       </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Saldos Pendentes</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {pendingOrders.length === 0 ? (
-              <p className="text-muted-foreground">Nenhum saldo pendente.</p>
-            ) : (
-              pendingOrders.map((order) => (
-                <div
-                  key={order.id}
-                  className="flex justify-between items-center border-b pb-2 last:border-0"
-                >
-                  <div>
-                    <p className="font-medium">{order.customer_name}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {order.customer_invoice}
-                    </p>
-                  </div>
-                  <div className="text-red-600 font-bold">
-                    {order.balance.toLocaleString()}
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </CardContent>
-      </Card>
     </div>
   )
 }

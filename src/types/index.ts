@@ -1,18 +1,49 @@
-export interface OrderEntry {
+export type Currency = 'USD' | 'RMB'
+
+export type OrderStatus =
+  | 'Awaiting Payment'
+  | 'In Production'
+  | 'Shipped'
+  | 'Finished'
+  | 'Paid Total'
+  | 'Paid Partial'
+
+export interface Payment {
   id: string
-  no: string
+  date: string
+  amount: number
+  currency: Currency
+  note?: string
+}
+
+export interface ExtraCost {
+  id: string
+  label: string
+  amount: number
+  currency: Currency
+}
+
+export interface Supplier {
+  id: string
+  name: string
+  invoice_no: string
+  total_payable: number
+  currency: Currency
+  payments: Payment[]
+  extra_costs: ExtraCost[]
+  status: 'Unpaid' | 'Partial' | 'Paid'
+}
+
+export interface Order {
+  id: string
+  internal_id: string
   customer_name: string
-  customer_invoice: string
-  received_date: string // YYYY-MM-DD
-  received_usd: number
+  invoice_no: string
+  order_date: string
+  total_value: number
+  currency: Currency
   exchange_rate: number
-  received_rmb: number
-  supplier_name: string
-  supplier_invoice: string
-  paid_to_suppliers_date: string // YYYY-MM-DD
-  pay_1_amount: number
-  pay_2_date: string // YYYY-MM-DD
-  pay_2_amount: number
-  remark: string
-  balance: number
+  status: OrderStatus
+  customer_payments: Payment[]
+  suppliers: Supplier[]
 }

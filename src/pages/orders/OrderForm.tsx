@@ -1,8 +1,7 @@
-import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import useOrderStore from '@/stores/orderStore'
 import { Button } from '@/components/ui/button'
 import {
@@ -14,102 +13,78 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@/components/ui/card'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { toast } from 'sonner'
-import { OrderEntry } from '@/types'
+import { OrderStatus, Currency } from '@/types'
 
 const orderSchema = z.object({
-  no: z.string().optional(),
+  internal_id: z.string().min(1, 'ID Interno é obrigatório'),
   customer_name: z.string().min(1, 'Nome do cliente é obrigatório'),
-  customer_invoice: z.string().min(1, 'Fatura do cliente é obrigatória'),
-  received_date: z.string(),
-  received_usd: z.coerce.number().min(0),
+  invoice_no: z.string().min(1, 'Fatura é obrigatória'),
+  order_date: z.string().min(1, 'Data é obrigatória'),
+  total_value: z.coerce.number().min(0),
+  currency: z.enum(['USD', 'RMB']),
   exchange_rate: z.coerce.number().min(0),
-  received_rmb: z.coerce.number().min(0),
-  supplier_name: z.string().optional(),
-  supplier_invoice: z.string().optional(),
-  paid_to_suppliers_date: z.string().optional(),
-  pay_1_amount: z.coerce.number().min(0),
-  pay_2_date: z.string().optional(),
-  pay_2_amount: z.coerce.number().min(0),
-  remark: z.string().optional(),
-  balance: z.coerce.number(),
+  status: z.enum([
+    'Awaiting Payment',
+    'In Production',
+    'Shipped',
+    'Finished',
+    'Paid Total',
+    'Paid Partial',
+  ] as const),
 })
 
 export default function OrderForm() {
   const navigate = useNavigate()
-  const { id } = useParams()
-  const [searchParams] = useSearchParams()
-  const invoiceParam = searchParams.get('invoice')
-  const { orders, addOrder, updateOrder, getOrdersByInvoice } = useOrderStore()
-
-  const isEdit = !!id
-  const existingOrder = id ? orders.find((o) => o.id === id) : null
-
-  // Pre-fill data if adding to existing invoice
-  const relatedOrder = invoiceParam ? getOrdersByInvoice(invoiceParam)[0] : null
+  const { addOrder } = useOrderStore()
 
   const form = useForm<z.infer<typeof orderSchema>>({
     resolver: zodResolver(orderSchema),
-    defaultValues: existingOrder || {
-      no: relatedOrder?.no || '',
-      customer_name: relatedOrder?.customer_name || '',
-      customer_invoice: relatedOrder?.customer_invoice || invoiceParam || '',
-      received_date: new Date().toISOString().split('T')[0],
-      received_usd: 0,
-      exchange_rate: 0,
-      received_rmb: 0,
-      supplier_name: '',
-      supplier_invoice: '',
-      paid_to_suppliers_date: '',
-      pay_1_amount: 0,
-      pay_2_date: '',
-      pay_2_amount: 0,
-      remark: '',
-      balance: 0,
+    defaultValues: {
+      internal_id: '',
+      customer_name: '',
+      invoice_no: '',
+      order_date: new Date().toISOString().split('T')[0],
+      total_value: 0,
+      currency: 'USD',
+      exchange_rate: 7.2,
+      status: 'Awaiting Payment',
     },
   })
 
-  // Watch for auto-calculation
-  const received_usd = form.watch('received_usd')
-  const exchange_rate = form.watch('exchange_rate')
-
-  useEffect(() => {
-    if (received_usd && exchange_rate) {
-      const calculatedRMB = (received_usd * exchange_rate).toFixed(2)
-      form.setValue('received_rmb', parseFloat(calculatedRMB))
-    }
-  }, [received_usd, exchange_rate, form])
-
   const onSubmit = (data: z.infer<typeof orderSchema>) => {
-    // Basic casting to match OrderEntry type since z.coerce.number produces numbers
-    const payload = {
+    addOrder({
       ...data,
-      no: data.no || '',
-      supplier_name: data.supplier_name || '',
-      supplier_invoice: data.supplier_invoice || '',
-      paid_to_suppliers_date: data.paid_to_suppliers_date || '',
-      pay_2_date: data.pay_2_date || '',
-      remark: data.remark || '',
-    }
-
-    if (isEdit && id) {
-      updateOrder(id, payload)
-      toast.success('Pedido atualizado com sucesso!')
-    } else {
-      addOrder(payload)
-      toast.success('Pedido criado com sucesso!')
-    }
+      customer_payments: [],
+      suppliers: [],
+    })
+    toast.success('Pedido criado com sucesso!')
     navigate('/orders-amount')
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-2xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">
-          {isEdit ? 'Editar Pedido' : 'Novo Pedido'}
-        </h1>
+        <div>
+          <h1 className="text-2xl font-bold">Novo Pedido</h1>
+          <p className="text-muted-foreground">
+            Preencha os dados iniciais do pedido.
+          </p>
+        </div>
         <Button variant="outline" onClick={() => navigate(-1)}>
           Cancelar
         </Button>
@@ -119,43 +94,49 @@ export default function OrderForm() {
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Cliente & Recebimento</CardTitle>
+              <CardTitle>Dados do Cliente & Pedido</CardTitle>
+              <CardDescription>
+                Estes dados identificam o pedido no sistema.
+              </CardDescription>
             </CardHeader>
-            <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <FormField
-                control={form.control}
-                name="no"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>No.</FormLabel>
-                    <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+            <CardContent className="grid gap-4">
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="internal_id"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Nº Pedido / Ref</FormLabel>
+                      <FormControl>
+                        <Input placeholder="ORD-000" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="order_date"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Data do Pedido</FormLabel>
+                      <FormControl>
+                        <Input type="date" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
               <FormField
                 control={form.control}
                 name="customer_name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nome do Cliente *</FormLabel>
+                    <FormLabel>Nome do Cliente</FormLabel>
                     <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="customer_invoice"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Fatura (Invoice) *</FormLabel>
-                    <FormControl>
-                      <Input {...field} />
+                      <Input placeholder="Ex: Cliente A" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -164,172 +145,97 @@ export default function OrderForm() {
 
               <FormField
                 control={form.control}
-                name="received_date"
+                name="invoice_no"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Data Recebimento</FormLabel>
+                    <FormLabel>Fatura (Invoice)</FormLabel>
                     <FormControl>
-                      <Input type="date" {...field} />
+                      <Input placeholder="INV-2024-..." {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <FormField
-                control={form.control}
-                name="received_usd"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Recebido (USD)</FormLabel>
-                    <FormControl>
-                      <Input type="number" step="0.01" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="exchange_rate"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Taxa Câmbio</FormLabel>
-                    <FormControl>
-                      <Input type="number" step="0.0001" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="received_rmb"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Recebido (RMB)</FormLabel>
-                    <FormControl>
-                      <Input type="number" step="0.01" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </CardContent>
-          </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Fornecedor & Pagamentos</CardTitle>
-            </CardHeader>
-            <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <FormField
-                control={form.control}
-                name="supplier_name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Nome Fornecedor</FormLabel>
-                    <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="supplier_invoice"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Fatura Fornecedor</FormLabel>
-                    <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="paid_to_suppliers_date"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Data Pagamento</FormLabel>
-                    <FormControl>
-                      <Input type="date" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="pay_1_amount"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Pagamento 1 (RMB)</FormLabel>
-                    <FormControl>
-                      <Input type="number" step="0.01" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="pay_2_date"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Data Pagamento 2</FormLabel>
-                    <FormControl>
-                      <Input type="date" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="pay_2_amount"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Pagamento 2 (RMB)</FormLabel>
-                    <FormControl>
-                      <Input type="number" step="0.01" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </CardContent>
-          </Card>
+              <div className="grid grid-cols-3 gap-4">
+                <FormField
+                  control={form.control}
+                  name="total_value"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Valor Total</FormLabel>
+                      <FormControl>
+                        <Input type="number" step="0.01" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="currency"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Moeda</FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Selecione" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="USD">USD</SelectItem>
+                          <SelectItem value="RMB">RMB</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="exchange_rate"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Taxa Câmbio (Est.)</FormLabel>
+                      <FormControl>
+                        <Input type="number" step="0.0001" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Detalhes Finais</CardTitle>
-            </CardHeader>
-            <CardContent className="grid gap-4">
               <FormField
                 control={form.control}
-                name="remark"
+                name="status"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Observação</FormLabel>
-                    <FormControl>
-                      <Textarea {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="balance"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Saldo</FormLabel>
-                    <FormControl>
-                      <Input type="number" step="0.01" {...field} />
-                    </FormControl>
+                    <FormLabel>Status Inicial</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Selecione" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="Awaiting Payment">
+                          Aguardando Pagamento
+                        </SelectItem>
+                        <SelectItem value="In Production">
+                          Em Produção
+                        </SelectItem>
+                        <SelectItem value="Shipped">Enviado</SelectItem>
+                        <SelectItem value="Finished">Finalizado</SelectItem>
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -342,7 +248,7 @@ export default function OrderForm() {
               Cancelar
             </Button>
             <Button type="submit" className="min-w-[150px]">
-              Salvar Pedido
+              Criar Pedido
             </Button>
           </div>
         </form>

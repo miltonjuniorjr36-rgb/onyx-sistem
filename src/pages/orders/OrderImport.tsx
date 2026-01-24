@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { Upload, FileText, CheckCircle, AlertCircle } from 'lucide-react'
+import { Upload, FileText, CheckCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
+import useOrderStore from '@/stores/orderStore'
+import { toast } from 'sonner'
 
 export default function OrderImport() {
+  const { addOrder } = useOrderStore()
   const [isDragging, setIsDragging] = useState(false)
   const [file, setFile] = useState<File | null>(null)
   const [status, setStatus] = useState<
@@ -25,7 +27,6 @@ export default function OrderImport() {
     setIsDragging(false)
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       setFile(e.dataTransfer.files[0])
-      // Reset status on new file drop
       setStatus('idle')
     }
   }
@@ -34,18 +35,32 @@ export default function OrderImport() {
     if (!file) return
     setStatus('processing')
 
-    // Simulate parsing delay
+    // Simulate complex import
     setTimeout(() => {
+      // Mocking adding an imported order
+      addOrder({
+        internal_id: 'IMP-' + Math.floor(Math.random() * 1000),
+        customer_name: 'Imported Customer LLC',
+        invoice_no: 'INV-IMP-001',
+        order_date: new Date().toISOString().split('T')[0],
+        total_value: 15000,
+        currency: 'USD',
+        exchange_rate: 7.2,
+        status: 'Awaiting Payment',
+        customer_payments: [],
+        suppliers: [],
+      })
       setStatus('success')
-    }, 2000)
+      toast.success('Arquivo processado com sucesso!')
+    }, 1500)
   }
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
+    <div className="max-w-2xl mx-auto space-y-6 mt-10">
       <div className="text-center">
         <h1 className="text-2xl font-bold">Importar Pedidos</h1>
         <p className="text-muted-foreground">
-          Arraste seu arquivo CSV (ONYX Order amount details.csv) aqui.
+          Suporta arquivos CSV para criação em lote.
         </p>
       </div>
 
@@ -66,12 +81,8 @@ export default function OrderImport() {
             <div className="bg-green-100 p-4 rounded-full inline-block">
               <CheckCircle className="h-10 w-10 text-green-600" />
             </div>
-            <h3 className="text-xl font-medium text-green-800">
-              Importação Concluída!
-            </h3>
-            <p className="text-green-600">
-              32 pedidos foram importados com sucesso.
-            </p>
+            <h3 className="text-xl font-medium text-green-800">Sucesso!</h3>
+            <p className="text-green-600">Pedidos foram adicionados à fila.</p>
             <Button
               variant="outline"
               onClick={() => {
@@ -119,46 +130,6 @@ export default function OrderImport() {
           </div>
         )}
       </div>
-
-      <Card>
-        <CardContent className="p-6">
-          <h4 className="font-semibold mb-4">
-            Mapeamento de Colunas (Preview)
-          </h4>
-          <div className="grid grid-cols-2 gap-4 text-sm">
-            <div className="space-y-2">
-              <div className="flex justify-between border-b pb-1">
-                <span className="text-muted-foreground">CSV Header</span>
-                <span className="font-medium">Sistema Field</span>
-              </div>
-              <div className="flex justify-between py-1">
-                <span>Customer Name</span> <span>customer_name</span>
-              </div>
-              <div className="flex justify-between py-1">
-                <span>Invoice</span> <span>customer_invoice</span>
-              </div>
-              <div className="flex justify-between py-1">
-                <span>RECEIVED USD</span> <span>received_usd</span>
-              </div>
-            </div>
-            <div className="space-y-2">
-              <div className="flex justify-between border-b pb-1">
-                <span className="text-muted-foreground">CSV Header</span>
-                <span className="font-medium">Sistema Field</span>
-              </div>
-              <div className="flex justify-between py-1">
-                <span>Supplier Name</span> <span>supplier_name</span>
-              </div>
-              <div className="flex justify-between py-1">
-                <span>Pay 1</span> <span>pay_1_amount</span>
-              </div>
-              <div className="flex justify-between py-1">
-                <span>Balance</span> <span>balance</span>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
     </div>
   )
 }

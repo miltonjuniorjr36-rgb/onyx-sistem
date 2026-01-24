@@ -1,7 +1,11 @@
-import { useState } from 'react'
-import useOrderStore from '@/stores/orderStore'
 import { Link } from 'react-router-dom'
-import { ChevronDown, ChevronRight, Download, Plus, Filter } from 'lucide-react'
+import {
+  Plus,
+  Filter,
+  TrendingUp,
+  TrendingDown,
+  DollarSign,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -12,261 +16,246 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import useOrderStore from '@/stores/orderStore'
 import { cn } from '@/lib/utils'
-import { OrderEntry } from '@/types'
-
-// Helper to group orders
-const groupOrders = (orders: OrderEntry[]) => {
-  const groups: Record<string, OrderEntry[]> = {}
-  orders.forEach((order) => {
-    if (!groups[order.customer_invoice]) {
-      groups[order.customer_invoice] = []
-    }
-    groups[order.customer_invoice].push(order)
-  })
-  return groups
-}
 
 export default function OrdersList() {
   const { orders } = useOrderStore()
-  const groupedOrders = groupOrders(orders)
-  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>(
-    {},
+
+  // Calculate Global Dashboard Totals (Simplified assumption: converting all to USD for dashboard view if needed, or just summing major currency)
+  // For this dashboard, we will display totals in base currency assumption (e.g. Mixed) or just Count.
+  // Let's do a simple summation of orders in USD and RMB separately.
+
+  const totalReceivableUSD = orders
+    .filter((o) => o.currency === 'USD')
+    .reduce((acc, o) => acc + o.total_value, 0)
+  const totalReceivableRMB = orders
+    .filter((o) => o.currency === 'RMB')
+    .reduce((acc, o) => acc + o.total_value, 0)
+
+  const totalReceivedUSD = orders.reduce(
+    (acc, o) =>
+      acc +
+      o.customer_payments
+        .filter((p) => p.currency === 'USD')
+        .reduce((pAcc, p) => pAcc + p.amount, 0),
+    0,
+  )
+  const totalReceivedRMB = orders.reduce(
+    (acc, o) =>
+      acc +
+      o.customer_payments
+        .filter((p) => p.currency === 'RMB')
+        .reduce((pAcc, p) => pAcc + p.amount, 0),
+    0,
   )
 
-  const toggleGroup = (invoice: string) => {
-    setExpandedGroups((prev) => ({ ...prev, [invoice]: !prev[invoice] }))
-  }
-
-  const exportCSV = () => {
-    // Mock export
-    alert('Exportando CSV...')
-  }
+  // Payables
+  const totalPayableRMB = orders.reduce(
+    (acc, o) =>
+      acc +
+      o.suppliers
+        .filter((s) => s.currency === 'RMB')
+        .reduce((sAcc, s) => sAcc + s.total_payable, 0),
+    0,
+  )
+  const totalPaidSupplierRMB = orders.reduce(
+    (acc, o) =>
+      acc +
+      o.suppliers.reduce(
+        (sAcc, s) =>
+          sAcc +
+          s.payments
+            .filter((p) => p.currency === 'RMB')
+            .reduce((pAcc, p) => pAcc + p.amount, 0),
+        0,
+      ),
+    0,
+  )
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">
-            Pedidos (Valores)
+            Dashboard & Pedidos
           </h1>
           <p className="text-muted-foreground">
-            Gerencie seus pagamentos e faturas.
+            Visão geral financeira e gestão de importação.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="h-9 gap-1">
-                <Filter className="h-3.5 w-3.5" />
-                <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-                  Filtrar
-                </span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Filtrar por</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem>Status: Pago</DropdownMenuItem>
-              <DropdownMenuItem>Status: Pendente</DropdownMenuItem>
-              <DropdownMenuItem>Fornecedor</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-9 gap-1"
-            onClick={exportCSV}
-          >
-            <Download className="h-3.5 w-3.5" />
-            <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-              Exportar
-            </span>
-          </Button>
-
           <Link to="/orders-amount/new">
-            <Button
-              size="sm"
-              className="h-9 gap-1 bg-primary hover:bg-primary/90 text-white"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-                Novo
-              </span>
+            <Button size="sm" className="gap-1 shadow-md">
+              <Plus className="h-4 w-4" /> Novo Pedido
             </Button>
           </Link>
         </div>
       </div>
 
-      <div className="rounded-md border bg-white shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <Table>
-            <TableHeader className="bg-muted/50">
-              <TableRow>
-                <TableHead className="w-[50px]"></TableHead>
-                <TableHead>No.</TableHead>
-                <TableHead>Customer Name</TableHead>
-                <TableHead>Invoice</TableHead>
-                <TableHead className="text-right">Total USD</TableHead>
-                <TableHead className="text-right">Total RMB</TableHead>
-                <TableHead className="text-right">Paid</TableHead>
-                <TableHead className="text-right">Balance</TableHead>
-                <TableHead className="w-[100px]"></TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {Object.keys(groupedOrders).map((invoice) => {
-                const group = groupedOrders[invoice]
-                const isExpanded = expandedGroups[invoice]
-                const totalUSD = group.reduce(
-                  (acc, curr) => acc + curr.received_usd,
-                  0,
-                )
-                const totalRMB = group.reduce(
-                  (acc, curr) => acc + curr.received_rmb,
-                  0,
-                )
-                const totalPaid = group.reduce(
-                  (acc, curr) => acc + curr.pay_1_amount + curr.pay_2_amount,
-                  0,
-                )
-                const totalBalance = group.reduce(
-                  (acc, curr) => acc + curr.balance,
-                  0,
-                )
-                const first = group[0]
+      {/* Dashboard Cards */}
+      <div className="grid gap-4 md:grid-cols-3">
+        <Card className="shadow-sm">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">
+              A Receber (Clientes)
+            </CardTitle>
+            <TrendingUp className="h-4 w-4 text-green-500" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">
+              ${totalReceivableUSD.toLocaleString()}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              + ¥{totalReceivableRMB.toLocaleString()}
+            </p>
+            <div className="mt-2 text-xs text-green-600 font-medium">
+              Recebido: ${totalReceivedUSD.toLocaleString()}
+            </div>
+          </CardContent>
+        </Card>
 
-                return (
-                  <>
-                    {/* Group Header Row */}
-                    <TableRow
-                      key={invoice}
-                      className="cursor-pointer hover:bg-muted/30 font-medium"
-                      onClick={() => toggleGroup(invoice)}
-                    >
-                      <TableCell>
-                        {isExpanded ? (
-                          <ChevronDown className="h-4 w-4" />
-                        ) : (
-                          <ChevronRight className="h-4 w-4" />
-                        )}
-                      </TableCell>
-                      <TableCell>{first.no}</TableCell>
-                      <TableCell>{first.customer_name}</TableCell>
-                      <TableCell>
-                        <span className="font-semibold text-primary">
-                          {invoice}
-                        </span>
-                        <Badge variant="outline" className="ml-2 text-[10px]">
-                          {group.length} items
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-right font-mono">
-                        ${totalUSD.toLocaleString()}
-                      </TableCell>
-                      <TableCell className="text-right font-mono">
-                        ¥{totalRMB.toLocaleString()}
-                      </TableCell>
-                      <TableCell className="text-right font-mono">
-                        ¥{totalPaid.toLocaleString()}
-                      </TableCell>
-                      <TableCell className="text-right font-mono">
-                        <span
-                          className={cn(
-                            totalBalance !== 0
-                              ? 'text-red-600 font-bold'
-                              : 'text-green-600',
-                          )}
-                        >
-                          {totalBalance.toLocaleString()}
-                        </span>
-                      </TableCell>
-                      <TableCell>
-                        <Link
-                          to={`/orders-amount/${invoice}`}
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="h-8 w-full"
-                          >
-                            Detalhes
-                          </Button>
-                        </Link>
-                      </TableCell>
-                    </TableRow>
+        <Card className="shadow-sm">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">
+              A Pagar (Fornecedores)
+            </CardTitle>
+            <TrendingDown className="h-4 w-4 text-red-500" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">
+              ¥{totalPayableRMB.toLocaleString()}
+            </div>
+            <p className="text-xs text-muted-foreground">Total Comprometido</p>
+            <div className="mt-2 text-xs text-red-600 font-medium">
+              Pago: ¥{totalPaidSupplierRMB.toLocaleString()}
+            </div>
+          </CardContent>
+        </Card>
 
-                    {/* Expanded Detail Rows */}
-                    {isExpanded &&
-                      group.map((order) => (
-                        <TableRow
-                          key={order.id}
-                          className="bg-muted/10 text-sm"
-                        >
-                          <TableCell></TableCell>
-                          <TableCell colSpan={8} className="p-0">
-                            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 border-l-4 border-primary/20 ml-4 mb-2 bg-white rounded-r-md shadow-sm">
-                              <div className="space-y-1">
-                                <p className="text-xs text-muted-foreground">
-                                  Recebido (USD/RMB)
-                                </p>
-                                <p className="font-mono">
-                                  ${order.received_usd.toLocaleString()} / ¥
-                                  {order.received_rmb.toLocaleString()}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                  Data: {order.received_date}
-                                </p>
-                              </div>
-                              <div className="space-y-1">
-                                <p className="text-xs text-muted-foreground">
-                                  Fornecedor
-                                </p>
-                                <p>{order.supplier_name}</p>
-                                <p className="text-xs text-muted-foreground">
-                                  Fatura: {order.supplier_invoice}
-                                </p>
-                              </div>
-                              <div className="space-y-1">
-                                <p className="text-xs text-muted-foreground">
-                                  Pagamentos
-                                </p>
-                                <p className="font-mono">
-                                  P1: {order.pay_1_amount} | P2:{' '}
-                                  {order.pay_2_amount}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                  {order.paid_to_suppliers_date || '-'}
-                                </p>
-                              </div>
-                              <div className="space-y-1">
-                                <p className="text-xs text-muted-foreground">
-                                  Observação
-                                </p>
-                                <p className="italic text-muted-foreground truncate">
-                                  {order.remark || '-'}
-                                </p>
-                              </div>
-                            </div>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                  </>
-                )
-              })}
-            </TableBody>
-          </Table>
+        <Card className="shadow-sm bg-primary/5 border-primary/20">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium text-primary">
+              Pedidos Ativos
+            </CardTitle>
+            <DollarSign className="h-4 w-4 text-primary" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-primary">
+              {
+                orders.filter(
+                  (o) => o.status !== 'Finished' && o.status !== 'Paid Total',
+                ).length
+              }
+            </div>
+            <p className="text-xs text-primary/80">Em progresso</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Orders List */}
+      <div className="rounded-md border bg-card shadow-sm">
+        <div className="p-4 border-b flex justify-between items-center bg-muted/30">
+          <h3 className="font-semibold">Lista de Pedidos</h3>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="h-8 gap-1">
+                <Filter className="h-3.5 w-3.5" />
+                Filtrar
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem>Pendentes</DropdownMenuItem>
+              <DropdownMenuItem>Pagos</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Ref / Data</TableHead>
+              <TableHead>Cliente</TableHead>
+              <TableHead>Invoice</TableHead>
+              <TableHead>Valor Total</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Recebido</TableHead>
+              <TableHead className="text-right">Ação</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {orders.map((order) => {
+              const totalReceived = order.customer_payments.reduce(
+                (acc, p) => acc + p.amount,
+                0,
+              )
+              const percent =
+                order.total_value > 0
+                  ? (totalReceived / order.total_value) * 100
+                  : 0
+
+              return (
+                <TableRow
+                  key={order.id}
+                  className="cursor-pointer hover:bg-muted/50"
+                >
+                  <TableCell>
+                    <div className="font-medium">{order.internal_id}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {order.order_date}
+                    </div>
+                  </TableCell>
+                  <TableCell className="font-medium">
+                    {order.customer_name}
+                  </TableCell>
+                  <TableCell>{order.invoice_no}</TableCell>
+                  <TableCell className="font-mono">
+                    {order.currency} {order.total_value.toLocaleString()}
+                  </TableCell>
+                  <TableCell>
+                    <Badge
+                      variant={
+                        order.status === 'Paid Total'
+                          ? 'default'
+                          : order.status === 'Paid Partial'
+                            ? 'secondary'
+                            : 'outline'
+                      }
+                    >
+                      {order.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <div className="w-full max-w-[100px] space-y-1">
+                      <div className="text-xs font-medium">
+                        {Math.round(percent)}%
+                      </div>
+                      <div className="h-1.5 w-full bg-secondary rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-green-500"
+                          style={{ width: `${percent}%` }}
+                        ></div>
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Link to={`/orders-amount/${order.id}`}>
+                      <Button size="sm" variant="outline">
+                        Detalhes
+                      </Button>
+                    </Link>
+                  </TableCell>
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
       </div>
     </div>
   )

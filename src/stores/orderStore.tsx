@@ -1,89 +1,107 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
-import { OrderEntry } from '@/types'
+import { Order, Supplier, Payment, ExtraCost, Currency } from '@/types'
 
-// Initial Mock Data
-const MOCK_DATA: OrderEntry[] = [
+// Mock Data
+const MOCK_ORDERS: Order[] = [
   {
     id: '1',
-    no: '1001',
+    internal_id: 'ORD-001',
     customer_name: 'TechGiant Solutions',
-    customer_invoice: 'INV-2024-001',
-    received_date: '2024-01-15',
-    received_usd: 5000,
-    exchange_rate: 7.1,
-    received_rmb: 35500,
-    supplier_name: 'Shenzhen Tech Factory',
-    supplier_invoice: 'SUP-992',
-    paid_to_suppliers_date: '2024-01-20',
-    pay_1_amount: 20000,
-    pay_2_date: '2024-02-01',
-    pay_2_amount: 15500,
-    remark: 'First batch of electronics',
-    balance: 0,
+    invoice_no: 'INV-2024-001',
+    order_date: '2024-01-15',
+    total_value: 50000,
+    currency: 'USD',
+    exchange_rate: 7.2,
+    status: 'Paid Partial',
+    customer_payments: [
+      {
+        id: 'p1',
+        date: '2024-01-16',
+        amount: 20000,
+        currency: 'USD',
+        note: 'Deposit',
+      },
+    ],
+    suppliers: [
+      {
+        id: 's1',
+        name: 'Shenzhen Tech Factory',
+        invoice_no: 'SUP-992',
+        total_payable: 200000,
+        currency: 'RMB',
+        status: 'Partial',
+        payments: [
+          {
+            id: 'sp1',
+            date: '2024-01-20',
+            amount: 100000,
+            currency: 'RMB',
+            note: 'Material cost',
+          },
+        ],
+        extra_costs: [
+          { id: 'ec1', label: 'Packaging', amount: 500, currency: 'RMB' },
+        ],
+      },
+    ],
   },
   {
     id: '2',
-    no: '1001',
-    customer_name: 'TechGiant Solutions',
-    customer_invoice: 'INV-2024-001',
-    received_date: '2024-01-18',
-    received_usd: 2000,
-    exchange_rate: 7.15,
-    received_rmb: 14300,
-    supplier_name: 'Shenzhen Tech Factory',
-    supplier_invoice: 'SUP-995',
-    paid_to_suppliers_date: '2024-01-22',
-    pay_1_amount: 14300,
-    pay_2_date: '',
-    pay_2_amount: 0,
-    remark: 'Additional cables',
-    balance: 0,
-  },
-  {
-    id: '3',
-    no: '1002',
+    internal_id: 'ORD-002',
     customer_name: 'Global Trade Ltd',
-    customer_invoice: 'INV-2024-002',
-    received_date: '2024-02-10',
-    received_usd: 10000,
-    exchange_rate: 7.2,
-    received_rmb: 72000,
-    supplier_name: 'Beijing Parts Co',
-    supplier_invoice: 'BP-101',
-    paid_to_suppliers_date: '2024-02-12',
-    pay_1_amount: 30000,
-    pay_2_date: '',
-    pay_2_amount: 0,
-    remark: 'Pending final payment',
-    balance: 42000,
-  },
-  {
-    id: '4',
-    no: '1003',
-    customer_name: 'Brazil Imports SA',
-    customer_invoice: 'INV-2024-003',
-    received_date: '2024-02-15',
-    received_usd: 1500,
-    exchange_rate: 7.25,
-    received_rmb: 10875,
-    supplier_name: 'Shanghai Logistics',
-    supplier_invoice: 'SH-882',
-    paid_to_suppliers_date: '2024-02-16',
-    pay_1_amount: 10875,
-    pay_2_date: '',
-    pay_2_amount: 0,
-    remark: 'Logistics fee',
-    balance: 0,
+    invoice_no: 'INV-2024-002',
+    order_date: '2024-02-10',
+    total_value: 12000,
+    currency: 'USD',
+    exchange_rate: 7.15,
+    status: 'Awaiting Payment',
+    customer_payments: [],
+    suppliers: [
+      {
+        id: 's2',
+        name: 'Beijing Parts Co',
+        invoice_no: 'BP-101',
+        total_payable: 60000,
+        currency: 'RMB',
+        status: 'Unpaid',
+        payments: [],
+        extra_costs: [],
+      },
+    ],
   },
 ]
 
 interface OrderContextType {
-  orders: OrderEntry[]
-  recentOrders: OrderEntry[]
-  addOrder: (order: Omit<OrderEntry, 'id'>) => void
-  updateOrder: (id: string, order: Partial<OrderEntry>) => void
+  orders: Order[]
+  recentOrders: Order[]
+  addOrder: (order: Omit<Order, 'id'>) => void
+  updateOrder: (id: string, order: Partial<Order>) => void
   deleteOrder: (id: string) => void
-  getOrdersByInvoice: (invoice: string) => OrderEntry[]
+  addCustomerPayment: (orderId: string, payment: Omit<Payment, 'id'>) => void
+  deleteCustomerPayment: (orderId: string, paymentId: string) => void
+  addSupplier: (orderId: string, supplier: Omit<Supplier, 'id'>) => void
+  updateSupplier: (
+    orderId: string,
+    supplierId: string,
+    data: Partial<Supplier>,
+  ) => void
+  deleteSupplier: (orderId: string, supplierId: string) => void
+  addSupplierPayment: (
+    orderId: string,
+    supplierId: string,
+    payment: Omit<Payment, 'id'>,
+  ) => void
+  deleteSupplierPayment: (
+    orderId: string,
+    supplierId: string,
+    paymentId: string,
+  ) => void
+  addExtraCost: (
+    orderId: string,
+    supplierId: string,
+    cost: Omit<ExtraCost, 'id'>,
+  ) => void
+  deleteExtraCost: (orderId: string, supplierId: string, costId: string) => void
   addToRecent: (id: string) => void
 }
 
@@ -92,16 +110,39 @@ const OrderContext = createContext<OrderContextType | undefined>(undefined)
 export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [orders, setOrders] = useState<OrderEntry[]>(MOCK_DATA)
+  const [orders, setOrders] = useState<Order[]>(MOCK_ORDERS)
   const [recentIds, setRecentIds] = useState<string[]>([])
 
-  const addOrder = (order: Omit<OrderEntry, 'id'>) => {
+  const refreshOrderStatus = (order: Order): Order => {
+    // Recalculate status based on payments
+    const totalReceived = order.customer_payments.reduce(
+      (acc, p) => acc + p.amount,
+      0,
+    )
+    // Assuming payments are same currency as order for simplicity of status check
+    // In real app, we would convert. Here we assume user enters correct currency or we compare raw values if currency matches.
+
+    let newStatus = order.status
+    if (totalReceived >= order.total_value) {
+      newStatus = 'Paid Total'
+    } else if (totalReceived > 0) {
+      newStatus = 'Paid Partial'
+    } else {
+      // Only reset to Awaiting Payment if it was one of the auto-statuses
+      if (order.status === 'Paid Total' || order.status === 'Paid Partial') {
+        newStatus = 'Awaiting Payment'
+      }
+    }
+    return { ...order, status: newStatus }
+  }
+
+  const addOrder = (order: Omit<Order, 'id'>) => {
     const newOrder = { ...order, id: Math.random().toString(36).substring(7) }
     setOrders((prev) => [...prev, newOrder])
     addToRecent(newOrder.id)
   }
 
-  const updateOrder = (id: string, updatedOrder: Partial<OrderEntry>) => {
+  const updateOrder = (id: string, updatedOrder: Partial<Order>) => {
     setOrders((prev) =>
       prev.map((o) => (o.id === id ? { ...o, ...updatedOrder } : o)),
     )
@@ -111,8 +152,186 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     setOrders((prev) => prev.filter((o) => o.id !== id))
   }
 
-  const getOrdersByInvoice = (invoice: string) => {
-    return orders.filter((o) => o.customer_invoice === invoice)
+  // --- Customer Payments ---
+
+  const addCustomerPayment = (
+    orderId: string,
+    payment: Omit<Payment, 'id'>,
+  ) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order
+        const newPayment = {
+          ...payment,
+          id: Math.random().toString(36).substring(7),
+        }
+        const updatedOrder = {
+          ...order,
+          customer_payments: [...order.customer_payments, newPayment],
+        }
+        return refreshOrderStatus(updatedOrder)
+      }),
+    )
+  }
+
+  const deleteCustomerPayment = (orderId: string, paymentId: string) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order
+        const updatedOrder = {
+          ...order,
+          customer_payments: order.customer_payments.filter(
+            (p) => p.id !== paymentId,
+          ),
+        }
+        return refreshOrderStatus(updatedOrder)
+      }),
+    )
+  }
+
+  // --- Suppliers ---
+
+  const addSupplier = (orderId: string, supplier: Omit<Supplier, 'id'>) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order
+        const newSupplier = {
+          ...supplier,
+          id: Math.random().toString(36).substring(7),
+        }
+        return { ...order, suppliers: [...order.suppliers, newSupplier] }
+      }),
+    )
+  }
+
+  const updateSupplier = (
+    orderId: string,
+    supplierId: string,
+    data: Partial<Supplier>,
+  ) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order
+        return {
+          ...order,
+          suppliers: order.suppliers.map((s) =>
+            s.id === supplierId ? { ...s, ...data } : s,
+          ),
+        }
+      }),
+    )
+  }
+
+  const deleteSupplier = (orderId: string, supplierId: string) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order
+        return {
+          ...order,
+          suppliers: order.suppliers.filter((s) => s.id !== supplierId),
+        }
+      }),
+    )
+  }
+
+  const addSupplierPayment = (
+    orderId: string,
+    supplierId: string,
+    payment: Omit<Payment, 'id'>,
+  ) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order
+        const newPayment = {
+          ...payment,
+          id: Math.random().toString(36).substring(7),
+        }
+        const updatedSuppliers = order.suppliers.map((s) => {
+          if (s.id !== supplierId) return s
+          const updatedSupplier = {
+            ...s,
+            payments: [...s.payments, newPayment],
+          }
+          // Auto update supplier status
+          const totalPaid = updatedSupplier.payments.reduce(
+            (acc, p) => acc + p.amount,
+            0,
+          )
+          let status: Supplier['status'] = 'Unpaid'
+          if (totalPaid >= s.total_payable) status = 'Paid'
+          else if (totalPaid > 0) status = 'Partial'
+          return { ...updatedSupplier, status }
+        })
+        return { ...order, suppliers: updatedSuppliers }
+      }),
+    )
+  }
+
+  const deleteSupplierPayment = (
+    orderId: string,
+    supplierId: string,
+    paymentId: string,
+  ) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order
+        const updatedSuppliers = order.suppliers.map((s) => {
+          if (s.id !== supplierId) return s
+          const updatedSupplier = {
+            ...s,
+            payments: s.payments.filter((p) => p.id !== paymentId),
+          }
+          // Auto update supplier status
+          const totalPaid = updatedSupplier.payments.reduce(
+            (acc, p) => acc + p.amount,
+            0,
+          )
+          let status: Supplier['status'] = 'Unpaid'
+          if (totalPaid >= s.total_payable) status = 'Paid'
+          else if (totalPaid > 0) status = 'Partial'
+          return { ...updatedSupplier, status }
+        })
+        return { ...order, suppliers: updatedSuppliers }
+      }),
+    )
+  }
+
+  const addExtraCost = (
+    orderId: string,
+    supplierId: string,
+    cost: Omit<ExtraCost, 'id'>,
+  ) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order
+        const newCost = { ...cost, id: Math.random().toString(36).substring(7) }
+        const updatedSuppliers = order.suppliers.map((s) => {
+          if (s.id !== supplierId) return s
+          return { ...s, extra_costs: [...s.extra_costs, newCost] }
+        })
+        return { ...order, suppliers: updatedSuppliers }
+      }),
+    )
+  }
+
+  const deleteExtraCost = (
+    orderId: string,
+    supplierId: string,
+    costId: string,
+  ) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order
+        const updatedSuppliers = order.suppliers.map((s) => {
+          if (s.id !== supplierId) return s
+          return {
+            ...s,
+            extra_costs: s.extra_costs.filter((c) => c.id !== costId),
+          }
+        })
+        return { ...order, suppliers: updatedSuppliers }
+      }),
+    )
   }
 
   const addToRecent = (id: string) => {
@@ -124,7 +343,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const recentOrders = recentIds
     .map((id) => orders.find((o) => o.id === id))
-    .filter((o): o is OrderEntry => !!o)
+    .filter((o): o is Order => !!o)
 
   return (
     <OrderContext.Provider
@@ -134,7 +353,15 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
         addOrder,
         updateOrder,
         deleteOrder,
-        getOrdersByInvoice,
+        addCustomerPayment,
+        deleteCustomerPayment,
+        addSupplier,
+        updateSupplier,
+        deleteSupplier,
+        addSupplierPayment,
+        deleteSupplierPayment,
+        addExtraCost,
+        deleteExtraCost,
         addToRecent,
       }}
     >
