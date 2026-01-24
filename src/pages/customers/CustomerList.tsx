@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Plus, Search, Eye, Edit } from 'lucide-react'
+import { Plus, Search, Eye, Edit, Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -14,6 +14,8 @@ import {
 import { useCustomerStore } from '@/stores/customerStore'
 import { useOrderStore } from '@/stores/orderStore'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { exportToCSV } from '@/lib/export'
+import { format } from 'date-fns'
 
 export default function CustomerList() {
   const { customers } = useCustomerStore()
@@ -29,7 +31,6 @@ export default function CustomerList() {
       c.contact_name?.toLowerCase().includes(searchQuery.toLowerCase()),
   )
 
-  // Helper to calculate totals for list view (Performance intensive in real app, but fine for small client-side data)
   const getCustomerStats = (customerId: string) => {
     const customerOrders = orders.filter((o) => o.customer_id === customerId)
     const totalOrders = customerOrders.length
@@ -39,7 +40,6 @@ export default function CustomerList() {
       0,
     )
 
-    // Calculate Received
     const totalReceivedUSD = customerOrders.reduce((sum, o) => {
       return (
         sum +
@@ -52,7 +52,31 @@ export default function CustomerList() {
 
     const outstandingBalanceUSD = Math.max(0, totalValueUSD - totalReceivedUSD)
 
-    return { totalOrders, totalValueUSD, outstandingBalanceUSD }
+    return {
+      totalOrders,
+      totalValueUSD,
+      totalReceivedUSD,
+      outstandingBalanceUSD,
+    }
+  }
+
+  const handleExport = () => {
+    const data = filteredCustomers.map((customer) => {
+      const stats = getCustomerStats(customer.id)
+      return {
+        'Customer Name': customer.name,
+        Company: customer.company_name || '',
+        'Contact Name': customer.contact_name || '',
+        Email: customer.email || '',
+        'Total Orders': stats.totalOrders,
+        'Total Order Value (USD)': parseFloat(stats.totalValueUSD.toFixed(2)),
+        'Total Received (USD)': parseFloat(stats.totalReceivedUSD.toFixed(2)),
+        'Outstanding Balance (USD)': parseFloat(
+          stats.outstandingBalanceUSD.toFixed(2),
+        ),
+      }
+    })
+    exportToCSV(data, `customers_list_${format(new Date(), 'yyyy-MM-dd')}.csv`)
   }
 
   return (
@@ -67,6 +91,9 @@ export default function CustomerList() {
           </p>
         </div>
         <div className="flex items-center gap-3">
+          <Button variant="outline" className="gap-2" onClick={handleExport}>
+            <Download className="h-4 w-4" /> Export
+          </Button>
           <Link to="/customers/reports">
             <Button variant="outline">{t('customers.reports_title')}</Button>
           </Link>

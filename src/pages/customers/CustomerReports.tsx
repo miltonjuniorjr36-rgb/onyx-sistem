@@ -20,8 +20,15 @@ import { useCustomerStore } from '@/stores/customerStore'
 import { useOrderStore } from '@/stores/orderStore'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Filter } from 'lucide-react'
-import { startOfYear, endOfYear, isWithinInterval, parseISO } from 'date-fns'
+import { ArrowLeft, Filter, Download } from 'lucide-react'
+import {
+  startOfYear,
+  endOfYear,
+  isWithinInterval,
+  parseISO,
+  format,
+} from 'date-fns'
+import { exportToCSV } from '@/lib/export'
 
 export default function CustomerReports() {
   const { customers } = useCustomerStore()
@@ -99,23 +106,49 @@ export default function CustomerReports() {
     { orders: 0, value: 0, received: 0, outstanding: 0 },
   )
 
+  const handleExport = () => {
+    const data = reportData.map((row) => ({
+      'Customer Name': row.customer.name,
+      'Total Orders': row.totalOrders,
+      'Total Value (USD)': parseFloat(row.totalValueUSD.toFixed(2)),
+      'Total Received (USD)': parseFloat(row.totalReceivedUSD.toFixed(2)),
+      'Outstanding (USD)': parseFloat(row.outstandingUSD.toFixed(2)),
+    }))
+
+    // Add total row
+    data.push({
+      'Customer Name': 'TOTAL',
+      'Total Orders': totals.orders,
+      'Total Value (USD)': parseFloat(totals.value.toFixed(2)),
+      'Total Received (USD)': parseFloat(totals.received.toFixed(2)),
+      'Outstanding (USD)': parseFloat(totals.outstanding.toFixed(2)),
+    })
+
+    exportToCSV(data, `customers_report_${selectedYear}.csv`)
+  }
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500 pb-10">
       <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-4">
-          <Link to="/customers">
-            <Button variant="ghost" size="icon">
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
-          </Link>
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">
-              {t('customers.reports_title')}
-            </h1>
-            <p className="text-muted-foreground">
-              {t('customers.reports_subtitle')}
-            </p>
+        <div className="flex justify-between items-start">
+          <div className="flex items-center gap-4">
+            <Link to="/customers">
+              <Button variant="ghost" size="icon">
+                <ArrowLeft className="h-5 w-5" />
+              </Button>
+            </Link>
+            <div>
+              <h1 className="text-3xl font-bold tracking-tight">
+                {t('customers.reports_title')}
+              </h1>
+              <p className="text-muted-foreground">
+                {t('customers.reports_subtitle')}
+              </p>
+            </div>
           </div>
+          <Button variant="outline" className="gap-2" onClick={handleExport}>
+            <Download className="h-4 w-4" /> Export
+          </Button>
         </div>
 
         <div className="flex items-center gap-4 bg-card border p-4 rounded-lg">
@@ -140,7 +173,6 @@ export default function CustomerReports() {
         </div>
       </div>
 
-      {/* Summary Cards */}
       <div className="grid gap-4 md:grid-cols-4">
         <Card className="bg-slate-50 border-slate-200">
           <CardHeader className="pb-2 p-4">

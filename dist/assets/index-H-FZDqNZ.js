@@ -30377,6 +30377,144 @@ function Badge({ className, variant, ...props }) {
 		...props
 	});
 }
+var Card = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	ref,
+	className: cn("rounded-lg border bg-card text-card-foreground shadow-sm", className),
+	...props
+}));
+Card.displayName = "Card";
+var CardHeader = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	ref,
+	className: cn("flex flex-col space-y-1.5 p-6", className),
+	...props
+}));
+CardHeader.displayName = "CardHeader";
+var CardTitle = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	ref,
+	className: cn("text-2xl font-semibold leading-none tracking-tight", className),
+	...props
+}));
+CardTitle.displayName = "CardTitle";
+var CardDescription = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	ref,
+	className: cn("text-sm text-muted-foreground", className),
+	...props
+}));
+CardDescription.displayName = "CardDescription";
+var CardContent = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	ref,
+	className: cn("p-6 pt-0", className),
+	...props
+}));
+CardContent.displayName = "CardContent";
+var CardFooter = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	ref,
+	className: cn("flex items-center p-6 pt-0", className),
+	...props
+}));
+CardFooter.displayName = "CardFooter";
+function OrdersStats({ financialSummary, activeOrdersCount, totalOrdersCount }) {
+	const { t: t$1 } = useLanguage();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "grid gap-4 md:grid-cols-3",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "shadow-sm border-l-4 border-l-blue-500",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
+					className: "flex flex-row items-center justify-between space-y-0 pb-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: "text-sm font-medium text-muted-foreground",
+						children: t$1("dashboard.total_received")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DollarSign, { className: "h-4 w-4 text-blue-500" })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-2xl font-bold",
+						children: [
+							"$",
+							" ",
+							financialSummary.receivedUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: t$1("dashboard.accumulated_cash_in")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-3 text-xs font-medium text-blue-600 bg-blue-50 inline-block px-2 py-1 rounded",
+						children: [
+							t$1("dashboard.receivable"),
+							": $",
+							" ",
+							financialSummary.receivableUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					})
+				] })]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "shadow-sm border-l-4 border-l-orange-500",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
+					className: "flex flex-row items-center justify-between space-y-0 pb-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: "text-sm font-medium text-muted-foreground",
+						children: t$1("dashboard.total_outflows")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingDown, { className: "h-4 w-4 text-orange-500" })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-2xl font-bold",
+						children: [
+							"¥",
+							" ",
+							financialSummary.paidSupplierRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: t$1("dashboard.suppliers_extra")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-3 text-xs font-medium text-orange-600 bg-orange-50 inline-block px-2 py-1 rounded",
+						children: [
+							t$1("dashboard.total_committed"),
+							": ¥",
+							" ",
+							financialSummary.committedPayableRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					})
+				] })]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "shadow-sm border-l-4 border-l-green-500",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
+					className: "flex flex-row items-center justify-between space-y-0 pb-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: "text-sm font-medium text-muted-foreground",
+						children: t$1("dashboard.active_orders")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "h-4 w-4 text-green-500 font-bold text-center leading-4",
+						children: "#"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-2xl font-bold",
+						children: activeOrdersCount
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: t$1("dashboard.in_progress")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-3 text-xs font-medium text-green-600 bg-green-50 inline-block px-2 py-1 rounded",
+						children: [
+							t$1("dashboard.total_registered"),
+							": ",
+							totalOrdersCount
+						]
+					})
+				] })]
+			})
+		]
+	});
+}
 var Table = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	className: "relative w-full overflow-auto",
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("table", {
@@ -30428,48 +30566,1205 @@ var TableCaption = import_react.forwardRef(({ className, ...props }, ref) => /* 
 	...props
 }));
 TableCaption.displayName = "TableCaption";
-var Card = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	ref,
-	className: cn("rounded-lg border bg-card text-card-foreground shadow-sm", className),
-	...props
-}));
-Card.displayName = "Card";
-var CardHeader = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	ref,
-	className: cn("flex flex-col space-y-1.5 p-6", className),
-	...props
-}));
-CardHeader.displayName = "CardHeader";
-var CardTitle = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	ref,
-	className: cn("text-2xl font-semibold leading-none tracking-tight", className),
-	...props
-}));
-CardTitle.displayName = "CardTitle";
-var CardDescription = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	ref,
-	className: cn("text-sm text-muted-foreground", className),
-	...props
-}));
-CardDescription.displayName = "CardDescription";
-var CardContent = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	ref,
-	className: cn("p-6 pt-0", className),
-	...props
-}));
-CardContent.displayName = "CardContent";
-var CardFooter = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	ref,
-	className: cn("flex items-center p-6 pt-0", className),
-	...props
-}));
-CardFooter.displayName = "CardFooter";
+function OrdersTable({ orders }) {
+	const { t: t$1 } = useLanguage();
+	const navigate = useNavigate();
+	const translateStatus = (status) => {
+		return t$1(`status.${status.toLowerCase().replace(/ /g, "_")}`);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "overflow-x-auto",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+				className: "w-[180px]",
+				children: t$1("dashboard.ref_date")
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("dashboard.customer") }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("dashboard.invoice") }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("dashboard.total_value") }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.status") }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("dashboard.progress") }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+				className: "text-right",
+				children: t$1("common.actions")
+			})
+		] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: orders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+			colSpan: 7,
+			className: "text-center h-24 text-muted-foreground",
+			children: t$1("dashboard.no_orders")
+		}) }) : orders.map((order) => {
+			const totalReceived = order.customer_payments.reduce((acc, p$1) => {
+				if (p$1.currency === order.currency) return acc + p$1.amount;
+				const rate = p$1.exchange_rate || 7.2;
+				if (order.currency === "USD" && p$1.currency === "RMB") return acc + p$1.amount / rate;
+				if (order.currency === "RMB" && p$1.currency === "USD") return acc + p$1.amount * rate;
+				return acc + p$1.amount;
+			}, 0);
+			const percent = order.total_value > 0 ? Math.min(totalReceived / order.total_value * 100, 100) : 0;
+			const currencySymbol = order.currency === "USD" ? "$" : "¥";
+			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
+				className: "cursor-pointer hover:bg-muted/50",
+				onClick: () => navigate(`/orders-amount/${order.id}`),
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "font-semibold text-foreground",
+						children: order.internal_id
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs text-muted-foreground",
+						children: order.order_date
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+						className: "font-medium",
+						children: order.customer_id ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "hover:underline text-primary",
+							onClick: (e) => {
+								e.stopPropagation();
+								navigate(`/customers/${order.customer_id}`);
+							},
+							children: order.customer_name
+						}) : order.customer_name
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+						className: "text-muted-foreground text-sm",
+						children: order.invoice_no
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+						className: "font-mono font-medium",
+						children: [
+							currencySymbol,
+							" ",
+							order.total_value.toLocaleString()
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+						variant: order.status === "Paid Total" ? "default" : order.status === "Paid Partial" ? "secondary" : order.status === "Awaiting Payment" ? "outline" : "secondary",
+						className: order.status === "Paid Total" ? "bg-green-500 hover:bg-green-600" : "",
+						children: translateStatus(order.status)
+					}) }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "w-full max-w-[120px] space-y-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex justify-between text-xs",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-muted-foreground",
+								children: t$1("status.paid")
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "font-medium",
+								children: [Math.round(percent), "%"]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "h-1.5 w-full bg-secondary rounded-full overflow-hidden",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-full bg-green-500 transition-all duration-500",
+								style: { width: `${percent}%` }
+							})
+						})]
+					}) }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+						className: "text-right",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							size: "sm",
+							variant: "ghost",
+							children: t$1("common.details")
+						})
+					})
+				]
+			}, order.id);
+		}) })] })
+	});
+}
+const exportToCSV = (data, filename) => {
+	try {
+		if (!data || data.length === 0) {
+			toast.warning("No data to export");
+			return;
+		}
+		const headers = Object.keys(data[0]);
+		const csvContent = [headers.join(","), ...data.map((row) => headers.map((header) => {
+			const value = row[header];
+			if (typeof value === "string") return `"${value.replace(/"/g, "\"\"")}"`;
+			return value;
+		}).join(","))].join("\r\n");
+		const blob = new Blob(["﻿" + csvContent], { type: "text/csv;charset=utf-8;" });
+		const link = document.createElement("a");
+		if (link.download !== void 0) {
+			const url = URL.createObjectURL(blob);
+			link.setAttribute("href", url);
+			link.setAttribute("download", filename);
+			link.style.visibility = "hidden";
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+			toast.success("Export started successfully");
+		}
+	} catch (error) {
+		console.error("Export failed", error);
+		toast.error("Failed to export data");
+	}
+};
+function addDays(date$2, amount, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	if (isNaN(amount)) return constructFrom(options$1?.in || date$2, NaN);
+	if (!amount) return _date;
+	_date.setDate(_date.getDate() + amount);
+	return _date;
+}
+function addMonths(date$2, amount, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	if (isNaN(amount)) return constructFrom(options$1?.in || date$2, NaN);
+	if (!amount) return _date;
+	const dayOfMonth = _date.getDate();
+	const endOfDesiredMonth = constructFrom(options$1?.in || date$2, _date.getTime());
+	endOfDesiredMonth.setMonth(_date.getMonth() + amount + 1, 0);
+	if (dayOfMonth >= endOfDesiredMonth.getDate()) return endOfDesiredMonth;
+	else {
+		_date.setFullYear(endOfDesiredMonth.getFullYear(), endOfDesiredMonth.getMonth(), dayOfMonth);
+		return _date;
+	}
+}
+function startOfISOWeek(date$2, options$1) {
+	return startOfWeek(date$2, {
+		...options$1,
+		weekStartsOn: 1
+	});
+}
+function getISOWeekYear(date$2, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	const year = _date.getFullYear();
+	const fourthOfJanuaryOfNextYear = constructFrom(_date, 0);
+	fourthOfJanuaryOfNextYear.setFullYear(year + 1, 0, 4);
+	fourthOfJanuaryOfNextYear.setHours(0, 0, 0, 0);
+	const startOfNextYear = startOfISOWeek(fourthOfJanuaryOfNextYear);
+	const fourthOfJanuaryOfThisYear = constructFrom(_date, 0);
+	fourthOfJanuaryOfThisYear.setFullYear(year, 0, 4);
+	fourthOfJanuaryOfThisYear.setHours(0, 0, 0, 0);
+	const startOfThisYear = startOfISOWeek(fourthOfJanuaryOfThisYear);
+	if (_date.getTime() >= startOfNextYear.getTime()) return year + 1;
+	else if (_date.getTime() >= startOfThisYear.getTime()) return year;
+	else return year - 1;
+}
+function getTimezoneOffsetInMilliseconds(date$2) {
+	const _date = toDate(date$2);
+	const utcDate = new Date(Date.UTC(_date.getFullYear(), _date.getMonth(), _date.getDate(), _date.getHours(), _date.getMinutes(), _date.getSeconds(), _date.getMilliseconds()));
+	utcDate.setUTCFullYear(_date.getFullYear());
+	return +date$2 - +utcDate;
+}
+function startOfDay(date$2, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	_date.setHours(0, 0, 0, 0);
+	return _date;
+}
+function differenceInCalendarDays(laterDate, earlierDate, options$1) {
+	const [laterDate_, earlierDate_] = normalizeDates(options$1?.in, laterDate, earlierDate);
+	const laterStartOfDay = startOfDay(laterDate_);
+	const earlierStartOfDay = startOfDay(earlierDate_);
+	const laterTimestamp = +laterStartOfDay - getTimezoneOffsetInMilliseconds(laterStartOfDay);
+	const earlierTimestamp = +earlierStartOfDay - getTimezoneOffsetInMilliseconds(earlierStartOfDay);
+	return Math.round((laterTimestamp - earlierTimestamp) / millisecondsInDay);
+}
+function startOfISOWeekYear(date$2, options$1) {
+	const year = getISOWeekYear(date$2, options$1);
+	const fourthOfJanuary = constructFrom(options$1?.in || date$2, 0);
+	fourthOfJanuary.setFullYear(year, 0, 4);
+	fourthOfJanuary.setHours(0, 0, 0, 0);
+	return startOfISOWeek(fourthOfJanuary);
+}
+function addWeeks(date$2, amount, options$1) {
+	return addDays(date$2, amount * 7, options$1);
+}
+function addYears(date$2, amount, options$1) {
+	return addMonths(date$2, amount * 12, options$1);
+}
+function max(dates, options$1) {
+	let result;
+	let context = options$1?.in;
+	dates.forEach((date$2) => {
+		if (!context && typeof date$2 === "object") context = constructFrom.bind(null, date$2);
+		const date_ = toDate(date$2, context);
+		if (!result || result < date_ || isNaN(+date_)) result = date_;
+	});
+	return constructFrom(context, result || NaN);
+}
+function min(dates, options$1) {
+	let result;
+	let context = options$1?.in;
+	dates.forEach((date$2) => {
+		if (!context && typeof date$2 === "object") context = constructFrom.bind(null, date$2);
+		const date_ = toDate(date$2, context);
+		if (!result || result > date_ || isNaN(+date_)) result = date_;
+	});
+	return constructFrom(context, result || NaN);
+}
+function isSameDay(laterDate, earlierDate, options$1) {
+	const [dateLeft_, dateRight_] = normalizeDates(options$1?.in, laterDate, earlierDate);
+	return +startOfDay(dateLeft_) === +startOfDay(dateRight_);
+}
+function isDate(value) {
+	return value instanceof Date || typeof value === "object" && Object.prototype.toString.call(value) === "[object Date]";
+}
+function isValid(date$2) {
+	return !(!isDate(date$2) && typeof date$2 !== "number" || isNaN(+toDate(date$2)));
+}
+function differenceInCalendarMonths(laterDate, earlierDate, options$1) {
+	const [laterDate_, earlierDate_] = normalizeDates(options$1?.in, laterDate, earlierDate);
+	const yearsDiff = laterDate_.getFullYear() - earlierDate_.getFullYear();
+	const monthsDiff = laterDate_.getMonth() - earlierDate_.getMonth();
+	return yearsDiff * 12 + monthsDiff;
+}
+function endOfDay(date$2, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	_date.setHours(23, 59, 59, 999);
+	return _date;
+}
+function endOfMonth(date$2, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	const month = _date.getMonth();
+	_date.setFullYear(_date.getFullYear(), month + 1, 0);
+	_date.setHours(23, 59, 59, 999);
+	return _date;
+}
+function normalizeInterval(context, interval) {
+	const [start, end] = normalizeDates(context, interval.start, interval.end);
+	return {
+		start,
+		end
+	};
+}
+function eachMonthOfInterval(interval, options$1) {
+	const { start, end } = normalizeInterval(options$1?.in, interval);
+	let reversed = +start > +end;
+	const endTime = reversed ? +start : +end;
+	const date$2 = reversed ? end : start;
+	date$2.setHours(0, 0, 0, 0);
+	date$2.setDate(1);
+	let step = options$1?.step ?? 1;
+	if (!step) return [];
+	if (step < 0) {
+		step = -step;
+		reversed = !reversed;
+	}
+	const dates = [];
+	while (+date$2 <= endTime) {
+		dates.push(constructFrom(start, date$2));
+		date$2.setMonth(date$2.getMonth() + step);
+	}
+	return reversed ? dates.reverse() : dates;
+}
+function startOfMonth(date$2, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	_date.setDate(1);
+	_date.setHours(0, 0, 0, 0);
+	return _date;
+}
+function endOfYear(date$2, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	const year = _date.getFullYear();
+	_date.setFullYear(year + 1, 0, 0);
+	_date.setHours(23, 59, 59, 999);
+	return _date;
+}
+function startOfYear(date$2, options$1) {
+	const date_ = toDate(date$2, options$1?.in);
+	date_.setFullYear(date_.getFullYear(), 0, 1);
+	date_.setHours(0, 0, 0, 0);
+	return date_;
+}
+function eachYearOfInterval(interval, options$1) {
+	const { start, end } = normalizeInterval(options$1?.in, interval);
+	let reversed = +start > +end;
+	const endTime = reversed ? +start : +end;
+	const date$2 = reversed ? end : start;
+	date$2.setHours(0, 0, 0, 0);
+	date$2.setMonth(0, 1);
+	let step = options$1?.step ?? 1;
+	if (!step) return [];
+	if (step < 0) {
+		step = -step;
+		reversed = !reversed;
+	}
+	const dates = [];
+	while (+date$2 <= endTime) {
+		dates.push(constructFrom(start, date$2));
+		date$2.setFullYear(date$2.getFullYear() + step);
+	}
+	return reversed ? dates.reverse() : dates;
+}
+function endOfWeek(date$2, options$1) {
+	const defaultOptions$2 = getDefaultOptions();
+	const weekStartsOn = options$1?.weekStartsOn ?? options$1?.locale?.options?.weekStartsOn ?? defaultOptions$2.weekStartsOn ?? defaultOptions$2.locale?.options?.weekStartsOn ?? 0;
+	const _date = toDate(date$2, options$1?.in);
+	const day = _date.getDay();
+	const diff = (day < weekStartsOn ? -7 : 0) + 6 - (day - weekStartsOn);
+	_date.setDate(_date.getDate() + diff);
+	_date.setHours(23, 59, 59, 999);
+	return _date;
+}
+function endOfISOWeek(date$2, options$1) {
+	return endOfWeek(date$2, {
+		...options$1,
+		weekStartsOn: 1
+	});
+}
+function getDayOfYear(date$2, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	return differenceInCalendarDays(_date, startOfYear(_date)) + 1;
+}
+function getISOWeek(date$2, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	const diff = +startOfISOWeek(_date) - +startOfISOWeekYear(_date);
+	return Math.round(diff / millisecondsInWeek) + 1;
+}
+function getWeekYear(date$2, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	const year = _date.getFullYear();
+	const defaultOptions$2 = getDefaultOptions();
+	const firstWeekContainsDate = options$1?.firstWeekContainsDate ?? options$1?.locale?.options?.firstWeekContainsDate ?? defaultOptions$2.firstWeekContainsDate ?? defaultOptions$2.locale?.options?.firstWeekContainsDate ?? 1;
+	const firstWeekOfNextYear = constructFrom(options$1?.in || date$2, 0);
+	firstWeekOfNextYear.setFullYear(year + 1, 0, firstWeekContainsDate);
+	firstWeekOfNextYear.setHours(0, 0, 0, 0);
+	const startOfNextYear = startOfWeek(firstWeekOfNextYear, options$1);
+	const firstWeekOfThisYear = constructFrom(options$1?.in || date$2, 0);
+	firstWeekOfThisYear.setFullYear(year, 0, firstWeekContainsDate);
+	firstWeekOfThisYear.setHours(0, 0, 0, 0);
+	const startOfThisYear = startOfWeek(firstWeekOfThisYear, options$1);
+	if (+_date >= +startOfNextYear) return year + 1;
+	else if (+_date >= +startOfThisYear) return year;
+	else return year - 1;
+}
+function startOfWeekYear(date$2, options$1) {
+	const defaultOptions$2 = getDefaultOptions();
+	const firstWeekContainsDate = options$1?.firstWeekContainsDate ?? options$1?.locale?.options?.firstWeekContainsDate ?? defaultOptions$2.firstWeekContainsDate ?? defaultOptions$2.locale?.options?.firstWeekContainsDate ?? 1;
+	const year = getWeekYear(date$2, options$1);
+	const firstWeek = constructFrom(options$1?.in || date$2, 0);
+	firstWeek.setFullYear(year, 0, firstWeekContainsDate);
+	firstWeek.setHours(0, 0, 0, 0);
+	return startOfWeek(firstWeek, options$1);
+}
+function getWeek(date$2, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	const diff = +startOfWeek(_date, options$1) - +startOfWeekYear(_date, options$1);
+	return Math.round(diff / millisecondsInWeek) + 1;
+}
+function addLeadingZeros(number$2, targetLength) {
+	return (number$2 < 0 ? "-" : "") + Math.abs(number$2).toString().padStart(targetLength, "0");
+}
+const lightFormatters = {
+	y(date$2, token) {
+		const signedYear = date$2.getFullYear();
+		const year = signedYear > 0 ? signedYear : 1 - signedYear;
+		return addLeadingZeros(token === "yy" ? year % 100 : year, token.length);
+	},
+	M(date$2, token) {
+		const month = date$2.getMonth();
+		return token === "M" ? String(month + 1) : addLeadingZeros(month + 1, 2);
+	},
+	d(date$2, token) {
+		return addLeadingZeros(date$2.getDate(), token.length);
+	},
+	a(date$2, token) {
+		const dayPeriodEnumValue = date$2.getHours() / 12 >= 1 ? "pm" : "am";
+		switch (token) {
+			case "a":
+			case "aa": return dayPeriodEnumValue.toUpperCase();
+			case "aaa": return dayPeriodEnumValue;
+			case "aaaaa": return dayPeriodEnumValue[0];
+			case "aaaa":
+			default: return dayPeriodEnumValue === "am" ? "a.m." : "p.m.";
+		}
+	},
+	h(date$2, token) {
+		return addLeadingZeros(date$2.getHours() % 12 || 12, token.length);
+	},
+	H(date$2, token) {
+		return addLeadingZeros(date$2.getHours(), token.length);
+	},
+	m(date$2, token) {
+		return addLeadingZeros(date$2.getMinutes(), token.length);
+	},
+	s(date$2, token) {
+		return addLeadingZeros(date$2.getSeconds(), token.length);
+	},
+	S(date$2, token) {
+		const numberOfDigits = token.length;
+		const milliseconds = date$2.getMilliseconds();
+		return addLeadingZeros(Math.trunc(milliseconds * Math.pow(10, numberOfDigits - 3)), token.length);
+	}
+};
+var dayPeriodEnum = {
+	am: "am",
+	pm: "pm",
+	midnight: "midnight",
+	noon: "noon",
+	morning: "morning",
+	afternoon: "afternoon",
+	evening: "evening",
+	night: "night"
+};
+const formatters = {
+	G: function(date$2, token, localize$3) {
+		const era = date$2.getFullYear() > 0 ? 1 : 0;
+		switch (token) {
+			case "G":
+			case "GG":
+			case "GGG": return localize$3.era(era, { width: "abbreviated" });
+			case "GGGGG": return localize$3.era(era, { width: "narrow" });
+			case "GGGG":
+			default: return localize$3.era(era, { width: "wide" });
+		}
+	},
+	y: function(date$2, token, localize$3) {
+		if (token === "yo") {
+			const signedYear = date$2.getFullYear();
+			const year = signedYear > 0 ? signedYear : 1 - signedYear;
+			return localize$3.ordinalNumber(year, { unit: "year" });
+		}
+		return lightFormatters.y(date$2, token);
+	},
+	Y: function(date$2, token, localize$3, options$1) {
+		const signedWeekYear = getWeekYear(date$2, options$1);
+		const weekYear = signedWeekYear > 0 ? signedWeekYear : 1 - signedWeekYear;
+		if (token === "YY") return addLeadingZeros(weekYear % 100, 2);
+		if (token === "Yo") return localize$3.ordinalNumber(weekYear, { unit: "year" });
+		return addLeadingZeros(weekYear, token.length);
+	},
+	R: function(date$2, token) {
+		return addLeadingZeros(getISOWeekYear(date$2), token.length);
+	},
+	u: function(date$2, token) {
+		return addLeadingZeros(date$2.getFullYear(), token.length);
+	},
+	Q: function(date$2, token, localize$3) {
+		const quarter = Math.ceil((date$2.getMonth() + 1) / 3);
+		switch (token) {
+			case "Q": return String(quarter);
+			case "QQ": return addLeadingZeros(quarter, 2);
+			case "Qo": return localize$3.ordinalNumber(quarter, { unit: "quarter" });
+			case "QQQ": return localize$3.quarter(quarter, {
+				width: "abbreviated",
+				context: "formatting"
+			});
+			case "QQQQQ": return localize$3.quarter(quarter, {
+				width: "narrow",
+				context: "formatting"
+			});
+			case "QQQQ":
+			default: return localize$3.quarter(quarter, {
+				width: "wide",
+				context: "formatting"
+			});
+		}
+	},
+	q: function(date$2, token, localize$3) {
+		const quarter = Math.ceil((date$2.getMonth() + 1) / 3);
+		switch (token) {
+			case "q": return String(quarter);
+			case "qq": return addLeadingZeros(quarter, 2);
+			case "qo": return localize$3.ordinalNumber(quarter, { unit: "quarter" });
+			case "qqq": return localize$3.quarter(quarter, {
+				width: "abbreviated",
+				context: "standalone"
+			});
+			case "qqqqq": return localize$3.quarter(quarter, {
+				width: "narrow",
+				context: "standalone"
+			});
+			case "qqqq":
+			default: return localize$3.quarter(quarter, {
+				width: "wide",
+				context: "standalone"
+			});
+		}
+	},
+	M: function(date$2, token, localize$3) {
+		const month = date$2.getMonth();
+		switch (token) {
+			case "M":
+			case "MM": return lightFormatters.M(date$2, token);
+			case "Mo": return localize$3.ordinalNumber(month + 1, { unit: "month" });
+			case "MMM": return localize$3.month(month, {
+				width: "abbreviated",
+				context: "formatting"
+			});
+			case "MMMMM": return localize$3.month(month, {
+				width: "narrow",
+				context: "formatting"
+			});
+			case "MMMM":
+			default: return localize$3.month(month, {
+				width: "wide",
+				context: "formatting"
+			});
+		}
+	},
+	L: function(date$2, token, localize$3) {
+		const month = date$2.getMonth();
+		switch (token) {
+			case "L": return String(month + 1);
+			case "LL": return addLeadingZeros(month + 1, 2);
+			case "Lo": return localize$3.ordinalNumber(month + 1, { unit: "month" });
+			case "LLL": return localize$3.month(month, {
+				width: "abbreviated",
+				context: "standalone"
+			});
+			case "LLLLL": return localize$3.month(month, {
+				width: "narrow",
+				context: "standalone"
+			});
+			case "LLLL":
+			default: return localize$3.month(month, {
+				width: "wide",
+				context: "standalone"
+			});
+		}
+	},
+	w: function(date$2, token, localize$3, options$1) {
+		const week = getWeek(date$2, options$1);
+		if (token === "wo") return localize$3.ordinalNumber(week, { unit: "week" });
+		return addLeadingZeros(week, token.length);
+	},
+	I: function(date$2, token, localize$3) {
+		const isoWeek = getISOWeek(date$2);
+		if (token === "Io") return localize$3.ordinalNumber(isoWeek, { unit: "week" });
+		return addLeadingZeros(isoWeek, token.length);
+	},
+	d: function(date$2, token, localize$3) {
+		if (token === "do") return localize$3.ordinalNumber(date$2.getDate(), { unit: "date" });
+		return lightFormatters.d(date$2, token);
+	},
+	D: function(date$2, token, localize$3) {
+		const dayOfYear = getDayOfYear(date$2);
+		if (token === "Do") return localize$3.ordinalNumber(dayOfYear, { unit: "dayOfYear" });
+		return addLeadingZeros(dayOfYear, token.length);
+	},
+	E: function(date$2, token, localize$3) {
+		const dayOfWeek = date$2.getDay();
+		switch (token) {
+			case "E":
+			case "EE":
+			case "EEE": return localize$3.day(dayOfWeek, {
+				width: "abbreviated",
+				context: "formatting"
+			});
+			case "EEEEE": return localize$3.day(dayOfWeek, {
+				width: "narrow",
+				context: "formatting"
+			});
+			case "EEEEEE": return localize$3.day(dayOfWeek, {
+				width: "short",
+				context: "formatting"
+			});
+			case "EEEE":
+			default: return localize$3.day(dayOfWeek, {
+				width: "wide",
+				context: "formatting"
+			});
+		}
+	},
+	e: function(date$2, token, localize$3, options$1) {
+		const dayOfWeek = date$2.getDay();
+		const localDayOfWeek = (dayOfWeek - options$1.weekStartsOn + 8) % 7 || 7;
+		switch (token) {
+			case "e": return String(localDayOfWeek);
+			case "ee": return addLeadingZeros(localDayOfWeek, 2);
+			case "eo": return localize$3.ordinalNumber(localDayOfWeek, { unit: "day" });
+			case "eee": return localize$3.day(dayOfWeek, {
+				width: "abbreviated",
+				context: "formatting"
+			});
+			case "eeeee": return localize$3.day(dayOfWeek, {
+				width: "narrow",
+				context: "formatting"
+			});
+			case "eeeeee": return localize$3.day(dayOfWeek, {
+				width: "short",
+				context: "formatting"
+			});
+			case "eeee":
+			default: return localize$3.day(dayOfWeek, {
+				width: "wide",
+				context: "formatting"
+			});
+		}
+	},
+	c: function(date$2, token, localize$3, options$1) {
+		const dayOfWeek = date$2.getDay();
+		const localDayOfWeek = (dayOfWeek - options$1.weekStartsOn + 8) % 7 || 7;
+		switch (token) {
+			case "c": return String(localDayOfWeek);
+			case "cc": return addLeadingZeros(localDayOfWeek, token.length);
+			case "co": return localize$3.ordinalNumber(localDayOfWeek, { unit: "day" });
+			case "ccc": return localize$3.day(dayOfWeek, {
+				width: "abbreviated",
+				context: "standalone"
+			});
+			case "ccccc": return localize$3.day(dayOfWeek, {
+				width: "narrow",
+				context: "standalone"
+			});
+			case "cccccc": return localize$3.day(dayOfWeek, {
+				width: "short",
+				context: "standalone"
+			});
+			case "cccc":
+			default: return localize$3.day(dayOfWeek, {
+				width: "wide",
+				context: "standalone"
+			});
+		}
+	},
+	i: function(date$2, token, localize$3) {
+		const dayOfWeek = date$2.getDay();
+		const isoDayOfWeek = dayOfWeek === 0 ? 7 : dayOfWeek;
+		switch (token) {
+			case "i": return String(isoDayOfWeek);
+			case "ii": return addLeadingZeros(isoDayOfWeek, token.length);
+			case "io": return localize$3.ordinalNumber(isoDayOfWeek, { unit: "day" });
+			case "iii": return localize$3.day(dayOfWeek, {
+				width: "abbreviated",
+				context: "formatting"
+			});
+			case "iiiii": return localize$3.day(dayOfWeek, {
+				width: "narrow",
+				context: "formatting"
+			});
+			case "iiiiii": return localize$3.day(dayOfWeek, {
+				width: "short",
+				context: "formatting"
+			});
+			case "iiii":
+			default: return localize$3.day(dayOfWeek, {
+				width: "wide",
+				context: "formatting"
+			});
+		}
+	},
+	a: function(date$2, token, localize$3) {
+		const dayPeriodEnumValue = date$2.getHours() / 12 >= 1 ? "pm" : "am";
+		switch (token) {
+			case "a":
+			case "aa": return localize$3.dayPeriod(dayPeriodEnumValue, {
+				width: "abbreviated",
+				context: "formatting"
+			});
+			case "aaa": return localize$3.dayPeriod(dayPeriodEnumValue, {
+				width: "abbreviated",
+				context: "formatting"
+			}).toLowerCase();
+			case "aaaaa": return localize$3.dayPeriod(dayPeriodEnumValue, {
+				width: "narrow",
+				context: "formatting"
+			});
+			case "aaaa":
+			default: return localize$3.dayPeriod(dayPeriodEnumValue, {
+				width: "wide",
+				context: "formatting"
+			});
+		}
+	},
+	b: function(date$2, token, localize$3) {
+		const hours = date$2.getHours();
+		let dayPeriodEnumValue;
+		if (hours === 12) dayPeriodEnumValue = dayPeriodEnum.noon;
+		else if (hours === 0) dayPeriodEnumValue = dayPeriodEnum.midnight;
+		else dayPeriodEnumValue = hours / 12 >= 1 ? "pm" : "am";
+		switch (token) {
+			case "b":
+			case "bb": return localize$3.dayPeriod(dayPeriodEnumValue, {
+				width: "abbreviated",
+				context: "formatting"
+			});
+			case "bbb": return localize$3.dayPeriod(dayPeriodEnumValue, {
+				width: "abbreviated",
+				context: "formatting"
+			}).toLowerCase();
+			case "bbbbb": return localize$3.dayPeriod(dayPeriodEnumValue, {
+				width: "narrow",
+				context: "formatting"
+			});
+			case "bbbb":
+			default: return localize$3.dayPeriod(dayPeriodEnumValue, {
+				width: "wide",
+				context: "formatting"
+			});
+		}
+	},
+	B: function(date$2, token, localize$3) {
+		const hours = date$2.getHours();
+		let dayPeriodEnumValue;
+		if (hours >= 17) dayPeriodEnumValue = dayPeriodEnum.evening;
+		else if (hours >= 12) dayPeriodEnumValue = dayPeriodEnum.afternoon;
+		else if (hours >= 4) dayPeriodEnumValue = dayPeriodEnum.morning;
+		else dayPeriodEnumValue = dayPeriodEnum.night;
+		switch (token) {
+			case "B":
+			case "BB":
+			case "BBB": return localize$3.dayPeriod(dayPeriodEnumValue, {
+				width: "abbreviated",
+				context: "formatting"
+			});
+			case "BBBBB": return localize$3.dayPeriod(dayPeriodEnumValue, {
+				width: "narrow",
+				context: "formatting"
+			});
+			case "BBBB":
+			default: return localize$3.dayPeriod(dayPeriodEnumValue, {
+				width: "wide",
+				context: "formatting"
+			});
+		}
+	},
+	h: function(date$2, token, localize$3) {
+		if (token === "ho") {
+			let hours = date$2.getHours() % 12;
+			if (hours === 0) hours = 12;
+			return localize$3.ordinalNumber(hours, { unit: "hour" });
+		}
+		return lightFormatters.h(date$2, token);
+	},
+	H: function(date$2, token, localize$3) {
+		if (token === "Ho") return localize$3.ordinalNumber(date$2.getHours(), { unit: "hour" });
+		return lightFormatters.H(date$2, token);
+	},
+	K: function(date$2, token, localize$3) {
+		const hours = date$2.getHours() % 12;
+		if (token === "Ko") return localize$3.ordinalNumber(hours, { unit: "hour" });
+		return addLeadingZeros(hours, token.length);
+	},
+	k: function(date$2, token, localize$3) {
+		let hours = date$2.getHours();
+		if (hours === 0) hours = 24;
+		if (token === "ko") return localize$3.ordinalNumber(hours, { unit: "hour" });
+		return addLeadingZeros(hours, token.length);
+	},
+	m: function(date$2, token, localize$3) {
+		if (token === "mo") return localize$3.ordinalNumber(date$2.getMinutes(), { unit: "minute" });
+		return lightFormatters.m(date$2, token);
+	},
+	s: function(date$2, token, localize$3) {
+		if (token === "so") return localize$3.ordinalNumber(date$2.getSeconds(), { unit: "second" });
+		return lightFormatters.s(date$2, token);
+	},
+	S: function(date$2, token) {
+		return lightFormatters.S(date$2, token);
+	},
+	X: function(date$2, token, _localize) {
+		const timezoneOffset = date$2.getTimezoneOffset();
+		if (timezoneOffset === 0) return "Z";
+		switch (token) {
+			case "X": return formatTimezoneWithOptionalMinutes(timezoneOffset);
+			case "XXXX":
+			case "XX": return formatTimezone(timezoneOffset);
+			case "XXXXX":
+			case "XXX":
+			default: return formatTimezone(timezoneOffset, ":");
+		}
+	},
+	x: function(date$2, token, _localize) {
+		const timezoneOffset = date$2.getTimezoneOffset();
+		switch (token) {
+			case "x": return formatTimezoneWithOptionalMinutes(timezoneOffset);
+			case "xxxx":
+			case "xx": return formatTimezone(timezoneOffset);
+			case "xxxxx":
+			case "xxx":
+			default: return formatTimezone(timezoneOffset, ":");
+		}
+	},
+	O: function(date$2, token, _localize) {
+		const timezoneOffset = date$2.getTimezoneOffset();
+		switch (token) {
+			case "O":
+			case "OO":
+			case "OOO": return "GMT" + formatTimezoneShort(timezoneOffset, ":");
+			case "OOOO":
+			default: return "GMT" + formatTimezone(timezoneOffset, ":");
+		}
+	},
+	z: function(date$2, token, _localize) {
+		const timezoneOffset = date$2.getTimezoneOffset();
+		switch (token) {
+			case "z":
+			case "zz":
+			case "zzz": return "GMT" + formatTimezoneShort(timezoneOffset, ":");
+			case "zzzz":
+			default: return "GMT" + formatTimezone(timezoneOffset, ":");
+		}
+	},
+	t: function(date$2, token, _localize) {
+		return addLeadingZeros(Math.trunc(+date$2 / 1e3), token.length);
+	},
+	T: function(date$2, token, _localize) {
+		return addLeadingZeros(+date$2, token.length);
+	}
+};
+function formatTimezoneShort(offset$3, delimiter = "") {
+	const sign = offset$3 > 0 ? "-" : "+";
+	const absOffset = Math.abs(offset$3);
+	const hours = Math.trunc(absOffset / 60);
+	const minutes = absOffset % 60;
+	if (minutes === 0) return sign + String(hours);
+	return sign + String(hours) + delimiter + addLeadingZeros(minutes, 2);
+}
+function formatTimezoneWithOptionalMinutes(offset$3, delimiter) {
+	if (offset$3 % 60 === 0) return (offset$3 > 0 ? "-" : "+") + addLeadingZeros(Math.abs(offset$3) / 60, 2);
+	return formatTimezone(offset$3, delimiter);
+}
+function formatTimezone(offset$3, delimiter = "") {
+	const sign = offset$3 > 0 ? "-" : "+";
+	const absOffset = Math.abs(offset$3);
+	const hours = addLeadingZeros(Math.trunc(absOffset / 60), 2);
+	const minutes = addLeadingZeros(absOffset % 60, 2);
+	return sign + hours + delimiter + minutes;
+}
+var dateLongFormatter = (pattern, formatLong$3) => {
+	switch (pattern) {
+		case "P": return formatLong$3.date({ width: "short" });
+		case "PP": return formatLong$3.date({ width: "medium" });
+		case "PPP": return formatLong$3.date({ width: "long" });
+		case "PPPP":
+		default: return formatLong$3.date({ width: "full" });
+	}
+};
+var timeLongFormatter = (pattern, formatLong$3) => {
+	switch (pattern) {
+		case "p": return formatLong$3.time({ width: "short" });
+		case "pp": return formatLong$3.time({ width: "medium" });
+		case "ppp": return formatLong$3.time({ width: "long" });
+		case "pppp":
+		default: return formatLong$3.time({ width: "full" });
+	}
+};
+var dateTimeLongFormatter = (pattern, formatLong$3) => {
+	const matchResult = pattern.match(/(P+)(p+)?/) || [];
+	const datePattern = matchResult[1];
+	const timePattern = matchResult[2];
+	if (!timePattern) return dateLongFormatter(pattern, formatLong$3);
+	let dateTimeFormat;
+	switch (datePattern) {
+		case "P":
+			dateTimeFormat = formatLong$3.dateTime({ width: "short" });
+			break;
+		case "PP":
+			dateTimeFormat = formatLong$3.dateTime({ width: "medium" });
+			break;
+		case "PPP":
+			dateTimeFormat = formatLong$3.dateTime({ width: "long" });
+			break;
+		case "PPPP":
+		default:
+			dateTimeFormat = formatLong$3.dateTime({ width: "full" });
+			break;
+	}
+	return dateTimeFormat.replace("{{date}}", dateLongFormatter(datePattern, formatLong$3)).replace("{{time}}", timeLongFormatter(timePattern, formatLong$3));
+};
+const longFormatters = {
+	p: timeLongFormatter,
+	P: dateTimeLongFormatter
+};
+var dayOfYearTokenRE = /^D+$/;
+var weekYearTokenRE = /^Y+$/;
+var throwTokens = [
+	"D",
+	"DD",
+	"YY",
+	"YYYY"
+];
+function isProtectedDayOfYearToken(token) {
+	return dayOfYearTokenRE.test(token);
+}
+function isProtectedWeekYearToken(token) {
+	return weekYearTokenRE.test(token);
+}
+function warnOrThrowProtectedError(token, format$1, input) {
+	const _message = message(token, format$1, input);
+	console.warn(_message);
+	if (throwTokens.includes(token)) throw new RangeError(_message);
+}
+function message(token, format$1, input) {
+	const subject = token[0] === "Y" ? "years" : "days of the month";
+	return `Use \`${token.toLowerCase()}\` instead of \`${token}\` (in \`${format$1}\`) for formatting ${subject} to the input \`${input}\`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md`;
+}
+var formattingTokensRegExp = /[yYQqMLwIdDecihHKkms]o|(\w)\1*|''|'(''|[^'])+('|$)|./g;
+var longFormattingTokensRegExp = /P+p+|P+|p+|''|'(''|[^'])+('|$)|./g;
+var escapedStringRegExp = /^'([^]*?)'?$/;
+var doubleQuoteRegExp = /''/g;
+var unescapedLatinCharacterRegExp = /[a-zA-Z]/;
+function format(date$2, formatStr, options$1) {
+	const defaultOptions$2 = getDefaultOptions();
+	const locale = options$1?.locale ?? defaultOptions$2.locale ?? enUS$1;
+	const firstWeekContainsDate = options$1?.firstWeekContainsDate ?? options$1?.locale?.options?.firstWeekContainsDate ?? defaultOptions$2.firstWeekContainsDate ?? defaultOptions$2.locale?.options?.firstWeekContainsDate ?? 1;
+	const weekStartsOn = options$1?.weekStartsOn ?? options$1?.locale?.options?.weekStartsOn ?? defaultOptions$2.weekStartsOn ?? defaultOptions$2.locale?.options?.weekStartsOn ?? 0;
+	const originalDate = toDate(date$2, options$1?.in);
+	if (!isValid(originalDate)) throw new RangeError("Invalid time value");
+	let parts = formatStr.match(longFormattingTokensRegExp).map((substring) => {
+		const firstCharacter = substring[0];
+		if (firstCharacter === "p" || firstCharacter === "P") {
+			const longFormatter = longFormatters[firstCharacter];
+			return longFormatter(substring, locale.formatLong);
+		}
+		return substring;
+	}).join("").match(formattingTokensRegExp).map((substring) => {
+		if (substring === "''") return {
+			isToken: false,
+			value: "'"
+		};
+		const firstCharacter = substring[0];
+		if (firstCharacter === "'") return {
+			isToken: false,
+			value: cleanEscapedString(substring)
+		};
+		if (formatters[firstCharacter]) return {
+			isToken: true,
+			value: substring
+		};
+		if (firstCharacter.match(unescapedLatinCharacterRegExp)) throw new RangeError("Format string contains an unescaped latin alphabet character `" + firstCharacter + "`");
+		return {
+			isToken: false,
+			value: substring
+		};
+	});
+	if (locale.localize.preprocessor) parts = locale.localize.preprocessor(originalDate, parts);
+	const formatterOptions = {
+		firstWeekContainsDate,
+		weekStartsOn,
+		locale
+	};
+	return parts.map((part) => {
+		if (!part.isToken) return part.value;
+		const token = part.value;
+		if (!options$1?.useAdditionalWeekYearTokens && isProtectedWeekYearToken(token) || !options$1?.useAdditionalDayOfYearTokens && isProtectedDayOfYearToken(token)) warnOrThrowProtectedError(token, formatStr, String(date$2));
+		const formatter = formatters[token[0]];
+		return formatter(originalDate, token, locale.localize, formatterOptions);
+	}).join("");
+}
+function cleanEscapedString(input) {
+	const matched = input.match(escapedStringRegExp);
+	if (!matched) return input;
+	return matched[1].replace(doubleQuoteRegExp, "'");
+}
+function getDaysInMonth(date$2, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	const year = _date.getFullYear();
+	const monthIndex = _date.getMonth();
+	const lastDayOfMonth = constructFrom(_date, 0);
+	lastDayOfMonth.setFullYear(year, monthIndex + 1, 0);
+	lastDayOfMonth.setHours(0, 0, 0, 0);
+	return lastDayOfMonth.getDate();
+}
+function getMonth(date$2, options$1) {
+	return toDate(date$2, options$1?.in).getMonth();
+}
+function getYear(date$2, options$1) {
+	return toDate(date$2, options$1?.in).getFullYear();
+}
+function isAfter(date$2, dateToCompare) {
+	return +toDate(date$2) > +toDate(dateToCompare);
+}
+function isBefore(date$2, dateToCompare) {
+	return +toDate(date$2) < +toDate(dateToCompare);
+}
+function isSameMonth(laterDate, earlierDate, options$1) {
+	const [laterDate_, earlierDate_] = normalizeDates(options$1?.in, laterDate, earlierDate);
+	return laterDate_.getFullYear() === earlierDate_.getFullYear() && laterDate_.getMonth() === earlierDate_.getMonth();
+}
+function isSameYear(laterDate, earlierDate, options$1) {
+	const [laterDate_, earlierDate_] = normalizeDates(options$1?.in, laterDate, earlierDate);
+	return laterDate_.getFullYear() === earlierDate_.getFullYear();
+}
+function isWithinInterval(date$2, interval, options$1) {
+	const time$2 = +toDate(date$2, options$1?.in);
+	const [startTime, endTime] = [+toDate(interval.start, options$1?.in), +toDate(interval.end, options$1?.in)].sort((a$1, b$1) => a$1 - b$1);
+	return time$2 >= startTime && time$2 <= endTime;
+}
+function parseISO(argument, options$1) {
+	const invalidDate = () => constructFrom(options$1?.in, NaN);
+	const additionalDigits = options$1?.additionalDigits ?? 2;
+	const dateStrings = splitDateString(argument);
+	let date$2;
+	if (dateStrings.date) {
+		const parseYearResult = parseYear(dateStrings.date, additionalDigits);
+		date$2 = parseDate(parseYearResult.restDateString, parseYearResult.year);
+	}
+	if (!date$2 || isNaN(+date$2)) return invalidDate();
+	const timestamp = +date$2;
+	let time$2 = 0;
+	let offset$3;
+	if (dateStrings.time) {
+		time$2 = parseTime(dateStrings.time);
+		if (isNaN(time$2)) return invalidDate();
+	}
+	if (dateStrings.timezone) {
+		offset$3 = parseTimezone(dateStrings.timezone);
+		if (isNaN(offset$3)) return invalidDate();
+	} else {
+		const tmpDate = new Date(timestamp + time$2);
+		const result = toDate(0, options$1?.in);
+		result.setFullYear(tmpDate.getUTCFullYear(), tmpDate.getUTCMonth(), tmpDate.getUTCDate());
+		result.setHours(tmpDate.getUTCHours(), tmpDate.getUTCMinutes(), tmpDate.getUTCSeconds(), tmpDate.getUTCMilliseconds());
+		return result;
+	}
+	return toDate(timestamp + time$2 + offset$3, options$1?.in);
+}
+var patterns = {
+	dateTimeDelimiter: /[T ]/,
+	timeZoneDelimiter: /[Z ]/i,
+	timezone: /([Z+-].*)$/
+};
+var dateRegex = /^-?(?:(\d{3})|(\d{2})(?:-?(\d{2}))?|W(\d{2})(?:-?(\d{1}))?|)$/;
+var timeRegex = /^(\d{2}(?:[.,]\d*)?)(?::?(\d{2}(?:[.,]\d*)?))?(?::?(\d{2}(?:[.,]\d*)?))?$/;
+var timezoneRegex = /^([+-])(\d{2})(?::?(\d{2}))?$/;
+function splitDateString(dateString) {
+	const dateStrings = {};
+	const array$1 = dateString.split(patterns.dateTimeDelimiter);
+	let timeString;
+	if (array$1.length > 2) return dateStrings;
+	if (/:/.test(array$1[0])) timeString = array$1[0];
+	else {
+		dateStrings.date = array$1[0];
+		timeString = array$1[1];
+		if (patterns.timeZoneDelimiter.test(dateStrings.date)) {
+			dateStrings.date = dateString.split(patterns.timeZoneDelimiter)[0];
+			timeString = dateString.substr(dateStrings.date.length, dateString.length);
+		}
+	}
+	if (timeString) {
+		const token = patterns.timezone.exec(timeString);
+		if (token) {
+			dateStrings.time = timeString.replace(token[1], "");
+			dateStrings.timezone = token[1];
+		} else dateStrings.time = timeString;
+	}
+	return dateStrings;
+}
+function parseYear(dateString, additionalDigits) {
+	const regex = /* @__PURE__ */ new RegExp("^(?:(\\d{4}|[+-]\\d{" + (4 + additionalDigits) + "})|(\\d{2}|[+-]\\d{" + (2 + additionalDigits) + "})$)");
+	const captures = dateString.match(regex);
+	if (!captures) return {
+		year: NaN,
+		restDateString: ""
+	};
+	const year = captures[1] ? parseInt(captures[1]) : null;
+	const century = captures[2] ? parseInt(captures[2]) : null;
+	return {
+		year: century === null ? year : century * 100,
+		restDateString: dateString.slice((captures[1] || captures[2]).length)
+	};
+}
+function parseDate(dateString, year) {
+	if (year === null) return /* @__PURE__ */ new Date(NaN);
+	const captures = dateString.match(dateRegex);
+	if (!captures) return /* @__PURE__ */ new Date(NaN);
+	const isWeekDate = !!captures[4];
+	const dayOfYear = parseDateUnit(captures[1]);
+	const month = parseDateUnit(captures[2]) - 1;
+	const day = parseDateUnit(captures[3]);
+	const week = parseDateUnit(captures[4]);
+	const dayOfWeek = parseDateUnit(captures[5]) - 1;
+	if (isWeekDate) {
+		if (!validateWeekDate(year, week, dayOfWeek)) return /* @__PURE__ */ new Date(NaN);
+		return dayOfISOWeekYear(year, week, dayOfWeek);
+	} else {
+		const date$2 = /* @__PURE__ */ new Date(0);
+		if (!validateDate(year, month, day) || !validateDayOfYearDate(year, dayOfYear)) return /* @__PURE__ */ new Date(NaN);
+		date$2.setUTCFullYear(year, month, Math.max(dayOfYear, day));
+		return date$2;
+	}
+}
+function parseDateUnit(value) {
+	return value ? parseInt(value) : 1;
+}
+function parseTime(timeString) {
+	const captures = timeString.match(timeRegex);
+	if (!captures) return NaN;
+	const hours = parseTimeUnit(captures[1]);
+	const minutes = parseTimeUnit(captures[2]);
+	const seconds = parseTimeUnit(captures[3]);
+	if (!validateTime(hours, minutes, seconds)) return NaN;
+	return hours * millisecondsInHour + minutes * millisecondsInMinute + seconds * 1e3;
+}
+function parseTimeUnit(value) {
+	return value && parseFloat(value.replace(",", ".")) || 0;
+}
+function parseTimezone(timezoneString) {
+	if (timezoneString === "Z") return 0;
+	const captures = timezoneString.match(timezoneRegex);
+	if (!captures) return 0;
+	const sign = captures[1] === "+" ? -1 : 1;
+	const hours = parseInt(captures[2]);
+	const minutes = captures[3] && parseInt(captures[3]) || 0;
+	if (!validateTimezone(hours, minutes)) return NaN;
+	return sign * (hours * millisecondsInHour + minutes * millisecondsInMinute);
+}
+function dayOfISOWeekYear(isoWeekYear, week, day) {
+	const date$2 = /* @__PURE__ */ new Date(0);
+	date$2.setUTCFullYear(isoWeekYear, 0, 4);
+	const fourthOfJanuaryDay = date$2.getUTCDay() || 7;
+	const diff = (week - 1) * 7 + day + 1 - fourthOfJanuaryDay;
+	date$2.setUTCDate(date$2.getUTCDate() + diff);
+	return date$2;
+}
+var daysInMonths = [
+	31,
+	null,
+	31,
+	30,
+	31,
+	30,
+	31,
+	31,
+	30,
+	31,
+	30,
+	31
+];
+function isLeapYearIndex(year) {
+	return year % 400 === 0 || year % 4 === 0 && year % 100 !== 0;
+}
+function validateDate(year, month, date$2) {
+	return month >= 0 && month <= 11 && date$2 >= 1 && date$2 <= (daysInMonths[month] || (isLeapYearIndex(year) ? 29 : 28));
+}
+function validateDayOfYearDate(year, dayOfYear) {
+	return dayOfYear >= 1 && dayOfYear <= (isLeapYearIndex(year) ? 366 : 365);
+}
+function validateWeekDate(_year, week, day) {
+	return week >= 1 && week <= 53 && day >= 0 && day <= 6;
+}
+function validateTime(hours, minutes, seconds) {
+	if (hours === 24) return minutes === 0 && seconds === 0;
+	return seconds >= 0 && seconds < 60 && minutes >= 0 && minutes < 60 && hours >= 0 && hours < 25;
+}
+function validateTimezone(_hours, minutes) {
+	return minutes >= 0 && minutes <= 59;
+}
+function setMonth(date$2, month, options$1) {
+	const _date = toDate(date$2, options$1?.in);
+	const year = _date.getFullYear();
+	const day = _date.getDate();
+	const midMonth = constructFrom(options$1?.in || date$2, 0);
+	midMonth.setFullYear(year, month, 15);
+	midMonth.setHours(0, 0, 0, 0);
+	const daysInMonth = getDaysInMonth(midMonth);
+	_date.setMonth(month, Math.min(day, daysInMonth));
+	return _date;
+}
+function setYear(date$2, year, options$1) {
+	const date_ = toDate(date$2, options$1?.in);
+	if (isNaN(+date_)) return constructFrom(options$1?.in || date$2, NaN);
+	date_.setFullYear(year);
+	return date_;
+}
 function OrdersList() {
 	const { orders } = orderStore_default();
 	const { currentUser } = useUserStore();
 	const { t: t$1 } = useLanguage();
-	const navigate = useNavigate();
+	const [statusFilter, setStatusFilter] = (0, import_react.useState)("all");
 	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
+	const filteredOrders = (0, import_react.useMemo)(() => {
+		if (statusFilter === "all") return orders;
+		if (statusFilter === "partial") return orders.filter((o$1) => o$1.status === "Paid Partial" || o$1.status === "Partial");
+		if (statusFilter === "finished") return orders.filter((o$1) => o$1.status === "Paid Total" || o$1.status === "Finished");
+		return orders;
+	}, [orders, statusFilter]);
 	const financialSummary = (0, import_react.useMemo)(() => {
 		return orders.reduce((acc, order) => {
 			const orderValueUSD = order.currency === "USD" ? order.total_value : order.total_value / 7.2;
@@ -30485,17 +31780,14 @@ function OrdersList() {
 			const paidSupplierRMB = order.suppliers.reduce((sum, s$2) => {
 				return sum + s$2.payments.reduce((pSum, p$1) => {
 					return pSum + (p$1.currency === "RMB" ? p$1.amount : p$1.amount * (p$1.exchange_rate || 7.2));
-				}, 0);
-			}, 0);
-			const extraCostsRMB = order.suppliers.reduce((sum, s$2) => {
-				return sum + s$2.extra_costs.reduce((cSum, c) => {
+				}, 0) + s$2.extra_costs.reduce((cSum, c) => {
 					return cSum + (c.currency === "RMB" ? c.amount : c.amount * 7.2);
 				}, 0);
 			}, 0);
 			return {
 				receivedUSD: acc.receivedUSD + receivedUSD,
 				receivableUSD: acc.receivableUSD + balanceUSD,
-				paidSupplierRMB: acc.paidSupplierRMB + paidSupplierRMB + extraCostsRMB,
+				paidSupplierRMB: acc.paidSupplierRMB + paidSupplierRMB,
 				committedPayableRMB: acc.committedPayableRMB + committedPayableRMB
 			};
 		}, {
@@ -30505,8 +31797,24 @@ function OrdersList() {
 			committedPayableRMB: 0
 		});
 	}, [orders]);
-	const translateStatus = (status) => {
-		return t$1(`status.${status.toLowerCase().replace(/ /g, "_")}`);
+	const handleExport = () => {
+		exportToCSV(filteredOrders.map((order) => {
+			const received = order.customer_payments.reduce((sum, p$1) => {
+				if (p$1.currency === order.currency) return sum + p$1.amount;
+				const rate = p$1.exchange_rate || 7.2;
+				return sum + (order.currency === "USD" ? p$1.amount / rate : p$1.amount * rate);
+			}, 0);
+			return {
+				"Order ID": order.internal_id,
+				"Customer Name": order.customer_name,
+				Date: order.order_date,
+				Currency: order.currency,
+				"Total Value": order.total_value,
+				"Amount Paid": parseFloat(received.toFixed(2)),
+				Balance: parseFloat(Math.max(0, order.total_value - received).toFixed(2)),
+				Status: t$1(`status.${order.status.toLowerCase().replace(/ /g, "_")}`)
+			};
+		}), `orders_list_${format(/* @__PURE__ */ new Date(), "yyyy-MM-dd")}.csv`);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8 animate-in fade-in duration-500",
@@ -30521,128 +31829,43 @@ function OrdersList() {
 					children: t$1("dashboard.subtitle")
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-						to: "/orders-amount/reports",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							variant: "outline",
 							className: "gap-2",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingUp, { className: "h-4 w-4" }),
-								" ",
-								t$1("nav.reports")
-							]
+							onClick: handleExport,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4" }), " Export"]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							to: "/orders-amount/reports",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+								variant: "outline",
+								className: "gap-2",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingUp, { className: "h-4 w-4" }),
+									" ",
+									t$1("nav.reports")
+								]
+							})
+						}),
+						canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							to: "/orders-amount/new",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+								className: "gap-2 shadow-md",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
+									" ",
+									t$1("order_form.title_new")
+								]
+							})
 						})
-					}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-						to: "/orders-amount/new",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-							className: "gap-2 shadow-md",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
-								" ",
-								t$1("order_form.title_new")
-							]
-						})
-					})]
+					]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid gap-4 md:grid-cols-3",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						className: "shadow-sm border-l-4 border-l-blue-500",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-							className: "flex flex-row items-center justify-between space-y-0 pb-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								className: "text-sm font-medium text-muted-foreground",
-								children: t$1("dashboard.total_received")
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DollarSign, { className: "h-4 w-4 text-blue-500" })]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-2xl font-bold",
-								children: [
-									"$",
-									" ",
-									financialSummary.receivedUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
-								]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-muted-foreground mt-1",
-								children: t$1("dashboard.accumulated_cash_in")
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-3 text-xs font-medium text-blue-600 bg-blue-50 inline-block px-2 py-1 rounded",
-								children: [
-									t$1("dashboard.receivable"),
-									": $",
-									" ",
-									financialSummary.receivableUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
-								]
-							})
-						] })]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						className: "shadow-sm border-l-4 border-l-orange-500",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-							className: "flex flex-row items-center justify-between space-y-0 pb-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								className: "text-sm font-medium text-muted-foreground",
-								children: t$1("dashboard.total_outflows")
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingDown, { className: "h-4 w-4 text-orange-500" })]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-2xl font-bold",
-								children: [
-									"¥",
-									" ",
-									financialSummary.paidSupplierRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-								]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-muted-foreground mt-1",
-								children: t$1("dashboard.suppliers_extra")
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-3 text-xs font-medium text-orange-600 bg-orange-50 inline-block px-2 py-1 rounded",
-								children: [
-									t$1("dashboard.total_committed"),
-									": ¥",
-									" ",
-									financialSummary.committedPayableRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-								]
-							})
-						] })]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						className: "shadow-sm border-l-4 border-l-green-500",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-							className: "flex flex-row items-center justify-between space-y-0 pb-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								className: "text-sm font-medium text-muted-foreground",
-								children: t$1("dashboard.active_orders")
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "h-4 w-4 text-green-500 font-bold text-center leading-4",
-								children: "#"
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-2xl font-bold",
-								children: orders.filter((o$1) => o$1.status !== "Finished" && o$1.status !== "Paid Total").length
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-muted-foreground mt-1",
-								children: t$1("dashboard.in_progress")
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-3 text-xs font-medium text-green-600 bg-green-50 inline-block px-2 py-1 rounded",
-								children: [
-									t$1("dashboard.total_registered"),
-									": ",
-									orders.length
-								]
-							})
-						] })]
-					})
-				]
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrdersStats, {
+				financialSummary,
+				activeOrdersCount: orders.filter((o$1) => o$1.status !== "Finished" && o$1.status !== "Paid Total").length,
+				totalOrdersCount: orders.length
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "rounded-xl border bg-card shadow-sm overflow-hidden",
@@ -30653,7 +31876,7 @@ function OrdersList() {
 						children: [t$1("dashboard.order_list"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 							variant: "secondary",
 							className: "text-xs font-normal",
-							children: orders.length
+							children: filteredOrders.length
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenu, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuTrigger, {
 						asChild: true,
@@ -30661,116 +31884,26 @@ function OrdersList() {
 							variant: "outline",
 							size: "sm",
 							className: "h-8 gap-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "h-3.5 w-3.5" }), t$1("common.filter")]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "h-3.5 w-3.5" }), statusFilter === "all" ? t$1("common.all") : statusFilter === "partial" ? t$1("status.partial") : t$1("status.finished")]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuContent, {
 						align: "end",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: t$1("common.all") }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: t$1("status.partial") }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: t$1("status.finished") })
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, {
+								onClick: () => setStatusFilter("all"),
+								children: t$1("common.all")
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, {
+								onClick: () => setStatusFilter("partial"),
+								children: t$1("status.partial")
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, {
+								onClick: () => setStatusFilter("finished"),
+								children: t$1("status.finished")
+							})
 						]
 					})] })]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "overflow-x-auto",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-							className: "w-[180px]",
-							children: t$1("dashboard.ref_date")
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("dashboard.customer") }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("dashboard.invoice") }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("dashboard.total_value") }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.status") }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("dashboard.progress") }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-							className: "text-right",
-							children: t$1("common.actions")
-						})
-					] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: orders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-						colSpan: 7,
-						className: "text-center h-24 text-muted-foreground",
-						children: t$1("dashboard.no_orders")
-					}) }) : orders.map((order) => {
-						const totalReceived = order.customer_payments.reduce((acc, p$1) => {
-							if (p$1.currency === order.currency) return acc + p$1.amount;
-							const rate = p$1.exchange_rate || 7.2;
-							if (order.currency === "USD" && p$1.currency === "RMB") return acc + p$1.amount / rate;
-							if (order.currency === "RMB" && p$1.currency === "USD") return acc + p$1.amount * rate;
-							return acc + p$1.amount;
-						}, 0);
-						const percent = order.total_value > 0 ? Math.min(totalReceived / order.total_value * 100, 100) : 0;
-						const currencySymbol = order.currency === "USD" ? "$" : "¥";
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
-							className: "cursor-pointer hover:bg-muted/50",
-							onClick: () => navigate(`/orders-amount/${order.id}`),
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "font-semibold text-foreground",
-									children: order.internal_id
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-xs text-muted-foreground",
-									children: order.order_date
-								})] }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									className: "font-medium",
-									children: order.customer_id ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "hover:underline text-primary",
-										onClick: (e) => {
-											e.stopPropagation();
-											navigate(`/customers/${order.customer_id}`);
-										},
-										children: order.customer_name
-									}) : order.customer_name
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									className: "text-muted-foreground text-sm",
-									children: order.invoice_no
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-									className: "font-mono font-medium",
-									children: [
-										currencySymbol,
-										" ",
-										order.total_value.toLocaleString()
-									]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-									variant: order.status === "Paid Total" ? "default" : order.status === "Paid Partial" ? "secondary" : order.status === "Awaiting Payment" ? "outline" : "secondary",
-									className: order.status === "Paid Total" ? "bg-green-500 hover:bg-green-600" : "",
-									children: translateStatus(order.status)
-								}) }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "w-full max-w-[120px] space-y-1.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex justify-between text-xs",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "text-muted-foreground",
-											children: t$1("status.paid")
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "font-medium",
-											children: [Math.round(percent), "%"]
-										})]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "h-1.5 w-full bg-secondary rounded-full overflow-hidden",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "h-full bg-green-500 transition-all duration-500",
-											style: { width: `${percent}%` }
-										})
-									})]
-								}) }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									className: "text-right",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-										size: "sm",
-										variant: "ghost",
-										children: t$1("common.details")
-									})
-								})
-							]
-						}, order.id);
-					}) })] })
-				})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrdersTable, { orders: filteredOrders })]
 			})
 		]
 	});
@@ -40454,1057 +41587,6 @@ var TZDate = class TZDate extends TZDateMini {
 		return new TZDate(+new Date(date$2), this.timeZone);
 	}
 };
-function addDays(date$2, amount, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	if (isNaN(amount)) return constructFrom(options$1?.in || date$2, NaN);
-	if (!amount) return _date;
-	_date.setDate(_date.getDate() + amount);
-	return _date;
-}
-function addMonths(date$2, amount, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	if (isNaN(amount)) return constructFrom(options$1?.in || date$2, NaN);
-	if (!amount) return _date;
-	const dayOfMonth = _date.getDate();
-	const endOfDesiredMonth = constructFrom(options$1?.in || date$2, _date.getTime());
-	endOfDesiredMonth.setMonth(_date.getMonth() + amount + 1, 0);
-	if (dayOfMonth >= endOfDesiredMonth.getDate()) return endOfDesiredMonth;
-	else {
-		_date.setFullYear(endOfDesiredMonth.getFullYear(), endOfDesiredMonth.getMonth(), dayOfMonth);
-		return _date;
-	}
-}
-function startOfISOWeek(date$2, options$1) {
-	return startOfWeek(date$2, {
-		...options$1,
-		weekStartsOn: 1
-	});
-}
-function getISOWeekYear(date$2, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	const year = _date.getFullYear();
-	const fourthOfJanuaryOfNextYear = constructFrom(_date, 0);
-	fourthOfJanuaryOfNextYear.setFullYear(year + 1, 0, 4);
-	fourthOfJanuaryOfNextYear.setHours(0, 0, 0, 0);
-	const startOfNextYear = startOfISOWeek(fourthOfJanuaryOfNextYear);
-	const fourthOfJanuaryOfThisYear = constructFrom(_date, 0);
-	fourthOfJanuaryOfThisYear.setFullYear(year, 0, 4);
-	fourthOfJanuaryOfThisYear.setHours(0, 0, 0, 0);
-	const startOfThisYear = startOfISOWeek(fourthOfJanuaryOfThisYear);
-	if (_date.getTime() >= startOfNextYear.getTime()) return year + 1;
-	else if (_date.getTime() >= startOfThisYear.getTime()) return year;
-	else return year - 1;
-}
-function getTimezoneOffsetInMilliseconds(date$2) {
-	const _date = toDate(date$2);
-	const utcDate = new Date(Date.UTC(_date.getFullYear(), _date.getMonth(), _date.getDate(), _date.getHours(), _date.getMinutes(), _date.getSeconds(), _date.getMilliseconds()));
-	utcDate.setUTCFullYear(_date.getFullYear());
-	return +date$2 - +utcDate;
-}
-function startOfDay(date$2, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	_date.setHours(0, 0, 0, 0);
-	return _date;
-}
-function differenceInCalendarDays(laterDate, earlierDate, options$1) {
-	const [laterDate_, earlierDate_] = normalizeDates(options$1?.in, laterDate, earlierDate);
-	const laterStartOfDay = startOfDay(laterDate_);
-	const earlierStartOfDay = startOfDay(earlierDate_);
-	const laterTimestamp = +laterStartOfDay - getTimezoneOffsetInMilliseconds(laterStartOfDay);
-	const earlierTimestamp = +earlierStartOfDay - getTimezoneOffsetInMilliseconds(earlierStartOfDay);
-	return Math.round((laterTimestamp - earlierTimestamp) / millisecondsInDay);
-}
-function startOfISOWeekYear(date$2, options$1) {
-	const year = getISOWeekYear(date$2, options$1);
-	const fourthOfJanuary = constructFrom(options$1?.in || date$2, 0);
-	fourthOfJanuary.setFullYear(year, 0, 4);
-	fourthOfJanuary.setHours(0, 0, 0, 0);
-	return startOfISOWeek(fourthOfJanuary);
-}
-function addWeeks(date$2, amount, options$1) {
-	return addDays(date$2, amount * 7, options$1);
-}
-function addYears(date$2, amount, options$1) {
-	return addMonths(date$2, amount * 12, options$1);
-}
-function max(dates, options$1) {
-	let result;
-	let context = options$1?.in;
-	dates.forEach((date$2) => {
-		if (!context && typeof date$2 === "object") context = constructFrom.bind(null, date$2);
-		const date_ = toDate(date$2, context);
-		if (!result || result < date_ || isNaN(+date_)) result = date_;
-	});
-	return constructFrom(context, result || NaN);
-}
-function min(dates, options$1) {
-	let result;
-	let context = options$1?.in;
-	dates.forEach((date$2) => {
-		if (!context && typeof date$2 === "object") context = constructFrom.bind(null, date$2);
-		const date_ = toDate(date$2, context);
-		if (!result || result > date_ || isNaN(+date_)) result = date_;
-	});
-	return constructFrom(context, result || NaN);
-}
-function isSameDay(laterDate, earlierDate, options$1) {
-	const [dateLeft_, dateRight_] = normalizeDates(options$1?.in, laterDate, earlierDate);
-	return +startOfDay(dateLeft_) === +startOfDay(dateRight_);
-}
-function isDate(value) {
-	return value instanceof Date || typeof value === "object" && Object.prototype.toString.call(value) === "[object Date]";
-}
-function isValid(date$2) {
-	return !(!isDate(date$2) && typeof date$2 !== "number" || isNaN(+toDate(date$2)));
-}
-function differenceInCalendarMonths(laterDate, earlierDate, options$1) {
-	const [laterDate_, earlierDate_] = normalizeDates(options$1?.in, laterDate, earlierDate);
-	const yearsDiff = laterDate_.getFullYear() - earlierDate_.getFullYear();
-	const monthsDiff = laterDate_.getMonth() - earlierDate_.getMonth();
-	return yearsDiff * 12 + monthsDiff;
-}
-function endOfDay(date$2, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	_date.setHours(23, 59, 59, 999);
-	return _date;
-}
-function endOfMonth(date$2, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	const month = _date.getMonth();
-	_date.setFullYear(_date.getFullYear(), month + 1, 0);
-	_date.setHours(23, 59, 59, 999);
-	return _date;
-}
-function normalizeInterval(context, interval) {
-	const [start, end] = normalizeDates(context, interval.start, interval.end);
-	return {
-		start,
-		end
-	};
-}
-function eachMonthOfInterval(interval, options$1) {
-	const { start, end } = normalizeInterval(options$1?.in, interval);
-	let reversed = +start > +end;
-	const endTime = reversed ? +start : +end;
-	const date$2 = reversed ? end : start;
-	date$2.setHours(0, 0, 0, 0);
-	date$2.setDate(1);
-	let step = options$1?.step ?? 1;
-	if (!step) return [];
-	if (step < 0) {
-		step = -step;
-		reversed = !reversed;
-	}
-	const dates = [];
-	while (+date$2 <= endTime) {
-		dates.push(constructFrom(start, date$2));
-		date$2.setMonth(date$2.getMonth() + step);
-	}
-	return reversed ? dates.reverse() : dates;
-}
-function startOfMonth(date$2, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	_date.setDate(1);
-	_date.setHours(0, 0, 0, 0);
-	return _date;
-}
-function endOfYear(date$2, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	const year = _date.getFullYear();
-	_date.setFullYear(year + 1, 0, 0);
-	_date.setHours(23, 59, 59, 999);
-	return _date;
-}
-function startOfYear(date$2, options$1) {
-	const date_ = toDate(date$2, options$1?.in);
-	date_.setFullYear(date_.getFullYear(), 0, 1);
-	date_.setHours(0, 0, 0, 0);
-	return date_;
-}
-function eachYearOfInterval(interval, options$1) {
-	const { start, end } = normalizeInterval(options$1?.in, interval);
-	let reversed = +start > +end;
-	const endTime = reversed ? +start : +end;
-	const date$2 = reversed ? end : start;
-	date$2.setHours(0, 0, 0, 0);
-	date$2.setMonth(0, 1);
-	let step = options$1?.step ?? 1;
-	if (!step) return [];
-	if (step < 0) {
-		step = -step;
-		reversed = !reversed;
-	}
-	const dates = [];
-	while (+date$2 <= endTime) {
-		dates.push(constructFrom(start, date$2));
-		date$2.setFullYear(date$2.getFullYear() + step);
-	}
-	return reversed ? dates.reverse() : dates;
-}
-function endOfWeek(date$2, options$1) {
-	const defaultOptions$2 = getDefaultOptions();
-	const weekStartsOn = options$1?.weekStartsOn ?? options$1?.locale?.options?.weekStartsOn ?? defaultOptions$2.weekStartsOn ?? defaultOptions$2.locale?.options?.weekStartsOn ?? 0;
-	const _date = toDate(date$2, options$1?.in);
-	const day = _date.getDay();
-	const diff = (day < weekStartsOn ? -7 : 0) + 6 - (day - weekStartsOn);
-	_date.setDate(_date.getDate() + diff);
-	_date.setHours(23, 59, 59, 999);
-	return _date;
-}
-function endOfISOWeek(date$2, options$1) {
-	return endOfWeek(date$2, {
-		...options$1,
-		weekStartsOn: 1
-	});
-}
-function getDayOfYear(date$2, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	return differenceInCalendarDays(_date, startOfYear(_date)) + 1;
-}
-function getISOWeek(date$2, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	const diff = +startOfISOWeek(_date) - +startOfISOWeekYear(_date);
-	return Math.round(diff / millisecondsInWeek) + 1;
-}
-function getWeekYear(date$2, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	const year = _date.getFullYear();
-	const defaultOptions$2 = getDefaultOptions();
-	const firstWeekContainsDate = options$1?.firstWeekContainsDate ?? options$1?.locale?.options?.firstWeekContainsDate ?? defaultOptions$2.firstWeekContainsDate ?? defaultOptions$2.locale?.options?.firstWeekContainsDate ?? 1;
-	const firstWeekOfNextYear = constructFrom(options$1?.in || date$2, 0);
-	firstWeekOfNextYear.setFullYear(year + 1, 0, firstWeekContainsDate);
-	firstWeekOfNextYear.setHours(0, 0, 0, 0);
-	const startOfNextYear = startOfWeek(firstWeekOfNextYear, options$1);
-	const firstWeekOfThisYear = constructFrom(options$1?.in || date$2, 0);
-	firstWeekOfThisYear.setFullYear(year, 0, firstWeekContainsDate);
-	firstWeekOfThisYear.setHours(0, 0, 0, 0);
-	const startOfThisYear = startOfWeek(firstWeekOfThisYear, options$1);
-	if (+_date >= +startOfNextYear) return year + 1;
-	else if (+_date >= +startOfThisYear) return year;
-	else return year - 1;
-}
-function startOfWeekYear(date$2, options$1) {
-	const defaultOptions$2 = getDefaultOptions();
-	const firstWeekContainsDate = options$1?.firstWeekContainsDate ?? options$1?.locale?.options?.firstWeekContainsDate ?? defaultOptions$2.firstWeekContainsDate ?? defaultOptions$2.locale?.options?.firstWeekContainsDate ?? 1;
-	const year = getWeekYear(date$2, options$1);
-	const firstWeek = constructFrom(options$1?.in || date$2, 0);
-	firstWeek.setFullYear(year, 0, firstWeekContainsDate);
-	firstWeek.setHours(0, 0, 0, 0);
-	return startOfWeek(firstWeek, options$1);
-}
-function getWeek(date$2, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	const diff = +startOfWeek(_date, options$1) - +startOfWeekYear(_date, options$1);
-	return Math.round(diff / millisecondsInWeek) + 1;
-}
-function addLeadingZeros(number$2, targetLength) {
-	return (number$2 < 0 ? "-" : "") + Math.abs(number$2).toString().padStart(targetLength, "0");
-}
-const lightFormatters = {
-	y(date$2, token) {
-		const signedYear = date$2.getFullYear();
-		const year = signedYear > 0 ? signedYear : 1 - signedYear;
-		return addLeadingZeros(token === "yy" ? year % 100 : year, token.length);
-	},
-	M(date$2, token) {
-		const month = date$2.getMonth();
-		return token === "M" ? String(month + 1) : addLeadingZeros(month + 1, 2);
-	},
-	d(date$2, token) {
-		return addLeadingZeros(date$2.getDate(), token.length);
-	},
-	a(date$2, token) {
-		const dayPeriodEnumValue = date$2.getHours() / 12 >= 1 ? "pm" : "am";
-		switch (token) {
-			case "a":
-			case "aa": return dayPeriodEnumValue.toUpperCase();
-			case "aaa": return dayPeriodEnumValue;
-			case "aaaaa": return dayPeriodEnumValue[0];
-			case "aaaa":
-			default: return dayPeriodEnumValue === "am" ? "a.m." : "p.m.";
-		}
-	},
-	h(date$2, token) {
-		return addLeadingZeros(date$2.getHours() % 12 || 12, token.length);
-	},
-	H(date$2, token) {
-		return addLeadingZeros(date$2.getHours(), token.length);
-	},
-	m(date$2, token) {
-		return addLeadingZeros(date$2.getMinutes(), token.length);
-	},
-	s(date$2, token) {
-		return addLeadingZeros(date$2.getSeconds(), token.length);
-	},
-	S(date$2, token) {
-		const numberOfDigits = token.length;
-		const milliseconds = date$2.getMilliseconds();
-		return addLeadingZeros(Math.trunc(milliseconds * Math.pow(10, numberOfDigits - 3)), token.length);
-	}
-};
-var dayPeriodEnum = {
-	am: "am",
-	pm: "pm",
-	midnight: "midnight",
-	noon: "noon",
-	morning: "morning",
-	afternoon: "afternoon",
-	evening: "evening",
-	night: "night"
-};
-const formatters = {
-	G: function(date$2, token, localize$3) {
-		const era = date$2.getFullYear() > 0 ? 1 : 0;
-		switch (token) {
-			case "G":
-			case "GG":
-			case "GGG": return localize$3.era(era, { width: "abbreviated" });
-			case "GGGGG": return localize$3.era(era, { width: "narrow" });
-			case "GGGG":
-			default: return localize$3.era(era, { width: "wide" });
-		}
-	},
-	y: function(date$2, token, localize$3) {
-		if (token === "yo") {
-			const signedYear = date$2.getFullYear();
-			const year = signedYear > 0 ? signedYear : 1 - signedYear;
-			return localize$3.ordinalNumber(year, { unit: "year" });
-		}
-		return lightFormatters.y(date$2, token);
-	},
-	Y: function(date$2, token, localize$3, options$1) {
-		const signedWeekYear = getWeekYear(date$2, options$1);
-		const weekYear = signedWeekYear > 0 ? signedWeekYear : 1 - signedWeekYear;
-		if (token === "YY") return addLeadingZeros(weekYear % 100, 2);
-		if (token === "Yo") return localize$3.ordinalNumber(weekYear, { unit: "year" });
-		return addLeadingZeros(weekYear, token.length);
-	},
-	R: function(date$2, token) {
-		return addLeadingZeros(getISOWeekYear(date$2), token.length);
-	},
-	u: function(date$2, token) {
-		return addLeadingZeros(date$2.getFullYear(), token.length);
-	},
-	Q: function(date$2, token, localize$3) {
-		const quarter = Math.ceil((date$2.getMonth() + 1) / 3);
-		switch (token) {
-			case "Q": return String(quarter);
-			case "QQ": return addLeadingZeros(quarter, 2);
-			case "Qo": return localize$3.ordinalNumber(quarter, { unit: "quarter" });
-			case "QQQ": return localize$3.quarter(quarter, {
-				width: "abbreviated",
-				context: "formatting"
-			});
-			case "QQQQQ": return localize$3.quarter(quarter, {
-				width: "narrow",
-				context: "formatting"
-			});
-			case "QQQQ":
-			default: return localize$3.quarter(quarter, {
-				width: "wide",
-				context: "formatting"
-			});
-		}
-	},
-	q: function(date$2, token, localize$3) {
-		const quarter = Math.ceil((date$2.getMonth() + 1) / 3);
-		switch (token) {
-			case "q": return String(quarter);
-			case "qq": return addLeadingZeros(quarter, 2);
-			case "qo": return localize$3.ordinalNumber(quarter, { unit: "quarter" });
-			case "qqq": return localize$3.quarter(quarter, {
-				width: "abbreviated",
-				context: "standalone"
-			});
-			case "qqqqq": return localize$3.quarter(quarter, {
-				width: "narrow",
-				context: "standalone"
-			});
-			case "qqqq":
-			default: return localize$3.quarter(quarter, {
-				width: "wide",
-				context: "standalone"
-			});
-		}
-	},
-	M: function(date$2, token, localize$3) {
-		const month = date$2.getMonth();
-		switch (token) {
-			case "M":
-			case "MM": return lightFormatters.M(date$2, token);
-			case "Mo": return localize$3.ordinalNumber(month + 1, { unit: "month" });
-			case "MMM": return localize$3.month(month, {
-				width: "abbreviated",
-				context: "formatting"
-			});
-			case "MMMMM": return localize$3.month(month, {
-				width: "narrow",
-				context: "formatting"
-			});
-			case "MMMM":
-			default: return localize$3.month(month, {
-				width: "wide",
-				context: "formatting"
-			});
-		}
-	},
-	L: function(date$2, token, localize$3) {
-		const month = date$2.getMonth();
-		switch (token) {
-			case "L": return String(month + 1);
-			case "LL": return addLeadingZeros(month + 1, 2);
-			case "Lo": return localize$3.ordinalNumber(month + 1, { unit: "month" });
-			case "LLL": return localize$3.month(month, {
-				width: "abbreviated",
-				context: "standalone"
-			});
-			case "LLLLL": return localize$3.month(month, {
-				width: "narrow",
-				context: "standalone"
-			});
-			case "LLLL":
-			default: return localize$3.month(month, {
-				width: "wide",
-				context: "standalone"
-			});
-		}
-	},
-	w: function(date$2, token, localize$3, options$1) {
-		const week = getWeek(date$2, options$1);
-		if (token === "wo") return localize$3.ordinalNumber(week, { unit: "week" });
-		return addLeadingZeros(week, token.length);
-	},
-	I: function(date$2, token, localize$3) {
-		const isoWeek = getISOWeek(date$2);
-		if (token === "Io") return localize$3.ordinalNumber(isoWeek, { unit: "week" });
-		return addLeadingZeros(isoWeek, token.length);
-	},
-	d: function(date$2, token, localize$3) {
-		if (token === "do") return localize$3.ordinalNumber(date$2.getDate(), { unit: "date" });
-		return lightFormatters.d(date$2, token);
-	},
-	D: function(date$2, token, localize$3) {
-		const dayOfYear = getDayOfYear(date$2);
-		if (token === "Do") return localize$3.ordinalNumber(dayOfYear, { unit: "dayOfYear" });
-		return addLeadingZeros(dayOfYear, token.length);
-	},
-	E: function(date$2, token, localize$3) {
-		const dayOfWeek = date$2.getDay();
-		switch (token) {
-			case "E":
-			case "EE":
-			case "EEE": return localize$3.day(dayOfWeek, {
-				width: "abbreviated",
-				context: "formatting"
-			});
-			case "EEEEE": return localize$3.day(dayOfWeek, {
-				width: "narrow",
-				context: "formatting"
-			});
-			case "EEEEEE": return localize$3.day(dayOfWeek, {
-				width: "short",
-				context: "formatting"
-			});
-			case "EEEE":
-			default: return localize$3.day(dayOfWeek, {
-				width: "wide",
-				context: "formatting"
-			});
-		}
-	},
-	e: function(date$2, token, localize$3, options$1) {
-		const dayOfWeek = date$2.getDay();
-		const localDayOfWeek = (dayOfWeek - options$1.weekStartsOn + 8) % 7 || 7;
-		switch (token) {
-			case "e": return String(localDayOfWeek);
-			case "ee": return addLeadingZeros(localDayOfWeek, 2);
-			case "eo": return localize$3.ordinalNumber(localDayOfWeek, { unit: "day" });
-			case "eee": return localize$3.day(dayOfWeek, {
-				width: "abbreviated",
-				context: "formatting"
-			});
-			case "eeeee": return localize$3.day(dayOfWeek, {
-				width: "narrow",
-				context: "formatting"
-			});
-			case "eeeeee": return localize$3.day(dayOfWeek, {
-				width: "short",
-				context: "formatting"
-			});
-			case "eeee":
-			default: return localize$3.day(dayOfWeek, {
-				width: "wide",
-				context: "formatting"
-			});
-		}
-	},
-	c: function(date$2, token, localize$3, options$1) {
-		const dayOfWeek = date$2.getDay();
-		const localDayOfWeek = (dayOfWeek - options$1.weekStartsOn + 8) % 7 || 7;
-		switch (token) {
-			case "c": return String(localDayOfWeek);
-			case "cc": return addLeadingZeros(localDayOfWeek, token.length);
-			case "co": return localize$3.ordinalNumber(localDayOfWeek, { unit: "day" });
-			case "ccc": return localize$3.day(dayOfWeek, {
-				width: "abbreviated",
-				context: "standalone"
-			});
-			case "ccccc": return localize$3.day(dayOfWeek, {
-				width: "narrow",
-				context: "standalone"
-			});
-			case "cccccc": return localize$3.day(dayOfWeek, {
-				width: "short",
-				context: "standalone"
-			});
-			case "cccc":
-			default: return localize$3.day(dayOfWeek, {
-				width: "wide",
-				context: "standalone"
-			});
-		}
-	},
-	i: function(date$2, token, localize$3) {
-		const dayOfWeek = date$2.getDay();
-		const isoDayOfWeek = dayOfWeek === 0 ? 7 : dayOfWeek;
-		switch (token) {
-			case "i": return String(isoDayOfWeek);
-			case "ii": return addLeadingZeros(isoDayOfWeek, token.length);
-			case "io": return localize$3.ordinalNumber(isoDayOfWeek, { unit: "day" });
-			case "iii": return localize$3.day(dayOfWeek, {
-				width: "abbreviated",
-				context: "formatting"
-			});
-			case "iiiii": return localize$3.day(dayOfWeek, {
-				width: "narrow",
-				context: "formatting"
-			});
-			case "iiiiii": return localize$3.day(dayOfWeek, {
-				width: "short",
-				context: "formatting"
-			});
-			case "iiii":
-			default: return localize$3.day(dayOfWeek, {
-				width: "wide",
-				context: "formatting"
-			});
-		}
-	},
-	a: function(date$2, token, localize$3) {
-		const dayPeriodEnumValue = date$2.getHours() / 12 >= 1 ? "pm" : "am";
-		switch (token) {
-			case "a":
-			case "aa": return localize$3.dayPeriod(dayPeriodEnumValue, {
-				width: "abbreviated",
-				context: "formatting"
-			});
-			case "aaa": return localize$3.dayPeriod(dayPeriodEnumValue, {
-				width: "abbreviated",
-				context: "formatting"
-			}).toLowerCase();
-			case "aaaaa": return localize$3.dayPeriod(dayPeriodEnumValue, {
-				width: "narrow",
-				context: "formatting"
-			});
-			case "aaaa":
-			default: return localize$3.dayPeriod(dayPeriodEnumValue, {
-				width: "wide",
-				context: "formatting"
-			});
-		}
-	},
-	b: function(date$2, token, localize$3) {
-		const hours = date$2.getHours();
-		let dayPeriodEnumValue;
-		if (hours === 12) dayPeriodEnumValue = dayPeriodEnum.noon;
-		else if (hours === 0) dayPeriodEnumValue = dayPeriodEnum.midnight;
-		else dayPeriodEnumValue = hours / 12 >= 1 ? "pm" : "am";
-		switch (token) {
-			case "b":
-			case "bb": return localize$3.dayPeriod(dayPeriodEnumValue, {
-				width: "abbreviated",
-				context: "formatting"
-			});
-			case "bbb": return localize$3.dayPeriod(dayPeriodEnumValue, {
-				width: "abbreviated",
-				context: "formatting"
-			}).toLowerCase();
-			case "bbbbb": return localize$3.dayPeriod(dayPeriodEnumValue, {
-				width: "narrow",
-				context: "formatting"
-			});
-			case "bbbb":
-			default: return localize$3.dayPeriod(dayPeriodEnumValue, {
-				width: "wide",
-				context: "formatting"
-			});
-		}
-	},
-	B: function(date$2, token, localize$3) {
-		const hours = date$2.getHours();
-		let dayPeriodEnumValue;
-		if (hours >= 17) dayPeriodEnumValue = dayPeriodEnum.evening;
-		else if (hours >= 12) dayPeriodEnumValue = dayPeriodEnum.afternoon;
-		else if (hours >= 4) dayPeriodEnumValue = dayPeriodEnum.morning;
-		else dayPeriodEnumValue = dayPeriodEnum.night;
-		switch (token) {
-			case "B":
-			case "BB":
-			case "BBB": return localize$3.dayPeriod(dayPeriodEnumValue, {
-				width: "abbreviated",
-				context: "formatting"
-			});
-			case "BBBBB": return localize$3.dayPeriod(dayPeriodEnumValue, {
-				width: "narrow",
-				context: "formatting"
-			});
-			case "BBBB":
-			default: return localize$3.dayPeriod(dayPeriodEnumValue, {
-				width: "wide",
-				context: "formatting"
-			});
-		}
-	},
-	h: function(date$2, token, localize$3) {
-		if (token === "ho") {
-			let hours = date$2.getHours() % 12;
-			if (hours === 0) hours = 12;
-			return localize$3.ordinalNumber(hours, { unit: "hour" });
-		}
-		return lightFormatters.h(date$2, token);
-	},
-	H: function(date$2, token, localize$3) {
-		if (token === "Ho") return localize$3.ordinalNumber(date$2.getHours(), { unit: "hour" });
-		return lightFormatters.H(date$2, token);
-	},
-	K: function(date$2, token, localize$3) {
-		const hours = date$2.getHours() % 12;
-		if (token === "Ko") return localize$3.ordinalNumber(hours, { unit: "hour" });
-		return addLeadingZeros(hours, token.length);
-	},
-	k: function(date$2, token, localize$3) {
-		let hours = date$2.getHours();
-		if (hours === 0) hours = 24;
-		if (token === "ko") return localize$3.ordinalNumber(hours, { unit: "hour" });
-		return addLeadingZeros(hours, token.length);
-	},
-	m: function(date$2, token, localize$3) {
-		if (token === "mo") return localize$3.ordinalNumber(date$2.getMinutes(), { unit: "minute" });
-		return lightFormatters.m(date$2, token);
-	},
-	s: function(date$2, token, localize$3) {
-		if (token === "so") return localize$3.ordinalNumber(date$2.getSeconds(), { unit: "second" });
-		return lightFormatters.s(date$2, token);
-	},
-	S: function(date$2, token) {
-		return lightFormatters.S(date$2, token);
-	},
-	X: function(date$2, token, _localize) {
-		const timezoneOffset = date$2.getTimezoneOffset();
-		if (timezoneOffset === 0) return "Z";
-		switch (token) {
-			case "X": return formatTimezoneWithOptionalMinutes(timezoneOffset);
-			case "XXXX":
-			case "XX": return formatTimezone(timezoneOffset);
-			case "XXXXX":
-			case "XXX":
-			default: return formatTimezone(timezoneOffset, ":");
-		}
-	},
-	x: function(date$2, token, _localize) {
-		const timezoneOffset = date$2.getTimezoneOffset();
-		switch (token) {
-			case "x": return formatTimezoneWithOptionalMinutes(timezoneOffset);
-			case "xxxx":
-			case "xx": return formatTimezone(timezoneOffset);
-			case "xxxxx":
-			case "xxx":
-			default: return formatTimezone(timezoneOffset, ":");
-		}
-	},
-	O: function(date$2, token, _localize) {
-		const timezoneOffset = date$2.getTimezoneOffset();
-		switch (token) {
-			case "O":
-			case "OO":
-			case "OOO": return "GMT" + formatTimezoneShort(timezoneOffset, ":");
-			case "OOOO":
-			default: return "GMT" + formatTimezone(timezoneOffset, ":");
-		}
-	},
-	z: function(date$2, token, _localize) {
-		const timezoneOffset = date$2.getTimezoneOffset();
-		switch (token) {
-			case "z":
-			case "zz":
-			case "zzz": return "GMT" + formatTimezoneShort(timezoneOffset, ":");
-			case "zzzz":
-			default: return "GMT" + formatTimezone(timezoneOffset, ":");
-		}
-	},
-	t: function(date$2, token, _localize) {
-		return addLeadingZeros(Math.trunc(+date$2 / 1e3), token.length);
-	},
-	T: function(date$2, token, _localize) {
-		return addLeadingZeros(+date$2, token.length);
-	}
-};
-function formatTimezoneShort(offset$3, delimiter = "") {
-	const sign = offset$3 > 0 ? "-" : "+";
-	const absOffset = Math.abs(offset$3);
-	const hours = Math.trunc(absOffset / 60);
-	const minutes = absOffset % 60;
-	if (minutes === 0) return sign + String(hours);
-	return sign + String(hours) + delimiter + addLeadingZeros(minutes, 2);
-}
-function formatTimezoneWithOptionalMinutes(offset$3, delimiter) {
-	if (offset$3 % 60 === 0) return (offset$3 > 0 ? "-" : "+") + addLeadingZeros(Math.abs(offset$3) / 60, 2);
-	return formatTimezone(offset$3, delimiter);
-}
-function formatTimezone(offset$3, delimiter = "") {
-	const sign = offset$3 > 0 ? "-" : "+";
-	const absOffset = Math.abs(offset$3);
-	const hours = addLeadingZeros(Math.trunc(absOffset / 60), 2);
-	const minutes = addLeadingZeros(absOffset % 60, 2);
-	return sign + hours + delimiter + minutes;
-}
-var dateLongFormatter = (pattern, formatLong$3) => {
-	switch (pattern) {
-		case "P": return formatLong$3.date({ width: "short" });
-		case "PP": return formatLong$3.date({ width: "medium" });
-		case "PPP": return formatLong$3.date({ width: "long" });
-		case "PPPP":
-		default: return formatLong$3.date({ width: "full" });
-	}
-};
-var timeLongFormatter = (pattern, formatLong$3) => {
-	switch (pattern) {
-		case "p": return formatLong$3.time({ width: "short" });
-		case "pp": return formatLong$3.time({ width: "medium" });
-		case "ppp": return formatLong$3.time({ width: "long" });
-		case "pppp":
-		default: return formatLong$3.time({ width: "full" });
-	}
-};
-var dateTimeLongFormatter = (pattern, formatLong$3) => {
-	const matchResult = pattern.match(/(P+)(p+)?/) || [];
-	const datePattern = matchResult[1];
-	const timePattern = matchResult[2];
-	if (!timePattern) return dateLongFormatter(pattern, formatLong$3);
-	let dateTimeFormat;
-	switch (datePattern) {
-		case "P":
-			dateTimeFormat = formatLong$3.dateTime({ width: "short" });
-			break;
-		case "PP":
-			dateTimeFormat = formatLong$3.dateTime({ width: "medium" });
-			break;
-		case "PPP":
-			dateTimeFormat = formatLong$3.dateTime({ width: "long" });
-			break;
-		case "PPPP":
-		default:
-			dateTimeFormat = formatLong$3.dateTime({ width: "full" });
-			break;
-	}
-	return dateTimeFormat.replace("{{date}}", dateLongFormatter(datePattern, formatLong$3)).replace("{{time}}", timeLongFormatter(timePattern, formatLong$3));
-};
-const longFormatters = {
-	p: timeLongFormatter,
-	P: dateTimeLongFormatter
-};
-var dayOfYearTokenRE = /^D+$/;
-var weekYearTokenRE = /^Y+$/;
-var throwTokens = [
-	"D",
-	"DD",
-	"YY",
-	"YYYY"
-];
-function isProtectedDayOfYearToken(token) {
-	return dayOfYearTokenRE.test(token);
-}
-function isProtectedWeekYearToken(token) {
-	return weekYearTokenRE.test(token);
-}
-function warnOrThrowProtectedError(token, format$1, input) {
-	const _message = message(token, format$1, input);
-	console.warn(_message);
-	if (throwTokens.includes(token)) throw new RangeError(_message);
-}
-function message(token, format$1, input) {
-	const subject = token[0] === "Y" ? "years" : "days of the month";
-	return `Use \`${token.toLowerCase()}\` instead of \`${token}\` (in \`${format$1}\`) for formatting ${subject} to the input \`${input}\`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md`;
-}
-var formattingTokensRegExp = /[yYQqMLwIdDecihHKkms]o|(\w)\1*|''|'(''|[^'])+('|$)|./g;
-var longFormattingTokensRegExp = /P+p+|P+|p+|''|'(''|[^'])+('|$)|./g;
-var escapedStringRegExp = /^'([^]*?)'?$/;
-var doubleQuoteRegExp = /''/g;
-var unescapedLatinCharacterRegExp = /[a-zA-Z]/;
-function format(date$2, formatStr, options$1) {
-	const defaultOptions$2 = getDefaultOptions();
-	const locale = options$1?.locale ?? defaultOptions$2.locale ?? enUS$1;
-	const firstWeekContainsDate = options$1?.firstWeekContainsDate ?? options$1?.locale?.options?.firstWeekContainsDate ?? defaultOptions$2.firstWeekContainsDate ?? defaultOptions$2.locale?.options?.firstWeekContainsDate ?? 1;
-	const weekStartsOn = options$1?.weekStartsOn ?? options$1?.locale?.options?.weekStartsOn ?? defaultOptions$2.weekStartsOn ?? defaultOptions$2.locale?.options?.weekStartsOn ?? 0;
-	const originalDate = toDate(date$2, options$1?.in);
-	if (!isValid(originalDate)) throw new RangeError("Invalid time value");
-	let parts = formatStr.match(longFormattingTokensRegExp).map((substring) => {
-		const firstCharacter = substring[0];
-		if (firstCharacter === "p" || firstCharacter === "P") {
-			const longFormatter = longFormatters[firstCharacter];
-			return longFormatter(substring, locale.formatLong);
-		}
-		return substring;
-	}).join("").match(formattingTokensRegExp).map((substring) => {
-		if (substring === "''") return {
-			isToken: false,
-			value: "'"
-		};
-		const firstCharacter = substring[0];
-		if (firstCharacter === "'") return {
-			isToken: false,
-			value: cleanEscapedString(substring)
-		};
-		if (formatters[firstCharacter]) return {
-			isToken: true,
-			value: substring
-		};
-		if (firstCharacter.match(unescapedLatinCharacterRegExp)) throw new RangeError("Format string contains an unescaped latin alphabet character `" + firstCharacter + "`");
-		return {
-			isToken: false,
-			value: substring
-		};
-	});
-	if (locale.localize.preprocessor) parts = locale.localize.preprocessor(originalDate, parts);
-	const formatterOptions = {
-		firstWeekContainsDate,
-		weekStartsOn,
-		locale
-	};
-	return parts.map((part) => {
-		if (!part.isToken) return part.value;
-		const token = part.value;
-		if (!options$1?.useAdditionalWeekYearTokens && isProtectedWeekYearToken(token) || !options$1?.useAdditionalDayOfYearTokens && isProtectedDayOfYearToken(token)) warnOrThrowProtectedError(token, formatStr, String(date$2));
-		const formatter = formatters[token[0]];
-		return formatter(originalDate, token, locale.localize, formatterOptions);
-	}).join("");
-}
-function cleanEscapedString(input) {
-	const matched = input.match(escapedStringRegExp);
-	if (!matched) return input;
-	return matched[1].replace(doubleQuoteRegExp, "'");
-}
-function getDaysInMonth(date$2, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	const year = _date.getFullYear();
-	const monthIndex = _date.getMonth();
-	const lastDayOfMonth = constructFrom(_date, 0);
-	lastDayOfMonth.setFullYear(year, monthIndex + 1, 0);
-	lastDayOfMonth.setHours(0, 0, 0, 0);
-	return lastDayOfMonth.getDate();
-}
-function getMonth(date$2, options$1) {
-	return toDate(date$2, options$1?.in).getMonth();
-}
-function getYear(date$2, options$1) {
-	return toDate(date$2, options$1?.in).getFullYear();
-}
-function isAfter(date$2, dateToCompare) {
-	return +toDate(date$2) > +toDate(dateToCompare);
-}
-function isBefore(date$2, dateToCompare) {
-	return +toDate(date$2) < +toDate(dateToCompare);
-}
-function isSameMonth(laterDate, earlierDate, options$1) {
-	const [laterDate_, earlierDate_] = normalizeDates(options$1?.in, laterDate, earlierDate);
-	return laterDate_.getFullYear() === earlierDate_.getFullYear() && laterDate_.getMonth() === earlierDate_.getMonth();
-}
-function isSameYear(laterDate, earlierDate, options$1) {
-	const [laterDate_, earlierDate_] = normalizeDates(options$1?.in, laterDate, earlierDate);
-	return laterDate_.getFullYear() === earlierDate_.getFullYear();
-}
-function isWithinInterval(date$2, interval, options$1) {
-	const time$2 = +toDate(date$2, options$1?.in);
-	const [startTime, endTime] = [+toDate(interval.start, options$1?.in), +toDate(interval.end, options$1?.in)].sort((a$1, b$1) => a$1 - b$1);
-	return time$2 >= startTime && time$2 <= endTime;
-}
-function parseISO(argument, options$1) {
-	const invalidDate = () => constructFrom(options$1?.in, NaN);
-	const additionalDigits = options$1?.additionalDigits ?? 2;
-	const dateStrings = splitDateString(argument);
-	let date$2;
-	if (dateStrings.date) {
-		const parseYearResult = parseYear(dateStrings.date, additionalDigits);
-		date$2 = parseDate(parseYearResult.restDateString, parseYearResult.year);
-	}
-	if (!date$2 || isNaN(+date$2)) return invalidDate();
-	const timestamp = +date$2;
-	let time$2 = 0;
-	let offset$3;
-	if (dateStrings.time) {
-		time$2 = parseTime(dateStrings.time);
-		if (isNaN(time$2)) return invalidDate();
-	}
-	if (dateStrings.timezone) {
-		offset$3 = parseTimezone(dateStrings.timezone);
-		if (isNaN(offset$3)) return invalidDate();
-	} else {
-		const tmpDate = new Date(timestamp + time$2);
-		const result = toDate(0, options$1?.in);
-		result.setFullYear(tmpDate.getUTCFullYear(), tmpDate.getUTCMonth(), tmpDate.getUTCDate());
-		result.setHours(tmpDate.getUTCHours(), tmpDate.getUTCMinutes(), tmpDate.getUTCSeconds(), tmpDate.getUTCMilliseconds());
-		return result;
-	}
-	return toDate(timestamp + time$2 + offset$3, options$1?.in);
-}
-var patterns = {
-	dateTimeDelimiter: /[T ]/,
-	timeZoneDelimiter: /[Z ]/i,
-	timezone: /([Z+-].*)$/
-};
-var dateRegex = /^-?(?:(\d{3})|(\d{2})(?:-?(\d{2}))?|W(\d{2})(?:-?(\d{1}))?|)$/;
-var timeRegex = /^(\d{2}(?:[.,]\d*)?)(?::?(\d{2}(?:[.,]\d*)?))?(?::?(\d{2}(?:[.,]\d*)?))?$/;
-var timezoneRegex = /^([+-])(\d{2})(?::?(\d{2}))?$/;
-function splitDateString(dateString) {
-	const dateStrings = {};
-	const array$1 = dateString.split(patterns.dateTimeDelimiter);
-	let timeString;
-	if (array$1.length > 2) return dateStrings;
-	if (/:/.test(array$1[0])) timeString = array$1[0];
-	else {
-		dateStrings.date = array$1[0];
-		timeString = array$1[1];
-		if (patterns.timeZoneDelimiter.test(dateStrings.date)) {
-			dateStrings.date = dateString.split(patterns.timeZoneDelimiter)[0];
-			timeString = dateString.substr(dateStrings.date.length, dateString.length);
-		}
-	}
-	if (timeString) {
-		const token = patterns.timezone.exec(timeString);
-		if (token) {
-			dateStrings.time = timeString.replace(token[1], "");
-			dateStrings.timezone = token[1];
-		} else dateStrings.time = timeString;
-	}
-	return dateStrings;
-}
-function parseYear(dateString, additionalDigits) {
-	const regex = /* @__PURE__ */ new RegExp("^(?:(\\d{4}|[+-]\\d{" + (4 + additionalDigits) + "})|(\\d{2}|[+-]\\d{" + (2 + additionalDigits) + "})$)");
-	const captures = dateString.match(regex);
-	if (!captures) return {
-		year: NaN,
-		restDateString: ""
-	};
-	const year = captures[1] ? parseInt(captures[1]) : null;
-	const century = captures[2] ? parseInt(captures[2]) : null;
-	return {
-		year: century === null ? year : century * 100,
-		restDateString: dateString.slice((captures[1] || captures[2]).length)
-	};
-}
-function parseDate(dateString, year) {
-	if (year === null) return /* @__PURE__ */ new Date(NaN);
-	const captures = dateString.match(dateRegex);
-	if (!captures) return /* @__PURE__ */ new Date(NaN);
-	const isWeekDate = !!captures[4];
-	const dayOfYear = parseDateUnit(captures[1]);
-	const month = parseDateUnit(captures[2]) - 1;
-	const day = parseDateUnit(captures[3]);
-	const week = parseDateUnit(captures[4]);
-	const dayOfWeek = parseDateUnit(captures[5]) - 1;
-	if (isWeekDate) {
-		if (!validateWeekDate(year, week, dayOfWeek)) return /* @__PURE__ */ new Date(NaN);
-		return dayOfISOWeekYear(year, week, dayOfWeek);
-	} else {
-		const date$2 = /* @__PURE__ */ new Date(0);
-		if (!validateDate(year, month, day) || !validateDayOfYearDate(year, dayOfYear)) return /* @__PURE__ */ new Date(NaN);
-		date$2.setUTCFullYear(year, month, Math.max(dayOfYear, day));
-		return date$2;
-	}
-}
-function parseDateUnit(value) {
-	return value ? parseInt(value) : 1;
-}
-function parseTime(timeString) {
-	const captures = timeString.match(timeRegex);
-	if (!captures) return NaN;
-	const hours = parseTimeUnit(captures[1]);
-	const minutes = parseTimeUnit(captures[2]);
-	const seconds = parseTimeUnit(captures[3]);
-	if (!validateTime(hours, minutes, seconds)) return NaN;
-	return hours * millisecondsInHour + minutes * millisecondsInMinute + seconds * 1e3;
-}
-function parseTimeUnit(value) {
-	return value && parseFloat(value.replace(",", ".")) || 0;
-}
-function parseTimezone(timezoneString) {
-	if (timezoneString === "Z") return 0;
-	const captures = timezoneString.match(timezoneRegex);
-	if (!captures) return 0;
-	const sign = captures[1] === "+" ? -1 : 1;
-	const hours = parseInt(captures[2]);
-	const minutes = captures[3] && parseInt(captures[3]) || 0;
-	if (!validateTimezone(hours, minutes)) return NaN;
-	return sign * (hours * millisecondsInHour + minutes * millisecondsInMinute);
-}
-function dayOfISOWeekYear(isoWeekYear, week, day) {
-	const date$2 = /* @__PURE__ */ new Date(0);
-	date$2.setUTCFullYear(isoWeekYear, 0, 4);
-	const fourthOfJanuaryDay = date$2.getUTCDay() || 7;
-	const diff = (week - 1) * 7 + day + 1 - fourthOfJanuaryDay;
-	date$2.setUTCDate(date$2.getUTCDate() + diff);
-	return date$2;
-}
-var daysInMonths = [
-	31,
-	null,
-	31,
-	30,
-	31,
-	30,
-	31,
-	31,
-	30,
-	31,
-	30,
-	31
-];
-function isLeapYearIndex(year) {
-	return year % 400 === 0 || year % 4 === 0 && year % 100 !== 0;
-}
-function validateDate(year, month, date$2) {
-	return month >= 0 && month <= 11 && date$2 >= 1 && date$2 <= (daysInMonths[month] || (isLeapYearIndex(year) ? 29 : 28));
-}
-function validateDayOfYearDate(year, dayOfYear) {
-	return dayOfYear >= 1 && dayOfYear <= (isLeapYearIndex(year) ? 366 : 365);
-}
-function validateWeekDate(_year, week, day) {
-	return week >= 1 && week <= 53 && day >= 0 && day <= 6;
-}
-function validateTime(hours, minutes, seconds) {
-	if (hours === 24) return minutes === 0 && seconds === 0;
-	return seconds >= 0 && seconds < 60 && minutes >= 0 && minutes < 60 && hours >= 0 && hours < 25;
-}
-function validateTimezone(_hours, minutes) {
-	return minutes >= 0 && minutes <= 59;
-}
-function setMonth(date$2, month, options$1) {
-	const _date = toDate(date$2, options$1?.in);
-	const year = _date.getFullYear();
-	const day = _date.getDate();
-	const midMonth = constructFrom(options$1?.in || date$2, 0);
-	midMonth.setFullYear(year, month, 15);
-	midMonth.setHours(0, 0, 0, 0);
-	const daysInMonth = getDaysInMonth(midMonth);
-	_date.setMonth(month, Math.min(day, daysInMonth));
-	return _date;
-}
-function setYear(date$2, year, options$1) {
-	const date_ = toDate(date$2, options$1?.in);
-	if (isNaN(+date_)) return constructFrom(options$1?.in || date$2, NaN);
-	date_.setFullYear(year);
-	return date_;
-}
 var FIVE_WEEKS = 5;
 var FOUR_WEEKS = 4;
 function getBroadcastWeeksInMonth(month, dateLib) {
@@ -43588,6 +43670,238 @@ function CalendarDayButton({ className, day, modifiers, ...props }) {
 		...props
 	});
 }
+function OrderReportStats({ totals }) {
+	const { t: t$1 } = useLanguage();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "grid gap-4 md:grid-cols-2 lg:grid-cols-5",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "bg-slate-50/80 border-slate-200",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+					className: "pb-2 p-4",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: "text-sm font-medium text-slate-700 uppercase tracking-wider",
+						children: t$1("reports.total_orders")
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+					className: "p-4 pt-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-3xl font-bold text-slate-800",
+						children: totals.orderCount
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: t$1("dashboard.total_registered")
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "bg-blue-50/50 border-blue-100",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+					className: "pb-2 p-4",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: "text-sm font-medium text-blue-800 uppercase tracking-wider",
+						children: t$1("reports.total_revenue_usd")
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+					className: "p-4 pt-0",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-2xl font-bold text-blue-900",
+						children: ["$ ", totals.revenueUSD.toLocaleString()]
+					})
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "bg-indigo-50/50 border-indigo-100",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+					className: "pb-2 p-4",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: "text-sm font-medium text-indigo-800 uppercase tracking-wider",
+						children: t$1("reports.total_revenue_rmb")
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+					className: "p-4 pt-0",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-2xl font-bold text-indigo-900",
+						children: [
+							"¥",
+							" ",
+							totals.revenueRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					})
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "bg-orange-50/50 border-orange-100",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+					className: "pb-2 p-4",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: "text-sm font-medium text-orange-800 uppercase tracking-wider",
+						children: t$1("reports.total_expenses_rmb")
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+					className: "p-4 pt-0",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-2xl font-bold text-orange-900",
+						children: [
+							"¥",
+							" ",
+							totals.expensesRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					})
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: `border-l-4 ${totals.profitRMB >= 0 ? "border-l-green-500 bg-green-50/50 border-green-100" : "border-l-red-500 bg-red-50/50 border-red-100"}`,
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+					className: "pb-2 p-4",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: `text-sm font-medium uppercase tracking-wider ${totals.profitRMB >= 0 ? "text-green-800" : "text-red-800"}`,
+						children: t$1("reports.net_profit_rmb")
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+					className: "p-4 pt-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: `text-2xl font-bold ${totals.profitRMB >= 0 ? "text-green-900" : "text-red-900"}`,
+						children: [
+							"¥",
+							" ",
+							totals.profitRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: [
+							t$1("profit.margin"),
+							":",
+							" ",
+							totals.revenueRMB > 0 ? (totals.profitRMB / totals.revenueRMB * 100).toFixed(1) : 0,
+							"%"
+						]
+					})]
+				})]
+			})
+		]
+	});
+}
+function OrderReportTable({ reportData, totals }) {
+	const { t: t$1 } = useLanguage();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: t$1("reports.monthly_details") }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("reports.month") }),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+			className: "text-center",
+			children: t$1("reports.total_orders")
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
+			className: "text-right",
+			children: [t$1("reports.revenue"), " (USD)"]
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
+			className: "text-right",
+			children: [t$1("reports.revenue"), " (RMB)"]
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
+			className: "text-right",
+			children: [t$1("reports.expenses"), " (RMB)"]
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
+			className: "text-right",
+			children: [t$1("reports.net_profit"), " (RMB)"]
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+			className: "text-right",
+			children: t$1("profit.margin")
+		})
+	] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableBody, { children: [
+		reportData.map((row) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+				className: "font-medium capitalize",
+				children: row.monthLabel
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+				className: "text-center font-medium",
+				children: row.orderCount
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+				className: "text-right font-mono text-muted-foreground",
+				children: ["$ ", row.revenueUSD.toLocaleString()]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+				className: "text-right font-mono",
+				children: [
+					"¥",
+					" ",
+					row.revenueRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+				className: "text-right font-mono text-orange-600",
+				children: [
+					"¥",
+					" ",
+					row.expensesRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+				className: `text-right font-mono font-bold ${row.profitRMB >= 0 ? "text-green-600" : "text-red-600"}`,
+				children: [
+					"¥",
+					" ",
+					row.profitRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+				className: "text-right text-sm",
+				children: [row.revenueRMB > 0 ? (row.profitRMB / row.revenueRMB * 100).toFixed(1) : 0, "%"]
+			})
+		] }, row.sortKey)),
+		reportData.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+			colSpan: 7,
+			className: "text-center py-6 text-muted-foreground",
+			children: "No data for the selected period."
+		}) }),
+		reportData.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
+			className: "bg-muted/50 font-bold border-t-2",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: t$1("reports.total_annual") }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+					className: "text-center",
+					children: totals.orderCount
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+					className: "text-right font-mono",
+					children: ["$ ", totals.revenueUSD.toLocaleString()]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+					className: "text-right font-mono",
+					children: [
+						"¥",
+						" ",
+						totals.revenueRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+					className: "text-right font-mono text-orange-700",
+					children: [
+						"¥",
+						" ",
+						totals.expensesRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+					className: `text-right font-mono ${totals.profitRMB >= 0 ? "text-green-700" : "text-red-700"}`,
+					children: [
+						"¥",
+						" ",
+						totals.profitRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+					className: "text-right",
+					children: [totals.revenueRMB > 0 ? (totals.profitRMB / totals.revenueRMB * 100).toFixed(1) : 0, "%"]
+				})
+			]
+		})
+	] })] }) })] });
+}
 function OrderReports() {
 	const { orders } = orderStore_default();
 	const { t: t$1, locale } = useLanguage();
@@ -43755,18 +44069,47 @@ function OrderReports() {
 			orderCount: 0
 		});
 	}, [reportData]);
+	const handleExport = () => {
+		const data = reportData.map((row) => ({
+			Month: row.monthLabel,
+			"Total Orders": row.orderCount,
+			"Revenue (USD)": parseFloat(row.revenueUSD.toFixed(2)),
+			"Revenue (RMB)": parseFloat(row.revenueRMB.toFixed(2)),
+			"Expenses (RMB)": parseFloat(row.expensesRMB.toFixed(2)),
+			"Net Profit (RMB)": parseFloat(row.profitRMB.toFixed(2)),
+			"Margin %": row.revenueRMB > 0 ? parseFloat((row.profitRMB / row.revenueRMB * 100).toFixed(1)) : 0
+		}));
+		data.push({
+			Month: "TOTAL",
+			"Total Orders": totals.orderCount,
+			"Revenue (USD)": parseFloat(totals.revenueUSD.toFixed(2)),
+			"Revenue (RMB)": parseFloat(totals.revenueRMB.toFixed(2)),
+			"Expenses (RMB)": parseFloat(totals.expensesRMB.toFixed(2)),
+			"Net Profit (RMB)": parseFloat(totals.profitRMB.toFixed(2)),
+			"Margin %": totals.revenueRMB > 0 ? parseFloat((totals.profitRMB / totals.revenueRMB * 100).toFixed(1)) : 0
+		});
+		exportToCSV(data, `orders_report_${format(/* @__PURE__ */ new Date(), "yyyy-MM-dd")}.csv`);
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8 animate-in fade-in duration-500 pb-10",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex flex-col gap-6",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-					className: "text-3xl font-bold tracking-tight",
-					children: t$1("reports.title")
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-muted-foreground mt-1",
-					children: t$1("reports.subtitle")
-				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex justify-between items-start",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+						className: "text-3xl font-bold tracking-tight",
+						children: t$1("reports.title")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-muted-foreground mt-1",
+						children: t$1("reports.subtitle")
+					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						variant: "outline",
+						className: "gap-2",
+						onClick: handleExport,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4" }), " Export"]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "p-4 bg-card border rounded-lg shadow-sm flex flex-wrap gap-4 items-end",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -43900,232 +44243,11 @@ function OrderReports() {
 					]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid gap-4 md:grid-cols-2 lg:grid-cols-5",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						className: "bg-slate-50/80 border-slate-200",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-							className: "pb-2 p-4",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								className: "text-sm font-medium text-slate-700 uppercase tracking-wider",
-								children: t$1("reports.total_orders")
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-							className: "p-4 pt-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-3xl font-bold text-slate-800",
-								children: totals.orderCount
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-muted-foreground mt-1",
-								children: t$1("dashboard.total_registered")
-							})]
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						className: "bg-blue-50/50 border-blue-100",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-							className: "pb-2 p-4",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								className: "text-sm font-medium text-blue-800 uppercase tracking-wider",
-								children: t$1("reports.total_revenue_usd")
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
-							className: "p-4 pt-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-2xl font-bold text-blue-900",
-								children: ["$ ", totals.revenueUSD.toLocaleString()]
-							})
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						className: "bg-indigo-50/50 border-indigo-100",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-							className: "pb-2 p-4",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								className: "text-sm font-medium text-indigo-800 uppercase tracking-wider",
-								children: t$1("reports.total_revenue_rmb")
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
-							className: "p-4 pt-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-2xl font-bold text-indigo-900",
-								children: [
-									"¥",
-									" ",
-									totals.revenueRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-								]
-							})
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						className: "bg-orange-50/50 border-orange-100",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-							className: "pb-2 p-4",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								className: "text-sm font-medium text-orange-800 uppercase tracking-wider",
-								children: t$1("reports.total_expenses_rmb")
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
-							className: "p-4 pt-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-2xl font-bold text-orange-900",
-								children: [
-									"¥",
-									" ",
-									totals.expensesRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-								]
-							})
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						className: `border-l-4 ${totals.profitRMB >= 0 ? "border-l-green-500 bg-green-50/50 border-green-100" : "border-l-red-500 bg-red-50/50 border-red-100"}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-							className: "pb-2 p-4",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								className: `text-sm font-medium uppercase tracking-wider ${totals.profitRMB >= 0 ? "text-green-800" : "text-red-800"}`,
-								children: t$1("reports.net_profit_rmb")
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-							className: "p-4 pt-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: `text-2xl font-bold ${totals.profitRMB >= 0 ? "text-green-900" : "text-red-900"}`,
-								children: [
-									"¥",
-									" ",
-									totals.profitRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-								]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-xs text-muted-foreground mt-1",
-								children: [
-									t$1("profit.margin"),
-									":",
-									" ",
-									totals.revenueRMB > 0 ? (totals.profitRMB / totals.revenueRMB * 100).toFixed(1) : 0,
-									"%"
-								]
-							})]
-						})]
-					})
-				]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: t$1("reports.monthly_details") }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("reports.month") }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-					className: "text-center",
-					children: t$1("reports.total_orders")
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
-					className: "text-right",
-					children: [t$1("reports.revenue"), " (USD)"]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
-					className: "text-right",
-					children: [t$1("reports.revenue"), " (RMB)"]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
-					className: "text-right",
-					children: [t$1("reports.expenses"), " (RMB)"]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
-					className: "text-right",
-					children: [t$1("reports.net_profit"), " (RMB)"]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-					className: "text-right",
-					children: t$1("profit.margin")
-				})
-			] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableBody, { children: [
-				reportData.map((row) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-						className: "font-medium capitalize",
-						children: row.monthLabel
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-						className: "text-center font-medium",
-						children: row.orderCount
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-						className: "text-right font-mono text-muted-foreground",
-						children: ["$ ", row.revenueUSD.toLocaleString()]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-						className: "text-right font-mono",
-						children: [
-							"¥",
-							" ",
-							row.revenueRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-						className: "text-right font-mono text-orange-600",
-						children: [
-							"¥",
-							" ",
-							row.expensesRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-						className: `text-right font-mono font-bold ${row.profitRMB >= 0 ? "text-green-600" : "text-red-600"}`,
-						children: [
-							"¥",
-							" ",
-							row.profitRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-						className: "text-right text-sm",
-						children: [row.revenueRMB > 0 ? (row.profitRMB / row.revenueRMB * 100).toFixed(1) : 0, "%"]
-					})
-				] }, row.sortKey)),
-				reportData.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-					colSpan: 7,
-					className: "text-center py-6 text-muted-foreground",
-					children: "No data for the selected period."
-				}) }),
-				reportData.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
-					className: "bg-muted/50 font-bold border-t-2",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: t$1("reports.total_annual") }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-							className: "text-center",
-							children: totals.orderCount
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-							className: "text-right font-mono",
-							children: ["$ ", totals.revenueUSD.toLocaleString()]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-							className: "text-right font-mono",
-							children: [
-								"¥",
-								" ",
-								totals.revenueRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-							className: "text-right font-mono text-orange-700",
-							children: [
-								"¥",
-								" ",
-								totals.expensesRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-							className: `text-right font-mono ${totals.profitRMB >= 0 ? "text-green-700" : "text-red-700"}`,
-							children: [
-								"¥",
-								" ",
-								totals.profitRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-							className: "text-right",
-							children: [totals.revenueRMB > 0 ? (totals.profitRMB / totals.revenueRMB * 100).toFixed(1) : 0, "%"]
-						})
-					]
-				})
-			] })] }) })] })
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderReportStats, { totals }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderReportTable, {
+				reportData,
+				totals
+			})
 		]
 	});
 }
@@ -44365,6 +44487,18 @@ function ProductCategories() {
 	const getFileCount = (categoryId) => {
 		return files.filter((f) => f.categoryId === categoryId).length;
 	};
+	const handleExport = () => {
+		exportToCSV(files.map((file) => {
+			return {
+				Category: categories.find((c) => c.id === file.categoryId)?.name || "Unknown",
+				"File Name": file.name,
+				Description: file.description || "",
+				Type: file.type,
+				Date: file.date || "",
+				"Size (Bytes)": file.size || 0
+			};
+		}), `products_catalog_${format(/* @__PURE__ */ new Date(), "yyyy-MM-dd")}.csv`);
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8 animate-in fade-in duration-500",
 		children: [
@@ -44376,14 +44510,22 @@ function ProductCategories() {
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-muted-foreground mt-1",
 					children: t$1("products.subtitle")
-				})] }), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-					onClick: () => handleOpenDialog(),
-					className: "gap-2",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
-						" ",
-						t$1("products.new_category")
-					]
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						variant: "outline",
+						className: "gap-2",
+						onClick: handleExport,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4" }), " Export"]
+					}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						onClick: () => handleOpenDialog(),
+						className: "gap-2",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
+							" ",
+							t$1("products.new_category")
+						]
+					})]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -45227,8 +45369,24 @@ function CustomerList() {
 		return {
 			totalOrders,
 			totalValueUSD,
+			totalReceivedUSD,
 			outstandingBalanceUSD: Math.max(0, totalValueUSD - totalReceivedUSD)
 		};
+	};
+	const handleExport = () => {
+		exportToCSV(filteredCustomers.map((customer) => {
+			const stats = getCustomerStats(customer.id);
+			return {
+				"Customer Name": customer.name,
+				Company: customer.company_name || "",
+				"Contact Name": customer.contact_name || "",
+				Email: customer.email || "",
+				"Total Orders": stats.totalOrders,
+				"Total Order Value (USD)": parseFloat(stats.totalValueUSD.toFixed(2)),
+				"Total Received (USD)": parseFloat(stats.totalReceivedUSD.toFixed(2)),
+				"Outstanding Balance (USD)": parseFloat(stats.outstandingBalanceUSD.toFixed(2))
+			};
+		}), `customers_list_${format(/* @__PURE__ */ new Date(), "yyyy-MM-dd")}.csv`);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-6 animate-in fade-in duration-500",
@@ -45243,23 +45401,32 @@ function CustomerList() {
 					children: t$1("customers.subtitle")
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-						to: "/customers/reports",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							variant: "outline",
-							children: t$1("customers.reports_title")
-						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-						to: "/customers/new",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							className: "gap-2",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
-								" ",
-								t$1("customers.new_customer")
-							]
+							onClick: handleExport,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4" }), " Export"]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							to: "/customers/reports",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								variant: "outline",
+								children: t$1("customers.reports_title")
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							to: "/customers/new",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+								className: "gap-2",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
+									" ",
+									t$1("customers.new_customer")
+								]
+							})
 						})
-					})]
+					]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -45897,27 +46064,52 @@ function CustomerReports() {
 		received: 0,
 		outstanding: 0
 	});
+	const handleExport = () => {
+		const data = reportData.map((row) => ({
+			"Customer Name": row.customer.name,
+			"Total Orders": row.totalOrders,
+			"Total Value (USD)": parseFloat(row.totalValueUSD.toFixed(2)),
+			"Total Received (USD)": parseFloat(row.totalReceivedUSD.toFixed(2)),
+			"Outstanding (USD)": parseFloat(row.outstandingUSD.toFixed(2))
+		}));
+		data.push({
+			"Customer Name": "TOTAL",
+			"Total Orders": totals.orders,
+			"Total Value (USD)": parseFloat(totals.value.toFixed(2)),
+			"Total Received (USD)": parseFloat(totals.received.toFixed(2)),
+			"Outstanding (USD)": parseFloat(totals.outstanding.toFixed(2))
+		});
+		exportToCSV(data, `customers_report_${selectedYear}.csv`);
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-6 animate-in fade-in duration-500 pb-10",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex flex-col gap-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-						to: "/customers",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							variant: "ghost",
-							size: "icon",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-5 w-5" })
-						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-						className: "text-3xl font-bold tracking-tight",
-						children: t$1("customers.reports_title")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-muted-foreground",
-						children: t$1("customers.reports_subtitle")
-					})] })]
+					className: "flex justify-between items-start",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							to: "/customers",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								variant: "ghost",
+								size: "icon",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-5 w-5" })
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+							className: "text-3xl font-bold tracking-tight",
+							children: t$1("customers.reports_title")
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-muted-foreground",
+							children: t$1("customers.reports_subtitle")
+						})] })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						variant: "outline",
+						className: "gap-2",
+						onClick: handleExport,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4" }), " Export"]
+					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-4 bg-card border p-4 rounded-lg",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -46170,4 +46362,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-BE3V0Ha0.js.map
+//# sourceMappingURL=index-H-FZDqNZ.js.map

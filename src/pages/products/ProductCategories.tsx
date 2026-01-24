@@ -1,6 +1,13 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Plus, Folder, MoreHorizontal, Edit, Trash2 } from 'lucide-react'
+import {
+  Plus,
+  Folder,
+  MoreHorizontal,
+  Edit,
+  Trash2,
+  Download,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import {
@@ -33,6 +40,8 @@ import { useProductStore } from '@/stores/productStore'
 import { useUserStore } from '@/stores/userStore'
 import { toast } from 'sonner'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { exportToCSV } from '@/lib/export'
+import { format } from 'date-fns'
 
 export default function ProductCategories() {
   const { categories, addCategory, updateCategory, deleteCategory, files } =
@@ -91,6 +100,24 @@ export default function ProductCategories() {
     return files.filter((f) => f.categoryId === categoryId).length
   }
 
+  const handleExport = () => {
+    const data = files.map((file) => {
+      const category = categories.find((c) => c.id === file.categoryId)
+      return {
+        Category: category?.name || 'Unknown',
+        'File Name': file.name,
+        Description: file.description || '',
+        Type: file.type,
+        Date: file.date || '',
+        'Size (Bytes)': file.size || 0,
+      }
+    })
+    exportToCSV(
+      data,
+      `products_catalog_${format(new Date(), 'yyyy-MM-dd')}.csv`,
+    )
+  }
+
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -100,11 +127,16 @@ export default function ProductCategories() {
           </h1>
           <p className="text-muted-foreground mt-1">{t('products.subtitle')}</p>
         </div>
-        {canEdit && (
-          <Button onClick={() => handleOpenDialog()} className="gap-2">
-            <Plus className="h-4 w-4" /> {t('products.new_category')}
+        <div className="flex gap-2">
+          <Button variant="outline" className="gap-2" onClick={handleExport}>
+            <Download className="h-4 w-4" /> Export
           </Button>
-        )}
+          {canEdit && (
+            <Button onClick={() => handleOpenDialog()} className="gap-2">
+              <Plus className="h-4 w-4" /> {t('products.new_category')}
+            </Button>
+          )}
+        </div>
       </div>
 
       <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
@@ -176,7 +208,6 @@ export default function ProductCategories() {
         )}
       </div>
 
-      {/* Create/Edit Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent>
           <DialogHeader>
@@ -212,7 +243,6 @@ export default function ProductCategories() {
         </DialogContent>
       </Dialog>
 
-      {/* Delete Confirmation */}
       <AlertDialog
         open={!!deletingId}
         onOpenChange={(open) => !open && setDeletingId(null)}
