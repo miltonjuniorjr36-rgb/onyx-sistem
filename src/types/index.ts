@@ -38,6 +38,12 @@ export interface Supplier {
   status: 'Unpaid' | 'Partial' | 'Paid'
 }
 
+export interface InvoiceAttachment {
+  name: string
+  url: string
+  type: string
+}
+
 export interface Order {
   id: string
   internal_id: string
@@ -49,4 +55,5 @@ export interface Order {
   status: OrderStatus
   customer_payments: Payment[]
   suppliers: Supplier[]
+  invoice_attachment?: InvoiceAttachment
 }

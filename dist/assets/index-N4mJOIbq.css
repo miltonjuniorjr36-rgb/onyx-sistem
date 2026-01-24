@@ -1070,6 +1070,9 @@ section[aria-label='Notifications alt+T'] {
 .max-w-\[120px\]{
   max-width: 120px;
 }
+.max-w-\[150px\]{
+  max-width: 150px;
+}
 .max-w-\[200px\]{
   max-width: 200px;
 }
@@ -1460,6 +1463,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .border-primary{
   border-color: hsl(var(--primary));
+}
+.border-primary\/20{
+  border-color: hsl(var(--primary) / 0.2);
 }
 .border-purple-100{
   --tw-border-opacity: 1;

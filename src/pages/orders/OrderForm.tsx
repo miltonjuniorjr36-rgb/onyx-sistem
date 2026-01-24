@@ -30,7 +30,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { toast } from 'sonner'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Paperclip, X } from 'lucide-react'
 import { Currency } from '@/types'
 
 const orderSchema = z.object({
@@ -48,6 +48,13 @@ const orderSchema = z.object({
     'Paid Total',
     'Paid Partial',
   ] as const),
+  invoice_attachment: z
+    .object({
+      name: z.string(),
+      url: z.string(),
+      type: z.string(),
+    })
+    .optional(),
 })
 
 export default function OrderForm() {
@@ -68,6 +75,7 @@ export default function OrderForm() {
       total_value: 0,
       currency: 'USD',
       status: 'Awaiting Payment',
+      invoice_attachment: undefined,
     },
   })
 
@@ -81,6 +89,7 @@ export default function OrderForm() {
         total_value: existingOrder.total_value,
         currency: existingOrder.currency,
         status: existingOrder.status,
+        invoice_attachment: existingOrder.invoice_attachment,
       })
     }
   }, [isEdit, existingOrder, form])
@@ -169,19 +178,74 @@ export default function OrderForm() {
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="invoice_no"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Fatura (Invoice)</FormLabel>
-                    <FormControl>
-                      <Input placeholder="INV-2024-..." {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="invoice_no"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Fatura (Invoice)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="INV-2024-..." {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="invoice_attachment"
+                  render={({ field: { value, onChange, ...fieldProps } }) => (
+                    <FormItem>
+                      <FormLabel>Anexo de Invoice</FormLabel>
+                      <FormControl>
+                        <div className="space-y-2">
+                          {!value ? (
+                            <Input
+                              {...fieldProps}
+                              type="file"
+                              accept=".pdf,.png,.jpg,.jpeg"
+                              className="cursor-pointer file:text-foreground"
+                              onChange={(e) => {
+                                const file = e.target.files?.[0]
+                                if (file) {
+                                  const reader = new FileReader()
+                                  reader.onloadend = () => {
+                                    onChange({
+                                      name: file.name,
+                                      url: reader.result as string,
+                                      type: file.type,
+                                    })
+                                  }
+                                  reader.readAsDataURL(file)
+                                }
+                              }}
+                            />
+                          ) : (
+                            <div className="flex items-center gap-2 p-2 bg-muted/50 rounded-md border border-dashed border-primary/20">
+                              <Paperclip className="h-4 w-4 text-primary" />
+                              <span className="flex-1 truncate text-sm font-medium">
+                                {value.name}
+                              </span>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                                onClick={() => onChange(undefined)}
+                              >
+                                <X className="h-4 w-4" />
+                              </Button>
+                            </div>
+                          )}
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
 
               <div className="grid grid-cols-2 gap-4 items-end">
                 <FormField

@@ -2,7 +2,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import useOrderStore from '@/stores/orderStore'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { ArrowLeft, Trash2, Edit } from 'lucide-react'
+import { ArrowLeft, Trash2, Edit, Paperclip, Download } from 'lucide-react'
 import { ProfitSummary } from '@/components/orders/ProfitSummary'
 import { CustomerPaymentSection } from '@/components/orders/CustomerPaymentSection'
 import { SupplierSection } from '@/components/orders/SupplierSection'
@@ -187,6 +187,27 @@ export default function OrderDetail() {
                 </span>
                 <span className="font-medium">{order.suppliers.length}</span>
               </div>
+
+              {order.invoice_attachment && (
+                <div className="flex justify-between py-2 border-b items-center">
+                  <span className="text-muted-foreground">
+                    Anexo de Invoice
+                  </span>
+                  <a
+                    href={order.invoice_attachment.url}
+                    download={order.invoice_attachment.name}
+                    className="text-primary hover:underline flex items-center gap-1.5 font-medium max-w-[150px]"
+                    title={order.invoice_attachment.name}
+                  >
+                    <Paperclip className="h-3.5 w-3.5" />
+                    <span className="truncate">
+                      {order.invoice_attachment.name}
+                    </span>
+                    <Download className="h-3 w-3 opacity-50" />
+                  </a>
+                </div>
+              )}
+
               <div className="pt-2">
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   O lucro é calculado subtraindo todos os pagamentos realizados

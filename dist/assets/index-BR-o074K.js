@@ -19025,6 +19025,20 @@ var DollarSign = createLucideIcon("dollar-sign", [["line", {
 	d: "M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6",
 	key: "1b0p4s"
 }]]);
+var Download = createLucideIcon("download", [
+	["path", {
+		d: "M12 15V3",
+		key: "m9g1x1"
+	}],
+	["path", {
+		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
+		key: "ih7n3h"
+	}],
+	["path", {
+		d: "m7 10 5 5 5-5",
+		key: "brsn70"
+	}]
+]);
 var FileInput = createLucideIcon("file-input", [
 	["path", {
 		d: "M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1",
@@ -19086,6 +19100,10 @@ var PanelLeft = createLucideIcon("panel-left", [["rect", {
 }], ["path", {
 	d: "M9 3v18",
 	key: "fh3hqa"
+}]]);
+var Paperclip = createLucideIcon("paperclip", [["path", {
+	d: "m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551",
+	key: "1miecu"
 }]]);
 var Plus = createLucideIcon("plus", [["path", {
 	d: "M5 12h14",
@@ -30413,6 +30431,26 @@ function OrderDetail() {
 										children: order.suppliers.length
 									})]
 								}),
+								order.invoice_attachment && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex justify-between py-2 border-b items-center",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-muted-foreground",
+										children: "Anexo de Invoice"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+										href: order.invoice_attachment.url,
+										download: order.invoice_attachment.name,
+										className: "text-primary hover:underline flex items-center gap-1.5 font-medium max-w-[150px]",
+										title: order.invoice_attachment.name,
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Paperclip, { className: "h-3.5 w-3.5" }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "truncate",
+												children: order.invoice_attachment.name
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3 w-3 opacity-50" })
+										]
+									})]
+								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "pt-2",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -35915,7 +35953,12 @@ var orderSchema = object({
 		"Finished",
 		"Paid Total",
 		"Paid Partial"
-	])
+	]),
+	invoice_attachment: object({
+		name: string(),
+		url: string(),
+		type: string()
+	}).optional()
 });
 function OrderForm() {
 	const navigate = useNavigate();
@@ -35932,7 +35975,8 @@ function OrderForm() {
 			order_date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
 			total_value: 0,
 			currency: "USD",
-			status: "Awaiting Payment"
+			status: "Awaiting Payment",
+			invoice_attachment: void 0
 		}
 	});
 	(0, import_react.useEffect)(() => {
@@ -35943,7 +35987,8 @@ function OrderForm() {
 			order_date: existingOrder.order_date,
 			total_value: existingOrder.total_value,
 			currency: existingOrder.currency,
-			status: existingOrder.status
+			status: existingOrder.status,
+			invoice_attachment: existingOrder.invoice_attachment
 		});
 	}, [
 		isEdit,
@@ -36026,17 +36071,67 @@ function OrderForm() {
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
 							] })
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
-							control: form.control,
-							name: "invoice_no",
-							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Fatura (Invoice)" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-									placeholder: "INV-2024-...",
-									...field
-								}) }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
-							] })
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "invoice_no",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Fatura (Invoice)" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										placeholder: "INV-2024-...",
+										...field
+									}) }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "invoice_attachment",
+								render: ({ field: { value, onChange, ...fieldProps } }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Anexo de Invoice" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "space-y-2",
+										children: !value ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+											...fieldProps,
+											type: "file",
+											accept: ".pdf,.png,.jpg,.jpeg",
+											className: "cursor-pointer file:text-foreground",
+											onChange: (e) => {
+												const file = e.target.files?.[0];
+												if (file) {
+													const reader = new FileReader();
+													reader.onloadend = () => {
+														onChange({
+															name: file.name,
+															url: reader.result,
+															type: file.type
+														});
+													};
+													reader.readAsDataURL(file);
+												}
+											}
+										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 p-2 bg-muted/50 rounded-md border border-dashed border-primary/20",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Paperclip, { className: "h-4 w-4 text-primary" }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "flex-1 truncate text-sm font-medium",
+													children: value.name
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+													type: "button",
+													variant: "ghost",
+													size: "icon",
+													className: "h-8 w-8 text-muted-foreground hover:text-destructive",
+													onClick: () => onChange(void 0),
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
+												})
+											]
+										})
+									}) }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "grid grid-cols-2 gap-4 items-end",
@@ -60743,4 +60838,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-Dmht8XA4.js.map
+//# sourceMappingURL=index-BR-o074K.js.map
