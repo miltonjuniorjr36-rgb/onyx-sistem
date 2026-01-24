@@ -490,8 +490,8 @@ var require_react_development = /* @__PURE__ */ __commonJSMin(((exports, module)
 				"=": "=0",
 				":": "=2"
 			};
-			return "$" + key.replace(/[=:]/g, function(match$1) {
-				return escaperLookup[match$1];
+			return "$" + key.replace(/[=:]/g, function(match$3) {
+				return escaperLookup[match$3];
 			});
 		}
 		function getElementKey(element, index$1) {
@@ -1109,7 +1109,7 @@ var require_react_dom_development = /* @__PURE__ */ __commonJSMin(((exports) => 
 			return dispatcher;
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var React$40 = require_react(), Internals = {
+		var React$41 = require_react(), Internals = {
 			d: {
 				f: noop$2,
 				r: function() {
@@ -1125,7 +1125,7 @@ var require_react_dom_development = /* @__PURE__ */ __commonJSMin(((exports) => 
 			},
 			p: 0,
 			findDOMNode: null
-		}, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React$40.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+		}, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React$41.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
 		"function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error("React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills");
 		exports.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = Internals;
 		exports.createPortal = function(children, container) {
@@ -1645,8 +1645,8 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			if (void 0 === prefix$2) try {
 				throw Error();
 			} catch (x$2) {
-				var match$1 = x$2.stack.trim().match(/\n( *(at )?)/);
-				prefix$2 = match$1 && match$1[1] || "";
+				var match$3 = x$2.stack.trim().match(/\n( *(at )?)/);
+				prefix$2 = match$3 && match$3[1] || "";
 				suffix = -1 < x$2.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < x$2.stack.indexOf("@") ? "@unknown:0:0" : "";
 			}
 			return "\n" + prefix$2 + name + suffix;
@@ -2365,7 +2365,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			"number" === type && getActiveElement(node.ownerDocument) === node || node.defaultValue === "" + value || (node.defaultValue = "" + value);
 		}
 		function validateOptionProps(element, props) {
-			props.value ?? ("object" === typeof props.children && null !== props.children ? React$40.Children.forEach(props.children, function(child) {
+			props.value ?? ("object" === typeof props.children && null !== props.children ? React$41.Children.forEach(props.children, function(child) {
 				null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = !0, console.error("Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."));
 			}) : null == props.dangerouslySetInnerHTML || didWarnInvalidInnerHTML || (didWarnInvalidInnerHTML = !0, console.error("Pass a `value` prop if you set dangerouslyInnerHTML so React knows which value should be selected.")));
 			null == props.selected || didWarnSelectedSetOnOption || (console.error("Use the `defaultValue` or `value` props on <select> instead of setting `selected` on <option>."), didWarnSelectedSetOnOption = !0);
@@ -12656,10 +12656,10 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			container[internalContainerInstanceKey] && (container._reactRootContainer ? console.error("You are calling ReactDOMClient.createRoot() on a container that was previously passed to ReactDOM.render(). This is not supported.") : console.error("You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() before. Instead, call root.render() on the existing root instead if you want to update it."));
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var Scheduler = require_scheduler(), React$40 = require_react(), ReactDOM$2 = require_react_dom(), assign$1 = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy");
+		var Scheduler = require_scheduler(), React$41 = require_react(), ReactDOM$2 = require_react_dom(), assign$1 = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy");
 		var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
 		var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel");
-		var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React$40.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM$2.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+		var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React$41.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM$2.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
 			pending: !1,
 			data: null,
 			method: null,
@@ -15281,7 +15281,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			}
 		};
 		(function() {
-			var isomorphicReactPackageVersion = React$40.version;
+			var isomorphicReactPackageVersion = React$41.version;
 			if ("19.2.3" !== isomorphicReactPackageVersion) throw Error("Incompatible React versions: The \"react\" and \"react-dom\" packages must have the exact same version. Instead got:\n  - react:      " + (isomorphicReactPackageVersion + "\n  - react-dom:  19.2.3\nLearn more: https://react.dev/warnings/version-mismatch"));
 		})();
 		"function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error("React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://react.dev/link/react-polyfills");
@@ -15614,8 +15614,8 @@ function matchRoutesImpl(routes, locationArg, basename, allowPartial) {
 	}
 	return matches;
 }
-function convertRouteMatchToUiMatch(match$1, loaderData) {
-	let { route, pathname, params } = match$1;
+function convertRouteMatchToUiMatch(match$3, loaderData) {
+	let { route, pathname, params } = match$3;
 	return {
 		id: route.id,
 		pathname,
@@ -15699,26 +15699,26 @@ function matchRouteBranch(branch, pathname, allowPartial = false) {
 		let meta$2 = routesMeta[i$2];
 		let end = i$2 === routesMeta.length - 1;
 		let remainingPathname = matchedPathname === "/" ? pathname : pathname.slice(matchedPathname.length) || "/";
-		let match$1 = matchPath({
+		let match$3 = matchPath({
 			path: meta$2.relativePath,
 			caseSensitive: meta$2.caseSensitive,
 			end
 		}, remainingPathname);
 		let route = meta$2.route;
-		if (!match$1 && end && allowPartial && !routesMeta[routesMeta.length - 1].route.index) match$1 = matchPath({
+		if (!match$3 && end && allowPartial && !routesMeta[routesMeta.length - 1].route.index) match$3 = matchPath({
 			path: meta$2.relativePath,
 			caseSensitive: meta$2.caseSensitive,
 			end: false
 		}, remainingPathname);
-		if (!match$1) return null;
-		Object.assign(matchedParams, match$1.params);
+		if (!match$3) return null;
+		Object.assign(matchedParams, match$3.params);
 		matches.push({
 			params: matchedParams,
-			pathname: joinPaths([matchedPathname, match$1.pathname]),
-			pathnameBase: normalizePathname(joinPaths([matchedPathname, match$1.pathnameBase])),
+			pathname: joinPaths([matchedPathname, match$3.pathname]),
+			pathnameBase: normalizePathname(joinPaths([matchedPathname, match$3.pathnameBase])),
 			route
 		});
-		if (match$1.pathnameBase !== "/") matchedPathname = joinPaths([matchedPathname, match$1.pathnameBase]);
+		if (match$3.pathnameBase !== "/") matchedPathname = joinPaths([matchedPathname, match$3.pathnameBase]);
 	}
 	return matches;
 }
@@ -15729,11 +15729,11 @@ function matchPath(pattern, pathname) {
 		end: true
 	};
 	let [matcher, compiledParams] = compilePath(pattern.path, pattern.caseSensitive, pattern.end);
-	let match$1 = pathname.match(matcher);
-	if (!match$1) return null;
-	let matchedPathname = match$1[0];
+	let match$3 = pathname.match(matcher);
+	if (!match$3) return null;
+	let matchedPathname = match$3[0];
 	let pathnameBase = matchedPathname.replace(/(.)\/+$/, "$1");
-	let captureGroups = match$1.slice(1);
+	let captureGroups = match$3.slice(1);
 	return {
 		params: compiledParams.reduce((memo2, { paramName, isOptional }, index$1) => {
 			if (paramName === "*") {
@@ -15818,11 +15818,11 @@ function getInvalidPathError(char, field, dest, path$1) {
 	return `Cannot include a '${char}' character in a manually specified \`to.${field}\` field [${JSON.stringify(path$1)}].  Please separate it out to the \`to.${dest}\` field. Alternatively you may provide the full path as a string in <Link to="..."> and the router will parse it for you.`;
 }
 function getPathContributingMatches(matches) {
-	return matches.filter((match$1, index$1) => index$1 === 0 || match$1.route.path && match$1.route.path.length > 0);
+	return matches.filter((match$3, index$1) => index$1 === 0 || match$3.route.path && match$3.route.path.length > 0);
 }
 function getResolveToMatches(matches) {
 	let pathMatches = getPathContributingMatches(matches);
-	return pathMatches.map((match$1, idx) => idx === pathMatches.length - 1 ? match$1.pathname : match$1.pathnameBase);
+	return pathMatches.map((match$3, idx) => idx === pathMatches.length - 1 ? match$3.pathname : match$3.pathnameBase);
 }
 function resolveTo(toArg, routePathnames, locationPathname, isPathRelative = false) {
 	let to;
@@ -16051,10 +16051,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 	let matches = matchRoutes(routes, { pathname: remainingPathname });
 	warning(parentRoute || matches != null, `No routes matched location "${location.pathname}${location.search}${location.hash}" `);
 	warning(matches == null || matches[matches.length - 1].route.element !== void 0 || matches[matches.length - 1].route.Component !== void 0 || matches[matches.length - 1].route.lazy !== void 0, `Matched leaf route at location "${location.pathname}${location.search}${location.hash}" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an "empty" page.`);
-	let renderedMatches = _renderMatches(matches && matches.map((match$1) => Object.assign({}, match$1, {
-		params: Object.assign({}, parentParams, match$1.params),
-		pathname: joinPaths([parentPathnameBase, navigator$1.encodeLocation ? navigator$1.encodeLocation(match$1.pathname.replace(/\?/g, "%3F").replace(/#/g, "%23")).pathname : match$1.pathname]),
-		pathnameBase: match$1.pathnameBase === "/" ? parentPathnameBase : joinPaths([parentPathnameBase, navigator$1.encodeLocation ? navigator$1.encodeLocation(match$1.pathnameBase.replace(/\?/g, "%3F").replace(/#/g, "%23")).pathname : match$1.pathnameBase])
+	let renderedMatches = _renderMatches(matches && matches.map((match$3) => Object.assign({}, match$3, {
+		params: Object.assign({}, parentParams, match$3.params),
+		pathname: joinPaths([parentPathnameBase, navigator$1.encodeLocation ? navigator$1.encodeLocation(match$3.pathname.replace(/\?/g, "%3F").replace(/#/g, "%23")).pathname : match$3.pathname]),
+		pathnameBase: match$3.pathnameBase === "/" ? parentPathnameBase : joinPaths([parentPathnameBase, navigator$1.encodeLocation ? navigator$1.encodeLocation(match$3.pathnameBase.replace(/\?/g, "%3F").replace(/#/g, "%23")).pathname : match$3.pathnameBase])
 	})), parentMatches, dataRouterState, onError, future);
 	if (locationArg && renderedMatches) return /* @__PURE__ */ import_react.createElement(LocationContext.Provider, { value: {
 		location: {
@@ -16154,9 +16154,9 @@ function RSCErrorHandler({ children, error }) {
 	}
 	return children;
 }
-function RenderedRoute({ routeContext, match: match$1, children }) {
+function RenderedRoute({ routeContext, match: match$3, children }) {
 	let dataRouterContext = import_react.useContext(DataRouterContext);
-	if (dataRouterContext && dataRouterContext.static && dataRouterContext.staticContext && (match$1.route.errorElement || match$1.route.ErrorBoundary)) dataRouterContext.staticContext._deepestRenderedBoundaryId = match$1.route.id;
+	if (dataRouterContext && dataRouterContext.static && dataRouterContext.staticContext && (match$3.route.errorElement || match$3.route.ErrorBoundary)) dataRouterContext.staticContext._deepestRenderedBoundaryId = match$3.route.id;
 	return /* @__PURE__ */ import_react.createElement(RouteContext.Provider, { value: routeContext }, children);
 }
 function _renderMatches(matches, parentMatches = [], dataRouterState = null, onErrorHandler = null, future = null) {
@@ -16176,12 +16176,12 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 	let renderFallback = false;
 	let fallbackIndex = -1;
 	if (dataRouterState) for (let i$2 = 0; i$2 < renderedMatches.length; i$2++) {
-		let match$1 = renderedMatches[i$2];
-		if (match$1.route.HydrateFallback || match$1.route.hydrateFallbackElement) fallbackIndex = i$2;
-		if (match$1.route.id) {
+		let match$3 = renderedMatches[i$2];
+		if (match$3.route.HydrateFallback || match$3.route.hydrateFallbackElement) fallbackIndex = i$2;
+		if (match$3.route.id) {
 			let { loaderData, errors: errors2 } = dataRouterState;
-			let needsToRunLoader = match$1.route.loader && !loaderData.hasOwnProperty(match$1.route.id) && (!errors2 || errors2[match$1.route.id] === void 0);
-			if (match$1.route.lazy || needsToRunLoader) {
+			let needsToRunLoader = match$3.route.loader && !loaderData.hasOwnProperty(match$3.route.id) && (!errors2 || errors2[match$3.route.id] === void 0);
+			if (match$3.route.lazy || needsToRunLoader) {
 				renderFallback = true;
 				if (fallbackIndex >= 0) renderedMatches = renderedMatches.slice(0, fallbackIndex + 1);
 				else renderedMatches = [renderedMatches[0]];
@@ -16197,14 +16197,14 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 			errorInfo
 		});
 	} : void 0;
-	return renderedMatches.reduceRight((outlet, match$1, index$1) => {
+	return renderedMatches.reduceRight((outlet, match$3, index$1) => {
 		let error;
 		let shouldRenderHydrateFallback = false;
 		let errorElement = null;
 		let hydrateFallbackElement = null;
 		if (dataRouterState) {
-			error = errors && match$1.route.id ? errors[match$1.route.id] : void 0;
-			errorElement = match$1.route.errorElement || defaultErrorElement;
+			error = errors && match$3.route.id ? errors[match$3.route.id] : void 0;
+			errorElement = match$3.route.errorElement || defaultErrorElement;
 			if (renderFallback) {
 				if (fallbackIndex < 0 && index$1 === 0) {
 					warningOnce("route-fallback", false, "No `HydrateFallback` element provided to render during initial hydration");
@@ -16212,7 +16212,7 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 					hydrateFallbackElement = null;
 				} else if (fallbackIndex === index$1) {
 					shouldRenderHydrateFallback = true;
-					hydrateFallbackElement = match$1.route.hydrateFallbackElement || null;
+					hydrateFallbackElement = match$3.route.hydrateFallbackElement || null;
 				}
 			}
 		}
@@ -16221,11 +16221,11 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 			let children;
 			if (error) children = errorElement;
 			else if (shouldRenderHydrateFallback) children = hydrateFallbackElement;
-			else if (match$1.route.Component) children = /* @__PURE__ */ import_react.createElement(match$1.route.Component, null);
-			else if (match$1.route.element) children = match$1.route.element;
+			else if (match$3.route.Component) children = /* @__PURE__ */ import_react.createElement(match$3.route.Component, null);
+			else if (match$3.route.element) children = match$3.route.element;
 			else children = outlet;
 			return /* @__PURE__ */ import_react.createElement(RenderedRoute, {
-				match: match$1,
+				match: match$3,
 				routeContext: {
 					outlet,
 					matches: matches2,
@@ -16234,7 +16234,7 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 				children
 			});
 		};
-		return dataRouterState && (match$1.route.ErrorBoundary || match$1.route.errorElement || index$1 === 0) ? /* @__PURE__ */ import_react.createElement(RenderErrorBoundary, {
+		return dataRouterState && (match$3.route.ErrorBoundary || match$3.route.errorElement || index$1 === 0) ? /* @__PURE__ */ import_react.createElement(RenderErrorBoundary, {
 			location: dataRouterState.location,
 			revalidation: dataRouterState.revalidation,
 			component: errorElement,
@@ -16532,7 +16532,7 @@ var ESCAPE_LOOKUP = {
 };
 var ESCAPE_REGEX = /[&><\u2028\u2029]/g;
 function escapeHtml(html) {
-	return html.replace(ESCAPE_REGEX, (match$1) => ESCAPE_LOOKUP[match$1]);
+	return html.replace(ESCAPE_REGEX, (match$3) => ESCAPE_LOOKUP[match$3]);
 }
 function invariant2(value, message$1) {
 	if (value === false || value === null || typeof value === "undefined") throw new Error(message$1);
@@ -16573,8 +16573,8 @@ function isHtmlLinkDescriptor(object$1) {
 	return typeof object$1.rel === "string" && typeof object$1.href === "string";
 }
 async function getKeyedPrefetchLinks(matches, manifest, routeModules) {
-	return dedupeLinkDescriptors((await Promise.all(matches.map(async (match$1) => {
-		let route = manifest.routes[match$1.route.id];
+	return dedupeLinkDescriptors((await Promise.all(matches.map(async (match$3) => {
+		let route = manifest.routes[match$3.route.id];
 		if (route) {
 			let mod = await loadRouteModule(route, routeModules);
 			return mod.links ? mod.links() : [];
@@ -16590,24 +16590,24 @@ async function getKeyedPrefetchLinks(matches, manifest, routeModules) {
 	}));
 }
 function getNewMatchesForLinks(page, nextMatches, currentMatches, manifest, location, mode) {
-	let isNew = (match$1, index$1) => {
+	let isNew = (match$3, index$1) => {
 		if (!currentMatches[index$1]) return true;
-		return match$1.route.id !== currentMatches[index$1].route.id;
+		return match$3.route.id !== currentMatches[index$1].route.id;
 	};
-	let matchPathChanged = (match$1, index$1) => {
-		return currentMatches[index$1].pathname !== match$1.pathname || currentMatches[index$1].route.path?.endsWith("*") && currentMatches[index$1].params["*"] !== match$1.params["*"];
+	let matchPathChanged = (match$3, index$1) => {
+		return currentMatches[index$1].pathname !== match$3.pathname || currentMatches[index$1].route.path?.endsWith("*") && currentMatches[index$1].params["*"] !== match$3.params["*"];
 	};
-	if (mode === "assets") return nextMatches.filter((match$1, index$1) => isNew(match$1, index$1) || matchPathChanged(match$1, index$1));
-	if (mode === "data") return nextMatches.filter((match$1, index$1) => {
-		let manifestRoute = manifest.routes[match$1.route.id];
+	if (mode === "assets") return nextMatches.filter((match$3, index$1) => isNew(match$3, index$1) || matchPathChanged(match$3, index$1));
+	if (mode === "data") return nextMatches.filter((match$3, index$1) => {
+		let manifestRoute = manifest.routes[match$3.route.id];
 		if (!manifestRoute || !manifestRoute.hasLoader) return false;
-		if (isNew(match$1, index$1) || matchPathChanged(match$1, index$1)) return true;
-		if (match$1.route.shouldRevalidate) {
-			let routeChoice = match$1.route.shouldRevalidate({
+		if (isNew(match$3, index$1) || matchPathChanged(match$3, index$1)) return true;
+		if (match$3.route.shouldRevalidate) {
+			let routeChoice = match$3.route.shouldRevalidate({
 				currentUrl: new URL(location.pathname + location.search + location.hash, window.origin),
 				currentParams: currentMatches[0]?.params || {},
 				nextUrl: new URL(page, window.origin),
-				nextParams: match$1.params,
+				nextParams: match$3.params,
 				defaultShouldRevalidate: true
 			});
 			if (typeof routeChoice === "boolean") return routeChoice;
@@ -16617,8 +16617,8 @@ function getNewMatchesForLinks(page, nextMatches, currentMatches, manifest, loca
 	return [];
 }
 function getModuleLinkHrefs(matches, manifest, { includeHydrateFallback } = {}) {
-	return dedupeHrefs(matches.map((match$1) => {
-		let route = manifest.routes[match$1.route.id];
+	return dedupeHrefs(matches.map((match$3) => {
+		let route = manifest.routes[match$3.route.id];
 		if (!route) return [];
 		let hrefs = [route.module];
 		if (route.clientActionModule) hrefs = hrefs.concat(route.clientActionModule);
@@ -17128,7 +17128,7 @@ function useFormAction(action, { relative } = {}) {
 	let { basename } = import_react.useContext(NavigationContext);
 	let routeContext = import_react.useContext(RouteContext);
 	invariant$1(routeContext, "useFormAction must be used inside a RouteContext");
-	let [match$1] = routeContext.matches.slice(-1);
+	let [match$3] = routeContext.matches.slice(-1);
 	let path$1 = { ...useResolvedPath(action ? action : ".", { relative }) };
 	let location = useLocation();
 	if (action == null) {
@@ -17142,7 +17142,7 @@ function useFormAction(action, { relative } = {}) {
 			path$1.search = qs ? `?${qs}` : "";
 		}
 	}
-	if ((!action || action === ".") && match$1.route.index) path$1.search = path$1.search ? path$1.search.replace(/^\?/, "?index&") : "?index";
+	if ((!action || action === ".") && match$3.route.index) path$1.search = path$1.search ? path$1.search.replace(/^\?/, "?index&") : "?index";
 	if (basename !== "/") path$1.pathname = path$1.pathname === "/" ? basename : joinPaths([basename, path$1.pathname]);
 	return createPath(path$1);
 }
@@ -17572,15 +17572,15 @@ var require_react_jsx_runtime_development = /* @__PURE__ */ __commonJSMin(((expo
 		function isValidElement$7(object$1) {
 			return "object" === typeof object$1 && null !== object$1 && object$1.$$typeof === REACT_ELEMENT_TYPE;
 		}
-		var React$40 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React$40.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty$12 = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
+		var React$41 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React$41.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty$12 = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
 			return null;
 		};
-		React$40 = { react_stack_bottom_frame: function(callStackForError) {
+		React$41 = { react_stack_bottom_frame: function(callStackForError) {
 			return callStackForError();
 		} };
 		var specialPropKeyWarningShown;
 		var didWarnAboutElementRef = {};
-		var unknownOwnerDebugStack = React$40.react_stack_bottom_frame.bind(React$40, UnknownOwner)();
+		var unknownOwnerDebugStack = React$41.react_stack_bottom_frame.bind(React$41, UnknownOwner)();
 		var unknownOwnerDebugTask = createTask(getTaskName(UnknownOwner));
 		var didWarnAboutKeySpread = {};
 		exports.Fragment = REACT_FRAGMENT_TYPE;
@@ -18848,7 +18848,7 @@ const cva = (base, config$1) => (props) => {
 * See the LICENSE file in the root directory of this source tree.
 */
 var toKebabCase = (string$2) => string$2.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-var toCamelCase = (string$2) => string$2.replace(/^([A-Z])|[\s-_]+(\w)/g, (match$1, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
+var toCamelCase = (string$2) => string$2.replace(/^([A-Z])|[\s-_]+(\w)/g, (match$3, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
 var toPascalCase = (string$2) => {
 	const camelCase = toCamelCase(string$2);
 	return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
@@ -19109,6 +19109,22 @@ var Funnel = createLucideIcon("funnel", [["path", {
 	d: "M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z",
 	key: "sc7q7i"
 }]]);
+var Globe = createLucideIcon("globe", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20",
+		key: "13o1zl"
+	}],
+	["path", {
+		d: "M2 12h20",
+		key: "9i4pu4"
+	}]
+]);
 var House = createLucideIcon("house", [["path", {
 	d: "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8",
 	key: "5wwlr5"
@@ -26278,36 +26294,2122 @@ const useOrderStore = () => {
 	return context;
 };
 var orderStore_default = useOrderStore;
+function buildFormatLongFn(args) {
+	return (options$1 = {}) => {
+		const width = options$1.width ? String(options$1.width) : args.defaultWidth;
+		return args.formats[width] || args.formats[args.defaultWidth];
+	};
+}
+function buildLocalizeFn(args) {
+	return (value, options$1) => {
+		const context = options$1?.context ? String(options$1.context) : "standalone";
+		let valuesArray;
+		if (context === "formatting" && args.formattingValues) {
+			const defaultWidth = args.defaultFormattingWidth || args.defaultWidth;
+			const width = options$1?.width ? String(options$1.width) : defaultWidth;
+			valuesArray = args.formattingValues[width] || args.formattingValues[defaultWidth];
+		} else {
+			const defaultWidth = args.defaultWidth;
+			const width = options$1?.width ? String(options$1.width) : args.defaultWidth;
+			valuesArray = args.values[width] || args.values[defaultWidth];
+		}
+		const index$1 = args.argumentCallback ? args.argumentCallback(value) : value;
+		return valuesArray[index$1];
+	};
+}
+function buildMatchFn(args) {
+	return (string$2, options$1 = {}) => {
+		const width = options$1.width;
+		const matchPattern = width && args.matchPatterns[width] || args.matchPatterns[args.defaultMatchWidth];
+		const matchResult = string$2.match(matchPattern);
+		if (!matchResult) return null;
+		const matchedString = matchResult[0];
+		const parsePatterns = width && args.parsePatterns[width] || args.parsePatterns[args.defaultParseWidth];
+		const key = Array.isArray(parsePatterns) ? findIndex$1(parsePatterns, (pattern) => pattern.test(matchedString)) : findKey(parsePatterns, (pattern) => pattern.test(matchedString));
+		let value;
+		value = args.valueCallback ? args.valueCallback(key) : key;
+		value = options$1.valueCallback ? options$1.valueCallback(value) : value;
+		const rest = string$2.slice(matchedString.length);
+		return {
+			value,
+			rest
+		};
+	};
+}
+function findKey(object$1, predicate) {
+	for (const key in object$1) if (Object.prototype.hasOwnProperty.call(object$1, key) && predicate(object$1[key])) return key;
+}
+function findIndex$1(array$1, predicate) {
+	for (let key = 0; key < array$1.length; key++) if (predicate(array$1[key])) return key;
+}
+function buildMatchPatternFn(args) {
+	return (string$2, options$1 = {}) => {
+		const matchResult = string$2.match(args.matchPattern);
+		if (!matchResult) return null;
+		const matchedString = matchResult[0];
+		const parseResult = string$2.match(args.parsePattern);
+		if (!parseResult) return null;
+		let value = args.valueCallback ? args.valueCallback(parseResult[0]) : parseResult[0];
+		value = options$1.valueCallback ? options$1.valueCallback(value) : value;
+		const rest = string$2.slice(matchedString.length);
+		return {
+			value,
+			rest
+		};
+	};
+}
+const daysInYear = 365.2425;
+Math.pow(10, 8) * 24 * 60 * 60 * 1e3;
+const millisecondsInWeek = 6048e5;
+const millisecondsInDay = 864e5;
+const millisecondsInMinute = 6e4;
+const millisecondsInHour = 36e5;
+const secondsInDay = 3600 * 24;
+secondsInDay * 7;
+secondsInDay * daysInYear / 12 * 3;
+const constructFromSymbol = Symbol.for("constructDateFrom");
+function constructFrom(date$3, value) {
+	if (typeof date$3 === "function") return date$3(value);
+	if (date$3 && typeof date$3 === "object" && constructFromSymbol in date$3) return date$3[constructFromSymbol](value);
+	if (date$3 instanceof Date) return new date$3.constructor(value);
+	return new Date(value);
+}
+function normalizeDates(context, ...dates) {
+	const normalize$1 = constructFrom.bind(null, context || dates.find((date$3) => typeof date$3 === "object"));
+	return dates.map(normalize$1);
+}
+var defaultOptions$1 = {};
+function getDefaultOptions() {
+	return defaultOptions$1;
+}
+function toDate(argument, context) {
+	return constructFrom(context || argument, argument);
+}
+function startOfWeek(date$3, options$1) {
+	const defaultOptions$2 = getDefaultOptions();
+	const weekStartsOn = options$1?.weekStartsOn ?? options$1?.locale?.options?.weekStartsOn ?? defaultOptions$2.weekStartsOn ?? defaultOptions$2.locale?.options?.weekStartsOn ?? 0;
+	const _date = toDate(date$3, options$1?.in);
+	const day = _date.getDay();
+	const diff = (day < weekStartsOn ? 7 : 0) + day - weekStartsOn;
+	_date.setDate(_date.getDate() - diff);
+	_date.setHours(0, 0, 0, 0);
+	return _date;
+}
+function isSameWeek(laterDate, earlierDate, options$1) {
+	const [laterDate_, earlierDate_] = normalizeDates(options$1?.in, laterDate, earlierDate);
+	return +startOfWeek(laterDate_, options$1) === +startOfWeek(earlierDate_, options$1);
+}
+var formatDistanceLocale$2 = {
+	lessThanXSeconds: {
+		one: "less than a second",
+		other: "less than {{count}} seconds"
+	},
+	xSeconds: {
+		one: "1 second",
+		other: "{{count}} seconds"
+	},
+	halfAMinute: "half a minute",
+	lessThanXMinutes: {
+		one: "less than a minute",
+		other: "less than {{count}} minutes"
+	},
+	xMinutes: {
+		one: "1 minute",
+		other: "{{count}} minutes"
+	},
+	aboutXHours: {
+		one: "about 1 hour",
+		other: "about {{count}} hours"
+	},
+	xHours: {
+		one: "1 hour",
+		other: "{{count}} hours"
+	},
+	xDays: {
+		one: "1 day",
+		other: "{{count}} days"
+	},
+	aboutXWeeks: {
+		one: "about 1 week",
+		other: "about {{count}} weeks"
+	},
+	xWeeks: {
+		one: "1 week",
+		other: "{{count}} weeks"
+	},
+	aboutXMonths: {
+		one: "about 1 month",
+		other: "about {{count}} months"
+	},
+	xMonths: {
+		one: "1 month",
+		other: "{{count}} months"
+	},
+	aboutXYears: {
+		one: "about 1 year",
+		other: "about {{count}} years"
+	},
+	xYears: {
+		one: "1 year",
+		other: "{{count}} years"
+	},
+	overXYears: {
+		one: "over 1 year",
+		other: "over {{count}} years"
+	},
+	almostXYears: {
+		one: "almost 1 year",
+		other: "almost {{count}} years"
+	}
+};
+const formatDistance$2 = (token, count$3, options$1) => {
+	let result;
+	const tokenValue = formatDistanceLocale$2[token];
+	if (typeof tokenValue === "string") result = tokenValue;
+	else if (count$3 === 1) result = tokenValue.one;
+	else result = tokenValue.other.replace("{{count}}", count$3.toString());
+	if (options$1?.addSuffix) if (options$1.comparison && options$1.comparison > 0) return "in " + result;
+	else return result + " ago";
+	return result;
+};
+var formatRelativeLocale$2 = {
+	lastWeek: "'last' eeee 'at' p",
+	yesterday: "'yesterday at' p",
+	today: "'today at' p",
+	tomorrow: "'tomorrow at' p",
+	nextWeek: "eeee 'at' p",
+	other: "P"
+};
+const formatRelative$2 = (token, _date, _baseDate, _options) => formatRelativeLocale$2[token];
+var eraValues$2 = {
+	narrow: ["B", "A"],
+	abbreviated: ["BC", "AD"],
+	wide: ["Before Christ", "Anno Domini"]
+};
+var quarterValues$2 = {
+	narrow: [
+		"1",
+		"2",
+		"3",
+		"4"
+	],
+	abbreviated: [
+		"Q1",
+		"Q2",
+		"Q3",
+		"Q4"
+	],
+	wide: [
+		"1st quarter",
+		"2nd quarter",
+		"3rd quarter",
+		"4th quarter"
+	]
+};
+var monthValues$2 = {
+	narrow: [
+		"J",
+		"F",
+		"M",
+		"A",
+		"M",
+		"J",
+		"J",
+		"A",
+		"S",
+		"O",
+		"N",
+		"D"
+	],
+	abbreviated: [
+		"Jan",
+		"Feb",
+		"Mar",
+		"Apr",
+		"May",
+		"Jun",
+		"Jul",
+		"Aug",
+		"Sep",
+		"Oct",
+		"Nov",
+		"Dec"
+	],
+	wide: [
+		"January",
+		"February",
+		"March",
+		"April",
+		"May",
+		"June",
+		"July",
+		"August",
+		"September",
+		"October",
+		"November",
+		"December"
+	]
+};
+var dayValues$2 = {
+	narrow: [
+		"S",
+		"M",
+		"T",
+		"W",
+		"T",
+		"F",
+		"S"
+	],
+	short: [
+		"Su",
+		"Mo",
+		"Tu",
+		"We",
+		"Th",
+		"Fr",
+		"Sa"
+	],
+	abbreviated: [
+		"Sun",
+		"Mon",
+		"Tue",
+		"Wed",
+		"Thu",
+		"Fri",
+		"Sat"
+	],
+	wide: [
+		"Sunday",
+		"Monday",
+		"Tuesday",
+		"Wednesday",
+		"Thursday",
+		"Friday",
+		"Saturday"
+	]
+};
+var dayPeriodValues$2 = {
+	narrow: {
+		am: "a",
+		pm: "p",
+		midnight: "mi",
+		noon: "n",
+		morning: "morning",
+		afternoon: "afternoon",
+		evening: "evening",
+		night: "night"
+	},
+	abbreviated: {
+		am: "AM",
+		pm: "PM",
+		midnight: "midnight",
+		noon: "noon",
+		morning: "morning",
+		afternoon: "afternoon",
+		evening: "evening",
+		night: "night"
+	},
+	wide: {
+		am: "a.m.",
+		pm: "p.m.",
+		midnight: "midnight",
+		noon: "noon",
+		morning: "morning",
+		afternoon: "afternoon",
+		evening: "evening",
+		night: "night"
+	}
+};
+var formattingDayPeriodValues$2 = {
+	narrow: {
+		am: "a",
+		pm: "p",
+		midnight: "mi",
+		noon: "n",
+		morning: "in the morning",
+		afternoon: "in the afternoon",
+		evening: "in the evening",
+		night: "at night"
+	},
+	abbreviated: {
+		am: "AM",
+		pm: "PM",
+		midnight: "midnight",
+		noon: "noon",
+		morning: "in the morning",
+		afternoon: "in the afternoon",
+		evening: "in the evening",
+		night: "at night"
+	},
+	wide: {
+		am: "a.m.",
+		pm: "p.m.",
+		midnight: "midnight",
+		noon: "noon",
+		morning: "in the morning",
+		afternoon: "in the afternoon",
+		evening: "in the evening",
+		night: "at night"
+	}
+};
+var ordinalNumber$2 = (dirtyNumber, _options) => {
+	const number$5 = Number(dirtyNumber);
+	const rem100 = number$5 % 100;
+	if (rem100 > 20 || rem100 < 10) switch (rem100 % 10) {
+		case 1: return number$5 + "st";
+		case 2: return number$5 + "nd";
+		case 3: return number$5 + "rd";
+	}
+	return number$5 + "th";
+};
+const localize$2 = {
+	ordinalNumber: ordinalNumber$2,
+	era: buildLocalizeFn({
+		values: eraValues$2,
+		defaultWidth: "wide"
+	}),
+	quarter: buildLocalizeFn({
+		values: quarterValues$2,
+		defaultWidth: "wide",
+		argumentCallback: (quarter) => quarter - 1
+	}),
+	month: buildLocalizeFn({
+		values: monthValues$2,
+		defaultWidth: "wide"
+	}),
+	day: buildLocalizeFn({
+		values: dayValues$2,
+		defaultWidth: "wide"
+	}),
+	dayPeriod: buildLocalizeFn({
+		values: dayPeriodValues$2,
+		defaultWidth: "wide",
+		formattingValues: formattingDayPeriodValues$2,
+		defaultFormattingWidth: "wide"
+	})
+};
+const match$2 = {
+	ordinalNumber: buildMatchPatternFn({
+		matchPattern: /^(\d+)(th|st|nd|rd)?/i,
+		parsePattern: /\d+/i,
+		valueCallback: (value) => parseInt(value, 10)
+	}),
+	era: buildMatchFn({
+		matchPatterns: {
+			narrow: /^(b|a)/i,
+			abbreviated: /^(b\.?\s?c\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?)/i,
+			wide: /^(before christ|before common era|anno domini|common era)/i
+		},
+		defaultMatchWidth: "wide",
+		parsePatterns: { any: [/^b/i, /^(a|c)/i] },
+		defaultParseWidth: "any"
+	}),
+	quarter: buildMatchFn({
+		matchPatterns: {
+			narrow: /^[1234]/i,
+			abbreviated: /^q[1234]/i,
+			wide: /^[1234](th|st|nd|rd)? quarter/i
+		},
+		defaultMatchWidth: "wide",
+		parsePatterns: { any: [
+			/1/i,
+			/2/i,
+			/3/i,
+			/4/i
+		] },
+		defaultParseWidth: "any",
+		valueCallback: (index$1) => index$1 + 1
+	}),
+	month: buildMatchFn({
+		matchPatterns: {
+			narrow: /^[jfmasond]/i,
+			abbreviated: /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i,
+			wide: /^(january|february|march|april|may|june|july|august|september|october|november|december)/i
+		},
+		defaultMatchWidth: "wide",
+		parsePatterns: {
+			narrow: [
+				/^j/i,
+				/^f/i,
+				/^m/i,
+				/^a/i,
+				/^m/i,
+				/^j/i,
+				/^j/i,
+				/^a/i,
+				/^s/i,
+				/^o/i,
+				/^n/i,
+				/^d/i
+			],
+			any: [
+				/^ja/i,
+				/^f/i,
+				/^mar/i,
+				/^ap/i,
+				/^may/i,
+				/^jun/i,
+				/^jul/i,
+				/^au/i,
+				/^s/i,
+				/^o/i,
+				/^n/i,
+				/^d/i
+			]
+		},
+		defaultParseWidth: "any"
+	}),
+	day: buildMatchFn({
+		matchPatterns: {
+			narrow: /^[smtwf]/i,
+			short: /^(su|mo|tu|we|th|fr|sa)/i,
+			abbreviated: /^(sun|mon|tue|wed|thu|fri|sat)/i,
+			wide: /^(sunday|monday|tuesday|wednesday|thursday|friday|saturday)/i
+		},
+		defaultMatchWidth: "wide",
+		parsePatterns: {
+			narrow: [
+				/^s/i,
+				/^m/i,
+				/^t/i,
+				/^w/i,
+				/^t/i,
+				/^f/i,
+				/^s/i
+			],
+			any: [
+				/^su/i,
+				/^m/i,
+				/^tu/i,
+				/^w/i,
+				/^th/i,
+				/^f/i,
+				/^sa/i
+			]
+		},
+		defaultParseWidth: "any"
+	}),
+	dayPeriod: buildMatchFn({
+		matchPatterns: {
+			narrow: /^(a|p|mi|n|(in the|at) (morning|afternoon|evening|night))/i,
+			any: /^([ap]\.?\s?m\.?|midnight|noon|(in the|at) (morning|afternoon|evening|night))/i
+		},
+		defaultMatchWidth: "any",
+		parsePatterns: { any: {
+			am: /^a/i,
+			pm: /^p/i,
+			midnight: /^mi/i,
+			noon: /^no/i,
+			morning: /morning/i,
+			afternoon: /afternoon/i,
+			evening: /evening/i,
+			night: /night/i
+		} },
+		defaultParseWidth: "any"
+	})
+};
+const enUS = {
+	code: "en-US",
+	formatDistance: formatDistance$2,
+	formatLong: {
+		date: buildFormatLongFn({
+			formats: {
+				full: "EEEE, MMMM do, y",
+				long: "MMMM do, y",
+				medium: "MMM d, y",
+				short: "MM/dd/yyyy"
+			},
+			defaultWidth: "full"
+		}),
+		time: buildFormatLongFn({
+			formats: {
+				full: "h:mm:ss a zzzz",
+				long: "h:mm:ss a z",
+				medium: "h:mm:ss a",
+				short: "h:mm a"
+			},
+			defaultWidth: "full"
+		}),
+		dateTime: buildFormatLongFn({
+			formats: {
+				full: "{{date}} 'at' {{time}}",
+				long: "{{date}} 'at' {{time}}",
+				medium: "{{date}}, {{time}}",
+				short: "{{date}}, {{time}}"
+			},
+			defaultWidth: "full"
+		})
+	},
+	formatRelative: formatRelative$2,
+	localize: localize$2,
+	match: match$2,
+	options: {
+		weekStartsOn: 0,
+		firstWeekContainsDate: 1
+	}
+};
+var formatDistanceLocale$1 = {
+	lessThanXSeconds: {
+		one: "menos de um segundo",
+		other: "menos de {{count}} segundos"
+	},
+	xSeconds: {
+		one: "1 segundo",
+		other: "{{count}} segundos"
+	},
+	halfAMinute: "meio minuto",
+	lessThanXMinutes: {
+		one: "menos de um minuto",
+		other: "menos de {{count}} minutos"
+	},
+	xMinutes: {
+		one: "1 minuto",
+		other: "{{count}} minutos"
+	},
+	aboutXHours: {
+		one: "cerca de 1 hora",
+		other: "cerca de {{count}} horas"
+	},
+	xHours: {
+		one: "1 hora",
+		other: "{{count}} horas"
+	},
+	xDays: {
+		one: "1 dia",
+		other: "{{count}} dias"
+	},
+	aboutXWeeks: {
+		one: "cerca de 1 semana",
+		other: "cerca de {{count}} semanas"
+	},
+	xWeeks: {
+		one: "1 semana",
+		other: "{{count}} semanas"
+	},
+	aboutXMonths: {
+		one: "cerca de 1 mês",
+		other: "cerca de {{count}} meses"
+	},
+	xMonths: {
+		one: "1 mês",
+		other: "{{count}} meses"
+	},
+	aboutXYears: {
+		one: "cerca de 1 ano",
+		other: "cerca de {{count}} anos"
+	},
+	xYears: {
+		one: "1 ano",
+		other: "{{count}} anos"
+	},
+	overXYears: {
+		one: "mais de 1 ano",
+		other: "mais de {{count}} anos"
+	},
+	almostXYears: {
+		one: "quase 1 ano",
+		other: "quase {{count}} anos"
+	}
+};
+const formatDistance$1 = (token, count$3, options$1) => {
+	let result;
+	const tokenValue = formatDistanceLocale$1[token];
+	if (typeof tokenValue === "string") result = tokenValue;
+	else if (count$3 === 1) result = tokenValue.one;
+	else result = tokenValue.other.replace("{{count}}", String(count$3));
+	if (options$1?.addSuffix) if (options$1.comparison && options$1.comparison > 0) return "em " + result;
+	else return "há " + result;
+	return result;
+};
+const formatLong$1 = {
+	date: buildFormatLongFn({
+		formats: {
+			full: "EEEE, d 'de' MMMM 'de' y",
+			long: "d 'de' MMMM 'de' y",
+			medium: "d MMM y",
+			short: "dd/MM/yyyy"
+		},
+		defaultWidth: "full"
+	}),
+	time: buildFormatLongFn({
+		formats: {
+			full: "HH:mm:ss zzzz",
+			long: "HH:mm:ss z",
+			medium: "HH:mm:ss",
+			short: "HH:mm"
+		},
+		defaultWidth: "full"
+	}),
+	dateTime: buildFormatLongFn({
+		formats: {
+			full: "{{date}} 'às' {{time}}",
+			long: "{{date}} 'às' {{time}}",
+			medium: "{{date}}, {{time}}",
+			short: "{{date}}, {{time}}"
+		},
+		defaultWidth: "full"
+	})
+};
+var formatRelativeLocale$1 = {
+	lastWeek: (date$3) => {
+		const weekday = date$3.getDay();
+		return "'" + (weekday === 0 || weekday === 6 ? "último" : "última") + "' eeee 'às' p";
+	},
+	yesterday: "'ontem às' p",
+	today: "'hoje às' p",
+	tomorrow: "'amanhã às' p",
+	nextWeek: "eeee 'às' p",
+	other: "P"
+};
+const formatRelative$1 = (token, date$3, _baseDate, _options) => {
+	const format$2 = formatRelativeLocale$1[token];
+	if (typeof format$2 === "function") return format$2(date$3);
+	return format$2;
+};
+var eraValues$1 = {
+	narrow: ["AC", "DC"],
+	abbreviated: ["AC", "DC"],
+	wide: ["antes de cristo", "depois de cristo"]
+};
+var quarterValues$1 = {
+	narrow: [
+		"1",
+		"2",
+		"3",
+		"4"
+	],
+	abbreviated: [
+		"T1",
+		"T2",
+		"T3",
+		"T4"
+	],
+	wide: [
+		"1º trimestre",
+		"2º trimestre",
+		"3º trimestre",
+		"4º trimestre"
+	]
+};
+var monthValues$1 = {
+	narrow: [
+		"j",
+		"f",
+		"m",
+		"a",
+		"m",
+		"j",
+		"j",
+		"a",
+		"s",
+		"o",
+		"n",
+		"d"
+	],
+	abbreviated: [
+		"jan",
+		"fev",
+		"mar",
+		"abr",
+		"mai",
+		"jun",
+		"jul",
+		"ago",
+		"set",
+		"out",
+		"nov",
+		"dez"
+	],
+	wide: [
+		"janeiro",
+		"fevereiro",
+		"março",
+		"abril",
+		"maio",
+		"junho",
+		"julho",
+		"agosto",
+		"setembro",
+		"outubro",
+		"novembro",
+		"dezembro"
+	]
+};
+var dayValues$1 = {
+	narrow: [
+		"D",
+		"S",
+		"T",
+		"Q",
+		"Q",
+		"S",
+		"S"
+	],
+	short: [
+		"dom",
+		"seg",
+		"ter",
+		"qua",
+		"qui",
+		"sex",
+		"sab"
+	],
+	abbreviated: [
+		"domingo",
+		"segunda",
+		"terça",
+		"quarta",
+		"quinta",
+		"sexta",
+		"sábado"
+	],
+	wide: [
+		"domingo",
+		"segunda-feira",
+		"terça-feira",
+		"quarta-feira",
+		"quinta-feira",
+		"sexta-feira",
+		"sábado"
+	]
+};
+var dayPeriodValues$1 = {
+	narrow: {
+		am: "a",
+		pm: "p",
+		midnight: "mn",
+		noon: "md",
+		morning: "manhã",
+		afternoon: "tarde",
+		evening: "tarde",
+		night: "noite"
+	},
+	abbreviated: {
+		am: "AM",
+		pm: "PM",
+		midnight: "meia-noite",
+		noon: "meio-dia",
+		morning: "manhã",
+		afternoon: "tarde",
+		evening: "tarde",
+		night: "noite"
+	},
+	wide: {
+		am: "a.m.",
+		pm: "p.m.",
+		midnight: "meia-noite",
+		noon: "meio-dia",
+		morning: "manhã",
+		afternoon: "tarde",
+		evening: "tarde",
+		night: "noite"
+	}
+};
+var formattingDayPeriodValues$1 = {
+	narrow: {
+		am: "a",
+		pm: "p",
+		midnight: "mn",
+		noon: "md",
+		morning: "da manhã",
+		afternoon: "da tarde",
+		evening: "da tarde",
+		night: "da noite"
+	},
+	abbreviated: {
+		am: "AM",
+		pm: "PM",
+		midnight: "meia-noite",
+		noon: "meio-dia",
+		morning: "da manhã",
+		afternoon: "da tarde",
+		evening: "da tarde",
+		night: "da noite"
+	},
+	wide: {
+		am: "a.m.",
+		pm: "p.m.",
+		midnight: "meia-noite",
+		noon: "meio-dia",
+		morning: "da manhã",
+		afternoon: "da tarde",
+		evening: "da tarde",
+		night: "da noite"
+	}
+};
+var ordinalNumber$1 = (dirtyNumber, options$1) => {
+	const number$5 = Number(dirtyNumber);
+	if (options$1?.unit === "week") return number$5 + "ª";
+	return number$5 + "º";
+};
+const ptBR = {
+	code: "pt-BR",
+	formatDistance: formatDistance$1,
+	formatLong: formatLong$1,
+	formatRelative: formatRelative$1,
+	localize: {
+		ordinalNumber: ordinalNumber$1,
+		era: buildLocalizeFn({
+			values: eraValues$1,
+			defaultWidth: "wide"
+		}),
+		quarter: buildLocalizeFn({
+			values: quarterValues$1,
+			defaultWidth: "wide",
+			argumentCallback: (quarter) => quarter - 1
+		}),
+		month: buildLocalizeFn({
+			values: monthValues$1,
+			defaultWidth: "wide"
+		}),
+		day: buildLocalizeFn({
+			values: dayValues$1,
+			defaultWidth: "wide"
+		}),
+		dayPeriod: buildLocalizeFn({
+			values: dayPeriodValues$1,
+			defaultWidth: "wide",
+			formattingValues: formattingDayPeriodValues$1,
+			defaultFormattingWidth: "wide"
+		})
+	},
+	match: {
+		ordinalNumber: buildMatchPatternFn({
+			matchPattern: /^(\d+)[ºªo]?/i,
+			parsePattern: /\d+/i,
+			valueCallback: (value) => parseInt(value, 10)
+		}),
+		era: buildMatchFn({
+			matchPatterns: {
+				narrow: /^(ac|dc|a|d)/i,
+				abbreviated: /^(a\.?\s?c\.?|d\.?\s?c\.?)/i,
+				wide: /^(antes de cristo|depois de cristo)/i
+			},
+			defaultMatchWidth: "wide",
+			parsePatterns: {
+				any: [/^ac/i, /^dc/i],
+				wide: [/^antes de cristo/i, /^depois de cristo/i]
+			},
+			defaultParseWidth: "any"
+		}),
+		quarter: buildMatchFn({
+			matchPatterns: {
+				narrow: /^[1234]/i,
+				abbreviated: /^T[1234]/i,
+				wide: /^[1234](º)? trimestre/i
+			},
+			defaultMatchWidth: "wide",
+			parsePatterns: { any: [
+				/1/i,
+				/2/i,
+				/3/i,
+				/4/i
+			] },
+			defaultParseWidth: "any",
+			valueCallback: (index$1) => index$1 + 1
+		}),
+		month: buildMatchFn({
+			matchPatterns: {
+				narrow: /^[jfmajsond]/i,
+				abbreviated: /^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)/i,
+				wide: /^(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)/i
+			},
+			defaultMatchWidth: "wide",
+			parsePatterns: {
+				narrow: [
+					/^j/i,
+					/^f/i,
+					/^m/i,
+					/^a/i,
+					/^m/i,
+					/^j/i,
+					/^j/i,
+					/^a/i,
+					/^s/i,
+					/^o/i,
+					/^n/i,
+					/^d/i
+				],
+				any: [
+					/^ja/i,
+					/^fev/i,
+					/^mar/i,
+					/^abr/i,
+					/^mai/i,
+					/^jun/i,
+					/^jul/i,
+					/^ago/i,
+					/^set/i,
+					/^out/i,
+					/^nov/i,
+					/^dez/i
+				]
+			},
+			defaultParseWidth: "any"
+		}),
+		day: buildMatchFn({
+			matchPatterns: {
+				narrow: /^(dom|[23456]ª?|s[aá]b)/i,
+				short: /^(dom|[23456]ª?|s[aá]b)/i,
+				abbreviated: /^(dom|seg|ter|qua|qui|sex|s[aá]b)/i,
+				wide: /^(domingo|(segunda|ter[cç]a|quarta|quinta|sexta)([- ]feira)?|s[aá]bado)/i
+			},
+			defaultMatchWidth: "wide",
+			parsePatterns: {
+				short: [
+					/^d/i,
+					/^2/i,
+					/^3/i,
+					/^4/i,
+					/^5/i,
+					/^6/i,
+					/^s[aá]/i
+				],
+				narrow: [
+					/^d/i,
+					/^2/i,
+					/^3/i,
+					/^4/i,
+					/^5/i,
+					/^6/i,
+					/^s[aá]/i
+				],
+				any: [
+					/^d/i,
+					/^seg/i,
+					/^t/i,
+					/^qua/i,
+					/^qui/i,
+					/^sex/i,
+					/^s[aá]b/i
+				]
+			},
+			defaultParseWidth: "any"
+		}),
+		dayPeriod: buildMatchFn({
+			matchPatterns: {
+				narrow: /^(a|p|mn|md|(da) (manhã|tarde|noite))/i,
+				any: /^([ap]\.?\s?m\.?|meia[-\s]noite|meio[-\s]dia|(da) (manhã|tarde|noite))/i
+			},
+			defaultMatchWidth: "any",
+			parsePatterns: { any: {
+				am: /^a/i,
+				pm: /^p/i,
+				midnight: /^mn|^meia[-\s]noite/i,
+				noon: /^md|^meio[-\s]dia/i,
+				morning: /manhã/i,
+				afternoon: /tarde/i,
+				evening: /tarde/i,
+				night: /noite/i
+			} },
+			defaultParseWidth: "any"
+		})
+	},
+	options: {
+		weekStartsOn: 0,
+		firstWeekContainsDate: 1
+	}
+};
+var formatDistanceLocale = {
+	lessThanXSeconds: {
+		one: "不到 1 秒",
+		other: "不到 {{count}} 秒"
+	},
+	xSeconds: {
+		one: "1 秒",
+		other: "{{count}} 秒"
+	},
+	halfAMinute: "半分钟",
+	lessThanXMinutes: {
+		one: "不到 1 分钟",
+		other: "不到 {{count}} 分钟"
+	},
+	xMinutes: {
+		one: "1 分钟",
+		other: "{{count}} 分钟"
+	},
+	xHours: {
+		one: "1 小时",
+		other: "{{count}} 小时"
+	},
+	aboutXHours: {
+		one: "大约 1 小时",
+		other: "大约 {{count}} 小时"
+	},
+	xDays: {
+		one: "1 天",
+		other: "{{count}} 天"
+	},
+	aboutXWeeks: {
+		one: "大约 1 个星期",
+		other: "大约 {{count}} 个星期"
+	},
+	xWeeks: {
+		one: "1 个星期",
+		other: "{{count}} 个星期"
+	},
+	aboutXMonths: {
+		one: "大约 1 个月",
+		other: "大约 {{count}} 个月"
+	},
+	xMonths: {
+		one: "1 个月",
+		other: "{{count}} 个月"
+	},
+	aboutXYears: {
+		one: "大约 1 年",
+		other: "大约 {{count}} 年"
+	},
+	xYears: {
+		one: "1 年",
+		other: "{{count}} 年"
+	},
+	overXYears: {
+		one: "超过 1 年",
+		other: "超过 {{count}} 年"
+	},
+	almostXYears: {
+		one: "将近 1 年",
+		other: "将近 {{count}} 年"
+	}
+};
+const formatDistance = (token, count$3, options$1) => {
+	let result;
+	const tokenValue = formatDistanceLocale[token];
+	if (typeof tokenValue === "string") result = tokenValue;
+	else if (count$3 === 1) result = tokenValue.one;
+	else result = tokenValue.other.replace("{{count}}", String(count$3));
+	if (options$1?.addSuffix) if (options$1.comparison && options$1.comparison > 0) return result + "内";
+	else return result + "前";
+	return result;
+};
+const formatLong = {
+	date: buildFormatLongFn({
+		formats: {
+			full: "y'年'M'月'd'日' EEEE",
+			long: "y'年'M'月'd'日'",
+			medium: "yyyy-MM-dd",
+			short: "yy-MM-dd"
+		},
+		defaultWidth: "full"
+	}),
+	time: buildFormatLongFn({
+		formats: {
+			full: "zzzz a h:mm:ss",
+			long: "z a h:mm:ss",
+			medium: "a h:mm:ss",
+			short: "a h:mm"
+		},
+		defaultWidth: "full"
+	}),
+	dateTime: buildFormatLongFn({
+		formats: {
+			full: "{{date}} {{time}}",
+			long: "{{date}} {{time}}",
+			medium: "{{date}} {{time}}",
+			short: "{{date}} {{time}}"
+		},
+		defaultWidth: "full"
+	})
+};
+function checkWeek(date$3, baseDate, options$1) {
+	const baseFormat = "eeee p";
+	if (isSameWeek(date$3, baseDate, options$1)) return baseFormat;
+	else if (date$3.getTime() > baseDate.getTime()) return "'下个'" + baseFormat;
+	return "'上个'" + baseFormat;
+}
+var formatRelativeLocale = {
+	lastWeek: checkWeek,
+	yesterday: "'昨天' p",
+	today: "'今天' p",
+	tomorrow: "'明天' p",
+	nextWeek: checkWeek,
+	other: "PP p"
+};
+const formatRelative = (token, date$3, baseDate, options$1) => {
+	const format$2 = formatRelativeLocale[token];
+	if (typeof format$2 === "function") return format$2(date$3, baseDate, options$1);
+	return format$2;
+};
+var eraValues = {
+	narrow: ["前", "公元"],
+	abbreviated: ["前", "公元"],
+	wide: ["公元前", "公元"]
+};
+var quarterValues = {
+	narrow: [
+		"1",
+		"2",
+		"3",
+		"4"
+	],
+	abbreviated: [
+		"第一季",
+		"第二季",
+		"第三季",
+		"第四季"
+	],
+	wide: [
+		"第一季度",
+		"第二季度",
+		"第三季度",
+		"第四季度"
+	]
+};
+var monthValues = {
+	narrow: [
+		"一",
+		"二",
+		"三",
+		"四",
+		"五",
+		"六",
+		"七",
+		"八",
+		"九",
+		"十",
+		"十一",
+		"十二"
+	],
+	abbreviated: [
+		"1月",
+		"2月",
+		"3月",
+		"4月",
+		"5月",
+		"6月",
+		"7月",
+		"8月",
+		"9月",
+		"10月",
+		"11月",
+		"12月"
+	],
+	wide: [
+		"一月",
+		"二月",
+		"三月",
+		"四月",
+		"五月",
+		"六月",
+		"七月",
+		"八月",
+		"九月",
+		"十月",
+		"十一月",
+		"十二月"
+	]
+};
+var dayValues = {
+	narrow: [
+		"日",
+		"一",
+		"二",
+		"三",
+		"四",
+		"五",
+		"六"
+	],
+	short: [
+		"日",
+		"一",
+		"二",
+		"三",
+		"四",
+		"五",
+		"六"
+	],
+	abbreviated: [
+		"周日",
+		"周一",
+		"周二",
+		"周三",
+		"周四",
+		"周五",
+		"周六"
+	],
+	wide: [
+		"星期日",
+		"星期一",
+		"星期二",
+		"星期三",
+		"星期四",
+		"星期五",
+		"星期六"
+	]
+};
+var dayPeriodValues = {
+	narrow: {
+		am: "上",
+		pm: "下",
+		midnight: "凌晨",
+		noon: "午",
+		morning: "早",
+		afternoon: "下午",
+		evening: "晚",
+		night: "夜"
+	},
+	abbreviated: {
+		am: "上午",
+		pm: "下午",
+		midnight: "凌晨",
+		noon: "中午",
+		morning: "早晨",
+		afternoon: "中午",
+		evening: "晚上",
+		night: "夜间"
+	},
+	wide: {
+		am: "上午",
+		pm: "下午",
+		midnight: "凌晨",
+		noon: "中午",
+		morning: "早晨",
+		afternoon: "中午",
+		evening: "晚上",
+		night: "夜间"
+	}
+};
+var formattingDayPeriodValues = {
+	narrow: {
+		am: "上",
+		pm: "下",
+		midnight: "凌晨",
+		noon: "午",
+		morning: "早",
+		afternoon: "下午",
+		evening: "晚",
+		night: "夜"
+	},
+	abbreviated: {
+		am: "上午",
+		pm: "下午",
+		midnight: "凌晨",
+		noon: "中午",
+		morning: "早晨",
+		afternoon: "中午",
+		evening: "晚上",
+		night: "夜间"
+	},
+	wide: {
+		am: "上午",
+		pm: "下午",
+		midnight: "凌晨",
+		noon: "中午",
+		morning: "早晨",
+		afternoon: "中午",
+		evening: "晚上",
+		night: "夜间"
+	}
+};
+var ordinalNumber = (dirtyNumber, options$1) => {
+	const number$5 = Number(dirtyNumber);
+	switch (options$1?.unit) {
+		case "date": return number$5.toString() + "日";
+		case "hour": return number$5.toString() + "时";
+		case "minute": return number$5.toString() + "分";
+		case "second": return number$5.toString() + "秒";
+		default: return "第 " + number$5.toString();
+	}
+};
+const locales = {
+	en: enUS,
+	pt: ptBR,
+	zh: {
+		code: "zh-CN",
+		formatDistance,
+		formatLong,
+		formatRelative,
+		localize: {
+			ordinalNumber,
+			era: buildLocalizeFn({
+				values: eraValues,
+				defaultWidth: "wide"
+			}),
+			quarter: buildLocalizeFn({
+				values: quarterValues,
+				defaultWidth: "wide",
+				argumentCallback: (quarter) => quarter - 1
+			}),
+			month: buildLocalizeFn({
+				values: monthValues,
+				defaultWidth: "wide"
+			}),
+			day: buildLocalizeFn({
+				values: dayValues,
+				defaultWidth: "wide"
+			}),
+			dayPeriod: buildLocalizeFn({
+				values: dayPeriodValues,
+				defaultWidth: "wide",
+				formattingValues: formattingDayPeriodValues,
+				defaultFormattingWidth: "wide"
+			})
+		},
+		match: {
+			ordinalNumber: buildMatchPatternFn({
+				matchPattern: /^(第\s*)?\d+(日|时|分|秒)?/i,
+				parsePattern: /\d+/i,
+				valueCallback: (value) => parseInt(value, 10)
+			}),
+			era: buildMatchFn({
+				matchPatterns: {
+					narrow: /^(前)/i,
+					abbreviated: /^(前)/i,
+					wide: /^(公元前|公元)/i
+				},
+				defaultMatchWidth: "wide",
+				parsePatterns: { any: [/^(前)/i, /^(公元)/i] },
+				defaultParseWidth: "any"
+			}),
+			quarter: buildMatchFn({
+				matchPatterns: {
+					narrow: /^[1234]/i,
+					abbreviated: /^第[一二三四]刻/i,
+					wide: /^第[一二三四]刻钟/i
+				},
+				defaultMatchWidth: "wide",
+				parsePatterns: { any: [
+					/(1|一)/i,
+					/(2|二)/i,
+					/(3|三)/i,
+					/(4|四)/i
+				] },
+				defaultParseWidth: "any",
+				valueCallback: (index$1) => index$1 + 1
+			}),
+			month: buildMatchFn({
+				matchPatterns: {
+					narrow: /^(一|二|三|四|五|六|七|八|九|十[二一])/i,
+					abbreviated: /^(一|二|三|四|五|六|七|八|九|十[二一]|\d|1[12])月/i,
+					wide: /^(一|二|三|四|五|六|七|八|九|十[二一])月/i
+				},
+				defaultMatchWidth: "wide",
+				parsePatterns: {
+					narrow: [
+						/^一/i,
+						/^二/i,
+						/^三/i,
+						/^四/i,
+						/^五/i,
+						/^六/i,
+						/^七/i,
+						/^八/i,
+						/^九/i,
+						/^十(?!(一|二))/i,
+						/^十一/i,
+						/^十二/i
+					],
+					any: [
+						/^一|1/i,
+						/^二|2/i,
+						/^三|3/i,
+						/^四|4/i,
+						/^五|5/i,
+						/^六|6/i,
+						/^七|7/i,
+						/^八|8/i,
+						/^九|9/i,
+						/^十(?!(一|二))|10/i,
+						/^十一|11/i,
+						/^十二|12/i
+					]
+				},
+				defaultParseWidth: "any"
+			}),
+			day: buildMatchFn({
+				matchPatterns: {
+					narrow: /^[一二三四五六日]/i,
+					short: /^[一二三四五六日]/i,
+					abbreviated: /^周[一二三四五六日]/i,
+					wide: /^星期[一二三四五六日]/i
+				},
+				defaultMatchWidth: "wide",
+				parsePatterns: { any: [
+					/日/i,
+					/一/i,
+					/二/i,
+					/三/i,
+					/四/i,
+					/五/i,
+					/六/i
+				] },
+				defaultParseWidth: "any"
+			}),
+			dayPeriod: buildMatchFn({
+				matchPatterns: { any: /^(上午?|下午?|午夜|[中正]午|早上?|下午|晚上?|凌晨|)/i },
+				defaultMatchWidth: "any",
+				parsePatterns: { any: {
+					am: /^上午?/i,
+					pm: /^下午?/i,
+					midnight: /^午夜/i,
+					noon: /^[中正]午/i,
+					morning: /^早上/i,
+					afternoon: /^下午/i,
+					evening: /^晚上?/i,
+					night: /^凌晨/i
+				} },
+				defaultParseWidth: "any"
+			})
+		},
+		options: {
+			weekStartsOn: 1,
+			firstWeekContainsDate: 4
+		}
+	}
+};
+const translations = {
+	en: {
+		app: {
+			name: "ONYX",
+			subtitle: "Order System",
+			search_placeholder: "Search invoice or customer...",
+			my_account: "My Account",
+			switch_user: "Switch User (Dev Mode)",
+			logout: "Log out"
+		},
+		nav: {
+			dashboard: "Dashboard / Orders",
+			reports: "Reports",
+			products: "Products",
+			users: "User Management",
+			logs: "Activity Logs",
+			main_menu: "Main Menu",
+			admin: "Administration",
+			quick_access: "Quick Access"
+		},
+		common: {
+			add: "Add",
+			new: "New",
+			edit: "Edit",
+			delete: "Delete",
+			save: "Save",
+			cancel: "Cancel",
+			confirm: "Confirm",
+			back: "Back",
+			actions: "Actions",
+			status: "Status",
+			date: "Date",
+			amount: "Amount",
+			currency: "Currency",
+			note: "Note",
+			description: "Description",
+			file: "File",
+			view: "View",
+			download: "Download",
+			remove: "Remove",
+			filter: "Filter",
+			all: "All",
+			search: "Search...",
+			sort_by: "Sort by",
+			details: "Details",
+			pay: "Pay",
+			cost: "Cost",
+			yes: "Yes",
+			no: "No",
+			warning: "Warning"
+		},
+		status: {
+			awaiting_payment: "Awaiting Payment",
+			in_production: "In Production",
+			shipped: "Shipped",
+			finished: "Finished",
+			paid_total: "Paid Total",
+			paid_partial: "Paid Partial",
+			active: "Active",
+			inactive: "Inactive",
+			unpaid: "Unpaid",
+			partial: "Partial",
+			paid: "Paid"
+		},
+		dashboard: {
+			title: "Orders Dashboard",
+			subtitle: "Manage imports, payments, and cash flow.",
+			total_received: "Total Received (Est. USD)",
+			accumulated_cash_in: "Accumulated Cash In",
+			receivable: "Receivable",
+			total_outflows: "Total Outflows (RMB)",
+			suppliers_extra: "Suppliers + Extra Costs",
+			total_committed: "Total Committed",
+			active_orders: "Active Orders",
+			in_progress: "In Progress",
+			total_registered: "Total Registered",
+			order_list: "Order List",
+			no_orders: "No orders found. Create a new order to start.",
+			ref_date: "Ref / Date",
+			customer: "Customer",
+			invoice: "Invoice",
+			total_value: "Total Value",
+			progress: "Progress"
+		},
+		order_form: {
+			title_new: "New Order",
+			title_edit: "Edit Order",
+			subtitle: "Fill in the main order details.",
+			general_data: "General Data",
+			identification: "Order and customer identification.",
+			internal_id: "Order No / Ref",
+			order_date: "Order Date",
+			customer_name: "Customer Name",
+			invoice_no: "Invoice No",
+			invoice_attachment: "Invoice Attachment",
+			order_value: "Order Value",
+			initial_status: "Initial Status",
+			success_create: "Order created successfully!",
+			success_update: "Order updated successfully!",
+			access_denied: "Access Denied",
+			access_denied_msg: "You do not have permission to edit orders."
+		},
+		order_detail: {
+			not_found: "Order Not Found",
+			delete_confirm: "WARNING: This will permanently delete the order and all associated financial records. Continue?",
+			financial_summary: "Financial Summary",
+			order_details: "Order Details",
+			contract_value: "Total Value (Contract)",
+			amount_received: "Amount Received",
+			balance_due: "Balance Due",
+			suppliers_linked: "Suppliers Linked",
+			profit_note: "Profit is calculated by subtracting all supplier payments and extra costs from the total amount received from the customer (converted to RMB).",
+			customer_payments: "Customer Payments",
+			supplier_management: "Supplier Management",
+			supplier_subtitle: "Manage suppliers, factories, and logistics costs.",
+			no_suppliers: "No suppliers registered",
+			add_supplier_hint: "Click \"Add Supplier\" to start tracking costs."
+		},
+		profit: {
+			received_client: "Total Received (Client)",
+			sum_converted: "Sum of converted payments",
+			paid_suppliers: "Paid to Suppliers",
+			executed_payments: "Executed payments",
+			extra_costs: "Extra Costs",
+			logistics_fees: "Logistics and Fees",
+			real_profit: "Real Profit (Cash Flow)",
+			margin: "Margin"
+		},
+		reports: {
+			title: "Financial Reports",
+			subtitle: "Cash flow analysis based on actual payments (Cash Basis).",
+			total_revenue_usd: "Total Revenue (USD)",
+			total_revenue_rmb: "Total Revenue (RMB)",
+			total_expenses_rmb: "Total Expenses (RMB)",
+			net_profit_rmb: "Net Profit (RMB)",
+			monthly_revenue: "Monthly Revenue (USD)",
+			cash_flow: "Cash Flow (RMB)",
+			monthly_details: "Monthly Details",
+			month: "Month",
+			revenue: "Revenue",
+			expenses: "Expenses",
+			net_profit: "Net Profit",
+			total_annual: "TOTAL ANNUAL"
+		},
+		products: {
+			title: "Products",
+			subtitle: "Manage product categories and files.",
+			new_category: "New Category",
+			rename_category: "Rename Category",
+			category_name: "Category Name",
+			delete_category_confirm: "This action cannot be undone. This will permanently delete the category and all associated files.",
+			no_categories: "No categories found",
+			start_creating: "Start by creating a category to organize your product files.",
+			create_first: "Create First Category",
+			add_file: "Add File",
+			files_found: "files found",
+			search_files: "Search files...",
+			no_files: "No files found in this category.",
+			file_name: "File Name",
+			reference_date: "Reference Date",
+			attachment: "Attachment",
+			delete_file_confirm: "This action cannot be undone. The file will be permanently removed from this category."
+		},
+		users: {
+			title: "User Management",
+			subtitle: "Manage system access and roles.",
+			new_user: "New User",
+			edit_user: "Edit User",
+			user: "User",
+			email: "Email",
+			role: "Role",
+			password: "Password",
+			default_pass: "Default: 123456",
+			save_user: "Save User",
+			access_denied: "Access Denied",
+			access_denied_msg: "You do not have permission to view this page."
+		},
+		logs: {
+			title: "Activity Logs",
+			subtitle: "Track all system actions and events.",
+			clear_logs: "Clear Logs",
+			timestamp: "Timestamp",
+			user: "User",
+			action: "Action",
+			target: "Target",
+			no_logs: "No logs recorded yet."
+		},
+		validation: {
+			required: "Required field",
+			positive: "Must be positive",
+			file_required: "File is required"
+		}
+	},
+	pt: {
+		app: {
+			name: "ONYX",
+			subtitle: "Sistema de Pedidos",
+			search_placeholder: "Buscar fatura ou cliente...",
+			my_account: "Minha Conta",
+			switch_user: "Trocar Usuário (Modo Dev)",
+			logout: "Sair"
+		},
+		nav: {
+			dashboard: "Painel / Pedidos",
+			reports: "Relatórios",
+			products: "Produtos",
+			users: "Gestão de Usuários",
+			logs: "Logs de Atividade",
+			main_menu: "Menu Principal",
+			admin: "Administração",
+			quick_access: "Acesso Rápido"
+		},
+		common: {
+			add: "Adicionar",
+			new: "Novo",
+			edit: "Editar",
+			delete: "Excluir",
+			save: "Salvar",
+			cancel: "Cancelar",
+			confirm: "Confirmar",
+			back: "Voltar",
+			actions: "Ações",
+			status: "Status",
+			date: "Data",
+			amount: "Valor",
+			currency: "Moeda",
+			note: "Nota",
+			description: "Descrição",
+			file: "Arquivo",
+			view: "Visualizar",
+			download: "Baixar",
+			remove: "Remover",
+			filter: "Filtrar",
+			all: "Todos",
+			search: "Buscar...",
+			sort_by: "Ordenar por",
+			details: "Detalhes",
+			pay: "Pagar",
+			cost: "Custo",
+			yes: "Sim",
+			no: "Não",
+			warning: "Aviso"
+		},
+		status: {
+			awaiting_payment: "Aguardando Pagto",
+			in_production: "Em Produção",
+			shipped: "Enviado",
+			finished: "Finalizado",
+			paid_total: "Pago Total",
+			paid_partial: "Pago Parcial",
+			active: "Ativo",
+			inactive: "Inativo",
+			unpaid: "Não Pago",
+			partial: "Parcial",
+			paid: "Pago"
+		},
+		dashboard: {
+			title: "Painel de Pedidos",
+			subtitle: "Gerencie importações, pagamentos e fluxo de caixa.",
+			total_received: "Total Recebido (Est. USD)",
+			accumulated_cash_in: "Entrada Acumulada",
+			receivable: "A Receber",
+			total_outflows: "Saídas Totais (RMB)",
+			suppliers_extra: "Fornecedores + Custos Extras",
+			total_committed: "Total Comprometido",
+			active_orders: "Pedidos Ativos",
+			in_progress: "Em Andamento",
+			total_registered: "Total Registrado",
+			order_list: "Lista de Pedidos",
+			no_orders: "Nenhum pedido encontrado. Crie um novo para começar.",
+			ref_date: "Ref / Data",
+			customer: "Cliente",
+			invoice: "Invoice",
+			total_value: "Valor Total",
+			progress: "Progresso"
+		},
+		order_form: {
+			title_new: "Novo Pedido",
+			title_edit: "Editar Pedido",
+			subtitle: "Preencha os detalhes principais do pedido.",
+			general_data: "Dados Gerais",
+			identification: "Identificação do pedido e cliente.",
+			internal_id: "Nº Pedido / Ref",
+			order_date: "Data do Pedido",
+			customer_name: "Nome do Cliente",
+			invoice_no: "Nº Invoice",
+			invoice_attachment: "Anexo da Invoice",
+			order_value: "Valor do Pedido",
+			initial_status: "Status Inicial",
+			success_create: "Pedido criado com sucesso!",
+			success_update: "Pedido atualizado com sucesso!",
+			access_denied: "Acesso Negado",
+			access_denied_msg: "Você não tem permissão para editar pedidos."
+		},
+		order_detail: {
+			not_found: "Pedido Não Encontrado",
+			delete_confirm: "AVISO: Isso excluirá permanentemente o pedido e todos os registros financeiros associados. Continuar?",
+			financial_summary: "Resumo Financeiro",
+			order_details: "Detalhes do Pedido",
+			contract_value: "Valor Total (Contrato)",
+			amount_received: "Valor Recebido",
+			balance_due: "Saldo Devedor",
+			suppliers_linked: "Fornecedores Vinculados",
+			profit_note: "O lucro é calculado subtraindo todos os pagamentos a fornecedores e custos extras do valor total recebido do cliente (convertido para RMB).",
+			customer_payments: "Pagamentos do Cliente",
+			supplier_management: "Gestão de Fornecedores",
+			supplier_subtitle: "Gerencie fornecedores, fábricas e custos logísticos.",
+			no_suppliers: "Nenhum fornecedor registrado",
+			add_supplier_hint: "Clique em \"Adicionar Fornecedor\" para começar."
+		},
+		profit: {
+			received_client: "Total Recebido (Cliente)",
+			sum_converted: "Soma dos pagamentos convertidos",
+			paid_suppliers: "Pago aos Fornecedores",
+			executed_payments: "Pagamentos executados",
+			extra_costs: "Custos Extras",
+			logistics_fees: "Logística e Taxas",
+			real_profit: "Lucro Real (Fluxo)",
+			margin: "Margem"
+		},
+		reports: {
+			title: "Relatórios Financeiros",
+			subtitle: "Análise de fluxo de caixa baseada em pagamentos reais (Regime de Caixa).",
+			total_revenue_usd: "Receita Total (USD)",
+			total_revenue_rmb: "Receita Total (RMB)",
+			total_expenses_rmb: "Despesas Totais (RMB)",
+			net_profit_rmb: "Lucro Líquido (RMB)",
+			monthly_revenue: "Receita Mensal (USD)",
+			cash_flow: "Fluxo de Caixa (RMB)",
+			monthly_details: "Detalhes Mensais",
+			month: "Mês",
+			revenue: "Receita",
+			expenses: "Despesas",
+			net_profit: "Lucro Líq.",
+			total_annual: "TOTAL ANUAL"
+		},
+		products: {
+			title: "Produtos",
+			subtitle: "Gerencie categorias de produtos e arquivos.",
+			new_category: "Nova Categoria",
+			rename_category: "Renomear Categoria",
+			category_name: "Nome da Categoria",
+			delete_category_confirm: "Esta ação não pode ser desfeita. Isso excluirá permanentemente a categoria e todos os arquivos associados.",
+			no_categories: "Nenhuma categoria encontrada",
+			start_creating: "Comece criando uma categoria para organizar seus arquivos de produtos.",
+			create_first: "Criar Primeira Categoria",
+			add_file: "Adicionar Arquivo",
+			files_found: "arquivos encontrados",
+			search_files: "Buscar arquivos...",
+			no_files: "Nenhum arquivo encontrado nesta categoria.",
+			file_name: "Nome do Arquivo",
+			reference_date: "Data de Referência",
+			attachment: "Anexo",
+			delete_file_confirm: "Esta ação não pode ser desfeita. O arquivo será removido permanentemente desta categoria."
+		},
+		users: {
+			title: "Gestão de Usuários",
+			subtitle: "Gerencie acesso e funções do sistema.",
+			new_user: "Novo Usuário",
+			edit_user: "Editar Usuário",
+			user: "Usuário",
+			email: "Email",
+			role: "Função",
+			password: "Senha",
+			default_pass: "Padrão: 123456",
+			save_user: "Salvar Usuário",
+			access_denied: "Acesso Negado",
+			access_denied_msg: "Você não tem permissão para visualizar esta página."
+		},
+		logs: {
+			title: "Logs de Atividade",
+			subtitle: "Rastreie todas as ações e eventos do sistema.",
+			clear_logs: "Limpar Logs",
+			timestamp: "Data/Hora",
+			user: "Usuário",
+			action: "Ação",
+			target: "Alvo",
+			no_logs: "Nenhum log registrado ainda."
+		},
+		validation: {
+			required: "Campo obrigatório",
+			positive: "Deve ser positivo",
+			file_required: "Arquivo obrigatório"
+		}
+	},
+	zh: {
+		app: {
+			name: "ONYX",
+			subtitle: "订单系统",
+			search_placeholder: "搜索发票或客户...",
+			my_account: "我的账户",
+			switch_user: "切换用户 (开发模式)",
+			logout: "登出"
+		},
+		nav: {
+			dashboard: "仪表板 / 订单",
+			reports: "报告",
+			products: "产品",
+			users: "用户管理",
+			logs: "活动日志",
+			main_menu: "主菜单",
+			admin: "管理",
+			quick_access: "快速访问"
+		},
+		common: {
+			add: "添加",
+			new: "新建",
+			edit: "编辑",
+			delete: "删除",
+			save: "保存",
+			cancel: "取消",
+			confirm: "确认",
+			back: "返回",
+			actions: "操作",
+			status: "状态",
+			date: "日期",
+			amount: "金额",
+			currency: "货币",
+			note: "备注",
+			description: "描述",
+			file: "文件",
+			view: "查看",
+			download: "下载",
+			remove: "移除",
+			filter: "筛选",
+			all: "全部",
+			search: "搜索...",
+			sort_by: "排序方式",
+			details: "详情",
+			pay: "支付",
+			cost: "费用",
+			yes: "是",
+			no: "否",
+			warning: "警告"
+		},
+		status: {
+			awaiting_payment: "等待付款",
+			in_production: "生产中",
+			shipped: "已发货",
+			finished: "已完成",
+			paid_total: "全额支付",
+			paid_partial: "部分支付",
+			active: "活跃",
+			inactive: "不活跃",
+			unpaid: "未付",
+			partial: "部分",
+			paid: "已付"
+		},
+		dashboard: {
+			title: "订单仪表板",
+			subtitle: "管理进口、付款和现金流。",
+			total_received: "总收入 (预估美元)",
+			accumulated_cash_in: "累计现金流入",
+			receivable: "应收",
+			total_outflows: "总流出 (人民币)",
+			suppliers_extra: "供应商 + 额外费用",
+			total_committed: "总承诺",
+			active_orders: "活跃订单",
+			in_progress: "进行中",
+			total_registered: "总注册",
+			order_list: "订单列表",
+			no_orders: "未找到订单。创建一个新订单以开始。",
+			ref_date: "参考 / 日期",
+			customer: "客户",
+			invoice: "发票",
+			total_value: "总价值",
+			progress: "进度"
+		},
+		order_form: {
+			title_new: "新订单",
+			title_edit: "编辑订单",
+			subtitle: "填写主要订单详情。",
+			general_data: "一般数据",
+			identification: "订单和客户标识。",
+			internal_id: "订单号 / 参考",
+			order_date: "订单日期",
+			customer_name: "客户名称",
+			invoice_no: "发票号",
+			invoice_attachment: "发票附件",
+			order_value: "订单价值",
+			initial_status: "初始状态",
+			success_create: "订单创建成功！",
+			success_update: "订单更新成功！",
+			access_denied: "访问被拒绝",
+			access_denied_msg: "您没有权限编辑订单。"
+		},
+		order_detail: {
+			not_found: "未找到订单",
+			delete_confirm: "警告：这将永久删除订单及所有相关财务记录。继续吗？",
+			financial_summary: "财务摘要",
+			order_details: "订单详情",
+			contract_value: "总价值 (合同)",
+			amount_received: "已收金额",
+			balance_due: "应付余额",
+			suppliers_linked: "关联供应商",
+			profit_note: "利润是通过从客户收到的总金额（转换为人民币）中减去所有供应商付款和额外费用来计算的。",
+			customer_payments: "客户付款",
+			supplier_management: "供应商管理",
+			supplier_subtitle: "管理供应商、工厂和物流费用。",
+			no_suppliers: "未注册供应商",
+			add_supplier_hint: "点击“添加供应商”开始跟踪成本。"
+		},
+		profit: {
+			received_client: "总收入 (客户)",
+			sum_converted: "已转换付款总和",
+			paid_suppliers: "支付给供应商",
+			executed_payments: "已执行付款",
+			extra_costs: "额外费用",
+			logistics_fees: "物流和费用",
+			real_profit: "实际利润 (现金流)",
+			margin: "利润率"
+		},
+		reports: {
+			title: "财务报告",
+			subtitle: "基于实际付款（收付实现制）的现金流分析。",
+			total_revenue_usd: "总收入 (USD)",
+			total_revenue_rmb: "总收入 (RMB)",
+			total_expenses_rmb: "总支出 (RMB)",
+			net_profit_rmb: "净利润 (RMB)",
+			monthly_revenue: "月收入 (USD)",
+			cash_flow: "现金流 (RMB)",
+			monthly_details: "月度详情",
+			month: "月份",
+			revenue: "收入",
+			expenses: "支出",
+			net_profit: "净利润",
+			total_annual: "年度总计"
+		},
+		products: {
+			title: "产品",
+			subtitle: "管理产品类别和文件。",
+			new_category: "新类别",
+			rename_category: "重命名类别",
+			category_name: "类别名称",
+			delete_category_confirm: "此操作无法撤销。这将永久删除该类别及所有相关文件。",
+			no_categories: "未找到类别",
+			start_creating: "开始创建一个类别来整理您的产品文件。",
+			create_first: "创建第一个类别",
+			add_file: "添加文件",
+			files_found: "个文件已找到",
+			search_files: "搜索文件...",
+			no_files: "在此类别中未找到文件。",
+			file_name: "文件名",
+			reference_date: "参考日期",
+			attachment: "附件",
+			delete_file_confirm: "此操作无法撤销。文件将从此类别中永久删除。"
+		},
+		users: {
+			title: "用户管理",
+			subtitle: "管理系统访问和角色。",
+			new_user: "新用户",
+			edit_user: "编辑用户",
+			user: "用户",
+			email: "电子邮件",
+			role: "角色",
+			password: "密码",
+			default_pass: "默认: 123456",
+			save_user: "保存用户",
+			access_denied: "访问被拒绝",
+			access_denied_msg: "您没有权限查看此页面。"
+		},
+		logs: {
+			title: "活动日志",
+			subtitle: "跟踪所有系统操作和事件。",
+			clear_logs: "清除日志",
+			timestamp: "时间戳",
+			user: "用户",
+			action: "动作",
+			target: "目标",
+			no_logs: "尚无日志记录。"
+		},
+		validation: {
+			required: "必填字段",
+			positive: "必须为正数",
+			file_required: "文件为必填项"
+		}
+	}
+};
+var LanguageContext = (0, import_react.createContext)(void 0);
+const LanguageProvider = ({ children }) => {
+	const [language, setLanguage] = (0, import_react.useState)("en");
+	(0, import_react.useEffect)(() => {
+		const saved = localStorage.getItem("app-language");
+		if (saved && [
+			"en",
+			"pt",
+			"zh"
+		].includes(saved)) setLanguage(saved);
+	}, []);
+	const changeLanguage = (lang) => {
+		setLanguage(lang);
+		localStorage.setItem("app-language", lang);
+	};
+	const t$1 = (key) => {
+		const keys$6 = key.split(".");
+		let value = translations[language];
+		for (const k$1 of keys$6) {
+			if (value === void 0 || value === null) break;
+			value = value[k$1];
+		}
+		if (value === void 0) {
+			console.warn(`Translation missing for key: ${key} in ${language}`);
+			return key;
+		}
+		return value;
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LanguageContext.Provider, {
+		value: {
+			language,
+			setLanguage: changeLanguage,
+			t: t$1,
+			locale: locales[language]
+		},
+		children
+	});
+};
+const useLanguage = () => {
+	const context = (0, import_react.useContext)(LanguageContext);
+	if (!context) throw new Error("useLanguage must be used within a LanguageProvider");
+	return context;
+};
 function AppSidebar() {
 	const location = useLocation();
 	const { recentOrders } = orderStore_default();
 	const { currentUser } = useUserStore();
 	const { state } = useSidebar();
+	const { t: t$1 } = useLanguage();
 	const isCollapsed = state === "collapsed";
 	const isAdmin = currentUser?.role === "Admin";
 	const navItems = [
 		{
-			label: "Dashboard / Orders",
+			label: t$1("nav.dashboard"),
 			icon: House,
 			path: "/orders-amount"
 		},
 		{
-			label: "Reports",
+			label: t$1("nav.reports"),
 			icon: ChartColumn,
 			path: "/orders-amount/reports"
 		},
 		{
-			label: "Products",
+			label: t$1("nav.products"),
 			icon: Package,
 			path: "/products"
 		}
 	];
 	const adminItems = [{
-		label: "User Management",
+		label: t$1("nav.users"),
 		icon: Users,
 		path: "/users"
 	}, {
-		label: "Activity Logs",
+		label: t$1("nav.logs"),
 		icon: ShieldAlert,
 		path: "/logs"
 	}];
@@ -26320,10 +28422,10 @@ function AppSidebar() {
 					className: cn("flex items-center gap-2 font-bold text-xl overflow-hidden transition-all duration-300", isCollapsed ? "w-0 opacity-0" : "w-full opacity-100"),
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "text-primary",
-						children: "ONYX"
+						children: t$1("app.name")
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "text-xs text-muted-foreground whitespace-nowrap",
-						children: "Order System"
+						children: t$1("app.subtitle")
 					})]
 				}), isCollapsed && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 					className: "text-primary font-bold",
@@ -26331,7 +28433,7 @@ function AppSidebar() {
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarContent, { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: "Main Menu" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: navItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.main_menu") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: navItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
 					asChild: true,
 					isActive: location.pathname.startsWith(item.path),
 					tooltip: item.label,
@@ -26340,7 +28442,7 @@ function AppSidebar() {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(item.icon, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
 					})
 				}) }, item.path)) }) })] }),
-				isAdmin && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: "Administration" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: adminItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+				isAdmin && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.admin") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: adminItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
 					asChild: true,
 					isActive: location.pathname.startsWith(item.path),
 					tooltip: item.label,
@@ -26349,7 +28451,7 @@ function AppSidebar() {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(item.icon, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
 					})
 				}) }, item.path)) }) })] }),
-				recentOrders.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: "Quick Access" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: recentOrders.map((order) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+				recentOrders.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.quick_access") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: recentOrders.map((order) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
 					asChild: true,
 					tooltip: order.customer_name,
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
@@ -27637,9 +29739,9 @@ var DropdownMenuShortcut = ({ className, ...props }) => {
 };
 DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
 function Header$1() {
-	useNavigate();
 	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
 	const { currentUser, users, switchUser } = useUserStore();
+	const { t: t$1, language, setLanguage } = useLanguage();
 	const handleSearch = (e) => {
 		e.preventDefault();
 		console.log("Searching for:", searchQuery);
@@ -27654,7 +29756,7 @@ function Header$1() {
 					onSubmit: handleSearch,
 					className: "flex w-full max-w-lg items-center gap-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-						placeholder: "Search invoice or customer...",
+						placeholder: t$1("app.search_placeholder"),
 						className: "rounded-l-full rounded-r-none border-r-0 focus-visible:ring-0 focus-visible:ring-offset-0",
 						value: searchQuery,
 						onChange: (e) => setSearchQuery(e.target.value)
@@ -27671,60 +29773,98 @@ function Header$1() {
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-center gap-2",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-					size: "icon",
-					variant: "ghost",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "h-5 w-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "sr-only",
-						children: "Notifications"
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenu, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuTrigger, {
-					asChild: true,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-						variant: "ghost",
-						className: "gap-2 px-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "h-8 w-8 rounded-full bg-secondary flex items-center justify-center overflow-hidden",
-							children: currentUser?.avatar ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-								src: currentUser.avatar,
-								alt: currentUser.name
-							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, { className: "h-5 w-5" })
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "hidden md:flex flex-col items-start text-xs",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-medium",
-								children: currentUser?.name
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-muted-foreground",
-								children: currentUser?.role
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenu, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuTrigger, {
+						asChild: true,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+							variant: "ghost",
+							size: "icon",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "h-5 w-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "sr-only",
+								children: "Switch Language"
 							})]
-						})]
-					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuContent, {
-					align: "end",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuLabel, { children: "My Account" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuLabel, {
-							className: "font-normal text-xs text-muted-foreground",
-							children: "Switch User (Dev Mode)"
-						}),
-						users.map((u) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
-							onClick: () => switchUser(u.id),
-							className: currentUser?.id === u.id ? "bg-muted" : "",
-							children: [
-								u.name,
-								" - ",
-								u.role
-							]
-						}, u.id)),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
-							className: "text-destructive",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "mr-2 h-4 w-4" }), " Log out"]
 						})
-					]
-				})] })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuContent, {
+						align: "end",
+						children: [
+							{
+								code: "en",
+								label: "English"
+							},
+							{
+								code: "pt",
+								label: "Português"
+							},
+							{
+								code: "zh",
+								label: "中文"
+							}
+						].map((lang) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, {
+							onClick: () => setLanguage(lang.code),
+							className: language === lang.code ? "bg-muted" : "",
+							children: lang.label
+						}, lang.code))
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						size: "icon",
+						variant: "ghost",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "h-5 w-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "sr-only",
+							children: "Notifications"
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenu, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuTrigger, {
+						asChild: true,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+							variant: "ghost",
+							className: "gap-2 px-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-8 w-8 rounded-full bg-secondary flex items-center justify-center overflow-hidden",
+								children: currentUser?.avatar ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+									src: currentUser.avatar,
+									alt: currentUser.name
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, { className: "h-5 w-5" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "hidden md:flex flex-col items-start text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-medium",
+									children: currentUser?.name
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-muted-foreground",
+									children: currentUser?.role
+								})]
+							})]
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuContent, {
+						align: "end",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuLabel, { children: t$1("app.my_account") }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuLabel, {
+								className: "font-normal text-xs text-muted-foreground",
+								children: t$1("app.switch_user")
+							}),
+							users.map((u) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
+								onClick: () => switchUser(u.id),
+								className: currentUser?.id === u.id ? "bg-muted" : "",
+								children: [
+									u.name,
+									" - ",
+									u.role
+								]
+							}, u.id)),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
+								className: "text-destructive",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "mr-2 h-4 w-4" }),
+									" ",
+									t$1("app.logout")
+								]
+							})
+						]
+					})] })
+				]
 			})
 		]
 	});
@@ -27954,6 +30094,7 @@ CardFooter.displayName = "CardFooter";
 function OrdersList() {
 	const { orders } = orderStore_default();
 	const { currentUser } = useUserStore();
+	const { t: t$1 } = useLanguage();
 	const navigate = useNavigate();
 	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const financialSummary = (0, import_react.useMemo)(() => {
@@ -27991,6 +30132,9 @@ function OrdersList() {
 			committedPayableRMB: 0
 		});
 	}, [orders]);
+	const translateStatus = (status) => {
+		return t$1(`status.${status.toLowerCase().replace(/ /g, "_")}`);
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8 animate-in fade-in duration-500",
 		children: [
@@ -27998,10 +30142,10 @@ function OrdersList() {
 				className: "flex flex-col gap-4 md:flex-row md:items-center md:justify-between",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 					className: "text-3xl font-bold tracking-tight",
-					children: "Orders Dashboard"
+					children: t$1("dashboard.title")
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-muted-foreground mt-1",
-					children: "Manage imports, payments, and cash flow."
+					children: t$1("dashboard.subtitle")
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
@@ -28009,13 +30153,21 @@ function OrdersList() {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							variant: "outline",
 							className: "gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingUp, { className: "h-4 w-4" }), " Reports"]
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingUp, { className: "h-4 w-4" }),
+								" ",
+								t$1("nav.reports")
+							]
 						})
 					}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 						to: "/orders-amount/new",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							className: "gap-2 shadow-md",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), " New Order"]
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
+								" ",
+								t$1("order_form.title_new")
+							]
 						})
 					})]
 				})]
@@ -28029,7 +30181,7 @@ function OrdersList() {
 							className: "flex flex-row items-center justify-between space-y-0 pb-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-muted-foreground",
-								children: "Total Received (Est. USD)"
+								children: t$1("dashboard.total_received")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DollarSign, { className: "h-4 w-4 text-blue-500" })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -28042,12 +30194,13 @@ function OrdersList() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-muted-foreground mt-1",
-								children: "Accumulated Cash In"
+								children: t$1("dashboard.accumulated_cash_in")
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mt-3 text-xs font-medium text-blue-600 bg-blue-50 inline-block px-2 py-1 rounded",
 								children: [
-									"Receivable: $",
+									t$1("dashboard.receivable"),
+									": $",
 									" ",
 									financialSummary.receivableUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
 								]
@@ -28060,7 +30213,7 @@ function OrdersList() {
 							className: "flex flex-row items-center justify-between space-y-0 pb-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-muted-foreground",
-								children: "Total Outflows (RMB)"
+								children: t$1("dashboard.total_outflows")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingDown, { className: "h-4 w-4 text-orange-500" })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -28073,12 +30226,13 @@ function OrdersList() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-muted-foreground mt-1",
-								children: "Suppliers + Extra Costs"
+								children: t$1("dashboard.suppliers_extra")
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mt-3 text-xs font-medium text-orange-600 bg-orange-50 inline-block px-2 py-1 rounded",
 								children: [
-									"Total Committed: ¥",
+									t$1("dashboard.total_committed"),
+									": ¥",
 									" ",
 									financialSummary.committedPayableRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
 								]
@@ -28091,7 +30245,7 @@ function OrdersList() {
 							className: "flex flex-row items-center justify-between space-y-0 pb-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-muted-foreground",
-								children: "Active Orders"
+								children: t$1("dashboard.active_orders")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "h-4 w-4 text-green-500 font-bold text-center leading-4",
 								children: "#"
@@ -28103,11 +30257,15 @@ function OrdersList() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-muted-foreground mt-1",
-								children: "In Progress"
+								children: t$1("dashboard.in_progress")
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mt-3 text-xs font-medium text-green-600 bg-green-50 inline-block px-2 py-1 rounded",
-								children: ["Total Registered: ", orders.length]
+								children: [
+									t$1("dashboard.total_registered"),
+									": ",
+									orders.length
+								]
 							})
 						] })]
 					})
@@ -28119,7 +30277,7 @@ function OrdersList() {
 					className: "p-4 border-b flex justify-between items-center bg-muted/30",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
 						className: "font-semibold flex items-center gap-2",
-						children: ["Order List", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+						children: [t$1("dashboard.order_list"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 							variant: "secondary",
 							className: "text-xs font-normal",
 							children: orders.length
@@ -28130,14 +30288,14 @@ function OrdersList() {
 							variant: "outline",
 							size: "sm",
 							className: "h-8 gap-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "h-3.5 w-3.5" }), "Filter"]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "h-3.5 w-3.5" }), t$1("common.filter")]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuContent, {
 						align: "end",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: "All" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: "Pending" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: "Finished" })
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: t$1("common.all") }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: t$1("status.partial") }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: t$1("status.finished") })
 						]
 					})] })]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -28145,21 +30303,21 @@ function OrdersList() {
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 							className: "w-[180px]",
-							children: "Ref / Date"
+							children: t$1("dashboard.ref_date")
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Customer" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Invoice" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Total Value" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Status" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Progress" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("dashboard.customer") }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("dashboard.invoice") }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("dashboard.total_value") }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.status") }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("dashboard.progress") }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 							className: "text-right",
-							children: "Action"
+							children: t$1("common.actions")
 						})
 					] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: orders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 						colSpan: 7,
 						className: "text-center h-24 text-muted-foreground",
-						children: "No orders found. Create a new order to start."
+						children: t$1("dashboard.no_orders")
 					}) }) : orders.map((order) => {
 						const totalReceived = order.customer_payments.reduce((acc, p) => {
 							if (p.currency === order.currency) return acc + p.amount;
@@ -28200,7 +30358,7 @@ function OrdersList() {
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 									variant: order.status === "Paid Total" ? "default" : order.status === "Paid Partial" ? "secondary" : order.status === "Awaiting Payment" ? "outline" : "secondary",
 									className: order.status === "Paid Total" ? "bg-green-500 hover:bg-green-600" : "",
-									children: order.status
+									children: translateStatus(order.status)
 								}) }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "w-full max-w-[120px] space-y-1.5",
@@ -28208,7 +30366,7 @@ function OrdersList() {
 										className: "flex justify-between text-xs",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-muted-foreground",
-											children: "Paid"
+											children: t$1("status.paid")
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 											className: "font-medium",
 											children: [Math.round(percent), "%"]
@@ -28226,7 +30384,7 @@ function OrdersList() {
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 										size: "sm",
 										variant: "ghost",
-										children: "Details"
+										children: t$1("common.details")
 									})
 								})
 							]
@@ -28238,6 +30396,7 @@ function OrdersList() {
 	});
 }
 function ProfitSummary({ order }) {
+	const { t: t$1 } = useLanguage();
 	const customerReceivedRMB = order.customer_payments.reduce((acc, p) => {
 		if (p.currency === "RMB") return acc + p.amount;
 		const rate = p.exchange_rate || 7.2;
@@ -28267,7 +30426,7 @@ function ProfitSummary({ order }) {
 					className: "pb-2 p-4",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 						className: "text-xs font-bold uppercase tracking-wider text-blue-600",
-						children: "Total Received (Client)"
+						children: t$1("profit.received_client")
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 					className: "p-4 pt-0",
@@ -28280,7 +30439,7 @@ function ProfitSummary({ order }) {
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-xs text-muted-foreground mt-1",
-						children: "Sum of converted payments"
+						children: t$1("profit.sum_converted")
 					})]
 				})]
 			}),
@@ -28290,7 +30449,7 @@ function ProfitSummary({ order }) {
 					className: "pb-2 p-4",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 						className: "text-xs font-bold uppercase tracking-wider text-orange-600",
-						children: "Paid to Suppliers"
+						children: t$1("profit.paid_suppliers")
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 					className: "p-4 pt-0",
@@ -28303,7 +30462,7 @@ function ProfitSummary({ order }) {
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-xs text-muted-foreground mt-1",
-						children: "Executed payments"
+						children: t$1("profit.executed_payments")
 					})]
 				})]
 			}),
@@ -28313,7 +30472,7 @@ function ProfitSummary({ order }) {
 					className: "pb-2 p-4",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 						className: "text-xs font-bold uppercase tracking-wider text-purple-600",
-						children: "Extra Costs"
+						children: t$1("profit.extra_costs")
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 					className: "p-4 pt-0",
@@ -28326,7 +30485,7 @@ function ProfitSummary({ order }) {
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-xs text-muted-foreground mt-1",
-						children: "Logistics and Fees"
+						children: t$1("profit.logistics_fees")
 					})]
 				})]
 			}),
@@ -28336,7 +30495,7 @@ function ProfitSummary({ order }) {
 					className: "pb-2 p-4",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 						className: cn("text-xs font-bold uppercase tracking-wider", grossProfitRMB >= 0 ? "text-green-600" : "text-red-600"),
-						children: "Real Profit (Cash Flow)"
+						children: t$1("profit.real_profit")
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 					className: "p-4 pt-0",
@@ -28350,7 +30509,8 @@ function ProfitSummary({ order }) {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 						className: "text-xs text-muted-foreground mt-1 font-medium",
 						children: [
-							"Margin: ",
+							t$1("profit.margin"),
+							": ",
 							profitMargin.toFixed(1),
 							"%"
 						]
@@ -29457,6 +31617,7 @@ DialogDescription.displayName = Description.displayName;
 function CustomerPaymentSection({ order }) {
 	const { addCustomerPayment, deleteCustomerPayment } = orderStore_default();
 	const { currentUser } = useUserStore();
+	const { t: t$1 } = useLanguage();
 	const [isOpen, setIsOpen] = (0, import_react.useState)(false);
 	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const [newPayment, setNewPayment] = (0, import_react.useState)({
@@ -29506,8 +31667,8 @@ function CustomerPaymentSection({ order }) {
 				className: "flex flex-row items-center justify-between pb-4 bg-muted/20",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 					className: "text-lg",
-					children: "Customer Payments"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Track received payments." })] }), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Dialog, {
+					children: t$1("order_detail.customer_payments")
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: t$1("dashboard.subtitle") })] }), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Dialog, {
 					open: isOpen,
 					onOpenChange: setIsOpen,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTrigger, {
@@ -29515,10 +31676,18 @@ function CustomerPaymentSection({ order }) {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							size: "sm",
 							className: "gap-1 shadow-sm",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), " New Payment"]
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
+								" ",
+								t$1("common.add")
+							]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Add Payment" }) }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogTitle, { children: [
+							t$1("common.add"),
+							" ",
+							t$1("common.amount")
+						] }) }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "grid gap-4 py-4",
 							children: [
@@ -29526,7 +31695,7 @@ function CustomerPaymentSection({ order }) {
 									className: "grid grid-cols-2 gap-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Date Received" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.date") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											type: "date",
 											value: newPayment.date,
 											onChange: (e) => setNewPayment({
@@ -29536,7 +31705,7 @@ function CustomerPaymentSection({ order }) {
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Currency" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.currency") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 											value: newPayment.currency,
 											onValueChange: (v) => setNewPayment({
 												...newPayment,
@@ -29556,7 +31725,7 @@ function CustomerPaymentSection({ order }) {
 									className: "grid grid-cols-2 gap-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Amount Received" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.amount") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "relative",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 												className: "absolute left-3 top-2.5 text-muted-foreground text-sm",
@@ -29574,7 +31743,7 @@ function CustomerPaymentSection({ order }) {
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Exchange Rate (USD → RMB)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Rate (USD → RMB)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											type: "number",
 											placeholder: "Ex: 7.20",
 											value: newPayment.exchange_rate,
@@ -29598,7 +31767,7 @@ function CustomerPaymentSection({ order }) {
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "space-y-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Note" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.note") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 										placeholder: "Ex: Deposit 30%",
 										value: newPayment.note,
 										onChange: (e) => setNewPayment({
@@ -29612,7 +31781,7 @@ function CustomerPaymentSection({ order }) {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooter, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							onClick: handleAdd,
 							disabled: !newPayment.amount || !newPayment.exchange_rate,
-							children: "Confirm Payment"
+							children: t$1("common.confirm")
 						}) })
 					] })]
 				})]
@@ -29625,7 +31794,8 @@ function CustomerPaymentSection({ order }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
 							children: [
-								"Order Total (",
+								t$1("dashboard.total_value"),
+								" (",
 								order.currency,
 								")"
 							]
@@ -29643,7 +31813,8 @@ function CustomerPaymentSection({ order }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
 							children: [
-								"Received (",
+								t$1("profit.received_client"),
+								" (",
 								order.currency,
 								")"
 							]
@@ -29658,9 +31829,9 @@ function CustomerPaymentSection({ order }) {
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "p-4 text-center bg-blue-50/30",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
-							children: "Received (RMB Total)"
+							children: [t$1("profit.received_client"), " (RMB)"]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "font-bold text-lg text-blue-600",
 							children: [
@@ -29675,7 +31846,8 @@ function CustomerPaymentSection({ order }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
 							children: [
-								"To Receive (",
+								t$1("order_detail.balance_due"),
+								" (",
 								order.currency,
 								")"
 							]
@@ -29697,12 +31869,12 @@ function CustomerPaymentSection({ order }) {
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 							className: "w-[120px]",
-							children: "Date"
+							children: t$1("common.date")
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Amount" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.amount") }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Rate" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Value (RMB)" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Note" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.note") }),
 						canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "w-[50px]" })
 					]
 				}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: order.customer_payments.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
@@ -30142,6 +32314,7 @@ AccordionContent.displayName = Content2$1.displayName;
 function SupplierSection({ order }) {
 	const { addSupplier, deleteSupplier, addSupplierPayment, deleteSupplierPayment, addExtraCost, deleteExtraCost } = orderStore_default();
 	const { currentUser } = useUserStore();
+	const { t: t$1 } = useLanguage();
 	const [isAddOpen, setIsAddOpen] = (0, import_react.useState)(false);
 	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const [newSupplier, setNewSupplier] = (0, import_react.useState)({
@@ -30216,6 +32389,9 @@ function SupplierSection({ order }) {
 			amount: ""
 		});
 	};
+	const translateStatus = (status) => {
+		return t$1(`status.${status.toLowerCase().replace(/ /g, "_")}`);
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-4",
 		children: [
@@ -30223,10 +32399,10 @@ function SupplierSection({ order }) {
 				className: "flex items-center justify-between",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 					className: "text-xl font-semibold tracking-tight",
-					children: "Supplier Management"
+					children: t$1("order_detail.supplier_management")
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-sm text-muted-foreground",
-					children: "Manage suppliers, factories, and logistics costs."
+					children: t$1("order_detail.supplier_subtitle")
 				})] }), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Dialog, {
 					open: isAddOpen,
 					onOpenChange: setIsAddOpen,
@@ -30234,16 +32410,20 @@ function SupplierSection({ order }) {
 						asChild: true,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							className: "shadow-sm",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "mr-2 h-4 w-4" }), " Add Supplier"]
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "mr-2 h-4 w-4" }),
+								" ",
+								t$1("common.add")
+							]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "New Supplier / Cost" }) }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: t$1("common.new") }) }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "grid gap-4 py-4",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "space-y-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Supplier Name" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Name" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 										placeholder: "Ex: Factory X, DHL, Agent Y",
 										value: newSupplier.name,
 										onChange: (e) => setNewSupplier({
@@ -30254,8 +32434,8 @@ function SupplierSection({ order }) {
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "space-y-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Invoice (Ref)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										placeholder: "Invoice No or Contract",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Label, { children: [t$1("dashboard.invoice"), " (Ref)"] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										placeholder: "Invoice No",
 										value: newSupplier.invoice_no,
 										onChange: (e) => setNewSupplier({
 											...newSupplier,
@@ -30267,7 +32447,7 @@ function SupplierSection({ order }) {
 									className: "grid grid-cols-2 gap-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Total Payable" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.amount") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											type: "number",
 											placeholder: "0.00",
 											value: newSupplier.total_payable,
@@ -30278,7 +32458,7 @@ function SupplierSection({ order }) {
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Currency" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.currency") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 											value: newSupplier.currency,
 											onValueChange: (v) => setNewSupplier({
 												...newSupplier,
@@ -30299,7 +32479,7 @@ function SupplierSection({ order }) {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooter, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							onClick: handleAddSupplier,
 							disabled: !newSupplier.name || !newSupplier.total_payable,
-							children: "Save Supplier"
+							children: t$1("common.save")
 						}) })
 					] })]
 				})]
@@ -30315,10 +32495,10 @@ function SupplierSection({ order }) {
 						className: "text-center",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "font-medium",
-							children: "No suppliers registered"
+							children: t$1("order_detail.no_suppliers")
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-sm",
-							children: "Click \"Add Supplier\" to start tracking costs."
+							children: t$1("order_detail.add_supplier_hint")
 						})]
 					})]
 				})
@@ -30360,7 +32540,7 @@ function SupplierSection({ order }) {
 										className: "text-right mr-4 hidden sm:block",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-xs text-muted-foreground uppercase tracking-wide",
-											children: "Commitment"
+											children: t$1("dashboard.total_committed")
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "font-mono font-medium",
 											children: [
@@ -30382,7 +32562,7 @@ function SupplierSection({ order }) {
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 										className: cn("whitespace-nowrap", isPaid ? "bg-green-500 hover:bg-green-600" : supplier.status === "Partial" ? "bg-blue-500" : "bg-gray-500"),
-										children: isPaid ? "Paid" : supplier.status === "Partial" ? "Partial" : "Pending"
+										children: translateStatus(isPaid ? "Paid" : supplier.status)
 									})
 								]
 							})
@@ -30396,7 +32576,11 @@ function SupplierSection({ order }) {
 										className: "flex items-center justify-between",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h4", {
 											className: "font-semibold text-sm flex items-center gap-2 text-foreground/80",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Truck, { className: "h-4 w-4" }), " Supplier Payments"]
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Truck, { className: "h-4 w-4" }),
+												" ",
+												t$1("profit.paid_suppliers")
+											]
 										}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 											variant: "outline",
 											size: "sm",
@@ -30405,7 +32589,11 @@ function SupplierSection({ order }) {
 												setActiveSupplierId(supplier.id);
 												setIsPayOpen(true);
 											},
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3 w-3" }), " Pay"]
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3 w-3" }),
+												" ",
+												t$1("common.pay")
+											]
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "rounded-md border bg-muted/10 overflow-hidden",
@@ -30414,11 +32602,11 @@ function SupplierSection({ order }) {
 											children: [
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 													className: "h-8 text-xs font-medium",
-													children: "Date"
+													children: t$1("common.date")
 												}),
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 													className: "h-8 text-xs font-medium text-right",
-													children: "Amount"
+													children: t$1("common.amount")
 												}),
 												canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "h-8 w-[40px]" })
 											]
@@ -30461,7 +32649,11 @@ function SupplierSection({ order }) {
 											className: "flex items-center justify-between",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h4", {
 												className: "font-semibold text-sm flex items-center gap-2 text-foreground/80",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Box, { className: "h-4 w-4" }), " Extra Costs (Logistics/Fees)"]
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Box, { className: "h-4 w-4" }),
+													" ",
+													t$1("profit.extra_costs")
+												]
 											}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 												variant: "outline",
 												size: "sm",
@@ -30470,7 +32662,11 @@ function SupplierSection({ order }) {
 													setActiveSupplierId(supplier.id);
 													setIsCostOpen(true);
 												},
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3 w-3" }), " Cost"]
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3 w-3" }),
+													" ",
+													t$1("common.cost")
+												]
 											})]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -30480,11 +32676,11 @@ function SupplierSection({ order }) {
 												children: [
 													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 														className: "h-8 text-xs font-medium",
-														children: "Description"
+														children: t$1("common.description")
 													}),
 													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 														className: "h-8 text-xs font-medium text-right",
-														children: "Amount"
+														children: t$1("common.amount")
 													}),
 													canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "h-8 w-[40px]" })
 												]
@@ -30523,8 +32719,7 @@ function SupplierSection({ order }) {
 										totalExtra > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "text-right text-xs font-semibold text-muted-foreground pt-1",
 											children: [
-												"Total Extras:",
-												" ",
+												"Total: ",
 												supplier.currency === "USD" ? "$" : "¥",
 												" ",
 												totalExtra.toLocaleString()
@@ -30539,9 +32734,9 @@ function SupplierSection({ order }) {
 									size: "sm",
 									className: "h-8 text-xs opacity-80 hover:opacity-100",
 									onClick: () => {
-										if (confirm("Remove supplier?")) deleteSupplier(order.id, supplier.id);
+										if (confirm(t$1("common.warning"))) deleteSupplier(order.id, supplier.id);
 									},
-									children: "Remove Supplier"
+									children: t$1("common.remove")
 								})
 							})]
 						})]
@@ -30552,13 +32747,13 @@ function SupplierSection({ order }) {
 				open: isPayOpen,
 				onOpenChange: setIsPayOpen,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Register Payment" }) }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: t$1("common.pay") }) }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "grid gap-4 py-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Payment Date" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.date") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									type: "date",
 									value: tempPayment.date,
 									onChange: (e) => setTempPayment({
@@ -30569,7 +32764,7 @@ function SupplierSection({ order }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Amount Paid" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.amount") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									type: "number",
 									placeholder: "0.00",
 									value: tempPayment.amount,
@@ -30581,7 +32776,7 @@ function SupplierSection({ order }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Note" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.note") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									placeholder: "Optional",
 									value: tempPayment.note,
 									onChange: (e) => setTempPayment({
@@ -30595,7 +32790,7 @@ function SupplierSection({ order }) {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooter, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						onClick: handleAddPayment,
 						disabled: !tempPayment.amount,
-						children: "Confirm"
+						children: t$1("common.confirm")
 					}) })
 				] })
 			}),
@@ -30603,12 +32798,12 @@ function SupplierSection({ order }) {
 				open: isCostOpen,
 				onOpenChange: setIsCostOpen,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Add Extra Cost" }) }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: t$1("common.cost") }) }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "grid gap-4 py-4",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Cost Description" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.description") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 								placeholder: "Ex: Shipping, Customs Fee",
 								value: tempCost.label,
 								onChange: (e) => setTempCost({
@@ -30620,7 +32815,7 @@ function SupplierSection({ order }) {
 							className: "grid grid-cols-2 gap-4",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Date" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.date") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									type: "date",
 									value: tempCost.date,
 									onChange: (e) => setTempCost({
@@ -30630,7 +32825,7 @@ function SupplierSection({ order }) {
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Amount" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.amount") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									type: "number",
 									placeholder: "0.00",
 									value: tempCost.amount,
@@ -30645,7 +32840,7 @@ function SupplierSection({ order }) {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooter, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						onClick: handleAddCost,
 						disabled: !tempCost.amount || !tempCost.label,
-						children: "Confirm"
+						children: t$1("common.confirm")
 					}) })
 				] })
 			})
@@ -30656,31 +32851,28 @@ function OrderDetail() {
 	const { customer_invoice } = useParams();
 	const { orders, deleteOrder } = orderStore_default();
 	const { currentUser } = useUserStore();
+	const { t: t$1 } = useLanguage();
 	const navigate = useNavigate();
 	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const order = orders.find((o$1) => o$1.id === customer_invoice) || orders.find((o$1) => o$1.invoice_no === customer_invoice);
 	if (!order) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex flex-col items-center justify-center h-[60vh] text-center",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-				className: "text-2xl font-bold mb-2",
-				children: "Order Not Found"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-muted-foreground mb-6",
-				children: "The order you are looking for does not exist or has been removed."
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-				onClick: () => navigate("/orders-amount"),
-				children: "Back to List"
-			})
-		]
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+			className: "text-2xl font-bold mb-2",
+			children: t$1("order_detail.not_found")
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			onClick: () => navigate("/orders-amount"),
+			children: t$1("common.back")
+		})]
 	});
 	const handleDelete = () => {
-		if (confirm("WARNING: This will permanently delete the order and all associated financial records. Continue?")) {
+		if (confirm(t$1("order_detail.delete_confirm"))) {
 			deleteOrder(order.id);
 			navigate("/orders-amount");
 		}
+	};
+	const translateStatus = (status) => {
+		return t$1(`status.${status.toLowerCase().replace(/ /g, "_")}`);
 	};
 	const currencySymbol = order.currency === "USD" ? "$" : "¥";
 	const totalReceived = order.customer_payments.reduce((acc, p) => {
@@ -30722,7 +32914,8 @@ function OrderDetail() {
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 								className: "flex items-center gap-1",
 								children: [
-									"Invoice:",
+									t$1("dashboard.invoice"),
+									":",
 									" ",
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-medium text-foreground",
@@ -30731,11 +32924,15 @@ function OrderDetail() {
 								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1 h-1 rounded-full bg-border" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Date: ", order.order_date] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								t$1("common.date"),
+								": ",
+								order.order_date
+							] }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1 h-1 rounded-full bg-border" }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 								className: order.status === "Paid Total" ? "bg-green-500 hover:bg-green-600" : order.status === "Paid Partial" ? "bg-blue-500 hover:bg-blue-600" : "bg-gray-500 hover:bg-gray-600",
-								children: order.status
+								children: translateStatus(order.status)
 							})
 						]
 					})] })]
@@ -30746,13 +32943,21 @@ function OrderDetail() {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							variant: "outline",
 							size: "sm",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4 mr-2" }), " Edit Details"]
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4 mr-2" }),
+								" ",
+								t$1("common.edit")
+							]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 						variant: "destructive",
 						size: "sm",
 						onClick: handleDelete,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4 mr-2" }), " Delete"]
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4 mr-2" }),
+							" ",
+							t$1("common.delete")
+						]
 					})]
 				})]
 			}),
@@ -30760,7 +32965,7 @@ function OrderDetail() {
 				className: "flex items-center justify-between mb-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 					className: "text-lg font-semibold",
-					children: "Financial Summary"
+					children: t$1("order_detail.financial_summary")
 				})
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProfitSummary, { order })] }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
@@ -30774,7 +32979,7 @@ function OrderDetail() {
 						className: "rounded-xl border bg-card text-card-foreground shadow-sm p-6 sticky top-6",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 							className: "font-semibold mb-4 text-lg",
-							children: "Order Details"
+							children: t$1("order_detail.order_details")
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-4 text-sm",
 							children: [
@@ -30782,7 +32987,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "Internal ID"
+										children: t$1("order_form.internal_id")
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-medium",
 										children: order.internal_id
@@ -30792,7 +32997,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "Customer"
+										children: t$1("dashboard.customer")
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-medium",
 										children: order.customer_name
@@ -30802,7 +33007,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "Total Value (Contract)"
+										children: t$1("order_detail.contract_value")
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: "font-medium",
 										children: [
@@ -30816,7 +33021,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "Amount Received"
+										children: t$1("order_detail.amount_received")
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: "font-medium text-green-600",
 										children: [
@@ -30830,7 +33035,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "Balance Due"
+										children: t$1("order_detail.balance_due")
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: cn("font-medium", remainingBalance > 0 ? "text-red-600" : "text-muted-foreground"),
 										children: [
@@ -30844,7 +33049,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "Suppliers Linked"
+										children: t$1("order_detail.suppliers_linked")
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-medium",
 										children: order.suppliers.length
@@ -30854,7 +33059,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b items-center",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "Invoice Attachment"
+										children: t$1("order_form.invoice_attachment")
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
 										href: order.invoice_attachment.url,
 										download: order.invoice_attachment.name,
@@ -30874,7 +33079,7 @@ function OrderDetail() {
 									className: "pt-2",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "text-xs text-muted-foreground leading-relaxed",
-										children: "Profit is calculated by subtracting all supplier payments and extra costs from the total amount received from the customer (converted to RMB)."
+										children: t$1("order_detail.profit_note")
 									})
 								})
 							]
@@ -31664,14 +33869,14 @@ var validateField = async (field, disabledFieldNames, formValues, validateAllFie
 	setCustomValidity(true);
 	return error;
 };
-var defaultOptions$1 = {
+var defaultOptions = {
 	mode: VALIDATION_MODE.onSubmit,
 	reValidateMode: VALIDATION_MODE.onChange,
 	shouldFocusError: true
 };
 function createFormControl(props = {}) {
 	let _options = {
-		...defaultOptions$1,
+		...defaultOptions,
 		...props
 	};
 	let _formState = {
@@ -32651,8 +34856,8 @@ function floatSafeRemainder(val, step) {
 	const stepString = step.toString();
 	let stepDecCount = (stepString.split(".")[1] || "").length;
 	if (stepDecCount === 0 && /\d?e-\d?/.test(stepString)) {
-		const match$1 = stepString.match(/\d?e-(\d?)/);
-		if (match$1?.[1]) stepDecCount = Number.parseInt(match$1[1]);
+		const match$3 = stepString.match(/\d?e-(\d?)/);
+		if (match$3?.[1]) stepDecCount = Number.parseInt(match$3[1]);
 	}
 	const decCount = valDecCount > stepDecCount ? valDecCount : stepDecCount;
 	return Number.parseInt(val.toFixed(decCount).replace(".", "")) % Number.parseInt(step.toFixed(decCount).replace(".", "")) / 10 ** decCount;
@@ -36375,36 +38580,36 @@ var FormMessage = import_react.forwardRef(({ className, children, ...props }, re
 	});
 });
 FormMessage.displayName = "FormMessage";
-var orderSchema = object({
-	internal_id: string().min(1, "Internal ID is required"),
-	customer_name: string().min(1, "Customer Name is required"),
-	invoice_no: string().min(1, "Invoice No is required"),
-	order_date: string().min(1, "Date is required"),
-	total_value: number$3().min(0, "Value must be positive"),
-	currency: _enum(["USD", "RMB"]),
-	status: _enum([
-		"Awaiting Payment",
-		"In Production",
-		"Shipped",
-		"Finished",
-		"Paid Total",
-		"Paid Partial"
-	]),
-	invoice_attachment: object({
-		name: string(),
-		url: string(),
-		type: string()
-	}).optional()
-});
 function OrderForm() {
 	const navigate = useNavigate();
 	const { id } = useParams();
 	const { addOrder, updateOrder, orders } = orderStore_default();
 	const { currentUser } = useUserStore();
+	const { t: t$1 } = useLanguage();
 	const isEdit = !!id;
 	const existingOrder = orders.find((o$1) => o$1.id === id);
 	const form = useForm({
-		resolver: a(orderSchema),
+		resolver: a((0, import_react.useMemo)(() => object({
+			internal_id: string().min(1, t$1("validation.required")),
+			customer_name: string().min(1, t$1("validation.required")),
+			invoice_no: string().min(1, t$1("validation.required")),
+			order_date: string().min(1, t$1("validation.required")),
+			total_value: number$3().min(0, t$1("validation.positive")),
+			currency: _enum(["USD", "RMB"]),
+			status: _enum([
+				"Awaiting Payment",
+				"In Production",
+				"Shipped",
+				"Finished",
+				"Paid Total",
+				"Paid Partial"
+			]),
+			invoice_attachment: object({
+				name: string(),
+				url: string(),
+				type: string()
+			}).optional()
+		}), [t$1])),
 		defaultValues: {
 			internal_id: "",
 			customer_name: "",
@@ -36437,29 +38642,29 @@ function OrderForm() {
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 				className: "text-2xl font-bold",
-				children: "Access Denied"
+				children: t$1("order_form.access_denied")
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-muted-foreground",
-				children: "You do not have permission to edit orders."
+				children: t$1("order_form.access_denied_msg")
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 				onClick: () => navigate("/orders-amount"),
-				children: "Back to Dashboard"
+				children: t$1("common.back")
 			})
 		]
 	});
 	const onSubmit = (data) => {
 		if (isEdit && id) {
 			updateOrder(id, data);
-			toast.success("Order updated successfully!");
+			toast.success(t$1("order_form.success_update"));
 		} else {
 			addOrder({
 				...data,
 				customer_payments: [],
 				suppliers: []
 			});
-			toast.success("Order created successfully!");
+			toast.success(t$1("order_form.success_create"));
 		}
 		navigate("/orders-amount");
 	};
@@ -36474,17 +38679,17 @@ function OrderForm() {
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-5 w-5" })
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 				className: "text-2xl font-bold",
-				children: isEdit ? "Edit Order" : "New Order"
+				children: isEdit ? t$1("order_form.title_edit") : t$1("order_form.title_new")
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-muted-foreground",
-				children: "Fill in the main order details."
+				children: t$1("order_form.subtitle")
 			})] })]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
 			...form,
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 				onSubmit: form.handleSubmit(onSubmit),
 				className: "space-y-6",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "General Data" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Order and customer identification." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: t$1("order_form.general_data") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: t$1("order_form.identification") })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 					className: "grid gap-6",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -36493,7 +38698,7 @@ function OrderForm() {
 								control: form.control,
 								name: "internal_id",
 								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Order No / Ref" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.internal_id") }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 										placeholder: "ORD-000",
 										...field
@@ -36504,7 +38709,7 @@ function OrderForm() {
 								control: form.control,
 								name: "order_date",
 								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Order Date" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.order_date") }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 										type: "date",
 										...field
@@ -36517,7 +38722,7 @@ function OrderForm() {
 							control: form.control,
 							name: "customer_name",
 							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Customer Name" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.customer_name") }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									placeholder: "Ex: Client A",
 									...field
@@ -36531,7 +38736,7 @@ function OrderForm() {
 								control: form.control,
 								name: "invoice_no",
 								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Invoice No" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.invoice_no") }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 										placeholder: "INV-2024-...",
 										...field
@@ -36542,7 +38747,7 @@ function OrderForm() {
 								control: form.control,
 								name: "invoice_attachment",
 								render: ({ field: { value, onChange, ...fieldProps } }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Invoice Attachment" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.invoice_attachment") }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "space-y-2",
 										children: !value ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
@@ -36593,7 +38798,7 @@ function OrderForm() {
 								control: form.control,
 								name: "total_value",
 								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Order Value" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.order_value") }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "relative",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
@@ -36608,7 +38813,7 @@ function OrderForm() {
 								control: form.control,
 								name: "currency",
 								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Currency" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("common.currency") }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 										onValueChange: field.onChange,
 										defaultValue: field.value,
@@ -36629,7 +38834,7 @@ function OrderForm() {
 							control: form.control,
 							name: "status",
 							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Initial Status" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.initial_status") }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 									onValueChange: field.onChange,
 									defaultValue: field.value,
@@ -36637,19 +38842,19 @@ function OrderForm() {
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Select" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Awaiting Payment",
-											children: "Awaiting Payment"
+											children: t$1("status.awaiting_payment")
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "In Production",
-											children: "In Production"
+											children: t$1("status.in_production")
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Shipped",
-											children: "Shipped"
+											children: t$1("status.shipped")
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Finished",
-											children: "Finished"
+											children: t$1("status.finished")
 										})
 									] })]
 								}),
@@ -36663,11 +38868,11 @@ function OrderForm() {
 						type: "button",
 						variant: "outline",
 						onClick: () => navigate(-1),
-						children: "Cancel"
+						children: t$1("common.cancel")
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						type: "submit",
 						className: "min-w-[150px]",
-						children: isEdit ? "Save Changes" : "Create Order"
+						children: t$1("common.save")
 					})]
 				})]
 			})
@@ -37090,8 +39295,8 @@ var require__stringToPath = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	module.exports = memoizeCapped(function(string$2) {
 		var result = [];
 		if (string$2.charCodeAt(0) === 46) result.push("");
-		string$2.replace(rePropName, function(match$1, number$5, quote, subString) {
-			result.push(quote ? subString.replace(reEscapeChar, "$1") : number$5 || match$1);
+		string$2.replace(rePropName, function(match$3, number$5, quote, subString) {
+			result.push(quote ? subString.replace(reEscapeChar, "$1") : number$5 || match$3);
 		});
 		return result;
 	});
@@ -43559,19 +45764,19 @@ function formatNumerals_default(numerals) {
 }
 var re = /^(?:(.)?([<>=^]))?([+\-( ])?([$#])?(0)?(\d+)?(,)?(\.\d+)?(~)?([a-z%])?$/i;
 function formatSpecifier(specifier) {
-	if (!(match$1 = re.exec(specifier))) throw new Error("invalid format: " + specifier);
-	var match$1;
+	if (!(match$3 = re.exec(specifier))) throw new Error("invalid format: " + specifier);
+	var match$3;
 	return new FormatSpecifier({
-		fill: match$1[1],
-		align: match$1[2],
-		sign: match$1[3],
-		symbol: match$1[4],
-		zero: match$1[5],
-		width: match$1[6],
-		comma: match$1[7],
-		precision: match$1[8] && match$1[8].slice(1),
-		trim: match$1[9],
-		type: match$1[10]
+		fill: match$3[1],
+		align: match$3[2],
+		sign: match$3[3],
+		symbol: match$3[4],
+		zero: match$3[5],
+		width: match$3[6],
+		comma: match$3[7],
+		precision: match$3[8] && match$3[8].slice(1),
+		trim: match$3[9],
+		type: match$3[10]
 	});
 }
 formatSpecifier.prototype = FormatSpecifier.prototype;
@@ -53060,14 +55265,14 @@ var require_toInteger = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var require_findIndex = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var baseFindIndex = require__baseFindIndex(), baseIteratee = require__baseIteratee(), toInteger = require_toInteger();
 	var nativeMax = Math.max;
-	function findIndex$1(array$1, predicate, fromIndex) {
+	function findIndex(array$1, predicate, fromIndex) {
 		var length = array$1 == null ? 0 : array$1.length;
 		if (!length) return -1;
 		var index$1 = fromIndex == null ? 0 : toInteger(fromIndex);
 		if (index$1 < 0) index$1 = nativeMax(length + index$1, 0);
 		return baseFindIndex(array$1, baseIteratee(predicate, 3), index$1);
 	}
-	module.exports = findIndex$1;
+	module.exports = findIndex;
 }));
 var require_find = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require__createFind()(require_findIndex());
@@ -58836,39 +61041,6 @@ function getPayloadConfigFromPayload(config$1, payload, key) {
 	else if (payloadPayload && key in payloadPayload && typeof payloadPayload[key] === "string") configLabelKey = payloadPayload[key];
 	return configLabelKey in config$1 ? config$1[configLabelKey] : config$1[key];
 }
-const daysInYear = 365.2425;
-Math.pow(10, 8) * 24 * 60 * 60 * 1e3;
-const millisecondsInWeek = 6048e5;
-const millisecondsInDay = 864e5;
-const millisecondsInMinute = 6e4;
-const millisecondsInHour = 36e5;
-const secondsInDay = 3600 * 24;
-secondsInDay * 7;
-secondsInDay * daysInYear / 12 * 3;
-const constructFromSymbol = Symbol.for("constructDateFrom");
-function constructFrom(date$3, value) {
-	if (typeof date$3 === "function") return date$3(value);
-	if (date$3 && typeof date$3 === "object" && constructFromSymbol in date$3) return date$3[constructFromSymbol](value);
-	if (date$3 instanceof Date) return new date$3.constructor(value);
-	return new Date(value);
-}
-function toDate(argument, context) {
-	return constructFrom(context || argument, argument);
-}
-var defaultOptions = {};
-function getDefaultOptions() {
-	return defaultOptions;
-}
-function startOfWeek(date$3, options$1) {
-	const defaultOptions$2 = getDefaultOptions();
-	const weekStartsOn = options$1?.weekStartsOn ?? options$1?.locale?.options?.weekStartsOn ?? defaultOptions$2.weekStartsOn ?? defaultOptions$2.locale?.options?.weekStartsOn ?? 0;
-	const _date = toDate(date$3, options$1?.in);
-	const day = _date.getDay();
-	const diff = (day < weekStartsOn ? 7 : 0) + day - weekStartsOn;
-	_date.setDate(_date.getDate() - diff);
-	_date.setHours(0, 0, 0, 0);
-	return _date;
-}
 function startOfISOWeek(date$3, options$1) {
 	return startOfWeek(date$3, {
 		...options$1,
@@ -58895,10 +61067,6 @@ function getTimezoneOffsetInMilliseconds(date$3) {
 	const utcDate$1 = new Date(Date.UTC(_date.getFullYear(), _date.getMonth(), _date.getDate(), _date.getHours(), _date.getMinutes(), _date.getSeconds(), _date.getMilliseconds()));
 	utcDate$1.setUTCFullYear(_date.getFullYear());
 	return +date$3 - +utcDate$1;
-}
-function normalizeDates(context, ...dates) {
-	const normalize$1 = constructFrom.bind(null, context || dates.find((date$3) => typeof date$3 === "object"));
-	return dates.map(normalize$1);
 }
 function startOfDay(date$3, options$1) {
 	const _date = toDate(date$3, options$1?.in);
@@ -58932,519 +61100,6 @@ function startOfYear(date$3, options$1) {
 	date_.setHours(0, 0, 0, 0);
 	return date_;
 }
-var formatDistanceLocale = {
-	lessThanXSeconds: {
-		one: "less than a second",
-		other: "less than {{count}} seconds"
-	},
-	xSeconds: {
-		one: "1 second",
-		other: "{{count}} seconds"
-	},
-	halfAMinute: "half a minute",
-	lessThanXMinutes: {
-		one: "less than a minute",
-		other: "less than {{count}} minutes"
-	},
-	xMinutes: {
-		one: "1 minute",
-		other: "{{count}} minutes"
-	},
-	aboutXHours: {
-		one: "about 1 hour",
-		other: "about {{count}} hours"
-	},
-	xHours: {
-		one: "1 hour",
-		other: "{{count}} hours"
-	},
-	xDays: {
-		one: "1 day",
-		other: "{{count}} days"
-	},
-	aboutXWeeks: {
-		one: "about 1 week",
-		other: "about {{count}} weeks"
-	},
-	xWeeks: {
-		one: "1 week",
-		other: "{{count}} weeks"
-	},
-	aboutXMonths: {
-		one: "about 1 month",
-		other: "about {{count}} months"
-	},
-	xMonths: {
-		one: "1 month",
-		other: "{{count}} months"
-	},
-	aboutXYears: {
-		one: "about 1 year",
-		other: "about {{count}} years"
-	},
-	xYears: {
-		one: "1 year",
-		other: "{{count}} years"
-	},
-	overXYears: {
-		one: "over 1 year",
-		other: "over {{count}} years"
-	},
-	almostXYears: {
-		one: "almost 1 year",
-		other: "almost {{count}} years"
-	}
-};
-const formatDistance = (token, count$3, options$1) => {
-	let result;
-	const tokenValue = formatDistanceLocale[token];
-	if (typeof tokenValue === "string") result = tokenValue;
-	else if (count$3 === 1) result = tokenValue.one;
-	else result = tokenValue.other.replace("{{count}}", count$3.toString());
-	if (options$1?.addSuffix) if (options$1.comparison && options$1.comparison > 0) return "in " + result;
-	else return result + " ago";
-	return result;
-};
-function buildFormatLongFn(args) {
-	return (options$1 = {}) => {
-		const width = options$1.width ? String(options$1.width) : args.defaultWidth;
-		return args.formats[width] || args.formats[args.defaultWidth];
-	};
-}
-const formatLong = {
-	date: buildFormatLongFn({
-		formats: {
-			full: "EEEE, MMMM do, y",
-			long: "MMMM do, y",
-			medium: "MMM d, y",
-			short: "MM/dd/yyyy"
-		},
-		defaultWidth: "full"
-	}),
-	time: buildFormatLongFn({
-		formats: {
-			full: "h:mm:ss a zzzz",
-			long: "h:mm:ss a z",
-			medium: "h:mm:ss a",
-			short: "h:mm a"
-		},
-		defaultWidth: "full"
-	}),
-	dateTime: buildFormatLongFn({
-		formats: {
-			full: "{{date}} 'at' {{time}}",
-			long: "{{date}} 'at' {{time}}",
-			medium: "{{date}}, {{time}}",
-			short: "{{date}}, {{time}}"
-		},
-		defaultWidth: "full"
-	})
-};
-var formatRelativeLocale = {
-	lastWeek: "'last' eeee 'at' p",
-	yesterday: "'yesterday at' p",
-	today: "'today at' p",
-	tomorrow: "'tomorrow at' p",
-	nextWeek: "eeee 'at' p",
-	other: "P"
-};
-const formatRelative = (token, _date, _baseDate, _options) => formatRelativeLocale[token];
-function buildLocalizeFn(args) {
-	return (value, options$1) => {
-		const context = options$1?.context ? String(options$1.context) : "standalone";
-		let valuesArray;
-		if (context === "formatting" && args.formattingValues) {
-			const defaultWidth = args.defaultFormattingWidth || args.defaultWidth;
-			const width = options$1?.width ? String(options$1.width) : defaultWidth;
-			valuesArray = args.formattingValues[width] || args.formattingValues[defaultWidth];
-		} else {
-			const defaultWidth = args.defaultWidth;
-			const width = options$1?.width ? String(options$1.width) : args.defaultWidth;
-			valuesArray = args.values[width] || args.values[defaultWidth];
-		}
-		const index$1 = args.argumentCallback ? args.argumentCallback(value) : value;
-		return valuesArray[index$1];
-	};
-}
-var eraValues = {
-	narrow: ["B", "A"],
-	abbreviated: ["BC", "AD"],
-	wide: ["Before Christ", "Anno Domini"]
-};
-var quarterValues = {
-	narrow: [
-		"1",
-		"2",
-		"3",
-		"4"
-	],
-	abbreviated: [
-		"Q1",
-		"Q2",
-		"Q3",
-		"Q4"
-	],
-	wide: [
-		"1st quarter",
-		"2nd quarter",
-		"3rd quarter",
-		"4th quarter"
-	]
-};
-var monthValues = {
-	narrow: [
-		"J",
-		"F",
-		"M",
-		"A",
-		"M",
-		"J",
-		"J",
-		"A",
-		"S",
-		"O",
-		"N",
-		"D"
-	],
-	abbreviated: [
-		"Jan",
-		"Feb",
-		"Mar",
-		"Apr",
-		"May",
-		"Jun",
-		"Jul",
-		"Aug",
-		"Sep",
-		"Oct",
-		"Nov",
-		"Dec"
-	],
-	wide: [
-		"January",
-		"February",
-		"March",
-		"April",
-		"May",
-		"June",
-		"July",
-		"August",
-		"September",
-		"October",
-		"November",
-		"December"
-	]
-};
-var dayValues = {
-	narrow: [
-		"S",
-		"M",
-		"T",
-		"W",
-		"T",
-		"F",
-		"S"
-	],
-	short: [
-		"Su",
-		"Mo",
-		"Tu",
-		"We",
-		"Th",
-		"Fr",
-		"Sa"
-	],
-	abbreviated: [
-		"Sun",
-		"Mon",
-		"Tue",
-		"Wed",
-		"Thu",
-		"Fri",
-		"Sat"
-	],
-	wide: [
-		"Sunday",
-		"Monday",
-		"Tuesday",
-		"Wednesday",
-		"Thursday",
-		"Friday",
-		"Saturday"
-	]
-};
-var dayPeriodValues = {
-	narrow: {
-		am: "a",
-		pm: "p",
-		midnight: "mi",
-		noon: "n",
-		morning: "morning",
-		afternoon: "afternoon",
-		evening: "evening",
-		night: "night"
-	},
-	abbreviated: {
-		am: "AM",
-		pm: "PM",
-		midnight: "midnight",
-		noon: "noon",
-		morning: "morning",
-		afternoon: "afternoon",
-		evening: "evening",
-		night: "night"
-	},
-	wide: {
-		am: "a.m.",
-		pm: "p.m.",
-		midnight: "midnight",
-		noon: "noon",
-		morning: "morning",
-		afternoon: "afternoon",
-		evening: "evening",
-		night: "night"
-	}
-};
-var formattingDayPeriodValues = {
-	narrow: {
-		am: "a",
-		pm: "p",
-		midnight: "mi",
-		noon: "n",
-		morning: "in the morning",
-		afternoon: "in the afternoon",
-		evening: "in the evening",
-		night: "at night"
-	},
-	abbreviated: {
-		am: "AM",
-		pm: "PM",
-		midnight: "midnight",
-		noon: "noon",
-		morning: "in the morning",
-		afternoon: "in the afternoon",
-		evening: "in the evening",
-		night: "at night"
-	},
-	wide: {
-		am: "a.m.",
-		pm: "p.m.",
-		midnight: "midnight",
-		noon: "noon",
-		morning: "in the morning",
-		afternoon: "in the afternoon",
-		evening: "in the evening",
-		night: "at night"
-	}
-};
-var ordinalNumber = (dirtyNumber, _options) => {
-	const number$5 = Number(dirtyNumber);
-	const rem100 = number$5 % 100;
-	if (rem100 > 20 || rem100 < 10) switch (rem100 % 10) {
-		case 1: return number$5 + "st";
-		case 2: return number$5 + "nd";
-		case 3: return number$5 + "rd";
-	}
-	return number$5 + "th";
-};
-const localize = {
-	ordinalNumber,
-	era: buildLocalizeFn({
-		values: eraValues,
-		defaultWidth: "wide"
-	}),
-	quarter: buildLocalizeFn({
-		values: quarterValues,
-		defaultWidth: "wide",
-		argumentCallback: (quarter) => quarter - 1
-	}),
-	month: buildLocalizeFn({
-		values: monthValues,
-		defaultWidth: "wide"
-	}),
-	day: buildLocalizeFn({
-		values: dayValues,
-		defaultWidth: "wide"
-	}),
-	dayPeriod: buildLocalizeFn({
-		values: dayPeriodValues,
-		defaultWidth: "wide",
-		formattingValues: formattingDayPeriodValues,
-		defaultFormattingWidth: "wide"
-	})
-};
-function buildMatchFn(args) {
-	return (string$2, options$1 = {}) => {
-		const width = options$1.width;
-		const matchPattern = width && args.matchPatterns[width] || args.matchPatterns[args.defaultMatchWidth];
-		const matchResult = string$2.match(matchPattern);
-		if (!matchResult) return null;
-		const matchedString = matchResult[0];
-		const parsePatterns = width && args.parsePatterns[width] || args.parsePatterns[args.defaultParseWidth];
-		const key = Array.isArray(parsePatterns) ? findIndex(parsePatterns, (pattern) => pattern.test(matchedString)) : findKey(parsePatterns, (pattern) => pattern.test(matchedString));
-		let value;
-		value = args.valueCallback ? args.valueCallback(key) : key;
-		value = options$1.valueCallback ? options$1.valueCallback(value) : value;
-		const rest = string$2.slice(matchedString.length);
-		return {
-			value,
-			rest
-		};
-	};
-}
-function findKey(object$1, predicate) {
-	for (const key in object$1) if (Object.prototype.hasOwnProperty.call(object$1, key) && predicate(object$1[key])) return key;
-}
-function findIndex(array$1, predicate) {
-	for (let key = 0; key < array$1.length; key++) if (predicate(array$1[key])) return key;
-}
-function buildMatchPatternFn(args) {
-	return (string$2, options$1 = {}) => {
-		const matchResult = string$2.match(args.matchPattern);
-		if (!matchResult) return null;
-		const matchedString = matchResult[0];
-		const parseResult = string$2.match(args.parsePattern);
-		if (!parseResult) return null;
-		let value = args.valueCallback ? args.valueCallback(parseResult[0]) : parseResult[0];
-		value = options$1.valueCallback ? options$1.valueCallback(value) : value;
-		const rest = string$2.slice(matchedString.length);
-		return {
-			value,
-			rest
-		};
-	};
-}
-const enUS = {
-	code: "en-US",
-	formatDistance,
-	formatLong,
-	formatRelative,
-	localize,
-	match: {
-		ordinalNumber: buildMatchPatternFn({
-			matchPattern: /^(\d+)(th|st|nd|rd)?/i,
-			parsePattern: /\d+/i,
-			valueCallback: (value) => parseInt(value, 10)
-		}),
-		era: buildMatchFn({
-			matchPatterns: {
-				narrow: /^(b|a)/i,
-				abbreviated: /^(b\.?\s?c\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?)/i,
-				wide: /^(before christ|before common era|anno domini|common era)/i
-			},
-			defaultMatchWidth: "wide",
-			parsePatterns: { any: [/^b/i, /^(a|c)/i] },
-			defaultParseWidth: "any"
-		}),
-		quarter: buildMatchFn({
-			matchPatterns: {
-				narrow: /^[1234]/i,
-				abbreviated: /^q[1234]/i,
-				wide: /^[1234](th|st|nd|rd)? quarter/i
-			},
-			defaultMatchWidth: "wide",
-			parsePatterns: { any: [
-				/1/i,
-				/2/i,
-				/3/i,
-				/4/i
-			] },
-			defaultParseWidth: "any",
-			valueCallback: (index$1) => index$1 + 1
-		}),
-		month: buildMatchFn({
-			matchPatterns: {
-				narrow: /^[jfmasond]/i,
-				abbreviated: /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i,
-				wide: /^(january|february|march|april|may|june|july|august|september|october|november|december)/i
-			},
-			defaultMatchWidth: "wide",
-			parsePatterns: {
-				narrow: [
-					/^j/i,
-					/^f/i,
-					/^m/i,
-					/^a/i,
-					/^m/i,
-					/^j/i,
-					/^j/i,
-					/^a/i,
-					/^s/i,
-					/^o/i,
-					/^n/i,
-					/^d/i
-				],
-				any: [
-					/^ja/i,
-					/^f/i,
-					/^mar/i,
-					/^ap/i,
-					/^may/i,
-					/^jun/i,
-					/^jul/i,
-					/^au/i,
-					/^s/i,
-					/^o/i,
-					/^n/i,
-					/^d/i
-				]
-			},
-			defaultParseWidth: "any"
-		}),
-		day: buildMatchFn({
-			matchPatterns: {
-				narrow: /^[smtwf]/i,
-				short: /^(su|mo|tu|we|th|fr|sa)/i,
-				abbreviated: /^(sun|mon|tue|wed|thu|fri|sat)/i,
-				wide: /^(sunday|monday|tuesday|wednesday|thursday|friday|saturday)/i
-			},
-			defaultMatchWidth: "wide",
-			parsePatterns: {
-				narrow: [
-					/^s/i,
-					/^m/i,
-					/^t/i,
-					/^w/i,
-					/^t/i,
-					/^f/i,
-					/^s/i
-				],
-				any: [
-					/^su/i,
-					/^m/i,
-					/^tu/i,
-					/^w/i,
-					/^th/i,
-					/^f/i,
-					/^sa/i
-				]
-			},
-			defaultParseWidth: "any"
-		}),
-		dayPeriod: buildMatchFn({
-			matchPatterns: {
-				narrow: /^(a|p|mi|n|(in the|at) (morning|afternoon|evening|night))/i,
-				any: /^([ap]\.?\s?m\.?|midnight|noon|(in the|at) (morning|afternoon|evening|night))/i
-			},
-			defaultMatchWidth: "any",
-			parsePatterns: { any: {
-				am: /^a/i,
-				pm: /^p/i,
-				midnight: /^mi/i,
-				noon: /^no/i,
-				morning: /morning/i,
-				afternoon: /afternoon/i,
-				evening: /evening/i,
-				night: /night/i
-			} },
-			defaultParseWidth: "any"
-		})
-	},
-	options: {
-		weekStartsOn: 0,
-		firstWeekContainsDate: 1
-	}
-};
 function getDayOfYear(date$3, options$1) {
 	const _date = toDate(date$3, options$1?.in);
 	return differenceInCalendarDays(_date, startOfYear(_date)) + 1;
@@ -59541,30 +61196,30 @@ var dayPeriodEnum = {
 	night: "night"
 };
 const formatters = {
-	G: function(date$3, token, localize$1) {
+	G: function(date$3, token, localize$3) {
 		const era = date$3.getFullYear() > 0 ? 1 : 0;
 		switch (token) {
 			case "G":
 			case "GG":
-			case "GGG": return localize$1.era(era, { width: "abbreviated" });
-			case "GGGGG": return localize$1.era(era, { width: "narrow" });
+			case "GGG": return localize$3.era(era, { width: "abbreviated" });
+			case "GGGGG": return localize$3.era(era, { width: "narrow" });
 			case "GGGG":
-			default: return localize$1.era(era, { width: "wide" });
+			default: return localize$3.era(era, { width: "wide" });
 		}
 	},
-	y: function(date$3, token, localize$1) {
+	y: function(date$3, token, localize$3) {
 		if (token === "yo") {
 			const signedYear = date$3.getFullYear();
 			const year = signedYear > 0 ? signedYear : 1 - signedYear;
-			return localize$1.ordinalNumber(year, { unit: "year" });
+			return localize$3.ordinalNumber(year, { unit: "year" });
 		}
 		return lightFormatters.y(date$3, token);
 	},
-	Y: function(date$3, token, localize$1, options$1) {
+	Y: function(date$3, token, localize$3, options$1) {
 		const signedWeekYear = getWeekYear(date$3, options$1);
 		const weekYear = signedWeekYear > 0 ? signedWeekYear : 1 - signedWeekYear;
 		if (token === "YY") return addLeadingZeros(weekYear % 100, 2);
-		if (token === "Yo") return localize$1.ordinalNumber(weekYear, { unit: "year" });
+		if (token === "Yo") return localize$3.ordinalNumber(weekYear, { unit: "year" });
 		return addLeadingZeros(weekYear, token.length);
 	},
 	R: function(date$3, token) {
@@ -59573,235 +61228,235 @@ const formatters = {
 	u: function(date$3, token) {
 		return addLeadingZeros(date$3.getFullYear(), token.length);
 	},
-	Q: function(date$3, token, localize$1) {
+	Q: function(date$3, token, localize$3) {
 		const quarter = Math.ceil((date$3.getMonth() + 1) / 3);
 		switch (token) {
 			case "Q": return String(quarter);
 			case "QQ": return addLeadingZeros(quarter, 2);
-			case "Qo": return localize$1.ordinalNumber(quarter, { unit: "quarter" });
-			case "QQQ": return localize$1.quarter(quarter, {
+			case "Qo": return localize$3.ordinalNumber(quarter, { unit: "quarter" });
+			case "QQQ": return localize$3.quarter(quarter, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "QQQQQ": return localize$1.quarter(quarter, {
+			case "QQQQQ": return localize$3.quarter(quarter, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "QQQQ":
-			default: return localize$1.quarter(quarter, {
+			default: return localize$3.quarter(quarter, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	q: function(date$3, token, localize$1) {
+	q: function(date$3, token, localize$3) {
 		const quarter = Math.ceil((date$3.getMonth() + 1) / 3);
 		switch (token) {
 			case "q": return String(quarter);
 			case "qq": return addLeadingZeros(quarter, 2);
-			case "qo": return localize$1.ordinalNumber(quarter, { unit: "quarter" });
-			case "qqq": return localize$1.quarter(quarter, {
+			case "qo": return localize$3.ordinalNumber(quarter, { unit: "quarter" });
+			case "qqq": return localize$3.quarter(quarter, {
 				width: "abbreviated",
 				context: "standalone"
 			});
-			case "qqqqq": return localize$1.quarter(quarter, {
+			case "qqqqq": return localize$3.quarter(quarter, {
 				width: "narrow",
 				context: "standalone"
 			});
 			case "qqqq":
-			default: return localize$1.quarter(quarter, {
+			default: return localize$3.quarter(quarter, {
 				width: "wide",
 				context: "standalone"
 			});
 		}
 	},
-	M: function(date$3, token, localize$1) {
+	M: function(date$3, token, localize$3) {
 		const month = date$3.getMonth();
 		switch (token) {
 			case "M":
 			case "MM": return lightFormatters.M(date$3, token);
-			case "Mo": return localize$1.ordinalNumber(month + 1, { unit: "month" });
-			case "MMM": return localize$1.month(month, {
+			case "Mo": return localize$3.ordinalNumber(month + 1, { unit: "month" });
+			case "MMM": return localize$3.month(month, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "MMMMM": return localize$1.month(month, {
+			case "MMMMM": return localize$3.month(month, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "MMMM":
-			default: return localize$1.month(month, {
+			default: return localize$3.month(month, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	L: function(date$3, token, localize$1) {
+	L: function(date$3, token, localize$3) {
 		const month = date$3.getMonth();
 		switch (token) {
 			case "L": return String(month + 1);
 			case "LL": return addLeadingZeros(month + 1, 2);
-			case "Lo": return localize$1.ordinalNumber(month + 1, { unit: "month" });
-			case "LLL": return localize$1.month(month, {
+			case "Lo": return localize$3.ordinalNumber(month + 1, { unit: "month" });
+			case "LLL": return localize$3.month(month, {
 				width: "abbreviated",
 				context: "standalone"
 			});
-			case "LLLLL": return localize$1.month(month, {
+			case "LLLLL": return localize$3.month(month, {
 				width: "narrow",
 				context: "standalone"
 			});
 			case "LLLL":
-			default: return localize$1.month(month, {
+			default: return localize$3.month(month, {
 				width: "wide",
 				context: "standalone"
 			});
 		}
 	},
-	w: function(date$3, token, localize$1, options$1) {
+	w: function(date$3, token, localize$3, options$1) {
 		const week = getWeek(date$3, options$1);
-		if (token === "wo") return localize$1.ordinalNumber(week, { unit: "week" });
+		if (token === "wo") return localize$3.ordinalNumber(week, { unit: "week" });
 		return addLeadingZeros(week, token.length);
 	},
-	I: function(date$3, token, localize$1) {
+	I: function(date$3, token, localize$3) {
 		const isoWeek = getISOWeek(date$3);
-		if (token === "Io") return localize$1.ordinalNumber(isoWeek, { unit: "week" });
+		if (token === "Io") return localize$3.ordinalNumber(isoWeek, { unit: "week" });
 		return addLeadingZeros(isoWeek, token.length);
 	},
-	d: function(date$3, token, localize$1) {
-		if (token === "do") return localize$1.ordinalNumber(date$3.getDate(), { unit: "date" });
+	d: function(date$3, token, localize$3) {
+		if (token === "do") return localize$3.ordinalNumber(date$3.getDate(), { unit: "date" });
 		return lightFormatters.d(date$3, token);
 	},
-	D: function(date$3, token, localize$1) {
+	D: function(date$3, token, localize$3) {
 		const dayOfYear = getDayOfYear(date$3);
-		if (token === "Do") return localize$1.ordinalNumber(dayOfYear, { unit: "dayOfYear" });
+		if (token === "Do") return localize$3.ordinalNumber(dayOfYear, { unit: "dayOfYear" });
 		return addLeadingZeros(dayOfYear, token.length);
 	},
-	E: function(date$3, token, localize$1) {
+	E: function(date$3, token, localize$3) {
 		const dayOfWeek = date$3.getDay();
 		switch (token) {
 			case "E":
 			case "EE":
-			case "EEE": return localize$1.day(dayOfWeek, {
+			case "EEE": return localize$3.day(dayOfWeek, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "EEEEE": return localize$1.day(dayOfWeek, {
+			case "EEEEE": return localize$3.day(dayOfWeek, {
 				width: "narrow",
 				context: "formatting"
 			});
-			case "EEEEEE": return localize$1.day(dayOfWeek, {
+			case "EEEEEE": return localize$3.day(dayOfWeek, {
 				width: "short",
 				context: "formatting"
 			});
 			case "EEEE":
-			default: return localize$1.day(dayOfWeek, {
+			default: return localize$3.day(dayOfWeek, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	e: function(date$3, token, localize$1, options$1) {
+	e: function(date$3, token, localize$3, options$1) {
 		const dayOfWeek = date$3.getDay();
 		const localDayOfWeek = (dayOfWeek - options$1.weekStartsOn + 8) % 7 || 7;
 		switch (token) {
 			case "e": return String(localDayOfWeek);
 			case "ee": return addLeadingZeros(localDayOfWeek, 2);
-			case "eo": return localize$1.ordinalNumber(localDayOfWeek, { unit: "day" });
-			case "eee": return localize$1.day(dayOfWeek, {
+			case "eo": return localize$3.ordinalNumber(localDayOfWeek, { unit: "day" });
+			case "eee": return localize$3.day(dayOfWeek, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "eeeee": return localize$1.day(dayOfWeek, {
+			case "eeeee": return localize$3.day(dayOfWeek, {
 				width: "narrow",
 				context: "formatting"
 			});
-			case "eeeeee": return localize$1.day(dayOfWeek, {
+			case "eeeeee": return localize$3.day(dayOfWeek, {
 				width: "short",
 				context: "formatting"
 			});
 			case "eeee":
-			default: return localize$1.day(dayOfWeek, {
+			default: return localize$3.day(dayOfWeek, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	c: function(date$3, token, localize$1, options$1) {
+	c: function(date$3, token, localize$3, options$1) {
 		const dayOfWeek = date$3.getDay();
 		const localDayOfWeek = (dayOfWeek - options$1.weekStartsOn + 8) % 7 || 7;
 		switch (token) {
 			case "c": return String(localDayOfWeek);
 			case "cc": return addLeadingZeros(localDayOfWeek, token.length);
-			case "co": return localize$1.ordinalNumber(localDayOfWeek, { unit: "day" });
-			case "ccc": return localize$1.day(dayOfWeek, {
+			case "co": return localize$3.ordinalNumber(localDayOfWeek, { unit: "day" });
+			case "ccc": return localize$3.day(dayOfWeek, {
 				width: "abbreviated",
 				context: "standalone"
 			});
-			case "ccccc": return localize$1.day(dayOfWeek, {
+			case "ccccc": return localize$3.day(dayOfWeek, {
 				width: "narrow",
 				context: "standalone"
 			});
-			case "cccccc": return localize$1.day(dayOfWeek, {
+			case "cccccc": return localize$3.day(dayOfWeek, {
 				width: "short",
 				context: "standalone"
 			});
 			case "cccc":
-			default: return localize$1.day(dayOfWeek, {
+			default: return localize$3.day(dayOfWeek, {
 				width: "wide",
 				context: "standalone"
 			});
 		}
 	},
-	i: function(date$3, token, localize$1) {
+	i: function(date$3, token, localize$3) {
 		const dayOfWeek = date$3.getDay();
 		const isoDayOfWeek = dayOfWeek === 0 ? 7 : dayOfWeek;
 		switch (token) {
 			case "i": return String(isoDayOfWeek);
 			case "ii": return addLeadingZeros(isoDayOfWeek, token.length);
-			case "io": return localize$1.ordinalNumber(isoDayOfWeek, { unit: "day" });
-			case "iii": return localize$1.day(dayOfWeek, {
+			case "io": return localize$3.ordinalNumber(isoDayOfWeek, { unit: "day" });
+			case "iii": return localize$3.day(dayOfWeek, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "iiiii": return localize$1.day(dayOfWeek, {
+			case "iiiii": return localize$3.day(dayOfWeek, {
 				width: "narrow",
 				context: "formatting"
 			});
-			case "iiiiii": return localize$1.day(dayOfWeek, {
+			case "iiiiii": return localize$3.day(dayOfWeek, {
 				width: "short",
 				context: "formatting"
 			});
 			case "iiii":
-			default: return localize$1.day(dayOfWeek, {
+			default: return localize$3.day(dayOfWeek, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	a: function(date$3, token, localize$1) {
+	a: function(date$3, token, localize$3) {
 		const dayPeriodEnumValue = date$3.getHours() / 12 >= 1 ? "pm" : "am";
 		switch (token) {
 			case "a":
-			case "aa": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "aa": return localize$3.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "aaa": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "aaa": return localize$3.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			}).toLowerCase();
-			case "aaaaa": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "aaaaa": return localize$3.dayPeriod(dayPeriodEnumValue, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "aaaa":
-			default: return localize$1.dayPeriod(dayPeriodEnumValue, {
+			default: return localize$3.dayPeriod(dayPeriodEnumValue, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	b: function(date$3, token, localize$1) {
+	b: function(date$3, token, localize$3) {
 		const hours = date$3.getHours();
 		let dayPeriodEnumValue;
 		if (hours === 12) dayPeriodEnumValue = dayPeriodEnum.noon;
@@ -59809,26 +61464,26 @@ const formatters = {
 		else dayPeriodEnumValue = hours / 12 >= 1 ? "pm" : "am";
 		switch (token) {
 			case "b":
-			case "bb": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "bb": return localize$3.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "bbb": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "bbb": return localize$3.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			}).toLowerCase();
-			case "bbbbb": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "bbbbb": return localize$3.dayPeriod(dayPeriodEnumValue, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "bbbb":
-			default: return localize$1.dayPeriod(dayPeriodEnumValue, {
+			default: return localize$3.dayPeriod(dayPeriodEnumValue, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	B: function(date$3, token, localize$1) {
+	B: function(date$3, token, localize$3) {
 		const hours = date$3.getHours();
 		let dayPeriodEnumValue;
 		if (hours >= 17) dayPeriodEnumValue = dayPeriodEnum.evening;
@@ -59838,50 +61493,50 @@ const formatters = {
 		switch (token) {
 			case "B":
 			case "BB":
-			case "BBB": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "BBB": return localize$3.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "BBBBB": return localize$1.dayPeriod(dayPeriodEnumValue, {
+			case "BBBBB": return localize$3.dayPeriod(dayPeriodEnumValue, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "BBBB":
-			default: return localize$1.dayPeriod(dayPeriodEnumValue, {
+			default: return localize$3.dayPeriod(dayPeriodEnumValue, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	h: function(date$3, token, localize$1) {
+	h: function(date$3, token, localize$3) {
 		if (token === "ho") {
 			let hours = date$3.getHours() % 12;
 			if (hours === 0) hours = 12;
-			return localize$1.ordinalNumber(hours, { unit: "hour" });
+			return localize$3.ordinalNumber(hours, { unit: "hour" });
 		}
 		return lightFormatters.h(date$3, token);
 	},
-	H: function(date$3, token, localize$1) {
-		if (token === "Ho") return localize$1.ordinalNumber(date$3.getHours(), { unit: "hour" });
+	H: function(date$3, token, localize$3) {
+		if (token === "Ho") return localize$3.ordinalNumber(date$3.getHours(), { unit: "hour" });
 		return lightFormatters.H(date$3, token);
 	},
-	K: function(date$3, token, localize$1) {
+	K: function(date$3, token, localize$3) {
 		const hours = date$3.getHours() % 12;
-		if (token === "Ko") return localize$1.ordinalNumber(hours, { unit: "hour" });
+		if (token === "Ko") return localize$3.ordinalNumber(hours, { unit: "hour" });
 		return addLeadingZeros(hours, token.length);
 	},
-	k: function(date$3, token, localize$1) {
+	k: function(date$3, token, localize$3) {
 		let hours = date$3.getHours();
 		if (hours === 0) hours = 24;
-		if (token === "ko") return localize$1.ordinalNumber(hours, { unit: "hour" });
+		if (token === "ko") return localize$3.ordinalNumber(hours, { unit: "hour" });
 		return addLeadingZeros(hours, token.length);
 	},
-	m: function(date$3, token, localize$1) {
-		if (token === "mo") return localize$1.ordinalNumber(date$3.getMinutes(), { unit: "minute" });
+	m: function(date$3, token, localize$3) {
+		if (token === "mo") return localize$3.ordinalNumber(date$3.getMinutes(), { unit: "minute" });
 		return lightFormatters.m(date$3, token);
 	},
-	s: function(date$3, token, localize$1) {
-		if (token === "so") return localize$1.ordinalNumber(date$3.getSeconds(), { unit: "second" });
+	s: function(date$3, token, localize$3) {
+		if (token === "so") return localize$3.ordinalNumber(date$3.getSeconds(), { unit: "second" });
 		return lightFormatters.s(date$3, token);
 	},
 	S: function(date$3, token) {
@@ -59956,46 +61611,46 @@ function formatTimezone(offset$3, delimiter = "") {
 	const minutes = addLeadingZeros(absOffset % 60, 2);
 	return sign$1 + hours + delimiter + minutes;
 }
-var dateLongFormatter = (pattern, formatLong$1) => {
+var dateLongFormatter = (pattern, formatLong$3) => {
 	switch (pattern) {
-		case "P": return formatLong$1.date({ width: "short" });
-		case "PP": return formatLong$1.date({ width: "medium" });
-		case "PPP": return formatLong$1.date({ width: "long" });
+		case "P": return formatLong$3.date({ width: "short" });
+		case "PP": return formatLong$3.date({ width: "medium" });
+		case "PPP": return formatLong$3.date({ width: "long" });
 		case "PPPP":
-		default: return formatLong$1.date({ width: "full" });
+		default: return formatLong$3.date({ width: "full" });
 	}
 };
-var timeLongFormatter = (pattern, formatLong$1) => {
+var timeLongFormatter = (pattern, formatLong$3) => {
 	switch (pattern) {
-		case "p": return formatLong$1.time({ width: "short" });
-		case "pp": return formatLong$1.time({ width: "medium" });
-		case "ppp": return formatLong$1.time({ width: "long" });
+		case "p": return formatLong$3.time({ width: "short" });
+		case "pp": return formatLong$3.time({ width: "medium" });
+		case "ppp": return formatLong$3.time({ width: "long" });
 		case "pppp":
-		default: return formatLong$1.time({ width: "full" });
+		default: return formatLong$3.time({ width: "full" });
 	}
 };
-var dateTimeLongFormatter = (pattern, formatLong$1) => {
+var dateTimeLongFormatter = (pattern, formatLong$3) => {
 	const matchResult = pattern.match(/(P+)(p+)?/) || [];
 	const datePattern = matchResult[1];
 	const timePattern = matchResult[2];
-	if (!timePattern) return dateLongFormatter(pattern, formatLong$1);
+	if (!timePattern) return dateLongFormatter(pattern, formatLong$3);
 	let dateTimeFormat;
 	switch (datePattern) {
 		case "P":
-			dateTimeFormat = formatLong$1.dateTime({ width: "short" });
+			dateTimeFormat = formatLong$3.dateTime({ width: "short" });
 			break;
 		case "PP":
-			dateTimeFormat = formatLong$1.dateTime({ width: "medium" });
+			dateTimeFormat = formatLong$3.dateTime({ width: "medium" });
 			break;
 		case "PPP":
-			dateTimeFormat = formatLong$1.dateTime({ width: "long" });
+			dateTimeFormat = formatLong$3.dateTime({ width: "long" });
 			break;
 		case "PPPP":
 		default:
-			dateTimeFormat = formatLong$1.dateTime({ width: "full" });
+			dateTimeFormat = formatLong$3.dateTime({ width: "full" });
 			break;
 	}
-	return dateTimeFormat.replace("{{date}}", dateLongFormatter(datePattern, formatLong$1)).replace("{{time}}", timeLongFormatter(timePattern, formatLong$1));
+	return dateTimeFormat.replace("{{date}}", dateLongFormatter(datePattern, formatLong$3)).replace("{{time}}", timeLongFormatter(timePattern, formatLong$3));
 };
 const longFormatters = {
 	p: timeLongFormatter,
@@ -60244,6 +61899,7 @@ function validateTimezone(_hours, minutes) {
 }
 function OrderReports() {
 	const { orders } = orderStore_default();
+	const { t: t$1, locale: locale$2 } = useLanguage();
 	const [selectedYear, setSelectedYear] = (0, import_react.useState)((/* @__PURE__ */ new Date()).getFullYear().toString());
 	const availableYears = (0, import_react.useMemo)(() => {
 		const years = /* @__PURE__ */ new Set();
@@ -60259,8 +61915,8 @@ function OrderReports() {
 			const monthDate = new Date(parseInt(selectedYear), i$2, 1);
 			return {
 				monthIdx: i$2,
-				monthName: format(monthDate, "MMM", { locale: enUS }),
-				fullMonthName: format(monthDate, "MMMM", { locale: enUS }),
+				monthName: format(monthDate, "MMM", { locale: locale$2 }),
+				fullMonthName: format(monthDate, "MMMM", { locale: locale$2 }),
 				revenueUSD: 0,
 				revenueRMB: 0,
 				expensesRMB: 0,
@@ -60303,7 +61959,11 @@ function OrderReports() {
 			item.profitRMB = item.revenueRMB - item.expensesRMB;
 		});
 		return data;
-	}, [orders, selectedYear]);
+	}, [
+		orders,
+		selectedYear,
+		locale$2
+	]);
 	const totals = (0, import_react.useMemo)(() => {
 		return reportData.reduce((acc, curr) => ({
 			revenueUSD: acc.revenueUSD + curr.revenueUSD,
@@ -60319,19 +61979,19 @@ function OrderReports() {
 	}, [reportData]);
 	const chartConfig = {
 		revenueUSD: {
-			label: "Revenue (USD)",
+			label: t$1("reports.revenue") + " (USD)",
 			color: "hsl(var(--chart-1))"
 		},
 		revenueRMB: {
-			label: "Revenue (RMB)",
+			label: t$1("reports.revenue") + " (RMB)",
 			color: "hsl(var(--chart-2))"
 		},
 		expensesRMB: {
-			label: "Expenses (RMB)",
+			label: t$1("reports.expenses") + " (RMB)",
 			color: "hsl(var(--chart-5))"
 		},
 		profitRMB: {
-			label: "Net Profit (RMB)",
+			label: t$1("reports.net_profit") + " (RMB)",
 			color: "hsl(var(--chart-3))"
 		}
 	};
@@ -60342,10 +62002,10 @@ function OrderReports() {
 				className: "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 					className: "text-3xl font-bold tracking-tight",
-					children: "Financial Reports"
+					children: t$1("reports.title")
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-muted-foreground mt-1",
-					children: "Cash flow analysis based on actual payments (Cash Basis)."
+					children: t$1("reports.subtitle")
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "w-[180px]",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
@@ -60367,7 +62027,7 @@ function OrderReports() {
 							className: "pb-2 p-4",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-blue-800 uppercase tracking-wider",
-								children: "Total Revenue (USD)"
+								children: t$1("reports.total_revenue_usd")
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
 							className: "p-4 pt-0",
@@ -60383,7 +62043,7 @@ function OrderReports() {
 							className: "pb-2 p-4",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-indigo-800 uppercase tracking-wider",
-								children: "Total Revenue (RMB)"
+								children: t$1("reports.total_revenue_rmb")
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
 							className: "p-4 pt-0",
@@ -60403,7 +62063,7 @@ function OrderReports() {
 							className: "pb-2 p-4",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-orange-800 uppercase tracking-wider",
-								children: "Total Expenses (RMB)"
+								children: t$1("reports.total_expenses_rmb")
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
 							className: "p-4 pt-0",
@@ -60423,7 +62083,7 @@ function OrderReports() {
 							className: "pb-2 p-4",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: `text-sm font-medium uppercase tracking-wider ${totals.profitRMB >= 0 ? "text-green-800" : "text-red-800"}`,
-								children: "Net Profit (RMB)"
+								children: t$1("reports.net_profit_rmb")
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 							className: "p-4 pt-0",
@@ -60437,7 +62097,8 @@ function OrderReports() {
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 								className: "text-xs text-muted-foreground mt-1",
 								children: [
-									"Margin:",
+									t$1("profit.margin"),
+									":",
 									" ",
 									totals.revenueRMB > 0 ? (totals.profitRMB / totals.revenueRMB * 100).toFixed(1) : 0,
 									"%"
@@ -60449,7 +62110,7 @@ function OrderReports() {
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid gap-6 md:grid-cols-2",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Monthly Revenue (USD)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Confirmed entries in Dollar" })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: t$1("reports.monthly_revenue") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: t$1("reports.revenue") })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
 					config: chartConfig,
 					className: "min-h-[300px] w-full",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(BarChart, {
@@ -60489,7 +62150,14 @@ function OrderReports() {
 							})
 						]
 					})
-				}) })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Cash Flow (RMB)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Comparison: Revenue vs Expenses vs Profit" })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
+				}) })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: t$1("reports.cash_flow") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardDescription, { children: [
+					t$1("reports.revenue"),
+					" vs ",
+					t$1("reports.expenses"),
+					" vs",
+					" ",
+					t$1("reports.net_profit")
+				] })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
 					config: chartConfig,
 					className: "min-h-[300px] w-full",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ComposedChart, {
@@ -60519,7 +62187,7 @@ function OrderReports() {
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartLegend, { content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartLegendContent, {}) }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bar, {
 								dataKey: "revenueRMB",
-								name: "Revenue",
+								name: t$1("reports.revenue"),
 								fill: "var(--color-revenueRMB)",
 								radius: [
 									4,
@@ -60531,7 +62199,7 @@ function OrderReports() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bar, {
 								dataKey: "expensesRMB",
-								name: "Expenses",
+								name: t$1("reports.expenses"),
 								fill: "var(--color-expensesRMB)",
 								radius: [
 									4,
@@ -60544,7 +62212,7 @@ function OrderReports() {
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Line, {
 								type: "monotone",
 								dataKey: "profitRMB",
-								name: "Net Profit",
+								name: t$1("reports.net_profit"),
 								stroke: "var(--color-profitRMB)",
 								strokeWidth: 3,
 								dot: { r: 4 }
@@ -60553,27 +62221,27 @@ function OrderReports() {
 					})
 				}) })] })]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Monthly Details" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Consolidated data by reference month." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Month" }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: t$1("reports.monthly_details") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: t$1("reports.subtitle") })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("reports.month") }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
 					className: "text-right",
-					children: "Revenue (USD)"
+					children: [t$1("reports.revenue"), " (USD)"]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
+					className: "text-right",
+					children: [t$1("reports.revenue"), " (RMB)"]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
+					className: "text-right",
+					children: [t$1("reports.expenses"), " (RMB)"]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
+					className: "text-right",
+					children: [t$1("reports.net_profit"), " (RMB)"]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 					className: "text-right",
-					children: "Revenue (RMB)"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-					className: "text-right",
-					children: "Expenses (RMB)"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-					className: "text-right",
-					children: "Net Profit (RMB)"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-					className: "text-right",
-					children: "Margin"
+					children: t$1("profit.margin")
 				})
 			] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableBody, { children: [reportData.map((row) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
@@ -60615,7 +62283,7 @@ function OrderReports() {
 			] }, row.monthIdx)), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
 				className: "bg-muted/50 font-bold",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: "TOTAL ANNUAL" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: t$1("reports.total_annual") }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 						className: "text-right font-mono",
 						children: ["$ ", totals.revenueUSD.toLocaleString()]
@@ -60849,6 +62517,7 @@ AlertDialogCancel.displayName = Cancel.displayName;
 function ProductCategories() {
 	const { categories, addCategory, updateCategory, deleteCategory, files } = useProductStore();
 	const { currentUser } = useUserStore();
+	const { t: t$1 } = useLanguage();
 	const [isDialogOpen, setIsDialogOpen] = (0, import_react.useState)(false);
 	const [editingCategory, setEditingCategory] = (0, import_react.useState)(null);
 	const [categoryName, setCategoryName] = (0, import_react.useState)("");
@@ -60866,15 +62535,15 @@ function ProductCategories() {
 	};
 	const handleSave = () => {
 		if (!categoryName.trim()) {
-			toast.error("Category name is required");
+			toast.error(t$1("validation.required"));
 			return;
 		}
 		if (editingCategory) {
 			updateCategory(editingCategory.id, categoryName);
-			toast.success("Category updated successfully");
+			toast.success(t$1("common.save"));
 		} else {
 			addCategory(categoryName);
-			toast.success("Category created successfully");
+			toast.success(t$1("common.save"));
 		}
 		setIsDialogOpen(false);
 	};
@@ -60882,7 +62551,7 @@ function ProductCategories() {
 		if (deletingId) {
 			deleteCategory(deletingId);
 			setDeletingId(null);
-			toast.success("Category deleted successfully");
+			toast.success(t$1("common.delete"));
 		}
 	};
 	const getFileCount = (categoryId) => {
@@ -60895,14 +62564,18 @@ function ProductCategories() {
 				className: "flex flex-col gap-4 md:flex-row md:items-center md:justify-between",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 					className: "text-3xl font-bold tracking-tight",
-					children: "Products"
+					children: t$1("products.title")
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-muted-foreground mt-1",
-					children: "Manage product categories and files."
+					children: t$1("products.subtitle")
 				})] }), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 					onClick: () => handleOpenDialog(),
 					className: "gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), " New Category"]
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
+						" ",
+						t$1("products.new_category")
+					]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -60923,7 +62596,11 @@ function ProductCategories() {
 									children: category.name
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 									className: "text-sm text-muted-foreground mt-1",
-									children: [getFileCount(category.id), " files"]
+									children: [
+										getFileCount(category.id),
+										" ",
+										t$1("products.files_found")
+									]
 								})]
 							})]
 						})
@@ -60944,11 +62621,19 @@ function ProductCategories() {
 							align: "end",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
 								onClick: () => handleOpenDialog(category),
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "mr-2 h-4 w-4" }), " Rename"]
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "mr-2 h-4 w-4" }),
+									" ",
+									t$1("common.edit")
+								]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
 								className: "text-destructive focus:text-destructive",
 								onClick: () => setDeletingId(category.id),
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "mr-2 h-4 w-4" }), " Delete"]
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "mr-2 h-4 w-4" }),
+									" ",
+									t$1("common.delete")
+								]
 							})]
 						})] })
 					})]
@@ -60961,16 +62646,16 @@ function ProductCategories() {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 							className: "font-semibold text-lg",
-							children: "No categories found"
+							children: t$1("products.no_categories")
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-muted-foreground mb-4 max-w-sm",
-							children: "Start by creating a category to organize your product files."
+							children: t$1("products.start_creating")
 						}),
 						canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							onClick: () => handleOpenDialog(),
 							variant: "outline",
-							children: "Create First Category"
+							children: t$1("products.create_first")
 						})
 					]
 				})]
@@ -60979,14 +62664,14 @@ function ProductCategories() {
 				open: isDialogOpen,
 				onOpenChange: setIsDialogOpen,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: editingCategory ? "Rename Category" : "New Category" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, { children: editingCategory ? "Change the category name below." : "Create a new category to organize files." })] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: editingCategory ? t$1("products.rename_category") : t$1("products.new_category") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, { children: editingCategory ? "Change the category name below." : "Create a new category to organize files." })] }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "grid gap-4 py-4",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "grid gap-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
 								htmlFor: "name",
-								children: "Name"
+								children: t$1("products.category_name")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 								id: "name",
 								value: categoryName,
@@ -60999,20 +62684,20 @@ function ProductCategories() {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						variant: "outline",
 						onClick: () => setIsDialogOpen(false),
-						children: "Cancel"
+						children: t$1("common.cancel")
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						onClick: handleSave,
-						children: "Save"
+						children: t$1("common.save")
 					})] })
 				] })
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialog, {
 				open: !!deletingId,
 				onOpenChange: (open) => !open && setDeletingId(null),
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogTitle, { children: "Are you sure?" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogDescription, { children: "This action cannot be undone. This will permanently delete the category and all associated files." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogCancel, { children: "Cancel" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogAction, {
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogTitle, { children: t$1("common.warning") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogDescription, { children: t$1("products.delete_category_confirm") })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogCancel, { children: t$1("common.cancel") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogAction, {
 					onClick: handleDelete,
 					className: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-					children: "Delete"
+					children: t$1("common.delete")
 				})] })] })
 			})
 		]
@@ -61026,17 +62711,12 @@ var Textarea = import_react.forwardRef(({ className, ...props }, ref) => {
 	});
 });
 Textarea.displayName = "Textarea";
-var fileSchema = object({
-	name: string().min(1, "Name is required"),
-	description: string().optional(),
-	date: string().optional(),
-	attachment: any().refine((file) => !!file, "File is required")
-});
 function CategoryDetail() {
 	const { categoryId } = useParams();
 	const navigate = useNavigate();
 	const { categories, files, addFile, deleteFile } = useProductStore();
 	const { currentUser } = useUserStore();
+	const { t: t$1 } = useLanguage();
 	const category = categories.find((c$1) => c$1.id === categoryId);
 	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
 	const [sortBy$4, setSortBy] = (0, import_react.useState)("date");
@@ -61044,7 +62724,12 @@ function CategoryDetail() {
 	const [deletingFileId, setDeletingFileId] = (0, import_react.useState)(null);
 	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const form = useForm({
-		resolver: a(fileSchema),
+		resolver: a((0, import_react.useMemo)(() => object({
+			name: string().min(1, t$1("validation.required")),
+			description: string().optional(),
+			date: string().optional(),
+			attachment: any().refine((file) => !!file, t$1("validation.file_required"))
+		}), [t$1])),
 		defaultValues: {
 			name: "",
 			description: "",
@@ -61076,10 +62761,10 @@ function CategoryDetail() {
 		className: "flex flex-col items-center justify-center h-[60vh] text-center",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 			className: "text-2xl font-bold mb-2",
-			children: "Category Not Found"
+			children: t$1("products.no_categories")
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 			onClick: () => navigate("/products"),
-			children: "Back to Products"
+			children: t$1("common.back")
 		})]
 	});
 	const onSubmit = (data) => {
@@ -61094,7 +62779,7 @@ function CategoryDetail() {
 			type: fileObj.type,
 			size: fileObj.size
 		});
-		toast.success("File added successfully!");
+		toast.success(t$1("common.save"));
 		setIsAddDialogOpen(false);
 		form.reset();
 	};
@@ -61102,7 +62787,7 @@ function CategoryDetail() {
 		if (deletingFileId) {
 			deleteFile(deletingFileId);
 			setDeletingFileId(null);
-			toast.success("File removed successfully");
+			toast.success(t$1("common.delete"));
 		}
 	};
 	const formatFileSize = (bytes) => {
@@ -61138,12 +62823,20 @@ function CategoryDetail() {
 						children: category.name
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 						className: "text-muted-foreground text-sm",
-						children: [filteredFiles.length, " files found"]
+						children: [
+							filteredFiles.length,
+							" ",
+							t$1("products.files_found")
+						]
 					})] })]
 				}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 					onClick: () => setIsAddDialogOpen(true),
 					className: "gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4" }), " Add File"]
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4" }),
+						" ",
+						t$1("products.add_file")
+					]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -61151,7 +62844,7 @@ function CategoryDetail() {
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "relative w-full sm:max-w-xs",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-						placeholder: "Search files...",
+						placeholder: t$1("products.search_files"),
 						className: "pl-9",
 						value: searchQuery,
 						onChange: (e) => setSearchQuery(e.target.value)
@@ -61166,14 +62859,15 @@ function CategoryDetail() {
 							className: "gap-2 w-full sm:w-auto",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpDown, { className: "h-4 w-4" }),
-								"Sort by: ",
+								t$1("common.sort_by"),
+								": ",
 								sortBy$4 === "name" ? "Name" : "Date"
 							]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuContent, {
 						align: "end",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuLabel, { children: "Sort by" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuLabel, { children: t$1("common.sort_by") }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuRadioGroup, {
 								value: sortBy$4,
@@ -61194,26 +62888,26 @@ function CategoryDetail() {
 				className: "border rounded-lg bg-card shadow-sm overflow-hidden",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "w-[50px]" }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Name" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("products.file_name") }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 						className: "hidden md:table-cell",
-						children: "Description"
+						children: t$1("common.description")
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Date" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.date") }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 						className: "hidden sm:table-cell text-right",
 						children: "Size"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 						className: "text-right",
-						children: "Actions"
+						children: t$1("common.actions")
 					})
 				] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: filteredFiles.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 					colSpan: 6,
 					className: "text-center h-32 text-muted-foreground",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-col items-center justify-center gap-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "h-8 w-8 opacity-20" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "No files found in this category." })]
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "h-8 w-8 opacity-20" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: t$1("products.no_files") })]
 					})
 				}) }) : filteredFiles.map((file) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
 					className: "group",
@@ -61253,7 +62947,7 @@ function CategoryDetail() {
 									size: "icon",
 									className: "h-8 w-8 text-muted-foreground hover:text-primary",
 									asChild: true,
-									title: "View/Download",
+									title: t$1("common.download"),
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 										href: file.url,
 										target: "_blank",
@@ -61277,12 +62971,20 @@ function CategoryDetail() {
 											href: file.url,
 											target: "_blank",
 											rel: "noreferrer",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "mr-2 h-4 w-4" }), " View"]
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "mr-2 h-4 w-4" }),
+												" ",
+												t$1("common.view")
+											]
 										})
 									}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
 										className: "text-destructive focus:text-destructive",
 										onClick: () => setDeletingFileId(file.id),
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "mr-2 h-4 w-4" }), " Delete"]
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "mr-2 h-4 w-4" }),
+											" ",
+											t$1("common.delete")
+										]
 									})] })]
 								})] })]
 							})
@@ -61295,7 +62997,7 @@ function CategoryDetail() {
 				onOpenChange: setIsAddDialogOpen,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
 					className: "sm:max-w-[500px]",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Add File" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, { children: "Fill in the details and attach the file below." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: t$1("products.add_file") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, { children: t$1("order_form.subtitle") })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
 						...form,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 							onSubmit: form.handleSubmit(onSubmit),
@@ -61305,7 +63007,7 @@ function CategoryDetail() {
 									control: form.control,
 									name: "name",
 									render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "File Name" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("products.file_name") }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											placeholder: "Ex: Summer Catalog 2024",
 											...field
@@ -61317,9 +63019,9 @@ function CategoryDetail() {
 									control: form.control,
 									name: "description",
 									render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Description (Optional)" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("common.description") }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Textarea, {
-											placeholder: "Additional details about the file...",
+											placeholder: "Additional details...",
 											...field
 										}) }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
@@ -61329,7 +63031,7 @@ function CategoryDetail() {
 									control: form.control,
 									name: "date",
 									render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Reference Date" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("products.reference_date") }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											type: "date",
 											...field
@@ -61341,7 +63043,7 @@ function CategoryDetail() {
 									control: form.control,
 									name: "attachment",
 									render: ({ field: { value, onChange, ...fieldProps } }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Attachment" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("products.attachment") }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											...fieldProps,
 											type: "file",
@@ -61360,10 +63062,10 @@ function CategoryDetail() {
 										type: "button",
 										variant: "outline",
 										onClick: () => setIsAddDialogOpen(false),
-										children: "Cancel"
+										children: t$1("common.cancel")
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 										type: "submit",
-										children: "Add"
+										children: t$1("common.add")
 									})]
 								})
 							]
@@ -61374,10 +63076,10 @@ function CategoryDetail() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialog, {
 				open: !!deletingFileId,
 				onOpenChange: (open) => !open && setDeletingFileId(null),
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogTitle, { children: "Delete file?" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogDescription, { children: "This action cannot be undone. The file will be permanently removed from this category." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogCancel, { children: "Cancel" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogAction, {
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogTitle, { children: t$1("common.warning") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogDescription, { children: t$1("products.delete_file_confirm") })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogCancel, { children: t$1("common.cancel") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogAction, {
 					onClick: handleDeleteFile,
 					className: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-					children: "Delete"
+					children: t$1("common.delete")
 				})] })] })
 			})
 		]
@@ -61386,6 +63088,7 @@ function CategoryDetail() {
 function UserManagement() {
 	const { users, currentUser, addUser, updateUser, toggleUserStatus } = useUserStore();
 	const navigate = useNavigate();
+	const { t: t$1 } = useLanguage();
 	const [isOpen, setIsOpen] = (0, import_react.useState)(false);
 	const [editingUser, setEditingUser] = (0, import_react.useState)(null);
 	const [formData, setFormData] = (0, import_react.useState)({
@@ -61399,15 +63102,15 @@ function UserManagement() {
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 				className: "text-2xl font-bold",
-				children: "Access Denied"
+				children: t$1("users.access_denied")
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-muted-foreground",
-				children: "You do not have permission to view this page."
+				children: t$1("users.access_denied_msg")
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 				onClick: () => navigate("/orders-amount"),
-				children: "Back to Dashboard"
+				children: t$1("common.back")
 			})
 		]
 	});
@@ -61436,7 +63139,7 @@ function UserManagement() {
 	};
 	const handleSave = () => {
 		if (!formData.name || !formData.email) {
-			toast.error("Name and Email are required");
+			toast.error(t$1("validation.required"));
 			return;
 		}
 		if (editingUser) {
@@ -61445,7 +63148,7 @@ function UserManagement() {
 				email: formData.email,
 				role: formData.role
 			});
-			toast.success("User updated successfully");
+			toast.success(t$1("common.save"));
 		} else {
 			addUser({
 				name: formData.name,
@@ -61455,7 +63158,7 @@ function UserManagement() {
 				password: formData.password || "123456",
 				avatar: `https://img.usecurling.com/ppl/thumbnail?gender=male&seed=${Math.floor(Math.random() * 100)}`
 			});
-			toast.success("User created successfully");
+			toast.success(t$1("common.save"));
 		}
 		setIsOpen(false);
 	};
@@ -61466,26 +63169,30 @@ function UserManagement() {
 				className: "flex items-center justify-between",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 					className: "text-3xl font-bold tracking-tight",
-					children: "User Management"
+					children: t$1("users.title")
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-muted-foreground",
-					children: "Manage system access and roles."
+					children: t$1("users.subtitle")
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 					onClick: () => handleOpen(),
 					className: "gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), " New User"]
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
+						" ",
+						t$1("users.new_user")
+					]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "border rounded-lg bg-card shadow-sm",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "User" }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Email" }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Role" }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Status" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("users.user") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("users.email") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("users.role") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.status") }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 						className: "text-right",
-						children: "Actions"
+						children: t$1("common.actions")
 					})
 				] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: users.map((user) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
@@ -61503,7 +63210,7 @@ function UserManagement() {
 					}) }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 						className: user.active ? "bg-green-500" : "bg-gray-400",
-						children: user.active ? "Active" : "Inactive"
+						children: user.active ? t$1("status.active") : t$1("status.inactive")
 					}) }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 						className: "text-right space-x-2",
@@ -61527,13 +63234,13 @@ function UserManagement() {
 				open: isOpen,
 				onOpenChange: setIsOpen,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: editingUser ? "Edit User" : "Create User" }) }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: editingUser ? t$1("users.edit_user") : t$1("users.new_user") }) }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "grid gap-4 py-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Name" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("users.user") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									value: formData.name,
 									onChange: (e) => setFormData({
 										...formData,
@@ -61543,7 +63250,7 @@ function UserManagement() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Email" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("users.email") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									value: formData.email,
 									onChange: (e) => setFormData({
 										...formData,
@@ -61553,7 +63260,7 @@ function UserManagement() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Role" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("users.role") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 									value: formData.role,
 									onValueChange: (v) => setFormData({
 										...formData,
@@ -61577,14 +63284,14 @@ function UserManagement() {
 							}),
 							!editingUser && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Password" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("users.password") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									type: "password",
 									value: formData.password,
 									onChange: (e) => setFormData({
 										...formData,
 										password: e.target.value
 									}),
-									placeholder: "Default: 123456"
+									placeholder: t$1("users.default_pass")
 								})]
 							})
 						]
@@ -61592,10 +63299,10 @@ function UserManagement() {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						variant: "outline",
 						onClick: () => setIsOpen(false),
-						children: "Cancel"
+						children: t$1("common.cancel")
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						onClick: handleSave,
-						children: "Save User"
+						children: t$1("users.save_user")
 					})] })
 				] })
 			})
@@ -61605,21 +63312,22 @@ function UserManagement() {
 function ActivityLogs() {
 	const { logs, clearLogs } = useLogStore();
 	const { currentUser } = useUserStore();
+	const { t: t$1, locale: locale$2 } = useLanguage();
 	const navigate = useNavigate();
 	if (currentUser?.role !== "Admin") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex flex-col items-center justify-center h-[50vh] gap-4",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 				className: "text-2xl font-bold",
-				children: "Access Denied"
+				children: t$1("users.access_denied")
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-muted-foreground",
-				children: "You do not have permission to view logs."
+				children: t$1("users.access_denied_msg")
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 				onClick: () => navigate("/orders-amount"),
-				children: "Back to Dashboard"
+				children: t$1("common.back")
 			})
 		]
 	});
@@ -61629,34 +63337,38 @@ function ActivityLogs() {
 			className: "flex items-center justify-between",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 				className: "text-3xl font-bold tracking-tight",
-				children: "Activity Logs"
+				children: t$1("logs.title")
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-muted-foreground",
-				children: "Track all system actions and events."
+				children: t$1("logs.subtitle")
 			})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 				variant: "outline",
 				onClick: clearLogs,
 				className: "gap-2 text-destructive hover:text-destructive",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" }), " Clear Logs"]
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" }),
+					" ",
+					t$1("logs.clear_logs")
+				]
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			className: "border rounded-lg bg-card shadow-sm overflow-hidden",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 					className: "w-[180px]",
-					children: "Timestamp"
+					children: t$1("logs.timestamp")
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "User" }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Action" }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Target" })
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("logs.user") }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("logs.action") }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("logs.target") })
 			] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: logs.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 				colSpan: 4,
 				className: "text-center py-8 text-muted-foreground",
-				children: "No logs recorded yet."
+				children: t$1("logs.no_logs")
 			}) }) : logs.map((log$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 					className: "text-muted-foreground text-xs",
-					children: format(new Date(log$1.timestamp), "yyyy-MM-dd HH:mm:ss")
+					children: format(new Date(log$1.timestamp), "yyyy-MM-dd HH:mm:ss", { locale: locale$2 })
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 					className: "font-medium",
@@ -61679,7 +63391,7 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 		v7_startTransition: false,
 		v7_relativeSplatPath: false
 	},
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TooltipProvider, { children: [
+	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LanguageProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TooltipProvider, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster, {}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster$1, {}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Routes, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Route, {
@@ -61733,9 +63445,9 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 			path: "*",
 			element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotFound_default, {})
 		})] })
-	] })
+	] }) })
 });
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-4fd446ga.js.map
+//# sourceMappingURL=index-DE-FKJKX.js.map
