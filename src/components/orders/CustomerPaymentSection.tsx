@@ -45,37 +45,32 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
   const { addCustomerPayment, deleteCustomerPayment } = useOrderStore()
   const [isOpen, setIsOpen] = useState(false)
 
-  // Default exchange rate to order's estimated rate if available
+  // State for new payment
   const [newPayment, setNewPayment] = useState({
     date: new Date().toISOString().split('T')[0],
     amount: '',
     currency: 'USD' as Currency,
-    exchange_rate: order.exchange_rate?.toString() || '',
+    exchange_rate: '',
     note: '',
   })
 
   const handleAdd = () => {
-    if (!newPayment.amount) return
-
-    // Ensure exchange rate is present for proper calculation, default to 0 if not provided (though should be mandatory ideally)
-    const rate = newPayment.exchange_rate
-      ? parseFloat(newPayment.exchange_rate)
-      : order.exchange_rate || 0
+    if (!newPayment.amount || !newPayment.exchange_rate) return
 
     addCustomerPayment(order.id, {
       date: newPayment.date,
       amount: parseFloat(newPayment.amount),
       currency: newPayment.currency,
-      exchange_rate: rate,
+      exchange_rate: parseFloat(newPayment.exchange_rate),
       note: newPayment.note,
     })
     setIsOpen(false)
-    // Reset form but keep last used rate for convenience or order rate
     setNewPayment({
-      ...newPayment,
+      date: new Date().toISOString().split('T')[0],
       amount: '',
+      currency: 'USD',
+      exchange_rate: newPayment.exchange_rate, // Keep last used rate for convenience
       note: '',
-      exchange_rate: order.exchange_rate?.toString() || '',
     })
   }
 
@@ -86,7 +81,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
 
   // Calculate total RMB received based on individual payment rates
   const totalReceivedRMB = order.customer_payments.reduce((acc, p) => {
-    const rate = p.exchange_rate || order.exchange_rate || 0
+    const rate = p.exchange_rate || 0
     return acc + p.amount * rate
   }, 0)
 
@@ -136,7 +131,6 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="USD">USD</SelectItem>
-                      {/* Usually customer payments here are USD as per story, but keeping option just in case */}
                       <SelectItem value="RMB">RMB</SelectItem>
                     </SelectContent>
                   </Select>
@@ -155,10 +149,10 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Taxa Câmbio (RMB)</Label>
+                  <Label>Taxa Câmbio (Obrigatório)</Label>
                   <Input
                     type="number"
-                    placeholder="7.20"
+                    placeholder="Ex: 7.20"
                     value={newPayment.exchange_rate}
                     onChange={(e) =>
                       setNewPayment({
@@ -181,7 +175,12 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
               </div>
             </div>
             <DialogFooter>
-              <Button onClick={handleAdd}>Confirmar</Button>
+              <Button
+                onClick={handleAdd}
+                disabled={!newPayment.amount || !newPayment.exchange_rate}
+              >
+                Confirmar
+              </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -206,7 +205,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
           </div>
           <div>
             <span className="block text-muted-foreground text-xs">
-              Recebido (RMB)
+              Convertido (RMB)
             </span>
             <span className="font-semibold text-base text-blue-600">
               ¥{' '}
@@ -217,7 +216,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
           </div>
           <div>
             <span className="block text-muted-foreground text-xs">
-              Saldo (USD)
+              A Receber (USD)
             </span>
             <span
               className={cn(
@@ -234,8 +233,8 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
           <TableHeader>
             <TableRow>
               <TableHead className="w-[100px]">Data</TableHead>
-              <TableHead>USD Pago</TableHead>
-              <TableHead>Taxa</TableHead>
+              <TableHead>Valor Pago</TableHead>
+              <TableHead>Câmbio</TableHead>
               <TableHead>RMB Calc.</TableHead>
               <TableHead>Obs</TableHead>
               <TableHead className="w-[50px]"></TableHead>
@@ -253,7 +252,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
               </TableRow>
             ) : (
               order.customer_payments.map((payment, idx) => {
-                const rate = payment.exchange_rate || order.exchange_rate || 0
+                const rate = payment.exchange_rate || 0
                 const rmbValue = payment.amount * rate
                 return (
                   <TableRow key={payment.id}>

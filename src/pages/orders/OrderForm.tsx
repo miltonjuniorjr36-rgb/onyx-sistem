@@ -28,16 +28,13 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { toast } from 'sonner'
-import { OrderStatus, Currency } from '@/types'
 
 const orderSchema = z.object({
   internal_id: z.string().min(1, 'ID Interno é obrigatório'),
   customer_name: z.string().min(1, 'Nome do cliente é obrigatório'),
   invoice_no: z.string().min(1, 'Fatura é obrigatória'),
   order_date: z.string().min(1, 'Data é obrigatória'),
-  total_value: z.coerce.number().min(0),
-  currency: z.enum(['USD', 'RMB']),
-  exchange_rate: z.coerce.number().min(0),
+  total_value: z.coerce.number().min(0, 'O valor deve ser positivo'),
   status: z.enum([
     'Awaiting Payment',
     'In Production',
@@ -60,8 +57,6 @@ export default function OrderForm() {
       invoice_no: '',
       order_date: new Date().toISOString().split('T')[0],
       total_value: 0,
-      currency: 'USD',
-      exchange_rate: 7.2,
       status: 'Awaiting Payment',
     },
   })
@@ -157,26 +152,30 @@ export default function OrderForm() {
                 )}
               />
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 gap-4">
                 <FormField
                   control={form.control}
                   name="total_value"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Valor Total</FormLabel>
+                      <FormLabel>Valor Total (USD)</FormLabel>
                       <FormControl>
                         <Input type="number" step="0.01" {...field} />
                       </FormControl>
+                      <FormDescription>
+                        Valor total a receber do cliente em Dólar.
+                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
+
                 <FormField
                   control={form.control}
-                  name="currency"
+                  name="status"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Moeda</FormLabel>
+                      <FormLabel>Status Inicial</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
@@ -187,59 +186,21 @@ export default function OrderForm() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="USD">USD</SelectItem>
-                          <SelectItem value="RMB">RMB</SelectItem>
+                          <SelectItem value="Awaiting Payment">
+                            Aguardando Pagamento
+                          </SelectItem>
+                          <SelectItem value="In Production">
+                            Em Produção
+                          </SelectItem>
+                          <SelectItem value="Shipped">Enviado</SelectItem>
+                          <SelectItem value="Finished">Finalizado</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                <FormField
-                  control={form.control}
-                  name="exchange_rate"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Taxa Câmbio (Est.)</FormLabel>
-                      <FormControl>
-                        <Input type="number" step="0.0001" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
               </div>
-
-              <FormField
-                control={form.control}
-                name="status"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Status Inicial</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Selecione" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="Awaiting Payment">
-                          Aguardando Pagamento
-                        </SelectItem>
-                        <SelectItem value="In Production">
-                          Em Produção
-                        </SelectItem>
-                        <SelectItem value="Shipped">Enviado</SelectItem>
-                        <SelectItem value="Finished">Finalizado</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
             </CardContent>
           </Card>
 

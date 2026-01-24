@@ -24,59 +24,46 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import useOrderStore from '@/stores/orderStore'
-import { cn } from '@/lib/utils'
 
 export default function OrdersList() {
   const { orders } = useOrderStore()
 
-  // Calculate Global Dashboard Totals (Simplified assumption: converting all to USD for dashboard view if needed, or just summing major currency)
-  // For this dashboard, we will display totals in base currency assumption (e.g. Mixed) or just Count.
-  // Let's do a simple summation of orders in USD and RMB separately.
+  // 1. Total To Receive (USD) = Sum of (Order.total_value - Sum(Order.payments))
+  const totalReceivableUSD = orders.reduce((acc, o) => {
+    const received = o.customer_payments.reduce((pAcc, p) => pAcc + p.amount, 0)
+    return acc + (o.total_value - received)
+  }, 0)
 
-  const totalReceivableUSD = orders
-    .filter((o) => o.currency === 'USD')
-    .reduce((acc, o) => acc + o.total_value, 0)
-  const totalReceivableRMB = orders
-    .filter((o) => o.currency === 'RMB')
-    .reduce((acc, o) => acc + o.total_value, 0)
+  // 2. Total Receivable in RMB - Not applicable as orders are now purely USD denominated for revenue.
+  // We can track Total Paid Suppliers (RMB) instead.
 
+  // Total Received USD (Cash In)
   const totalReceivedUSD = orders.reduce(
     (acc, o) =>
-      acc +
-      o.customer_payments
-        .filter((p) => p.currency === 'USD')
-        .reduce((pAcc, p) => pAcc + p.amount, 0),
-    0,
-  )
-  const totalReceivedRMB = orders.reduce(
-    (acc, o) =>
-      acc +
-      o.customer_payments
-        .filter((p) => p.currency === 'RMB')
-        .reduce((pAcc, p) => pAcc + p.amount, 0),
+      acc + o.customer_payments.reduce((pAcc, p) => pAcc + p.amount, 0),
     0,
   )
 
-  // Payables
+  // Total Payables (Suppliers)
   const totalPayableRMB = orders.reduce(
     (acc, o) =>
-      acc +
-      o.suppliers
-        .filter((s) => s.currency === 'RMB')
-        .reduce((sAcc, s) => sAcc + s.total_payable, 0),
+      acc + o.suppliers.reduce((sAcc, s) => sAcc + s.total_payable, 0),
     0,
   )
+
+  // Total Paid to Suppliers (RMB)
   const totalPaidSupplierRMB = orders.reduce(
     (acc, o) =>
       acc +
-      o.suppliers.reduce(
-        (sAcc, s) =>
+      o.suppliers.reduce((sAcc, s) => {
+        return (
           sAcc +
-          s.payments
-            .filter((p) => p.currency === 'RMB')
-            .reduce((pAcc, p) => pAcc + p.amount, 0),
-        0,
-      ),
+          s.payments.reduce((pAcc, p) => {
+            if (p.currency === 'RMB') return pAcc + p.amount
+            return pAcc + p.amount * (p.exchange_rate || 7.2)
+          }, 0)
+        )
+      }, 0),
     0,
   )
 
@@ -114,10 +101,10 @@ export default function OrdersList() {
               ${totalReceivableUSD.toLocaleString()}
             </div>
             <p className="text-xs text-muted-foreground">
-              + ¥{totalReceivableRMB.toLocaleString()}
+              Pendente em contratos ativos
             </p>
             <div className="mt-2 text-xs text-green-600 font-medium">
-              Recebido: ${totalReceivedUSD.toLocaleString()}
+              Já Recebido: ${totalReceivedUSD.toLocaleString()}
             </div>
           </CardContent>
         </Card>
@@ -216,7 +203,7 @@ export default function OrdersList() {
                   </TableCell>
                   <TableCell>{order.invoice_no}</TableCell>
                   <TableCell className="font-mono">
-                    {order.currency} {order.total_value.toLocaleString()}
+                    USD {order.total_value.toLocaleString()}
                   </TableCell>
                   <TableCell>
                     <Badge

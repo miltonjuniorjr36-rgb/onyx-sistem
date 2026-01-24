@@ -10,8 +10,6 @@ const MOCK_ORDERS: Order[] = [
     invoice_no: 'INV-2024-001',
     order_date: '2024-01-15',
     total_value: 50000,
-    currency: 'USD',
-    exchange_rate: 7.2,
     status: 'Paid Partial',
     customer_payments: [
       {
@@ -41,7 +39,13 @@ const MOCK_ORDERS: Order[] = [
           },
         ],
         extra_costs: [
-          { id: 'ec1', label: 'Packaging', amount: 500, currency: 'RMB' },
+          {
+            id: 'ec1',
+            label: 'Packaging',
+            date: '2024-01-20',
+            amount: 500,
+            currency: 'RMB',
+          },
         ],
       },
     ],
@@ -53,8 +57,6 @@ const MOCK_ORDERS: Order[] = [
     invoice_no: 'INV-2024-002',
     order_date: '2024-02-10',
     total_value: 12000,
-    currency: 'USD',
-    exchange_rate: 7.15,
     status: 'Awaiting Payment',
     customer_payments: [],
     suppliers: [

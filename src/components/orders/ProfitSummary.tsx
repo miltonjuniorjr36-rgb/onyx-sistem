@@ -7,42 +7,48 @@ interface ProfitSummaryProps {
 }
 
 export function ProfitSummary({ order }: ProfitSummaryProps) {
-  // Conversions for Profit Calculation
-  // We prioritize the individual payment exchange rate if available
-
-  const toRMB = (amount: number, currency: string) => {
-    // For general conversion if not bound to a payment entry
+  // Helper to convert to RMB
+  const toRMB = (amount: number, currency: string, rate: number = 1) => {
     if (currency === 'RMB') return amount
-    if (currency === 'USD') return amount * (order.exchange_rate || 7.2)
-    return amount
+    // If USD, use provided rate. If rate is 0 or undefined, assume 1 (to avoid NaN) or handle appropriately
+    return amount * (rate || 0)
   }
 
-  // 1. Customer Total Received (RMB) - Based on actual payments * their specific rates
+  // 1. Customer Total Received (RMB) - Purely based on payments & their specific rates
   const customerReceivedRMB = order.customer_payments.reduce((acc, p) => {
-    const rate = p.exchange_rate || order.exchange_rate || 0
-    // If currency is already RMB (unlikely for customer but possible), use 1:1, else use rate
-    if (p.currency === 'RMB') return acc + p.amount
-    return acc + p.amount * rate
+    return acc + toRMB(p.amount, p.currency, p.exchange_rate)
   }, 0)
 
-  // 2. Total Paid to Suppliers
+  // 2. Total Paid to Suppliers (RMB)
+  // Assuming supplier payments in USD use their own exchange rate if available, or we might need to assume a standard if missing.
+  // Currently, Payment type has exchange_rate.
   const suppliersPaidRMB = order.suppliers.reduce((acc, s) => {
     return (
       acc +
-      s.payments.reduce((pAcc, p) => pAcc + toRMB(p.amount, p.currency), 0)
+      s.payments.reduce(
+        (pAcc, p) => pAcc + toRMB(p.amount, p.currency, p.exchange_rate || 7.2),
+        0,
+      )
     )
   }, 0)
 
-  // 3. Total Extra Costs
+  // 3. Total Extra Costs (RMB)
   const extraCostsRMB = order.suppliers.reduce((acc, s) => {
+    // Extra costs don't have exchange rate in type, assume RMB if currency is RMB, or 7.2 if USD (fallback)
+    // Actually, usually costs are entered in the currency they are paid.
     return (
       acc +
-      s.extra_costs.reduce((cAcc, c) => cAcc + toRMB(c.amount, c.currency), 0)
+      s.extra_costs.reduce((cAcc, c) => {
+        if (c.currency === 'RMB') return cAcc + c.amount
+        return cAcc + c.amount * 7.2
+      }, 0)
     )
   }, 0)
 
   const totalCostRMB = suppliersPaidRMB + extraCostsRMB
   const grossProfitRMB = customerReceivedRMB - totalCostRMB
+
+  // Margin based on Received Amount, not Total Order Value
   const profitMargin =
     customerReceivedRMB > 0 ? (grossProfitRMB / customerReceivedRMB) * 100 : 0
 
@@ -120,7 +126,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
               grossProfitRMB >= 0 ? 'text-green-600' : 'text-red-600',
             )}
           >
-            Lucro Bruto (Real)
+            Lucro Real (RMB)
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -136,7 +142,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
             })}
           </div>
           <p className="text-xs text-muted-foreground mt-1">
-            Margem: {profitMargin.toFixed(1)}%
+            Margem Real: {profitMargin.toFixed(1)}%
           </p>
         </CardContent>
       </Card>

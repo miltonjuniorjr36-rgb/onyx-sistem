@@ -44,8 +44,6 @@ export default function OrderImport() {
         invoice_no: 'INV-IMP-001',
         order_date: new Date().toISOString().split('T')[0],
         total_value: 15000,
-        currency: 'USD',
-        exchange_rate: 7.2,
         status: 'Awaiting Payment',
         customer_payments: [],
         suppliers: [],

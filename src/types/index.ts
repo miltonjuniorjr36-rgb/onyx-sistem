@@ -20,6 +20,7 @@ export interface Payment {
 export interface ExtraCost {
   id: string
   label: string
+  date: string
   amount: number
   currency: Currency
 }
@@ -41,9 +42,7 @@ export interface Order {
   customer_name: string
   invoice_no: string
   order_date: string
-  total_value: number
-  currency: Currency
-  exchange_rate: number
+  total_value: number // Always in USD
   status: OrderStatus
   customer_payments: Payment[]
   suppliers: Supplier[]

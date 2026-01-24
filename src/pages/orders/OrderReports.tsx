@@ -12,58 +12,105 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from '@/components/ui/chart'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  XAxis,
-  PieChart,
-  Pie,
-  Cell,
-} from 'recharts'
+import { Bar, BarChart, CartesianGrid, XAxis, Line, LineChart } from 'recharts'
 import useOrderStore from '@/stores/orderStore'
-import { startOfYear, format, parseISO } from 'date-fns'
+import { format, parseISO } from 'date-fns'
 
 export default function OrderReports() {
   const { orders } = useOrderStore()
 
-  // Dynamic Chart Data Calculation
+  // Initialize monthly buckets
+  const currentYear = new Date().getFullYear()
   const monthlyDataMap: Record<
     string,
-    { month: string; usd: number; rmb: number }
+    {
+      month: string
+      revenueUSD: number
+      revenueRMB: number
+      profitRMB: number
+      expensesRMB: number
+    }
   > = {}
 
-  // Initialize current year months
-  const currentYear = new Date().getFullYear()
   for (let i = 0; i < 12; i++) {
     const d = new Date(currentYear, i, 1)
     const key = format(d, 'MMM')
-    monthlyDataMap[key] = { month: key, usd: 0, rmb: 0 }
+    monthlyDataMap[key] = {
+      month: key,
+      revenueUSD: 0,
+      revenueRMB: 0,
+      profitRMB: 0,
+      expensesRMB: 0,
+    }
   }
 
+  // Iterate orders to aggregate financial data
   orders.forEach((order) => {
-    // REVENUE CALCULATION: Strictly based on actual payments received (Total Received USD)
-    // We attribute the payment to the month it occurred
+    // 1. Gross Revenue (Income)
     order.customer_payments.forEach((payment) => {
       try {
         const date = parseISO(payment.date)
-        // Only count if it's current year for this simple chart
         if (date.getFullYear() === currentYear) {
           const key = format(date, 'MMM')
           if (monthlyDataMap[key]) {
-            monthlyDataMap[key].usd += payment.amount
-            // Calculate RMB based on payment rate
-            const rate = payment.exchange_rate || order.exchange_rate || 0
-            monthlyDataMap[key].rmb += payment.amount * rate
+            monthlyDataMap[key].revenueUSD += payment.amount
+            // RMB based on payment rate
+            const rate = payment.exchange_rate || 0
+            monthlyDataMap[key].revenueRMB += payment.amount * rate
           }
         }
       } catch (e) {
-        // ignore invalid dates
+        /* ignore */
       }
+    })
+
+    // 2. Expenses (Supplier Payments + Extra Costs)
+    order.suppliers.forEach((supplier) => {
+      // Supplier Payments
+      supplier.payments.forEach((p) => {
+        try {
+          const date = parseISO(p.date)
+          if (date.getFullYear() === currentYear) {
+            const key = format(date, 'MMM')
+            if (monthlyDataMap[key]) {
+              // Convert expense to RMB
+              const amountRMB =
+                p.currency === 'RMB'
+                  ? p.amount
+                  : p.amount * (p.exchange_rate || 7.2)
+              monthlyDataMap[key].expensesRMB += amountRMB
+            }
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      })
+
+      // Extra Costs (Assume payment date matches cost date)
+      supplier.extra_costs.forEach((c) => {
+        try {
+          const date = parseISO(c.date) // Now we have date in ExtraCost
+          if (date.getFullYear() === currentYear) {
+            const key = format(date, 'MMM')
+            if (monthlyDataMap[key]) {
+              const amountRMB = c.currency === 'RMB' ? c.amount : c.amount * 7.2
+              monthlyDataMap[key].expensesRMB += amountRMB
+            }
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      })
     })
   })
 
-  // Convert map to array and sort by month index
+  // Calculate Net Profit
+  Object.keys(monthlyDataMap).forEach((key) => {
+    monthlyDataMap[key].profitRMB =
+      monthlyDataMap[key].revenueRMB - monthlyDataMap[key].expensesRMB
+  })
+
+  // Convert map to array and sort
   const monthOrder = [
     'Jan',
     'Feb',
@@ -78,43 +125,20 @@ export default function OrderReports() {
     'Nov',
     'Dec',
   ]
-  const monthlyData = Object.values(monthlyDataMap).sort((a, b) => {
+  const chartData = Object.values(monthlyDataMap).sort((a, b) => {
     return monthOrder.indexOf(a.month) - monthOrder.indexOf(b.month)
   })
 
-  const chartConfig = {
-    usd: {
-      label: 'USD (Recebido)',
-      color: 'hsl(var(--chart-1))',
-    },
-    rmb: {
-      label: 'RMB (Calculado)',
-      color: 'hsl(var(--chart-2))',
-    },
+  const revenueConfig = {
+    revenueUSD: { label: 'Faturamento (USD)', color: 'hsl(var(--chart-1))' },
+    revenueRMB: { label: 'Faturamento (RMB)', color: 'hsl(var(--chart-2))' },
   }
 
-  // Aggregate Supplier Volume
-  const supplierVolume: Record<string, number> = {}
-  orders.forEach((o) => {
-    o.suppliers.forEach((s) => {
-      // Supplier volume based on total payable in RMB equivalent
-      const val = s.currency === 'RMB' ? s.total_payable : s.total_payable * 7.2
-      supplierVolume[s.name] = (supplierVolume[s.name] || 0) + val
-    })
-  })
-
-  const pieData = Object.entries(supplierVolume)
-    .map(([name, value]) => ({ name, value }))
-    .sort((a, b) => b.value - a.value)
-    .slice(0, 5)
-
-  const pieColors = [
-    'hsl(var(--chart-1))',
-    'hsl(var(--chart-2))',
-    'hsl(var(--chart-3))',
-    'hsl(var(--chart-4))',
-    'hsl(var(--chart-5))',
-  ]
+  const profitConfig = {
+    revenueRMB: { label: 'Entradas (RMB)', color: 'hsl(var(--chart-2))' },
+    expensesRMB: { label: 'Saídas (RMB)', color: 'hsl(var(--chart-5))' },
+    profitRMB: { label: 'Lucro Líquido (RMB)', color: 'hsl(var(--chart-3))' },
+  }
 
   return (
     <div className="space-y-6">
@@ -123,17 +147,17 @@ export default function OrderReports() {
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Receita Mensal (Real)</CardTitle>
+            <CardTitle>Faturamento Bruto (Mensal)</CardTitle>
             <CardDescription>
-              Baseado nos pagamentos efetivados em {currentYear}
+              Entradas confirmadas em {currentYear}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer
-              config={chartConfig}
+              config={revenueConfig}
               className="min-h-[300px] w-full"
             >
-              <BarChart data={monthlyData}>
+              <BarChart data={chartData}>
                 <CartesianGrid vertical={false} />
                 <XAxis
                   dataKey="month"
@@ -143,8 +167,18 @@ export default function OrderReports() {
                 />
                 <ChartTooltip content={<ChartTooltipContent />} />
                 <ChartLegend content={<ChartLegendContent />} />
-                <Bar dataKey="usd" fill="var(--color-usd)" radius={4} />
-                <Bar dataKey="rmb" fill="var(--color-rmb)" radius={4} />
+                <Bar
+                  dataKey="revenueUSD"
+                  fill="var(--color-revenueUSD)"
+                  radius={4}
+                  name="USD"
+                />
+                <Bar
+                  dataKey="revenueRMB"
+                  fill="var(--color-revenueRMB)"
+                  radius={4}
+                  name="RMB"
+                />
               </BarChart>
             </ChartContainer>
           </CardContent>
@@ -152,36 +186,104 @@ export default function OrderReports() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Top Fornecedores</CardTitle>
-            <CardDescription>
-              Por volume de compras (Convertido RMB)
-            </CardDescription>
+            <CardTitle>Fluxo de Caixa & Lucro Líquido</CardTitle>
+            <CardDescription>Receitas vs Despesas (RMB)</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="h-[300px] flex items-center justify-center">
-              <ChartContainer config={{}} className="h-full w-full">
-                <PieChart>
-                  <Pie
-                    data={pieData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={60}
-                    outerRadius={80}
-                    paddingAngle={5}
-                    dataKey="value"
-                    nameKey="name"
-                  >
-                    {pieData.map((_, index) => (
-                      <Cell
-                        key={`cell-${index}`}
-                        fill={pieColors[index % pieColors.length]}
-                      />
-                    ))}
-                  </Pie>
-                  <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-                  <ChartLegend content={<ChartLegendContent />} />
-                </PieChart>
-              </ChartContainer>
+            <ChartContainer
+              config={profitConfig}
+              className="min-h-[300px] w-full"
+            >
+              <LineChart data={chartData}>
+                <CartesianGrid vertical={false} />
+                <XAxis
+                  dataKey="month"
+                  tickLine={false}
+                  tickMargin={10}
+                  axisLine={false}
+                />
+                <ChartTooltip content={<ChartTooltipContent />} />
+                <ChartLegend content={<ChartLegendContent />} />
+                <Line
+                  type="monotone"
+                  dataKey="revenueRMB"
+                  stroke="var(--color-revenueRMB)"
+                  strokeWidth={2}
+                  dot={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="expensesRMB"
+                  stroke="var(--color-expensesRMB)"
+                  strokeWidth={2}
+                  dot={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="profitRMB"
+                  stroke="var(--color-profitRMB)"
+                  strokeWidth={3}
+                  dot={{ r: 4 }}
+                />
+              </LineChart>
+            </ChartContainer>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium">
+              Total Faturado (USD)
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">
+              ${' '}
+              {chartData
+                .reduce((acc, c) => acc + c.revenueUSD, 0)
+                .toLocaleString()}
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium">
+              Lucro Líquido Acumulado (RMB)
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">
+              ¥{' '}
+              {chartData
+                .reduce((acc, c) => acc + c.profitRMB, 0)
+                .toLocaleString(undefined, { maximumFractionDigits: 0 })}
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium">
+              Margem Líquida Total
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">
+              {(() => {
+                const totalRev = chartData.reduce(
+                  (acc, c) => acc + c.revenueRMB,
+                  0,
+                )
+                const totalProf = chartData.reduce(
+                  (acc, c) => acc + c.profitRMB,
+                  0,
+                )
+                return totalRev > 0
+                  ? ((totalProf / totalRev) * 100).toFixed(1)
+                  : 0
+              })()}
+              %
             </div>
           </CardContent>
         </Card>

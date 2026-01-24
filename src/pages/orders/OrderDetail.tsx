@@ -12,13 +12,6 @@ export default function OrderDetail() {
   const { orders, deleteOrder } = useOrderStore()
   const navigate = useNavigate()
 
-  // Note: Route param is named 'customer_invoice' but in list we link by ID now.
-  // We need to adjust App.tsx route or handle find logic.
-  // Let's assume ID is passed in URL for precise fetching, but if 'customer_invoice' is passed as param name we treat it as ID or Invoice.
-  // Best practice: Use ID.
-  // Current App.tsx: <Route path="/orders-amount/:customer_invoice" element={<OrderDetail />} />
-  // I should find by ID first, then Invoice.
-
   const order =
     orders.find((o) => o.id === customer_invoice) ||
     orders.find((o) => o.invoice_no === customer_invoice)
@@ -105,16 +98,16 @@ export default function OrderDetail() {
             <h3 className="font-semibold mb-2">Detalhes Rápidos</h3>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Taxa Câmbio:</span>
-                <span>{order.exchange_rate}</span>
-              </div>
-              <div className="flex justify-between">
                 <span className="text-muted-foreground">ID Interno:</span>
                 <span>{order.internal_id}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Moeda Base:</span>
-                <span>{order.currency}</span>
+                <span>USD</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Total (USD):</span>
+                <span>{order.total_value.toLocaleString()}</span>
               </div>
             </div>
           </div>

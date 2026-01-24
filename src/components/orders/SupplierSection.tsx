@@ -67,16 +67,21 @@ export function SupplierSection({ order }: SupplierSectionProps) {
     currency: 'RMB' as Currency,
   })
 
-  // Payment/Cost States (Managed per supplier ideally, but simplified here with IDs)
+  // Payment/Cost States
   const [activeSupplierId, setActiveSupplierId] = useState<string | null>(null)
   const [isPayOpen, setIsPayOpen] = useState(false)
   const [isCostOpen, setIsCostOpen] = useState(false)
+
   const [tempPayment, setTempPayment] = useState({
     date: new Date().toISOString().split('T')[0],
     amount: '',
     note: '',
   })
-  const [tempCost, setTempCost] = useState({ label: '', amount: '' })
+  const [tempCost, setTempCost] = useState({
+    label: '',
+    date: new Date().toISOString().split('T')[0],
+    amount: '',
+  })
 
   const handleAddSupplier = () => {
     if (!newSupplier.name || !newSupplier.total_payable) return
@@ -100,7 +105,6 @@ export function SupplierSection({ order }: SupplierSectionProps) {
 
   const handleAddPayment = () => {
     if (!activeSupplierId || !tempPayment.amount) return
-    // Assuming payment currency matches supplier currency for now
     const supplier = order.suppliers.find((s) => s.id === activeSupplierId)
     if (!supplier) return
 
@@ -125,11 +129,16 @@ export function SupplierSection({ order }: SupplierSectionProps) {
 
     addExtraCost(order.id, activeSupplierId, {
       label: tempCost.label,
+      date: tempCost.date,
       amount: parseFloat(tempCost.amount),
       currency: supplier.currency,
     })
     setIsCostOpen(false)
-    setTempCost({ label: '', amount: '' })
+    setTempCost({
+      label: '',
+      date: new Date().toISOString().split('T')[0],
+      amount: '',
+    })
   }
 
   return (
@@ -375,6 +384,9 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                             {supplier.extra_costs.map((c) => (
                               <TableRow key={c.id}>
                                 <TableCell className="py-2 text-xs">
+                                  {c.date || '-'}
+                                </TableCell>
+                                <TableCell className="py-2 text-xs">
                                   {c.label}
                                 </TableCell>
                                 <TableCell className="py-2 text-xs">
@@ -429,7 +441,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
         </Accordion>
       )}
 
-      {/* Dialogs reused for all items to keep DOM light */}
+      {/* Dialogs reused for all items */}
       <Dialog open={isPayOpen} onOpenChange={setIsPayOpen}>
         <DialogContent>
           <DialogHeader>
@@ -478,6 +490,16 @@ export function SupplierSection({ order }: SupplierSectionProps) {
             <DialogTitle>Custo Extra</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-4">
+            <div className="space-y-2">
+              <Label>Data do Custo</Label>
+              <Input
+                type="date"
+                value={tempCost.date}
+                onChange={(e) =>
+                  setTempCost({ ...tempCost, date: e.target.value })
+                }
+              />
+            </div>
             <div className="space-y-2">
               <Label>Descrição (Label)</Label>
               <Input
