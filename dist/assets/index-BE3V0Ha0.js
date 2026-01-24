@@ -45520,24 +45520,10 @@ function CustomerDetail() {
 	const { t: t$1 } = useLanguage();
 	const navigate = useNavigate();
 	const customer = customers.find((c) => c.id === id);
-	if (!customer) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "flex flex-col items-center justify-center h-[60vh] text-center",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-			className: "text-2xl font-bold mb-2",
-			children: t$1("customers.no_customers")
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-			onClick: () => navigate("/customers"),
-			children: t$1("common.back")
-		})]
-	});
-	const handleDelete = () => {
-		if (confirm(t$1("common.warning"))) {
-			deleteCustomer(customer.id);
-			toast.success(t$1("common.delete"));
-			navigate("/customers");
-		}
-	};
-	const customerOrders = (0, import_react.useMemo)(() => orders.filter((o$1) => o$1.customer_id === customer.id), [orders, customer.id]);
+	const customerOrders = (0, import_react.useMemo)(() => {
+		if (!customer) return [];
+		return orders.filter((o$1) => o$1.customer_id === customer.id);
+	}, [orders, customer]);
 	const financialSummary = (0, import_react.useMemo)(() => {
 		let totalValueUSD = 0;
 		let totalReceivedUSD = 0;
@@ -45571,6 +45557,23 @@ function CustomerDetail() {
 			balanceRMB: Math.max(0, totalValueRMB - totalReceivedRMB)
 		};
 	}, [customerOrders]);
+	if (!customer) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex flex-col items-center justify-center h-[60vh] text-center",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+			className: "text-2xl font-bold mb-2",
+			children: t$1("customers.no_customers")
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			onClick: () => navigate("/customers"),
+			children: t$1("common.back")
+		})]
+	});
+	const handleDelete = () => {
+		if (confirm(t$1("common.warning"))) {
+			deleteCustomer(customer.id);
+			toast.success(t$1("common.delete"));
+			navigate("/customers");
+		}
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8 animate-in fade-in duration-500 pb-10",
 		children: [
@@ -46167,4 +46170,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-BToXXZz5.js.map
+//# sourceMappingURL=index-BE3V0Ha0.js.map

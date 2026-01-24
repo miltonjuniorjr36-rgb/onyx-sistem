@@ -4,13 +4,7 @@ import { useCustomerStore } from '@/stores/customerStore'
 import { useOrderStore } from '@/stores/orderStore'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   Table,
   TableBody,
@@ -32,34 +26,13 @@ export default function CustomerDetail() {
 
   const customer = customers.find((c) => c.id === id)
 
-  if (!customer) {
-    return (
-      <div className="flex flex-col items-center justify-center h-[60vh] text-center">
-        <h2 className="text-2xl font-bold mb-2">
-          {t('customers.no_customers')}
-        </h2>
-        <Button onClick={() => navigate('/customers')}>
-          {t('common.back')}
-        </Button>
-      </div>
-    )
-  }
+  // Filter orders for this customer (Moved up to avoid conditional hook call)
+  const customerOrders = useMemo(() => {
+    if (!customer) return []
+    return orders.filter((o) => o.customer_id === customer.id)
+  }, [orders, customer])
 
-  const handleDelete = () => {
-    if (confirm(t('common.warning'))) {
-      deleteCustomer(customer.id)
-      toast.success(t('common.delete'))
-      navigate('/customers')
-    }
-  }
-
-  // Filter orders for this customer
-  const customerOrders = useMemo(
-    () => orders.filter((o) => o.customer_id === customer.id),
-    [orders, customer.id],
-  )
-
-  // Calculate Aggregates
+  // Calculate Aggregates (Moved up to avoid conditional hook call)
   const financialSummary = useMemo(() => {
     let totalValueUSD = 0
     let totalReceivedUSD = 0
@@ -100,6 +73,27 @@ export default function CustomerDetail() {
       balanceRMB: Math.max(0, totalValueRMB - totalReceivedRMB),
     }
   }, [customerOrders])
+
+  if (!customer) {
+    return (
+      <div className="flex flex-col items-center justify-center h-[60vh] text-center">
+        <h2 className="text-2xl font-bold mb-2">
+          {t('customers.no_customers')}
+        </h2>
+        <Button onClick={() => navigate('/customers')}>
+          {t('common.back')}
+        </Button>
+      </div>
+    )
+  }
+
+  const handleDelete = () => {
+    if (confirm(t('common.warning'))) {
+      deleteCustomer(customer.id)
+      toast.success(t('common.delete'))
+      navigate('/customers')
+    }
+  }
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500 pb-10">
