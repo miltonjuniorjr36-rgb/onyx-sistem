@@ -1,14 +1,16 @@
 /* Main App Component - Handles routing (using react-router-dom), query client and other providers - use this file to add all routes */
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import Index from './pages/Index'
 import NotFound from './pages/NotFound'
 import Layout from './components/Layout'
-
-// ONLY IMPORT AND RENDER WORKING PAGES, NEVER ADD PLACEHOLDER COMPONENTS OR PAGES IN THIS FILE
-// AVOID REMOVING ANY CONTEXT PROVIDERS FROM THIS FILE (e.g. TooltipProvider, Toaster, Sonner)
+import OrdersList from './pages/orders/OrdersList'
+import OrderDetail from './pages/orders/OrderDetail'
+import OrderForm from './pages/orders/OrderForm'
+import OrderImport from './pages/orders/OrderImport'
+import OrderReports from './pages/orders/OrderReports'
 
 const App = () => (
   <BrowserRouter
@@ -19,8 +21,16 @@ const App = () => (
       <Sonner />
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES MUST BE ADDED HERE */}
+          <Route path="/" element={<Navigate to="/orders-amount" replace />} />
+          <Route path="/orders-amount" element={<OrdersList />} />
+          <Route path="/orders-amount/new" element={<OrderForm />} />
+          <Route path="/orders-amount/import" element={<OrderImport />} />
+          <Route path="/orders-amount/reports" element={<OrderReports />} />
+          <Route
+            path="/orders-amount/:customer_invoice"
+            element={<OrderDetail />}
+          />
+          <Route path="/orders-amount/:id/edit" element={<OrderForm />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
