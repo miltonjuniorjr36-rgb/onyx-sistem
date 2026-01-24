@@ -490,8 +490,8 @@ var require_react_development = /* @__PURE__ */ __commonJSMin(((exports, module)
 				"=": "=0",
 				":": "=2"
 			};
-			return "$" + key.replace(/[=:]/g, function(match$2) {
-				return escaperLookup[match$2];
+			return "$" + key.replace(/[=:]/g, function(match$1) {
+				return escaperLookup[match$1];
 			});
 		}
 		function getElementKey(element, index$1) {
@@ -1109,7 +1109,7 @@ var require_react_dom_development = /* @__PURE__ */ __commonJSMin(((exports) => 
 			return dispatcher;
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var React$38 = require_react(), Internals = {
+		var React$40 = require_react(), Internals = {
 			d: {
 				f: noop$2,
 				r: function() {
@@ -1125,7 +1125,7 @@ var require_react_dom_development = /* @__PURE__ */ __commonJSMin(((exports) => 
 			},
 			p: 0,
 			findDOMNode: null
-		}, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React$38.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+		}, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React$40.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
 		"function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error("React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills");
 		exports.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = Internals;
 		exports.createPortal = function(children, container) {
@@ -1645,8 +1645,8 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			if (void 0 === prefix$2) try {
 				throw Error();
 			} catch (x$2) {
-				var match$2 = x$2.stack.trim().match(/\n( *(at )?)/);
-				prefix$2 = match$2 && match$2[1] || "";
+				var match$1 = x$2.stack.trim().match(/\n( *(at )?)/);
+				prefix$2 = match$1 && match$1[1] || "";
 				suffix = -1 < x$2.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < x$2.stack.indexOf("@") ? "@unknown:0:0" : "";
 			}
 			return "\n" + prefix$2 + name + suffix;
@@ -2365,7 +2365,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			"number" === type && getActiveElement(node.ownerDocument) === node || node.defaultValue === "" + value || (node.defaultValue = "" + value);
 		}
 		function validateOptionProps(element, props) {
-			props.value ?? ("object" === typeof props.children && null !== props.children ? React$38.Children.forEach(props.children, function(child) {
+			props.value ?? ("object" === typeof props.children && null !== props.children ? React$40.Children.forEach(props.children, function(child) {
 				null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = !0, console.error("Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."));
 			}) : null == props.dangerouslySetInnerHTML || didWarnInvalidInnerHTML || (didWarnInvalidInnerHTML = !0, console.error("Pass a `value` prop if you set dangerouslyInnerHTML so React knows which value should be selected.")));
 			null == props.selected || didWarnSelectedSetOnOption || (console.error("Use the `defaultValue` or `value` props on <select> instead of setting `selected` on <option>."), didWarnSelectedSetOnOption = !0);
@@ -12656,10 +12656,10 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			container[internalContainerInstanceKey] && (container._reactRootContainer ? console.error("You are calling ReactDOMClient.createRoot() on a container that was previously passed to ReactDOM.render(). This is not supported.") : console.error("You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() before. Instead, call root.render() on the existing root instead if you want to update it."));
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var Scheduler = require_scheduler(), React$38 = require_react(), ReactDOM$2 = require_react_dom(), assign$1 = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy");
+		var Scheduler = require_scheduler(), React$40 = require_react(), ReactDOM$2 = require_react_dom(), assign$1 = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy");
 		var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
 		var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel");
-		var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React$38.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM$2.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+		var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React$40.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM$2.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
 			pending: !1,
 			data: null,
 			method: null,
@@ -15281,7 +15281,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			}
 		};
 		(function() {
-			var isomorphicReactPackageVersion = React$38.version;
+			var isomorphicReactPackageVersion = React$40.version;
 			if ("19.2.3" !== isomorphicReactPackageVersion) throw Error("Incompatible React versions: The \"react\" and \"react-dom\" packages must have the exact same version. Instead got:\n  - react:      " + (isomorphicReactPackageVersion + "\n  - react-dom:  19.2.3\nLearn more: https://react.dev/warnings/version-mismatch"));
 		})();
 		"function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error("React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://react.dev/link/react-polyfills");
@@ -15614,8 +15614,8 @@ function matchRoutesImpl(routes, locationArg, basename, allowPartial) {
 	}
 	return matches;
 }
-function convertRouteMatchToUiMatch(match$2, loaderData) {
-	let { route, pathname, params } = match$2;
+function convertRouteMatchToUiMatch(match$1, loaderData) {
+	let { route, pathname, params } = match$1;
 	return {
 		id: route.id,
 		pathname,
@@ -15699,26 +15699,26 @@ function matchRouteBranch(branch, pathname, allowPartial = false) {
 		let meta$2 = routesMeta[i$2];
 		let end = i$2 === routesMeta.length - 1;
 		let remainingPathname = matchedPathname === "/" ? pathname : pathname.slice(matchedPathname.length) || "/";
-		let match$2 = matchPath({
+		let match$1 = matchPath({
 			path: meta$2.relativePath,
 			caseSensitive: meta$2.caseSensitive,
 			end
 		}, remainingPathname);
 		let route = meta$2.route;
-		if (!match$2 && end && allowPartial && !routesMeta[routesMeta.length - 1].route.index) match$2 = matchPath({
+		if (!match$1 && end && allowPartial && !routesMeta[routesMeta.length - 1].route.index) match$1 = matchPath({
 			path: meta$2.relativePath,
 			caseSensitive: meta$2.caseSensitive,
 			end: false
 		}, remainingPathname);
-		if (!match$2) return null;
-		Object.assign(matchedParams, match$2.params);
+		if (!match$1) return null;
+		Object.assign(matchedParams, match$1.params);
 		matches.push({
 			params: matchedParams,
-			pathname: joinPaths([matchedPathname, match$2.pathname]),
-			pathnameBase: normalizePathname(joinPaths([matchedPathname, match$2.pathnameBase])),
+			pathname: joinPaths([matchedPathname, match$1.pathname]),
+			pathnameBase: normalizePathname(joinPaths([matchedPathname, match$1.pathnameBase])),
 			route
 		});
-		if (match$2.pathnameBase !== "/") matchedPathname = joinPaths([matchedPathname, match$2.pathnameBase]);
+		if (match$1.pathnameBase !== "/") matchedPathname = joinPaths([matchedPathname, match$1.pathnameBase]);
 	}
 	return matches;
 }
@@ -15729,11 +15729,11 @@ function matchPath(pattern, pathname) {
 		end: true
 	};
 	let [matcher, compiledParams] = compilePath(pattern.path, pattern.caseSensitive, pattern.end);
-	let match$2 = pathname.match(matcher);
-	if (!match$2) return null;
-	let matchedPathname = match$2[0];
+	let match$1 = pathname.match(matcher);
+	if (!match$1) return null;
+	let matchedPathname = match$1[0];
 	let pathnameBase = matchedPathname.replace(/(.)\/+$/, "$1");
-	let captureGroups = match$2.slice(1);
+	let captureGroups = match$1.slice(1);
 	return {
 		params: compiledParams.reduce((memo2, { paramName, isOptional }, index$1) => {
 			if (paramName === "*") {
@@ -15818,11 +15818,11 @@ function getInvalidPathError(char, field, dest, path$1) {
 	return `Cannot include a '${char}' character in a manually specified \`to.${field}\` field [${JSON.stringify(path$1)}].  Please separate it out to the \`to.${dest}\` field. Alternatively you may provide the full path as a string in <Link to="..."> and the router will parse it for you.`;
 }
 function getPathContributingMatches(matches) {
-	return matches.filter((match$2, index$1) => index$1 === 0 || match$2.route.path && match$2.route.path.length > 0);
+	return matches.filter((match$1, index$1) => index$1 === 0 || match$1.route.path && match$1.route.path.length > 0);
 }
 function getResolveToMatches(matches) {
 	let pathMatches = getPathContributingMatches(matches);
-	return pathMatches.map((match$2, idx) => idx === pathMatches.length - 1 ? match$2.pathname : match$2.pathnameBase);
+	return pathMatches.map((match$1, idx) => idx === pathMatches.length - 1 ? match$1.pathname : match$1.pathnameBase);
 }
 function resolveTo(toArg, routePathnames, locationPathname, isPathRelative = false) {
 	let to;
@@ -16051,10 +16051,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 	let matches = matchRoutes(routes, { pathname: remainingPathname });
 	warning(parentRoute || matches != null, `No routes matched location "${location.pathname}${location.search}${location.hash}" `);
 	warning(matches == null || matches[matches.length - 1].route.element !== void 0 || matches[matches.length - 1].route.Component !== void 0 || matches[matches.length - 1].route.lazy !== void 0, `Matched leaf route at location "${location.pathname}${location.search}${location.hash}" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an "empty" page.`);
-	let renderedMatches = _renderMatches(matches && matches.map((match$2) => Object.assign({}, match$2, {
-		params: Object.assign({}, parentParams, match$2.params),
-		pathname: joinPaths([parentPathnameBase, navigator$1.encodeLocation ? navigator$1.encodeLocation(match$2.pathname.replace(/\?/g, "%3F").replace(/#/g, "%23")).pathname : match$2.pathname]),
-		pathnameBase: match$2.pathnameBase === "/" ? parentPathnameBase : joinPaths([parentPathnameBase, navigator$1.encodeLocation ? navigator$1.encodeLocation(match$2.pathnameBase.replace(/\?/g, "%3F").replace(/#/g, "%23")).pathname : match$2.pathnameBase])
+	let renderedMatches = _renderMatches(matches && matches.map((match$1) => Object.assign({}, match$1, {
+		params: Object.assign({}, parentParams, match$1.params),
+		pathname: joinPaths([parentPathnameBase, navigator$1.encodeLocation ? navigator$1.encodeLocation(match$1.pathname.replace(/\?/g, "%3F").replace(/#/g, "%23")).pathname : match$1.pathname]),
+		pathnameBase: match$1.pathnameBase === "/" ? parentPathnameBase : joinPaths([parentPathnameBase, navigator$1.encodeLocation ? navigator$1.encodeLocation(match$1.pathnameBase.replace(/\?/g, "%3F").replace(/#/g, "%23")).pathname : match$1.pathnameBase])
 	})), parentMatches, dataRouterState, onError, future);
 	if (locationArg && renderedMatches) return /* @__PURE__ */ import_react.createElement(LocationContext.Provider, { value: {
 		location: {
@@ -16154,9 +16154,9 @@ function RSCErrorHandler({ children, error }) {
 	}
 	return children;
 }
-function RenderedRoute({ routeContext, match: match$2, children }) {
+function RenderedRoute({ routeContext, match: match$1, children }) {
 	let dataRouterContext = import_react.useContext(DataRouterContext);
-	if (dataRouterContext && dataRouterContext.static && dataRouterContext.staticContext && (match$2.route.errorElement || match$2.route.ErrorBoundary)) dataRouterContext.staticContext._deepestRenderedBoundaryId = match$2.route.id;
+	if (dataRouterContext && dataRouterContext.static && dataRouterContext.staticContext && (match$1.route.errorElement || match$1.route.ErrorBoundary)) dataRouterContext.staticContext._deepestRenderedBoundaryId = match$1.route.id;
 	return /* @__PURE__ */ import_react.createElement(RouteContext.Provider, { value: routeContext }, children);
 }
 function _renderMatches(matches, parentMatches = [], dataRouterState = null, onErrorHandler = null, future = null) {
@@ -16176,12 +16176,12 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 	let renderFallback = false;
 	let fallbackIndex = -1;
 	if (dataRouterState) for (let i$2 = 0; i$2 < renderedMatches.length; i$2++) {
-		let match$2 = renderedMatches[i$2];
-		if (match$2.route.HydrateFallback || match$2.route.hydrateFallbackElement) fallbackIndex = i$2;
-		if (match$2.route.id) {
+		let match$1 = renderedMatches[i$2];
+		if (match$1.route.HydrateFallback || match$1.route.hydrateFallbackElement) fallbackIndex = i$2;
+		if (match$1.route.id) {
 			let { loaderData, errors: errors2 } = dataRouterState;
-			let needsToRunLoader = match$2.route.loader && !loaderData.hasOwnProperty(match$2.route.id) && (!errors2 || errors2[match$2.route.id] === void 0);
-			if (match$2.route.lazy || needsToRunLoader) {
+			let needsToRunLoader = match$1.route.loader && !loaderData.hasOwnProperty(match$1.route.id) && (!errors2 || errors2[match$1.route.id] === void 0);
+			if (match$1.route.lazy || needsToRunLoader) {
 				renderFallback = true;
 				if (fallbackIndex >= 0) renderedMatches = renderedMatches.slice(0, fallbackIndex + 1);
 				else renderedMatches = [renderedMatches[0]];
@@ -16197,14 +16197,14 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 			errorInfo
 		});
 	} : void 0;
-	return renderedMatches.reduceRight((outlet, match$2, index$1) => {
+	return renderedMatches.reduceRight((outlet, match$1, index$1) => {
 		let error;
 		let shouldRenderHydrateFallback = false;
 		let errorElement = null;
 		let hydrateFallbackElement = null;
 		if (dataRouterState) {
-			error = errors && match$2.route.id ? errors[match$2.route.id] : void 0;
-			errorElement = match$2.route.errorElement || defaultErrorElement;
+			error = errors && match$1.route.id ? errors[match$1.route.id] : void 0;
+			errorElement = match$1.route.errorElement || defaultErrorElement;
 			if (renderFallback) {
 				if (fallbackIndex < 0 && index$1 === 0) {
 					warningOnce("route-fallback", false, "No `HydrateFallback` element provided to render during initial hydration");
@@ -16212,7 +16212,7 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 					hydrateFallbackElement = null;
 				} else if (fallbackIndex === index$1) {
 					shouldRenderHydrateFallback = true;
-					hydrateFallbackElement = match$2.route.hydrateFallbackElement || null;
+					hydrateFallbackElement = match$1.route.hydrateFallbackElement || null;
 				}
 			}
 		}
@@ -16221,11 +16221,11 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 			let children;
 			if (error) children = errorElement;
 			else if (shouldRenderHydrateFallback) children = hydrateFallbackElement;
-			else if (match$2.route.Component) children = /* @__PURE__ */ import_react.createElement(match$2.route.Component, null);
-			else if (match$2.route.element) children = match$2.route.element;
+			else if (match$1.route.Component) children = /* @__PURE__ */ import_react.createElement(match$1.route.Component, null);
+			else if (match$1.route.element) children = match$1.route.element;
 			else children = outlet;
 			return /* @__PURE__ */ import_react.createElement(RenderedRoute, {
-				match: match$2,
+				match: match$1,
 				routeContext: {
 					outlet,
 					matches: matches2,
@@ -16234,7 +16234,7 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 				children
 			});
 		};
-		return dataRouterState && (match$2.route.ErrorBoundary || match$2.route.errorElement || index$1 === 0) ? /* @__PURE__ */ import_react.createElement(RenderErrorBoundary, {
+		return dataRouterState && (match$1.route.ErrorBoundary || match$1.route.errorElement || index$1 === 0) ? /* @__PURE__ */ import_react.createElement(RenderErrorBoundary, {
 			location: dataRouterState.location,
 			revalidation: dataRouterState.revalidation,
 			component: errorElement,
@@ -16532,7 +16532,7 @@ var ESCAPE_LOOKUP = {
 };
 var ESCAPE_REGEX = /[&><\u2028\u2029]/g;
 function escapeHtml(html) {
-	return html.replace(ESCAPE_REGEX, (match$2) => ESCAPE_LOOKUP[match$2]);
+	return html.replace(ESCAPE_REGEX, (match$1) => ESCAPE_LOOKUP[match$1]);
 }
 function invariant2(value, message$1) {
 	if (value === false || value === null || typeof value === "undefined") throw new Error(message$1);
@@ -16573,8 +16573,8 @@ function isHtmlLinkDescriptor(object$1) {
 	return typeof object$1.rel === "string" && typeof object$1.href === "string";
 }
 async function getKeyedPrefetchLinks(matches, manifest, routeModules) {
-	return dedupeLinkDescriptors((await Promise.all(matches.map(async (match$2) => {
-		let route = manifest.routes[match$2.route.id];
+	return dedupeLinkDescriptors((await Promise.all(matches.map(async (match$1) => {
+		let route = manifest.routes[match$1.route.id];
 		if (route) {
 			let mod = await loadRouteModule(route, routeModules);
 			return mod.links ? mod.links() : [];
@@ -16590,24 +16590,24 @@ async function getKeyedPrefetchLinks(matches, manifest, routeModules) {
 	}));
 }
 function getNewMatchesForLinks(page, nextMatches, currentMatches, manifest, location, mode) {
-	let isNew = (match$2, index$1) => {
+	let isNew = (match$1, index$1) => {
 		if (!currentMatches[index$1]) return true;
-		return match$2.route.id !== currentMatches[index$1].route.id;
+		return match$1.route.id !== currentMatches[index$1].route.id;
 	};
-	let matchPathChanged = (match$2, index$1) => {
-		return currentMatches[index$1].pathname !== match$2.pathname || currentMatches[index$1].route.path?.endsWith("*") && currentMatches[index$1].params["*"] !== match$2.params["*"];
+	let matchPathChanged = (match$1, index$1) => {
+		return currentMatches[index$1].pathname !== match$1.pathname || currentMatches[index$1].route.path?.endsWith("*") && currentMatches[index$1].params["*"] !== match$1.params["*"];
 	};
-	if (mode === "assets") return nextMatches.filter((match$2, index$1) => isNew(match$2, index$1) || matchPathChanged(match$2, index$1));
-	if (mode === "data") return nextMatches.filter((match$2, index$1) => {
-		let manifestRoute = manifest.routes[match$2.route.id];
+	if (mode === "assets") return nextMatches.filter((match$1, index$1) => isNew(match$1, index$1) || matchPathChanged(match$1, index$1));
+	if (mode === "data") return nextMatches.filter((match$1, index$1) => {
+		let manifestRoute = manifest.routes[match$1.route.id];
 		if (!manifestRoute || !manifestRoute.hasLoader) return false;
-		if (isNew(match$2, index$1) || matchPathChanged(match$2, index$1)) return true;
-		if (match$2.route.shouldRevalidate) {
-			let routeChoice = match$2.route.shouldRevalidate({
+		if (isNew(match$1, index$1) || matchPathChanged(match$1, index$1)) return true;
+		if (match$1.route.shouldRevalidate) {
+			let routeChoice = match$1.route.shouldRevalidate({
 				currentUrl: new URL(location.pathname + location.search + location.hash, window.origin),
 				currentParams: currentMatches[0]?.params || {},
 				nextUrl: new URL(page, window.origin),
-				nextParams: match$2.params,
+				nextParams: match$1.params,
 				defaultShouldRevalidate: true
 			});
 			if (typeof routeChoice === "boolean") return routeChoice;
@@ -16617,8 +16617,8 @@ function getNewMatchesForLinks(page, nextMatches, currentMatches, manifest, loca
 	return [];
 }
 function getModuleLinkHrefs(matches, manifest, { includeHydrateFallback } = {}) {
-	return dedupeHrefs(matches.map((match$2) => {
-		let route = manifest.routes[match$2.route.id];
+	return dedupeHrefs(matches.map((match$1) => {
+		let route = manifest.routes[match$1.route.id];
 		if (!route) return [];
 		let hrefs = [route.module];
 		if (route.clientActionModule) hrefs = hrefs.concat(route.clientActionModule);
@@ -17128,7 +17128,7 @@ function useFormAction(action, { relative } = {}) {
 	let { basename } = import_react.useContext(NavigationContext);
 	let routeContext = import_react.useContext(RouteContext);
 	invariant$1(routeContext, "useFormAction must be used inside a RouteContext");
-	let [match$2] = routeContext.matches.slice(-1);
+	let [match$1] = routeContext.matches.slice(-1);
 	let path$1 = { ...useResolvedPath(action ? action : ".", { relative }) };
 	let location = useLocation();
 	if (action == null) {
@@ -17142,7 +17142,7 @@ function useFormAction(action, { relative } = {}) {
 			path$1.search = qs ? `?${qs}` : "";
 		}
 	}
-	if ((!action || action === ".") && match$2.route.index) path$1.search = path$1.search ? path$1.search.replace(/^\?/, "?index&") : "?index";
+	if ((!action || action === ".") && match$1.route.index) path$1.search = path$1.search ? path$1.search.replace(/^\?/, "?index&") : "?index";
 	if (basename !== "/") path$1.pathname = path$1.pathname === "/" ? basename : joinPaths([basename, path$1.pathname]);
 	return createPath(path$1);
 }
@@ -17572,15 +17572,15 @@ var require_react_jsx_runtime_development = /* @__PURE__ */ __commonJSMin(((expo
 		function isValidElement$7(object$1) {
 			return "object" === typeof object$1 && null !== object$1 && object$1.$$typeof === REACT_ELEMENT_TYPE;
 		}
-		var React$38 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React$38.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty$12 = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
+		var React$40 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React$40.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty$12 = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
 			return null;
 		};
-		React$38 = { react_stack_bottom_frame: function(callStackForError) {
+		React$40 = { react_stack_bottom_frame: function(callStackForError) {
 			return callStackForError();
 		} };
 		var specialPropKeyWarningShown;
 		var didWarnAboutElementRef = {};
-		var unknownOwnerDebugStack = React$38.react_stack_bottom_frame.bind(React$38, UnknownOwner)();
+		var unknownOwnerDebugStack = React$40.react_stack_bottom_frame.bind(React$40, UnknownOwner)();
 		var unknownOwnerDebugTask = createTask(getTaskName(UnknownOwner));
 		var didWarnAboutKeySpread = {};
 		exports.Fragment = REACT_FRAGMENT_TYPE;
@@ -18848,7 +18848,7 @@ const cva = (base, config$1) => (props) => {
 * See the LICENSE file in the root directory of this source tree.
 */
 var toKebabCase = (string$2) => string$2.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-var toCamelCase = (string$2) => string$2.replace(/^([A-Z])|[\s-_]+(\w)/g, (match$2, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
+var toCamelCase = (string$2) => string$2.replace(/^([A-Z])|[\s-_]+(\w)/g, (match$1, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
 var toPascalCase = (string$2) => {
 	const camelCase = toCamelCase(string$2);
 	return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
@@ -19011,13 +19011,6 @@ var ChevronUp = createLucideIcon("chevron-up", [["path", {
 	d: "m18 15-6-6-6 6",
 	key: "153udz"
 }]]);
-var CircleCheckBig = createLucideIcon("circle-check-big", [["path", {
-	d: "M21.801 10A10 10 0 1 1 17 3.335",
-	key: "yps3ct"
-}], ["path", {
-	d: "m9 11 3 3L22 4",
-	key: "1pflzl"
-}]]);
 var Circle = createLucideIcon("circle", [["circle", {
 	cx: "12",
 	cy: "12",
@@ -19086,24 +19079,6 @@ var Eye = createLucideIcon("eye", [["path", {
 	r: "3",
 	key: "1v7zrd"
 }]]);
-var FileInput = createLucideIcon("file-input", [
-	["path", {
-		d: "M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1",
-		key: "1q9hii"
-	}],
-	["path", {
-		d: "M14 2v5a1 1 0 0 0 1 1h5",
-		key: "wfsgrz"
-	}],
-	["path", {
-		d: "M2 15h10",
-		key: "jfw4w8"
-	}],
-	["path", {
-		d: "m9 18 3-3-3-3",
-		key: "112psh"
-	}]
-]);
 var FileText = createLucideIcon("file-text", [
 	["path", {
 		d: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",
@@ -19141,6 +19116,20 @@ var House = createLucideIcon("house", [["path", {
 	d: "M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
 	key: "r6nss1"
 }]]);
+var LogOut = createLucideIcon("log-out", [
+	["path", {
+		d: "m16 17 5-5-5-5",
+		key: "1bji2h"
+	}],
+	["path", {
+		d: "M21 12H9",
+		key: "dn1m92"
+	}],
+	["path", {
+		d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4",
+		key: "1uf3rs"
+	}]
+]);
 var Package = createLucideIcon("package", [
 	["path", {
 		d: "M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z",
@@ -19181,6 +19170,31 @@ var Plus = createLucideIcon("plus", [["path", {
 	d: "M12 5v14",
 	key: "s699le"
 }]]);
+var PowerOff = createLucideIcon("power-off", [
+	["path", {
+		d: "M18.36 6.64A9 9 0 0 1 20.77 15",
+		key: "dxknvb"
+	}],
+	["path", {
+		d: "M6.16 6.16a9 9 0 1 0 12.68 12.68",
+		key: "1x7qb5"
+	}],
+	["path", {
+		d: "M12 2v4",
+		key: "3427ic"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}]
+]);
+var Power = createLucideIcon("power", [["path", {
+	d: "M12 2v10",
+	key: "mnfbl"
+}], ["path", {
+	d: "M18.4 6.6a9 9 0 1 1-12.77.04",
+	key: "obofu9"
+}]]);
 var Search = createLucideIcon("search", [["path", {
 	d: "m21 21-4.34-4.34",
 	key: "14j7rj"
@@ -19190,6 +19204,20 @@ var Search = createLucideIcon("search", [["path", {
 	r: "8",
 	key: "4ej97u"
 }]]);
+var ShieldAlert = createLucideIcon("shield-alert", [
+	["path", {
+		d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+		key: "oel41y"
+	}],
+	["path", {
+		d: "M12 8v4",
+		key: "1got3b"
+	}],
+	["path", {
+		d: "M12 16h.01",
+		key: "1drbdi"
+	}]
+]);
 var SquarePen = createLucideIcon("square-pen", [["path", {
 	d: "M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7",
 	key: "1m0v6g"
@@ -19282,6 +19310,26 @@ var User = createLucideIcon("user", [["path", {
 	r: "4",
 	key: "17ys0d"
 }]]);
+var Users = createLucideIcon("users", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["path", {
+		d: "M16 3.128a4 4 0 0 1 0 7.744",
+		key: "16gr8j"
+	}],
+	["path", {
+		d: "M22 21v-2a4 4 0 0 0-3-3.87",
+		key: "kshegd"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}]
+]);
 var X = createLucideIcon("x", [["path", {
 	d: "M18 6 6 18",
 	key: "1bl5f8"
@@ -25822,6 +25870,119 @@ var SidebarMenuSubButton = import_react.forwardRef(({ asChild = false, size: siz
 	});
 });
 SidebarMenuSubButton.displayName = "SidebarMenuSubButton";
+var LogContext = (0, import_react.createContext)(void 0);
+const LogProvider = ({ children }) => {
+	const [logs, setLogs] = (0, import_react.useState)([{
+		id: "1",
+		userId: "1",
+		userName: "Admin User",
+		action: "System Init",
+		target: "Application",
+		timestamp: (/* @__PURE__ */ new Date()).toISOString()
+	}]);
+	const addLog = (userName, userId, action, target) => {
+		const newLog = {
+			id: Math.random().toString(36).substring(7),
+			userId,
+			userName,
+			action,
+			target,
+			timestamp: (/* @__PURE__ */ new Date()).toISOString()
+		};
+		setLogs((prev) => [newLog, ...prev]);
+	};
+	const clearLogs = () => {
+		setLogs([]);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogContext.Provider, {
+		value: {
+			logs,
+			addLog,
+			clearLogs
+		},
+		children
+	});
+};
+const useLogStore = () => {
+	const context = (0, import_react.useContext)(LogContext);
+	if (!context) throw new Error("useLogStore must be used within a LogProvider");
+	return context;
+};
+var MOCK_USERS = [
+	{
+		id: "1",
+		name: "Admin User",
+		email: "admin@onyx.com",
+		role: "Admin",
+		active: true,
+		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=male&seed=1"
+	},
+	{
+		id: "2",
+		name: "Manager Bob",
+		email: "manager@onyx.com",
+		role: "Manager",
+		active: true,
+		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=male&seed=2"
+	},
+	{
+		id: "3",
+		name: "Staff Alice",
+		email: "staff@onyx.com",
+		role: "Staff",
+		active: true,
+		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=female&seed=3"
+	}
+];
+var UserContext = (0, import_react.createContext)(void 0);
+const UserProvider = ({ children }) => {
+	const [users, setUsers] = (0, import_react.useState)(MOCK_USERS);
+	const [currentUser, setCurrentUser] = (0, import_react.useState)(MOCK_USERS[0]);
+	const addUser = (userData) => {
+		const newUser = {
+			...userData,
+			id: Math.random().toString(36).substring(7)
+		};
+		setUsers((prev) => [...prev, newUser]);
+	};
+	const updateUser = (id, data) => {
+		setUsers((prev) => prev.map((u) => u.id === id ? {
+			...u,
+			...data
+		} : u));
+		if (currentUser?.id === id) setCurrentUser((prev) => prev ? {
+			...prev,
+			...data
+		} : null);
+	};
+	const toggleUserStatus = (id) => {
+		setUsers((prev) => prev.map((u) => u.id === id ? {
+			...u,
+			active: !u.active
+		} : u));
+	};
+	const switchUser = (id) => {
+		const user = users.find((u) => u.id === id);
+		if (user && user.active) setCurrentUser(user);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserContext.Provider, {
+		value: {
+			users,
+			currentUser,
+			setCurrentUser,
+			addUser,
+			updateUser,
+			toggleUserStatus,
+			switchUser
+		},
+		children
+	});
+};
+const useUserStore = () => {
+	const context = (0, import_react.useContext)(UserContext);
+	if (!context) throw new Error("useUserStore must be used within a UserProvider");
+	return context;
+};
 var MOCK_ORDERS = [{
 	id: "1",
 	internal_id: "ORD-001",
@@ -25886,6 +26047,11 @@ var OrderContext = (0, import_react.createContext)(void 0);
 const OrderProvider = ({ children }) => {
 	const [orders, setOrders] = (0, import_react.useState)(MOCK_ORDERS);
 	const [recentIds, setRecentIds] = (0, import_react.useState)([]);
+	const { addLog } = useLogStore();
+	const { currentUser } = useUserStore();
+	const logAction = (action, target) => {
+		if (currentUser) addLog(currentUser.name, currentUser.id, action, target);
+	};
 	const refreshOrderStatus = (order) => {
 		const totalReceived = order.customer_payments.reduce((acc, p) => {
 			if (p.currency === order.currency) return acc + p.amount;
@@ -25910,15 +26076,19 @@ const OrderProvider = ({ children }) => {
 		};
 		setOrders((prev) => [newOrder, ...prev]);
 		addToRecent(newOrder.id);
+		logAction("Order Created", `Order ${newOrder.internal_id}`);
 	};
 	const updateOrder = (id, updatedOrder) => {
 		setOrders((prev) => prev.map((o$1) => o$1.id === id ? {
 			...o$1,
 			...updatedOrder
 		} : o$1));
+		logAction("Order Updated", `Order ${id}`);
 	};
 	const deleteOrder = (id) => {
+		const order = orders.find((o$1) => o$1.id === id);
 		setOrders((prev) => prev.filter((o$1) => o$1.id !== id));
+		logAction("Order Deleted", `Order ${order?.internal_id || id}`);
 	};
 	const addCustomerPayment = (orderId, payment) => {
 		setOrders((prev) => prev.map((order) => {
@@ -25927,19 +26097,23 @@ const OrderProvider = ({ children }) => {
 				...payment,
 				id: Math.random().toString(36).substring(7)
 			};
-			return refreshOrderStatus({
+			const updatedOrder = {
 				...order,
 				customer_payments: [...order.customer_payments, newPayment]
-			});
+			};
+			logAction("Payment Added", `Order ${order.internal_id} - ${payment.amount} ${payment.currency}`);
+			return refreshOrderStatus(updatedOrder);
 		}));
 	};
 	const deleteCustomerPayment = (orderId, paymentId) => {
 		setOrders((prev) => prev.map((order) => {
 			if (order.id !== orderId) return order;
-			return refreshOrderStatus({
+			const updatedOrder = {
 				...order,
 				customer_payments: order.customer_payments.filter((p) => p.id !== paymentId)
-			});
+			};
+			logAction("Payment Deleted", `Order ${order.internal_id}`);
+			return refreshOrderStatus(updatedOrder);
 		}));
 	};
 	const addSupplier = (orderId, supplier) => {
@@ -25949,6 +26123,7 @@ const OrderProvider = ({ children }) => {
 				...supplier,
 				id: Math.random().toString(36).substring(7)
 			};
+			logAction("Supplier Added", `${newSupplier.name} to Order ${order.internal_id}`);
 			return {
 				...order,
 				suppliers: [...order.suppliers, newSupplier]
@@ -25958,6 +26133,7 @@ const OrderProvider = ({ children }) => {
 	const updateSupplier = (orderId, supplierId, data) => {
 		setOrders((prev) => prev.map((order) => {
 			if (order.id !== orderId) return order;
+			logAction("Supplier Updated", `Order ${order.internal_id}`);
 			return {
 				...order,
 				suppliers: order.suppliers.map((s$3) => s$3.id === supplierId ? {
@@ -25970,6 +26146,7 @@ const OrderProvider = ({ children }) => {
 	const deleteSupplier = (orderId, supplierId) => {
 		setOrders((prev) => prev.map((order) => {
 			if (order.id !== orderId) return order;
+			logAction("Supplier Deleted", `Order ${order.internal_id}`);
 			return {
 				...order,
 				suppliers: order.suppliers.filter((s$3) => s$3.id !== supplierId)
@@ -25998,6 +26175,7 @@ const OrderProvider = ({ children }) => {
 					status
 				};
 			});
+			logAction("Supplier Payment", `Order ${order.internal_id} - ${payment.amount} ${payment.currency}`);
 			return {
 				...order,
 				suppliers: updatedSuppliers
@@ -26022,6 +26200,7 @@ const OrderProvider = ({ children }) => {
 					status
 				};
 			});
+			logAction("Supplier Payment Deleted", `Order ${order.internal_id}`);
 			return {
 				...order,
 				suppliers: updatedSuppliers
@@ -26042,6 +26221,7 @@ const OrderProvider = ({ children }) => {
 					extra_costs: [...s$3.extra_costs, newCost]
 				};
 			});
+			logAction("Extra Cost Added", `Order ${order.internal_id} - ${cost.label}`);
 			return {
 				...order,
 				suppliers: updatedSuppliers
@@ -26058,6 +26238,7 @@ const OrderProvider = ({ children }) => {
 					extra_costs: s$3.extra_costs.filter((c$1) => c$1.id !== costId)
 				};
 			});
+			logAction("Extra Cost Deleted", `Order ${order.internal_id}`);
 			return {
 				...order,
 				suppliers: updatedSuppliers
@@ -26100,30 +26281,36 @@ var orderStore_default = useOrderStore;
 function AppSidebar() {
 	const location = useLocation();
 	const { recentOrders } = orderStore_default();
+	const { currentUser } = useUserStore();
 	const { state } = useSidebar();
 	const isCollapsed = state === "collapsed";
+	const isAdmin = currentUser?.role === "Admin";
 	const navItems = [
 		{
-			label: "Dashboard / Pedidos",
+			label: "Dashboard / Orders",
 			icon: House,
 			path: "/orders-amount"
 		},
 		{
-			label: "Importar",
-			icon: FileInput,
-			path: "/orders-amount/import"
-		},
-		{
-			label: "Relatórios",
+			label: "Reports",
 			icon: ChartColumn,
 			path: "/orders-amount/reports"
 		},
 		{
-			label: "Produtos",
+			label: "Products",
 			icon: Package,
 			path: "/products"
 		}
 	];
+	const adminItems = [{
+		label: "User Management",
+		icon: Users,
+		path: "/users"
+	}, {
+		label: "Activity Logs",
+		icon: ShieldAlert,
+		path: "/logs"
+	}];
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Sidebar, {
 		collapsible: "icon",
 		children: [
@@ -26143,306 +26330,41 @@ function AppSidebar() {
 					children: "O"
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: "Menu Principal" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: navItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
-				asChild: true,
-				isActive: location.pathname.startsWith(item.path),
-				tooltip: item.label,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
-					to: item.path,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(item.icon, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
-				})
-			}) }, item.path)) }) })] }), recentOrders.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: "Acesso Rápido" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: recentOrders.map((order) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
-				asChild: true,
-				tooltip: order.customer_name,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
-					to: `/orders-amount/${order.id}`,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "truncate",
-						children: order.customer_name
-					})]
-				})
-			}) }, order.id)) }) })] })] }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarContent, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: "Main Menu" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: navItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+					asChild: true,
+					isActive: location.pathname.startsWith(item.path),
+					tooltip: item.label,
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+						to: item.path,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(item.icon, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
+					})
+				}) }, item.path)) }) })] }),
+				isAdmin && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: "Administration" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: adminItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+					asChild: true,
+					isActive: location.pathname.startsWith(item.path),
+					tooltip: item.label,
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+						to: item.path,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(item.icon, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
+					})
+				}) }, item.path)) }) })] }),
+				recentOrders.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: "Quick Access" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: recentOrders.map((order) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+					asChild: true,
+					tooltip: order.customer_name,
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+						to: `/orders-amount/${order.id}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "truncate",
+							children: order.customer_name
+						})]
+					})
+				}) }, order.id)) }) })] })
+			] }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarRail, {})
 		]
 	});
 }
-function Header$1() {
-	useNavigate();
-	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
-	const handleSearch = (e) => {
-		e.preventDefault();
-		console.log("Searching for:", searchQuery);
-	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-		className: "sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background px-4 shadow-sm",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarTrigger, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "flex flex-1 items-center justify-center",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-					onSubmit: handleSearch,
-					className: "flex w-full max-w-lg items-center gap-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-						placeholder: "Pesquisar fatura ou cliente...",
-						className: "rounded-l-full rounded-r-none border-r-0 focus-visible:ring-0 focus-visible:ring-offset-0",
-						value: searchQuery,
-						onChange: (e) => setSearchQuery(e.target.value)
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-						type: "submit",
-						variant: "secondary",
-						className: "rounded-l-none rounded-r-full border border-l-0 px-4 hover:bg-muted",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "h-4 w-4 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "sr-only",
-							children: "Pesquisar"
-						})]
-					})]
-				})
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center gap-2",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-						to: "/orders-amount/new",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							size: "icon",
-							variant: "ghost",
-							className: "text-primary hover:text-primary hover:bg-red-50",
-							title: "Novo Pedido",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-6 w-6" })
-						})
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-						size: "icon",
-						variant: "ghost",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "h-5 w-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "sr-only",
-							children: "Notificações"
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-						size: "icon",
-						variant: "ghost",
-						className: "rounded-full bg-secondary",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, { className: "h-5 w-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "sr-only",
-							children: "Perfil"
-						})]
-					})
-				]
-			})
-		]
-	});
-}
-var MOCK_CATEGORIES = [
-	{
-		id: "1",
-		name: "Casa"
-	},
-	{
-		id: "2",
-		name: "Eletrodomésticos"
-	},
-	{
-		id: "3",
-		name: "Brinquedos"
-	},
-	{
-		id: "4",
-		name: "Ferramentas"
-	}
-];
-var MOCK_FILES = [
-	{
-		id: "f1",
-		categoryId: "1",
-		name: "Catálogo de Sofás 2024",
-		description: "Coleção de inverno com novos tecidos",
-		date: "2024-01-10",
-		url: "#",
-		type: "application/pdf",
-		size: 25e5
-	},
-	{
-		id: "f2",
-		categoryId: "2",
-		name: "Manual Liquidificador Turbo",
-		description: "Versão atualizada do manual técnico",
-		date: "2024-02-15",
-		url: "#",
-		type: "application/pdf",
-		size: 12e5
-	},
-	{
-		id: "f3",
-		categoryId: "3",
-		name: "Lista de Preços - Bonecos",
-		date: "2024-03-01",
-		url: "#",
-		type: "image/jpeg",
-		size: 5e5
-	}
-];
-var ProductContext = (0, import_react.createContext)(void 0);
-const ProductProvider = ({ children }) => {
-	const [categories, setCategories] = (0, import_react.useState)(MOCK_CATEGORIES);
-	const [files, setFiles] = (0, import_react.useState)(MOCK_FILES);
-	const addCategory = (name) => {
-		const newCategory = {
-			id: Math.random().toString(36).substring(7),
-			name
-		};
-		setCategories((prev) => [...prev, newCategory]);
-	};
-	const updateCategory = (id, name) => {
-		setCategories((prev) => prev.map((c$1) => c$1.id === id ? {
-			...c$1,
-			name
-		} : c$1));
-	};
-	const deleteCategory = (id) => {
-		setCategories((prev) => prev.filter((c$1) => c$1.id !== id));
-		setFiles((prev) => prev.filter((f) => f.categoryId !== id));
-	};
-	const addFile = (file) => {
-		const newFile = {
-			...file,
-			id: Math.random().toString(36).substring(7)
-		};
-		setFiles((prev) => [newFile, ...prev]);
-	};
-	const deleteFile = (id) => {
-		setFiles((prev) => prev.filter((f) => f.id !== id));
-	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductContext.Provider, {
-		value: {
-			categories,
-			files,
-			addCategory,
-			updateCategory,
-			deleteCategory,
-			addFile,
-			deleteFile
-		},
-		children
-	});
-};
-const useProductStore = () => {
-	const context = (0, import_react.useContext)(ProductContext);
-	if (!context) throw new Error("useProductStore must be used within a ProductProvider");
-	return context;
-};
-function Layout() {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarProvider, { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppSidebar, {}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarInset, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$1, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
-			className: "flex-1 overflow-auto bg-[#FAFAFA] dark:bg-zinc-950 p-4 md:p-8",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
-		})] }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster$1, {})
-	] }) }) });
-}
-var badgeVariants = cva("inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2", {
-	variants: { variant: {
-		default: "border-transparent bg-primary text-primary-foreground hover:bg-primary/80",
-		secondary: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
-		destructive: "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
-		outline: "text-foreground"
-	} },
-	defaultVariants: { variant: "default" }
-});
-function Badge({ className, variant, ...props }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: cn(badgeVariants({ variant }), className),
-		...props
-	});
-}
-var Table = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	className: "relative w-full overflow-auto",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("table", {
-		ref,
-		className: cn("w-full caption-bottom text-sm", className),
-		...props
-	})
-}));
-Table.displayName = "Table";
-var TableHeader = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", {
-	ref,
-	className: cn("[&_tr]:border-b", className),
-	...props
-}));
-TableHeader.displayName = "TableHeader";
-var TableBody = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
-	ref,
-	className: cn("[&_tr:last-child]:border-0", className),
-	...props
-}));
-TableBody.displayName = "TableBody";
-var TableFooter = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tfoot", {
-	ref,
-	className: cn("border-t bg-muted/50 font-medium [&>tr]:last:border-b-0", className),
-	...props
-}));
-TableFooter.displayName = "TableFooter";
-var TableRow = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", {
-	ref,
-	className: cn("border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted", className),
-	...props
-}));
-TableRow.displayName = "TableRow";
-var TableHead = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-	ref,
-	className: cn("h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0", className),
-	...props
-}));
-TableHead.displayName = "TableHead";
-var TableCell = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-	ref,
-	className: cn("p-4 align-middle [&:has([role=checkbox])]:pr-0", className),
-	...props
-}));
-TableCell.displayName = "TableCell";
-var TableCaption = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("caption", {
-	ref,
-	className: cn("mt-4 text-sm text-muted-foreground", className),
-	...props
-}));
-TableCaption.displayName = "TableCaption";
-var Card = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	ref,
-	className: cn("rounded-lg border bg-card text-card-foreground shadow-sm", className),
-	...props
-}));
-Card.displayName = "Card";
-var CardHeader = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	ref,
-	className: cn("flex flex-col space-y-1.5 p-6", className),
-	...props
-}));
-CardHeader.displayName = "CardHeader";
-var CardTitle = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	ref,
-	className: cn("text-2xl font-semibold leading-none tracking-tight", className),
-	...props
-}));
-CardTitle.displayName = "CardTitle";
-var CardDescription = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	ref,
-	className: cn("text-sm text-muted-foreground", className),
-	...props
-}));
-CardDescription.displayName = "CardDescription";
-var CardContent = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	ref,
-	className: cn("p-6 pt-0", className),
-	...props
-}));
-CardContent.displayName = "CardContent";
-var CardFooter = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	ref,
-	className: cn("flex items-center p-6 pt-0", className),
-	...props
-}));
-CardFooter.displayName = "CardFooter";
 var DirectionContext = import_react.createContext(void 0);
 function useDirection(localDir) {
 	const globalDir = import_react.useContext(DirectionContext);
@@ -27714,9 +27636,326 @@ var DropdownMenuShortcut = ({ className, ...props }) => {
 	});
 };
 DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
+function Header$1() {
+	useNavigate();
+	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
+	const { currentUser, users, switchUser } = useUserStore();
+	const handleSearch = (e) => {
+		e.preventDefault();
+		console.log("Searching for:", searchQuery);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
+		className: "sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background px-4 shadow-sm",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarTrigger, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "flex flex-1 items-center justify-center",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+					onSubmit: handleSearch,
+					className: "flex w-full max-w-lg items-center gap-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+						placeholder: "Search invoice or customer...",
+						className: "rounded-l-full rounded-r-none border-r-0 focus-visible:ring-0 focus-visible:ring-offset-0",
+						value: searchQuery,
+						onChange: (e) => setSearchQuery(e.target.value)
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						type: "submit",
+						variant: "secondary",
+						className: "rounded-l-none rounded-r-full border border-l-0 px-4 hover:bg-muted",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "h-4 w-4 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "sr-only",
+							children: "Search"
+						})]
+					})]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+					size: "icon",
+					variant: "ghost",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "h-5 w-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "sr-only",
+						children: "Notifications"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenu, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuTrigger, {
+					asChild: true,
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						variant: "ghost",
+						className: "gap-2 px-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "h-8 w-8 rounded-full bg-secondary flex items-center justify-center overflow-hidden",
+							children: currentUser?.avatar ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+								src: currentUser.avatar,
+								alt: currentUser.name
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, { className: "h-5 w-5" })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "hidden md:flex flex-col items-start text-xs",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-medium",
+								children: currentUser?.name
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-muted-foreground",
+								children: currentUser?.role
+							})]
+						})]
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuContent, {
+					align: "end",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuLabel, { children: "My Account" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuLabel, {
+							className: "font-normal text-xs text-muted-foreground",
+							children: "Switch User (Dev Mode)"
+						}),
+						users.map((u) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
+							onClick: () => switchUser(u.id),
+							className: currentUser?.id === u.id ? "bg-muted" : "",
+							children: [
+								u.name,
+								" - ",
+								u.role
+							]
+						}, u.id)),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
+							className: "text-destructive",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "mr-2 h-4 w-4" }), " Log out"]
+						})
+					]
+				})] })]
+			})
+		]
+	});
+}
+var MOCK_CATEGORIES = [
+	{
+		id: "1",
+		name: "Home"
+	},
+	{
+		id: "2",
+		name: "Appliances"
+	},
+	{
+		id: "3",
+		name: "Toys"
+	},
+	{
+		id: "4",
+		name: "Tools"
+	}
+];
+var MOCK_FILES = [
+	{
+		id: "f1",
+		categoryId: "1",
+		name: "Sofa Catalog 2024",
+		description: "Winter collection with new fabrics",
+		date: "2024-01-10",
+		url: "#",
+		type: "application/pdf",
+		size: 25e5
+	},
+	{
+		id: "f2",
+		categoryId: "2",
+		name: "Turbo Blender Manual",
+		description: "Updated technical manual",
+		date: "2024-02-15",
+		url: "#",
+		type: "application/pdf",
+		size: 12e5
+	},
+	{
+		id: "f3",
+		categoryId: "3",
+		name: "Price List - Dolls",
+		date: "2024-03-01",
+		url: "#",
+		type: "image/jpeg",
+		size: 5e5
+	}
+];
+var ProductContext = (0, import_react.createContext)(void 0);
+const ProductProvider = ({ children }) => {
+	const [categories, setCategories] = (0, import_react.useState)(MOCK_CATEGORIES);
+	const [files, setFiles] = (0, import_react.useState)(MOCK_FILES);
+	const { addLog } = useLogStore();
+	const { currentUser } = useUserStore();
+	const logAction = (action, target) => {
+		if (currentUser) addLog(currentUser.name, currentUser.id, action, target);
+	};
+	const addCategory = (name) => {
+		const newCategory = {
+			id: Math.random().toString(36).substring(7),
+			name
+		};
+		setCategories((prev) => [...prev, newCategory]);
+		logAction("Category Created", name);
+	};
+	const updateCategory = (id, name) => {
+		setCategories((prev) => prev.map((c$1) => c$1.id === id ? {
+			...c$1,
+			name
+		} : c$1));
+		logAction("Category Updated", name);
+	};
+	const deleteCategory = (id) => {
+		const cat = categories.find((c$1) => c$1.id === id);
+		setCategories((prev) => prev.filter((c$1) => c$1.id !== id));
+		setFiles((prev) => prev.filter((f) => f.categoryId !== id));
+		logAction("Category Deleted", cat?.name || id);
+	};
+	const addFile = (file) => {
+		const newFile = {
+			...file,
+			id: Math.random().toString(36).substring(7)
+		};
+		setFiles((prev) => [newFile, ...prev]);
+		logAction("File Uploaded", newFile.name);
+	};
+	const deleteFile = (id) => {
+		const file = files.find((f) => f.id === id);
+		setFiles((prev) => prev.filter((f) => f.id !== id));
+		logAction("File Deleted", file?.name || id);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductContext.Provider, {
+		value: {
+			categories,
+			files,
+			addCategory,
+			updateCategory,
+			deleteCategory,
+			addFile,
+			deleteFile
+		},
+		children
+	});
+};
+const useProductStore = () => {
+	const context = (0, import_react.useContext)(ProductContext);
+	if (!context) throw new Error("useProductStore must be used within a ProductProvider");
+	return context;
+};
+function Layout() {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarProvider, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppSidebar, {}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarInset, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$1, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
+			className: "flex-1 overflow-auto bg-[#FAFAFA] dark:bg-zinc-950 p-4 md:p-8",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
+		})] }),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster$1, {})
+	] }) }) }) }) });
+}
+var badgeVariants = cva("inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2", {
+	variants: { variant: {
+		default: "border-transparent bg-primary text-primary-foreground hover:bg-primary/80",
+		secondary: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
+		destructive: "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
+		outline: "text-foreground"
+	} },
+	defaultVariants: { variant: "default" }
+});
+function Badge({ className, variant, ...props }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: cn(badgeVariants({ variant }), className),
+		...props
+	});
+}
+var Table = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	className: "relative w-full overflow-auto",
+	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("table", {
+		ref,
+		className: cn("w-full caption-bottom text-sm", className),
+		...props
+	})
+}));
+Table.displayName = "Table";
+var TableHeader = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", {
+	ref,
+	className: cn("[&_tr]:border-b", className),
+	...props
+}));
+TableHeader.displayName = "TableHeader";
+var TableBody = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
+	ref,
+	className: cn("[&_tr:last-child]:border-0", className),
+	...props
+}));
+TableBody.displayName = "TableBody";
+var TableFooter = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tfoot", {
+	ref,
+	className: cn("border-t bg-muted/50 font-medium [&>tr]:last:border-b-0", className),
+	...props
+}));
+TableFooter.displayName = "TableFooter";
+var TableRow = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", {
+	ref,
+	className: cn("border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted", className),
+	...props
+}));
+TableRow.displayName = "TableRow";
+var TableHead = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+	ref,
+	className: cn("h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0", className),
+	...props
+}));
+TableHead.displayName = "TableHead";
+var TableCell = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+	ref,
+	className: cn("p-4 align-middle [&:has([role=checkbox])]:pr-0", className),
+	...props
+}));
+TableCell.displayName = "TableCell";
+var TableCaption = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("caption", {
+	ref,
+	className: cn("mt-4 text-sm text-muted-foreground", className),
+	...props
+}));
+TableCaption.displayName = "TableCaption";
+var Card = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	ref,
+	className: cn("rounded-lg border bg-card text-card-foreground shadow-sm", className),
+	...props
+}));
+Card.displayName = "Card";
+var CardHeader = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	ref,
+	className: cn("flex flex-col space-y-1.5 p-6", className),
+	...props
+}));
+CardHeader.displayName = "CardHeader";
+var CardTitle = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	ref,
+	className: cn("text-2xl font-semibold leading-none tracking-tight", className),
+	...props
+}));
+CardTitle.displayName = "CardTitle";
+var CardDescription = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	ref,
+	className: cn("text-sm text-muted-foreground", className),
+	...props
+}));
+CardDescription.displayName = "CardDescription";
+var CardContent = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	ref,
+	className: cn("p-6 pt-0", className),
+	...props
+}));
+CardContent.displayName = "CardContent";
+var CardFooter = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	ref,
+	className: cn("flex items-center p-6 pt-0", className),
+	...props
+}));
+CardFooter.displayName = "CardFooter";
 function OrdersList() {
 	const { orders } = orderStore_default();
+	const { currentUser } = useUserStore();
 	const navigate = useNavigate();
+	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const financialSummary = (0, import_react.useMemo)(() => {
 		return orders.reduce((acc, order) => {
 			const orderValueUSD = order.currency === "USD" ? order.total_value : order.total_value / 7.2;
@@ -27759,10 +27998,10 @@ function OrdersList() {
 				className: "flex flex-col gap-4 md:flex-row md:items-center md:justify-between",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 					className: "text-3xl font-bold tracking-tight",
-					children: "Painel de Pedidos"
+					children: "Orders Dashboard"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-muted-foreground mt-1",
-					children: "Gerencie importações, pagamentos e fluxo de caixa."
+					children: "Manage imports, payments, and cash flow."
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
@@ -27770,13 +28009,13 @@ function OrdersList() {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							variant: "outline",
 							className: "gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingUp, { className: "h-4 w-4" }), " Relatórios"]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingUp, { className: "h-4 w-4" }), " Reports"]
 						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+					}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 						to: "/orders-amount/new",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							className: "gap-2 shadow-md",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), " Novo Pedido"]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), " New Order"]
 						})
 					})]
 				})]
@@ -27790,7 +28029,7 @@ function OrdersList() {
 							className: "flex flex-row items-center justify-between space-y-0 pb-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-muted-foreground",
-								children: "Total Recebido (Est. USD)"
+								children: "Total Received (Est. USD)"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DollarSign, { className: "h-4 w-4 text-blue-500" })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -27803,12 +28042,12 @@ function OrdersList() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-muted-foreground mt-1",
-								children: "Cash In total acumulado"
+								children: "Accumulated Cash In"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mt-3 text-xs font-medium text-blue-600 bg-blue-50 inline-block px-2 py-1 rounded",
 								children: [
-									"A Receber: $",
+									"Receivable: $",
 									" ",
 									financialSummary.receivableUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
 								]
@@ -27821,7 +28060,7 @@ function OrdersList() {
 							className: "flex flex-row items-center justify-between space-y-0 pb-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-muted-foreground",
-								children: "Saídas Totais (RMB)"
+								children: "Total Outflows (RMB)"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingDown, { className: "h-4 w-4 text-orange-500" })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -27834,12 +28073,12 @@ function OrdersList() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-muted-foreground mt-1",
-								children: "Fornecedores + Custos Extras"
+								children: "Suppliers + Extra Costs"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mt-3 text-xs font-medium text-orange-600 bg-orange-50 inline-block px-2 py-1 rounded",
 								children: [
-									"Comprometido Total: ¥",
+									"Total Committed: ¥",
 									" ",
 									financialSummary.committedPayableRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
 								]
@@ -27852,7 +28091,7 @@ function OrdersList() {
 							className: "flex flex-row items-center justify-between space-y-0 pb-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-muted-foreground",
-								children: "Pedidos Ativos"
+								children: "Active Orders"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "h-4 w-4 text-green-500 font-bold text-center leading-4",
 								children: "#"
@@ -27864,11 +28103,11 @@ function OrdersList() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-muted-foreground mt-1",
-								children: "Em andamento"
+								children: "In Progress"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mt-3 text-xs font-medium text-green-600 bg-green-50 inline-block px-2 py-1 rounded",
-								children: ["Total Registrados: ", orders.length]
+								children: ["Total Registered: ", orders.length]
 							})
 						] })]
 					})
@@ -27880,7 +28119,7 @@ function OrdersList() {
 					className: "p-4 border-b flex justify-between items-center bg-muted/30",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
 						className: "font-semibold flex items-center gap-2",
-						children: ["Lista de Pedidos", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+						children: ["Order List", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 							variant: "secondary",
 							className: "text-xs font-normal",
 							children: orders.length
@@ -27891,14 +28130,14 @@ function OrdersList() {
 							variant: "outline",
 							size: "sm",
 							className: "h-8 gap-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "h-3.5 w-3.5" }), "Filtrar"]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "h-3.5 w-3.5" }), "Filter"]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuContent, {
 						align: "end",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: "Todos" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: "Pendentes" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: "Finalizados" })
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: "All" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: "Pending" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, { children: "Finished" })
 						]
 					})] })]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -27906,21 +28145,21 @@ function OrdersList() {
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 							className: "w-[180px]",
-							children: "Ref / Data"
+							children: "Ref / Date"
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Cliente" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Customer" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Invoice" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Valor Total" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Total Value" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Status" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Progresso" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Progress" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 							className: "text-right",
-							children: "Ação"
+							children: "Action"
 						})
 					] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: orders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 						colSpan: 7,
 						className: "text-center h-24 text-muted-foreground",
-						children: "Nenhum pedido encontrado. Crie um novo pedido para começar."
+						children: "No orders found. Create a new order to start."
 					}) }) : orders.map((order) => {
 						const totalReceived = order.customer_payments.reduce((acc, p) => {
 							if (p.currency === order.currency) return acc + p.amount;
@@ -27969,7 +28208,7 @@ function OrdersList() {
 										className: "flex justify-between text-xs",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-muted-foreground",
-											children: "Pago"
+											children: "Paid"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 											className: "font-medium",
 											children: [Math.round(percent), "%"]
@@ -27987,7 +28226,7 @@ function OrdersList() {
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 										size: "sm",
 										variant: "ghost",
-										children: "Ver Detalhes"
+										children: "Details"
 									})
 								})
 							]
@@ -28028,7 +28267,7 @@ function ProfitSummary({ order }) {
 					className: "pb-2 p-4",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 						className: "text-xs font-bold uppercase tracking-wider text-blue-600",
-						children: "Total Recebido (Cliente)"
+						children: "Total Received (Client)"
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 					className: "p-4 pt-0",
@@ -28041,7 +28280,7 @@ function ProfitSummary({ order }) {
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-xs text-muted-foreground mt-1",
-						children: "Soma das parcelas convertidas"
+						children: "Sum of converted payments"
 					})]
 				})]
 			}),
@@ -28051,7 +28290,7 @@ function ProfitSummary({ order }) {
 					className: "pb-2 p-4",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 						className: "text-xs font-bold uppercase tracking-wider text-orange-600",
-						children: "Pago a Fornecedores"
+						children: "Paid to Suppliers"
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 					className: "p-4 pt-0",
@@ -28064,7 +28303,7 @@ function ProfitSummary({ order }) {
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-xs text-muted-foreground mt-1",
-						children: "Pagamentos realizados"
+						children: "Executed payments"
 					})]
 				})]
 			}),
@@ -28074,7 +28313,7 @@ function ProfitSummary({ order }) {
 					className: "pb-2 p-4",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 						className: "text-xs font-bold uppercase tracking-wider text-purple-600",
-						children: "Custos Extras"
+						children: "Extra Costs"
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 					className: "p-4 pt-0",
@@ -28087,7 +28326,7 @@ function ProfitSummary({ order }) {
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-xs text-muted-foreground mt-1",
-						children: "Logística e Taxas"
+						children: "Logistics and Fees"
 					})]
 				})]
 			}),
@@ -28097,7 +28336,7 @@ function ProfitSummary({ order }) {
 					className: "pb-2 p-4",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 						className: cn("text-xs font-bold uppercase tracking-wider", grossProfitRMB >= 0 ? "text-green-600" : "text-red-600"),
-						children: "Lucro Real (Cash Flow)"
+						children: "Real Profit (Cash Flow)"
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 					className: "p-4 pt-0",
@@ -28111,7 +28350,7 @@ function ProfitSummary({ order }) {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 						className: "text-xs text-muted-foreground mt-1 font-medium",
 						children: [
-							"Margem: ",
+							"Margin: ",
 							profitMargin.toFixed(1),
 							"%"
 						]
@@ -29217,7 +29456,9 @@ var DialogDescription = import_react.forwardRef(({ className, ...props }, ref) =
 DialogDescription.displayName = Description.displayName;
 function CustomerPaymentSection({ order }) {
 	const { addCustomerPayment, deleteCustomerPayment } = orderStore_default();
+	const { currentUser } = useUserStore();
 	const [isOpen, setIsOpen] = (0, import_react.useState)(false);
+	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const [newPayment, setNewPayment] = (0, import_react.useState)({
 		date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
 		amount: "",
@@ -29265,8 +29506,8 @@ function CustomerPaymentSection({ order }) {
 				className: "flex flex-row items-center justify-between pb-4 bg-muted/20",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 					className: "text-lg",
-					children: "Pagamentos do Cliente"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Registre os pagamentos recebidos." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Dialog, {
+					children: "Customer Payments"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Track received payments." })] }), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Dialog, {
 					open: isOpen,
 					onOpenChange: setIsOpen,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTrigger, {
@@ -29274,10 +29515,10 @@ function CustomerPaymentSection({ order }) {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							size: "sm",
 							className: "gap-1 shadow-sm",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), " Nova Parcela"]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), " New Payment"]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Adicionar Pagamento" }) }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Add Payment" }) }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "grid gap-4 py-4",
 							children: [
@@ -29285,7 +29526,7 @@ function CustomerPaymentSection({ order }) {
 									className: "grid grid-cols-2 gap-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Data do Recebimento" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Date Received" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											type: "date",
 											value: newPayment.date,
 											onChange: (e) => setNewPayment({
@@ -29295,7 +29536,7 @@ function CustomerPaymentSection({ order }) {
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Moeda de Entrada" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Currency" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 											value: newPayment.currency,
 											onValueChange: (v) => setNewPayment({
 												...newPayment,
@@ -29315,7 +29556,7 @@ function CustomerPaymentSection({ order }) {
 									className: "grid grid-cols-2 gap-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Valor Recebido" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Amount Received" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "relative",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 												className: "absolute left-3 top-2.5 text-muted-foreground text-sm",
@@ -29333,7 +29574,7 @@ function CustomerPaymentSection({ order }) {
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Taxa Câmbio (USD → RMB)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Exchange Rate (USD → RMB)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											type: "number",
 											placeholder: "Ex: 7.20",
 											value: newPayment.exchange_rate,
@@ -29347,7 +29588,7 @@ function CustomerPaymentSection({ order }) {
 								newPayment.amount && newPayment.exchange_rate && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "bg-muted p-3 rounded-md text-sm text-center",
 									children: [
-										"Conversão Automática:",
+										"Auto Conversion:",
 										" ",
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 											className: "font-bold text-blue-600",
@@ -29357,8 +29598,8 @@ function CustomerPaymentSection({ order }) {
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "space-y-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Observação" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										placeholder: "Ex: Entrada 30%",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Note" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										placeholder: "Ex: Deposit 30%",
 										value: newPayment.note,
 										onChange: (e) => setNewPayment({
 											...newPayment,
@@ -29371,7 +29612,7 @@ function CustomerPaymentSection({ order }) {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooter, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							onClick: handleAdd,
 							disabled: !newPayment.amount || !newPayment.exchange_rate,
-							children: "Confirmar Pagamento"
+							children: "Confirm Payment"
 						}) })
 					] })]
 				})]
@@ -29384,7 +29625,7 @@ function CustomerPaymentSection({ order }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
 							children: [
-								"Total Pedido (",
+								"Order Total (",
 								order.currency,
 								")"
 							]
@@ -29402,7 +29643,7 @@ function CustomerPaymentSection({ order }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
 							children: [
-								"Recebido (",
+								"Received (",
 								order.currency,
 								")"
 							]
@@ -29419,7 +29660,7 @@ function CustomerPaymentSection({ order }) {
 						className: "p-4 text-center bg-blue-50/30",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
-							children: "Recebido (RMB Total)"
+							children: "Received (RMB Total)"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "font-bold text-lg text-blue-600",
 							children: [
@@ -29434,7 +29675,7 @@ function CustomerPaymentSection({ order }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
 							children: [
-								"A Receber (",
+								"To Receive (",
 								order.currency,
 								")"
 							]
@@ -29456,20 +29697,20 @@ function CustomerPaymentSection({ order }) {
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 							className: "w-[120px]",
-							children: "Data"
+							children: "Date"
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Valor" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Câmbio" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Valor (RMB)" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Obs" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "w-[50px]" })
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Amount" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Rate" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Value (RMB)" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Note" }),
+						canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "w-[50px]" })
 					]
 				}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: order.customer_payments.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-					colSpan: 6,
+					colSpan: canEdit ? 6 : 5,
 					className: "text-center text-muted-foreground py-8 h-32",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-col items-center gap-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "h-8 w-8 opacity-20" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Nenhum pagamento registrado." })]
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "h-8 w-8 opacity-20" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "No payments recorded." })]
 					})
 				}) }) : order.customer_payments.map((payment) => {
 					const rate = payment.exchange_rate || 0;
@@ -29506,7 +29747,7 @@ function CustomerPaymentSection({ order }) {
 								title: payment.note,
 								children: payment.note || "-"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 								variant: "ghost",
 								size: "icon",
 								className: "h-8 w-8 text-muted-foreground hover:text-destructive transition-colors",
@@ -29900,7 +30141,9 @@ var AccordionContent = import_react.forwardRef(({ className, children, ...props 
 AccordionContent.displayName = Content2$1.displayName;
 function SupplierSection({ order }) {
 	const { addSupplier, deleteSupplier, addSupplierPayment, deleteSupplierPayment, addExtraCost, deleteExtraCost } = orderStore_default();
+	const { currentUser } = useUserStore();
 	const [isAddOpen, setIsAddOpen] = (0, import_react.useState)(false);
+	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const [newSupplier, setNewSupplier] = (0, import_react.useState)({
 		name: "",
 		invoice_no: "",
@@ -29980,28 +30223,28 @@ function SupplierSection({ order }) {
 				className: "flex items-center justify-between",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 					className: "text-xl font-semibold tracking-tight",
-					children: "Gestão de Fornecedores"
+					children: "Supplier Management"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-sm text-muted-foreground",
-					children: "Adicione fornecedores, fábricas e custos logísticos."
-				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Dialog, {
+					children: "Manage suppliers, factories, and logistics costs."
+				})] }), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Dialog, {
 					open: isAddOpen,
 					onOpenChange: setIsAddOpen,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTrigger, {
 						asChild: true,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							className: "shadow-sm",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "mr-2 h-4 w-4" }), " Adicionar Fornecedor"]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "mr-2 h-4 w-4" }), " Add Supplier"]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Novo Fornecedor / Custo" }) }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "New Supplier / Cost" }) }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "grid gap-4 py-4",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "space-y-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Nome do Fornecedor" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										placeholder: "Ex: Fábrica X, DHL, Agente Y",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Supplier Name" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										placeholder: "Ex: Factory X, DHL, Agent Y",
 										value: newSupplier.name,
 										onChange: (e) => setNewSupplier({
 											...newSupplier,
@@ -30011,8 +30254,8 @@ function SupplierSection({ order }) {
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "space-y-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Invoice (Referência)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										placeholder: "Nº da Fatura ou Contrato",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Invoice (Ref)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										placeholder: "Invoice No or Contract",
 										value: newSupplier.invoice_no,
 										onChange: (e) => setNewSupplier({
 											...newSupplier,
@@ -30024,7 +30267,7 @@ function SupplierSection({ order }) {
 									className: "grid grid-cols-2 gap-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Total a Pagar" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Total Payable" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											type: "number",
 											placeholder: "0.00",
 											value: newSupplier.total_payable,
@@ -30035,7 +30278,7 @@ function SupplierSection({ order }) {
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Moeda" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Currency" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 											value: newSupplier.currency,
 											onValueChange: (v) => setNewSupplier({
 												...newSupplier,
@@ -30056,7 +30299,7 @@ function SupplierSection({ order }) {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooter, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							onClick: handleAddSupplier,
 							disabled: !newSupplier.name || !newSupplier.total_payable,
-							children: "Salvar Fornecedor"
+							children: "Save Supplier"
 						}) })
 					] })]
 				})]
@@ -30072,10 +30315,10 @@ function SupplierSection({ order }) {
 						className: "text-center",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "font-medium",
-							children: "Nenhum fornecedor registrado"
+							children: "No suppliers registered"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-sm",
-							children: "Clique em \"Adicionar Fornecedor\" para começar a rastrear custos."
+							children: "Click \"Add Supplier\" to start tracking costs."
 						})]
 					})]
 				})
@@ -30117,7 +30360,7 @@ function SupplierSection({ order }) {
 										className: "text-right mr-4 hidden sm:block",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-xs text-muted-foreground uppercase tracking-wide",
-											children: "Compromisso"
+											children: "Commitment"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "font-mono font-medium",
 											children: [
@@ -30131,7 +30374,7 @@ function SupplierSection({ order }) {
 										className: "text-right mr-4 hidden sm:block",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-xs text-muted-foreground uppercase tracking-wide",
-											children: "Restante"
+											children: "Remaining"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 											className: cn("font-mono font-medium", remaining > 0 ? "text-red-600" : "text-green-600"),
 											children: remaining.toLocaleString()
@@ -30139,7 +30382,7 @@ function SupplierSection({ order }) {
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 										className: cn("whitespace-nowrap", isPaid ? "bg-green-500 hover:bg-green-600" : supplier.status === "Partial" ? "bg-blue-500" : "bg-gray-500"),
-										children: isPaid ? "Pago" : supplier.status === "Partial" ? "Parcial" : "Pendente"
+										children: isPaid ? "Paid" : supplier.status === "Partial" ? "Partial" : "Pending"
 									})
 								]
 							})
@@ -30153,8 +30396,8 @@ function SupplierSection({ order }) {
 										className: "flex items-center justify-between",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h4", {
 											className: "font-semibold text-sm flex items-center gap-2 text-foreground/80",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Truck, { className: "h-4 w-4" }), " Pagamentos ao Fornecedor"]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Truck, { className: "h-4 w-4" }), " Supplier Payments"]
+										}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 											variant: "outline",
 											size: "sm",
 											className: "h-7 text-xs gap-1",
@@ -30162,7 +30405,7 @@ function SupplierSection({ order }) {
 												setActiveSupplierId(supplier.id);
 												setIsPayOpen(true);
 											},
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3 w-3" }), " Pagar"]
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3 w-3" }), " Pay"]
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "rounded-md border bg-muted/10 overflow-hidden",
@@ -30171,18 +30414,18 @@ function SupplierSection({ order }) {
 											children: [
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 													className: "h-8 text-xs font-medium",
-													children: "Data"
+													children: "Date"
 												}),
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 													className: "h-8 text-xs font-medium text-right",
-													children: "Valor"
+													children: "Amount"
 												}),
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "h-8 w-[40px]" })
+												canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "h-8 w-[40px]" })
 											]
 										}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableBody, { children: [supplier.payments.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-											colSpan: 3,
+											colSpan: canEdit ? 3 : 2,
 											className: "text-center text-xs text-muted-foreground py-4",
-											children: "Sem pagamentos registrados"
+											children: "No payments"
 										}) }), supplier.payments.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
 											className: "h-9",
 											children: [
@@ -30198,7 +30441,7 @@ function SupplierSection({ order }) {
 														p.amount.toLocaleString()
 													]
 												}),
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+												canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 													className: "py-1 text-xs text-right",
 													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 														variant: "ghost",
@@ -30218,8 +30461,8 @@ function SupplierSection({ order }) {
 											className: "flex items-center justify-between",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h4", {
 												className: "font-semibold text-sm flex items-center gap-2 text-foreground/80",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Box, { className: "h-4 w-4" }), " Custos Extras (Logística/Taxas)"]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Box, { className: "h-4 w-4" }), " Extra Costs (Logistics/Fees)"]
+											}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 												variant: "outline",
 												size: "sm",
 												className: "h-7 text-xs gap-1",
@@ -30227,7 +30470,7 @@ function SupplierSection({ order }) {
 													setActiveSupplierId(supplier.id);
 													setIsCostOpen(true);
 												},
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3 w-3" }), " Custo"]
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3 w-3" }), " Cost"]
 											})]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -30237,18 +30480,18 @@ function SupplierSection({ order }) {
 												children: [
 													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 														className: "h-8 text-xs font-medium",
-														children: "Descrição"
+														children: "Description"
 													}),
 													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 														className: "h-8 text-xs font-medium text-right",
-														children: "Valor"
+														children: "Amount"
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "h-8 w-[40px]" })
+													canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "h-8 w-[40px]" })
 												]
 											}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableBody, { children: [supplier.extra_costs.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-												colSpan: 3,
+												colSpan: canEdit ? 3 : 2,
 												className: "text-center text-xs text-muted-foreground py-4",
-												children: "Sem custos extras"
+												children: "No extra costs"
 											}) }), supplier.extra_costs.map((c$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
 												className: "h-9",
 												children: [
@@ -30264,7 +30507,7 @@ function SupplierSection({ order }) {
 															c$1.amount.toLocaleString()
 														]
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+													canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 														className: "py-1 text-xs text-right",
 														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 															variant: "ghost",
@@ -30289,16 +30532,16 @@ function SupplierSection({ order }) {
 										})
 									]
 								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "flex justify-end mt-6 pt-4 border-t",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 									variant: "destructive",
 									size: "sm",
 									className: "h-8 text-xs opacity-80 hover:opacity-100",
 									onClick: () => {
-										if (confirm("Remover fornecedor?")) deleteSupplier(order.id, supplier.id);
+										if (confirm("Remove supplier?")) deleteSupplier(order.id, supplier.id);
 									},
-									children: "Remover Fornecedor"
+									children: "Remove Supplier"
 								})
 							})]
 						})]
@@ -30309,13 +30552,13 @@ function SupplierSection({ order }) {
 				open: isPayOpen,
 				onOpenChange: setIsPayOpen,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Registrar Pagamento Realizado" }) }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Register Payment" }) }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "grid gap-4 py-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Data do Pagamento" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Payment Date" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									type: "date",
 									value: tempPayment.date,
 									onChange: (e) => setTempPayment({
@@ -30326,7 +30569,7 @@ function SupplierSection({ order }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Valor Pago" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Amount Paid" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									type: "number",
 									placeholder: "0.00",
 									value: tempPayment.amount,
@@ -30338,8 +30581,8 @@ function SupplierSection({ order }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Observação" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-									placeholder: "Opcional",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Note" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									placeholder: "Optional",
 									value: tempPayment.note,
 									onChange: (e) => setTempPayment({
 										...tempPayment,
@@ -30352,7 +30595,7 @@ function SupplierSection({ order }) {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooter, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						onClick: handleAddPayment,
 						disabled: !tempPayment.amount,
-						children: "Confirmar"
+						children: "Confirm"
 					}) })
 				] })
 			}),
@@ -30360,13 +30603,13 @@ function SupplierSection({ order }) {
 				open: isCostOpen,
 				onOpenChange: setIsCostOpen,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Adicionar Custo Extra" }) }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Add Extra Cost" }) }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "grid gap-4 py-4",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Descrição do Custo" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-								placeholder: "Ex: Frete Interno, Embalagem Especial",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Cost Description" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								placeholder: "Ex: Shipping, Customs Fee",
 								value: tempCost.label,
 								onChange: (e) => setTempCost({
 									...tempCost,
@@ -30377,7 +30620,7 @@ function SupplierSection({ order }) {
 							className: "grid grid-cols-2 gap-4",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Data" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Date" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									type: "date",
 									value: tempCost.date,
 									onChange: (e) => setTempCost({
@@ -30387,7 +30630,7 @@ function SupplierSection({ order }) {
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Valor" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Amount" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									type: "number",
 									placeholder: "0.00",
 									value: tempCost.amount,
@@ -30402,7 +30645,7 @@ function SupplierSection({ order }) {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooter, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						onClick: handleAddCost,
 						disabled: !tempCost.amount || !tempCost.label,
-						children: "Confirmar"
+						children: "Confirm"
 					}) })
 				] })
 			})
@@ -30412,27 +30655,29 @@ function SupplierSection({ order }) {
 function OrderDetail() {
 	const { customer_invoice } = useParams();
 	const { orders, deleteOrder } = orderStore_default();
+	const { currentUser } = useUserStore();
 	const navigate = useNavigate();
+	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const order = orders.find((o$1) => o$1.id === customer_invoice) || orders.find((o$1) => o$1.invoice_no === customer_invoice);
 	if (!order) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex flex-col items-center justify-center h-[60vh] text-center",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 				className: "text-2xl font-bold mb-2",
-				children: "Pedido não encontrado"
+				children: "Order Not Found"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-muted-foreground mb-6",
-				children: "O pedido que você procura não existe ou foi removido."
+				children: "The order you are looking for does not exist or has been removed."
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 				onClick: () => navigate("/orders-amount"),
-				children: "Voltar para Lista"
+				children: "Back to List"
 			})
 		]
 	});
 	const handleDelete = () => {
-		if (confirm("ATENÇÃO: Isso excluirá permanentemente o pedido e todos os registros financeiros associados. Continuar?")) {
+		if (confirm("WARNING: This will permanently delete the order and all associated financial records. Continue?")) {
 			deleteOrder(order.id);
 			navigate("/orders-amount");
 		}
@@ -30486,7 +30731,7 @@ function OrderDetail() {
 								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1 h-1 rounded-full bg-border" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Data: ", order.order_date] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Date: ", order.order_date] }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1 h-1 rounded-full bg-border" }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 								className: order.status === "Paid Total" ? "bg-green-500 hover:bg-green-600" : order.status === "Paid Partial" ? "bg-blue-500 hover:bg-blue-600" : "bg-gray-500 hover:bg-gray-600",
@@ -30494,20 +30739,20 @@ function OrderDetail() {
 							})
 						]
 					})] })]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 						to: `/orders-amount/${order.id}/edit`,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							variant: "outline",
 							size: "sm",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4 mr-2" }), " Editar Dados"]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4 mr-2" }), " Edit Details"]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 						variant: "destructive",
 						size: "sm",
 						onClick: handleDelete,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4 mr-2" }), " Excluir"]
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4 mr-2" }), " Delete"]
 					})]
 				})]
 			}),
@@ -30515,7 +30760,7 @@ function OrderDetail() {
 				className: "flex items-center justify-between mb-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 					className: "text-lg font-semibold",
-					children: "Resumo Financeiro"
+					children: "Financial Summary"
 				})
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProfitSummary, { order })] }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
@@ -30529,7 +30774,7 @@ function OrderDetail() {
 						className: "rounded-xl border bg-card text-card-foreground shadow-sm p-6 sticky top-6",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 							className: "font-semibold mb-4 text-lg",
-							children: "Detalhes do Pedido"
+							children: "Order Details"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-4 text-sm",
 							children: [
@@ -30537,7 +30782,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "ID Interno"
+										children: "Internal ID"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-medium",
 										children: order.internal_id
@@ -30547,7 +30792,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "Cliente"
+										children: "Customer"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-medium",
 										children: order.customer_name
@@ -30557,7 +30802,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "Valor Total (Contrato)"
+										children: "Total Value (Contract)"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: "font-medium",
 										children: [
@@ -30571,7 +30816,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "Valor Recebido"
+										children: "Amount Received"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: "font-medium text-green-600",
 										children: [
@@ -30585,7 +30830,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "Saldo a Receber"
+										children: "Balance Due"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: cn("font-medium", remainingBalance > 0 ? "text-red-600" : "text-muted-foreground"),
 										children: [
@@ -30599,7 +30844,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "Fornecedores Vinculados"
+										children: "Suppliers Linked"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-medium",
 										children: order.suppliers.length
@@ -30609,7 +30854,7 @@ function OrderDetail() {
 									className: "flex justify-between py-2 border-b items-center",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-muted-foreground",
-										children: "Anexo de Invoice"
+										children: "Invoice Attachment"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
 										href: order.invoice_attachment.url,
 										download: order.invoice_attachment.name,
@@ -30629,7 +30874,7 @@ function OrderDetail() {
 									className: "pt-2",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "text-xs text-muted-foreground leading-relaxed",
-										children: "O lucro é calculado subtraindo todos os pagamentos realizados a fornecedores e custos extras do valor total já recebido do cliente (convertido para RMB)."
+										children: "Profit is calculated by subtracting all supplier payments and extra costs from the total amount received from the customer (converted to RMB)."
 									})
 								})
 							]
@@ -32406,8 +32651,8 @@ function floatSafeRemainder(val, step) {
 	const stepString = step.toString();
 	let stepDecCount = (stepString.split(".")[1] || "").length;
 	if (stepDecCount === 0 && /\d?e-\d?/.test(stepString)) {
-		const match$2 = stepString.match(/\d?e-(\d?)/);
-		if (match$2?.[1]) stepDecCount = Number.parseInt(match$2[1]);
+		const match$1 = stepString.match(/\d?e-(\d?)/);
+		if (match$1?.[1]) stepDecCount = Number.parseInt(match$1[1]);
 	}
 	const decCount = valDecCount > stepDecCount ? valDecCount : stepDecCount;
 	return Number.parseInt(val.toFixed(decCount).replace(".", "")) % Number.parseInt(step.toFixed(decCount).replace(".", "")) / 10 ** decCount;
@@ -36131,11 +36376,11 @@ var FormMessage = import_react.forwardRef(({ className, children, ...props }, re
 });
 FormMessage.displayName = "FormMessage";
 var orderSchema = object({
-	internal_id: string().min(1, "ID Interno é obrigatório"),
-	customer_name: string().min(1, "Nome do cliente é obrigatório"),
-	invoice_no: string().min(1, "Fatura é obrigatória"),
-	order_date: string().min(1, "Data é obrigatória"),
-	total_value: number$3().min(0, "O valor deve ser positivo"),
+	internal_id: string().min(1, "Internal ID is required"),
+	customer_name: string().min(1, "Customer Name is required"),
+	invoice_no: string().min(1, "Invoice No is required"),
+	order_date: string().min(1, "Date is required"),
+	total_value: number$3().min(0, "Value must be positive"),
 	currency: _enum(["USD", "RMB"]),
 	status: _enum([
 		"Awaiting Payment",
@@ -36155,8 +36400,26 @@ function OrderForm() {
 	const navigate = useNavigate();
 	const { id } = useParams();
 	const { addOrder, updateOrder, orders } = orderStore_default();
+	const { currentUser } = useUserStore();
 	const isEdit = !!id;
 	const existingOrder = orders.find((o$1) => o$1.id === id);
+	if (currentUser?.role === "Staff") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex flex-col items-center justify-center h-[50vh] gap-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+				className: "text-2xl font-bold",
+				children: "Access Denied"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-muted-foreground",
+				children: "You do not have permission to edit orders."
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				onClick: () => navigate("/orders-amount"),
+				children: "Back to Dashboard"
+			})
+		]
+	});
 	const form = useForm({
 		resolver: a(orderSchema),
 		defaultValues: {
@@ -36189,14 +36452,14 @@ function OrderForm() {
 	const onSubmit = (data) => {
 		if (isEdit && id) {
 			updateOrder(id, data);
-			toast.success("Pedido atualizado com sucesso!");
+			toast.success("Order updated successfully!");
 		} else {
 			addOrder({
 				...data,
 				customer_payments: [],
 				suppliers: []
 			});
-			toast.success("Pedido criado com sucesso!");
+			toast.success("Order created successfully!");
 		}
 		navigate("/orders-amount");
 	};
@@ -36211,17 +36474,17 @@ function OrderForm() {
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-5 w-5" })
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 				className: "text-2xl font-bold",
-				children: isEdit ? "Editar Pedido" : "Novo Pedido"
+				children: isEdit ? "Edit Order" : "New Order"
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-muted-foreground",
-				children: "Preencha os dados principais do pedido."
+				children: "Fill in the main order details."
 			})] })]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
 			...form,
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 				onSubmit: form.handleSubmit(onSubmit),
 				className: "space-y-6",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Dados Gerais" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Estes dados identificam o pedido e o cliente." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "General Data" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Order and customer identification." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 					className: "grid gap-6",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -36230,7 +36493,7 @@ function OrderForm() {
 								control: form.control,
 								name: "internal_id",
 								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Nº Pedido / Ref" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Order No / Ref" }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 										placeholder: "ORD-000",
 										...field
@@ -36241,7 +36504,7 @@ function OrderForm() {
 								control: form.control,
 								name: "order_date",
 								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Data do Pedido" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Order Date" }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 										type: "date",
 										...field
@@ -36254,9 +36517,9 @@ function OrderForm() {
 							control: form.control,
 							name: "customer_name",
 							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Nome do Cliente" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Customer Name" }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-									placeholder: "Ex: Cliente A",
+									placeholder: "Ex: Client A",
 									...field
 								}) }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
@@ -36268,7 +36531,7 @@ function OrderForm() {
 								control: form.control,
 								name: "invoice_no",
 								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Fatura (Invoice)" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Invoice No" }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 										placeholder: "INV-2024-...",
 										...field
@@ -36279,7 +36542,7 @@ function OrderForm() {
 								control: form.control,
 								name: "invoice_attachment",
 								render: ({ field: { value, onChange, ...fieldProps } }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Anexo de Invoice" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Invoice Attachment" }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "space-y-2",
 										children: !value ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
@@ -36330,7 +36593,7 @@ function OrderForm() {
 								control: form.control,
 								name: "total_value",
 								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Valor do Pedido" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Order Value" }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "relative",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
@@ -36345,12 +36608,12 @@ function OrderForm() {
 								control: form.control,
 								name: "currency",
 								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Moeda" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Currency" }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 										onValueChange: field.onChange,
 										defaultValue: field.value,
 										value: field.value,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Selecione" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Select" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "USD",
 											children: "USD ($)"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
@@ -36366,27 +36629,27 @@ function OrderForm() {
 							control: form.control,
 							name: "status",
 							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Status Inicial" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Initial Status" }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 									onValueChange: field.onChange,
 									defaultValue: field.value,
 									value: field.value,
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Selecione" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Select" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Awaiting Payment",
-											children: "Aguardando Pagamento"
+											children: "Awaiting Payment"
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "In Production",
-											children: "Em Produção"
+											children: "In Production"
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Shipped",
-											children: "Enviado"
+											children: "Shipped"
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Finished",
-											children: "Finalizado"
+											children: "Finished"
 										})
 									] })]
 								}),
@@ -36400,138 +36663,13 @@ function OrderForm() {
 						type: "button",
 						variant: "outline",
 						onClick: () => navigate(-1),
-						children: "Cancelar"
+						children: "Cancel"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						type: "submit",
 						className: "min-w-[150px]",
-						children: isEdit ? "Salvar Alterações" : "Criar Pedido"
+						children: isEdit ? "Save Changes" : "Create Order"
 					})]
 				})]
-			})
-		})]
-	});
-}
-function OrderImport() {
-	const { addOrder } = orderStore_default();
-	const [isDragging, setIsDragging] = (0, import_react.useState)(false);
-	const [file, setFile] = (0, import_react.useState)(null);
-	const [status, setStatus] = (0, import_react.useState)("idle");
-	const handleDragOver = (e) => {
-		e.preventDefault();
-		setIsDragging(true);
-	};
-	const handleDragLeave = () => {
-		setIsDragging(false);
-	};
-	const handleDrop = (e) => {
-		e.preventDefault();
-		setIsDragging(false);
-		if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-			setFile(e.dataTransfer.files[0]);
-			setStatus("idle");
-		}
-	};
-	const handleProcess = () => {
-		if (!file) return;
-		setStatus("processing");
-		setTimeout(() => {
-			addOrder({
-				internal_id: "IMP-" + Math.floor(Math.random() * 1e3),
-				customer_name: "Imported Customer LLC",
-				invoice_no: "INV-IMP-001",
-				order_date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
-				total_value: 15e3,
-				status: "Awaiting Payment",
-				customer_payments: [],
-				suppliers: []
-			});
-			setStatus("success");
-			toast.success("Arquivo processado com sucesso!");
-		}, 1500);
-	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "max-w-2xl mx-auto space-y-6 mt-10",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "text-center",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-				className: "text-2xl font-bold",
-				children: "Importar Pedidos"
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-muted-foreground",
-				children: "Suporta arquivos CSV para criação em lote."
-			})]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: cn("border-2 border-dashed rounded-lg p-12 flex flex-col items-center justify-center transition-colors min-h-[300px]", isDragging ? "border-primary bg-primary/5" : "border-muted-foreground/25", status === "success" ? "border-green-500 bg-green-50" : ""),
-			onDragOver: handleDragOver,
-			onDragLeave: handleDragLeave,
-			onDrop: handleDrop,
-			children: status === "success" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "text-center space-y-4",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "bg-green-100 p-4 rounded-full inline-block",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheckBig, { className: "h-10 w-10 text-green-600" })
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-						className: "text-xl font-medium text-green-800",
-						children: "Sucesso!"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-green-600",
-						children: "Pedidos foram adicionados à fila."
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-						variant: "outline",
-						onClick: () => {
-							setFile(null);
-							setStatus("idle");
-						},
-						children: "Importar Outro"
-					})
-				]
-			}) : file ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "text-center space-y-4",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "bg-blue-50 p-4 rounded-full inline-block",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "h-10 w-10 text-blue-500" })
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-						className: "text-lg font-medium",
-						children: file.name
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-sm text-muted-foreground",
-						children: [(file.size / 1024).toFixed(2), " KB"]
-					})] }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex gap-2 justify-center",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							variant: "outline",
-							onClick: () => setFile(null),
-							children: "Cancelar"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							onClick: handleProcess,
-							disabled: status === "processing",
-							children: status === "processing" ? "Processando..." : "Confirmar Importação"
-						})]
-					})
-				]
-			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "text-center space-y-4 pointer-events-none",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "bg-muted p-4 rounded-full inline-block",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-10 w-10 text-muted-foreground" })
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-						className: "text-lg font-medium",
-						children: "Arraste o arquivo aqui"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-sm text-muted-foreground",
-						children: "ou clique para selecionar"
-					})
-				]
 			})
 		})]
 	});
@@ -36952,8 +37090,8 @@ var require__stringToPath = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	module.exports = memoizeCapped(function(string$2) {
 		var result = [];
 		if (string$2.charCodeAt(0) === 46) result.push("");
-		string$2.replace(rePropName, function(match$2, number$5, quote, subString) {
-			result.push(quote ? subString.replace(reEscapeChar, "$1") : number$5 || match$2);
+		string$2.replace(rePropName, function(match$1, number$5, quote, subString) {
+			result.push(quote ? subString.replace(reEscapeChar, "$1") : number$5 || match$1);
 		});
 		return result;
 	});
@@ -43421,19 +43559,19 @@ function formatNumerals_default(numerals) {
 }
 var re = /^(?:(.)?([<>=^]))?([+\-( ])?([$#])?(0)?(\d+)?(,)?(\.\d+)?(~)?([a-z%])?$/i;
 function formatSpecifier(specifier) {
-	if (!(match$2 = re.exec(specifier))) throw new Error("invalid format: " + specifier);
-	var match$2;
+	if (!(match$1 = re.exec(specifier))) throw new Error("invalid format: " + specifier);
+	var match$1;
 	return new FormatSpecifier({
-		fill: match$2[1],
-		align: match$2[2],
-		sign: match$2[3],
-		symbol: match$2[4],
-		zero: match$2[5],
-		width: match$2[6],
-		comma: match$2[7],
-		precision: match$2[8] && match$2[8].slice(1),
-		trim: match$2[9],
-		type: match$2[10]
+		fill: match$1[1],
+		align: match$1[2],
+		sign: match$1[3],
+		symbol: match$1[4],
+		zero: match$1[5],
+		width: match$1[6],
+		comma: match$1[7],
+		precision: match$1[8] && match$1[8].slice(1),
+		trim: match$1[9],
+		type: match$1[10]
 	});
 }
 formatSpecifier.prototype = FormatSpecifier.prototype;
@@ -58794,7 +58932,7 @@ function startOfYear(date$3, options$1) {
 	date_.setHours(0, 0, 0, 0);
 	return date_;
 }
-var formatDistanceLocale$1 = {
+var formatDistanceLocale = {
 	lessThanXSeconds: {
 		one: "less than a second",
 		other: "less than {{count}} seconds"
@@ -58857,9 +58995,9 @@ var formatDistanceLocale$1 = {
 		other: "almost {{count}} years"
 	}
 };
-const formatDistance$1 = (token, count$3, options$1) => {
+const formatDistance = (token, count$3, options$1) => {
 	let result;
-	const tokenValue = formatDistanceLocale$1[token];
+	const tokenValue = formatDistanceLocale[token];
 	if (typeof tokenValue === "string") result = tokenValue;
 	else if (count$3 === 1) result = tokenValue.one;
 	else result = tokenValue.other.replace("{{count}}", count$3.toString());
@@ -58873,7 +59011,7 @@ function buildFormatLongFn(args) {
 		return args.formats[width] || args.formats[args.defaultWidth];
 	};
 }
-const formatLong$1 = {
+const formatLong = {
 	date: buildFormatLongFn({
 		formats: {
 			full: "EEEE, MMMM do, y",
@@ -58902,7 +59040,7 @@ const formatLong$1 = {
 		defaultWidth: "full"
 	})
 };
-var formatRelativeLocale$1 = {
+var formatRelativeLocale = {
 	lastWeek: "'last' eeee 'at' p",
 	yesterday: "'yesterday at' p",
 	today: "'today at' p",
@@ -58910,7 +59048,7 @@ var formatRelativeLocale$1 = {
 	nextWeek: "eeee 'at' p",
 	other: "P"
 };
-const formatRelative$1 = (token, _date, _baseDate, _options) => formatRelativeLocale$1[token];
+const formatRelative = (token, _date, _baseDate, _options) => formatRelativeLocale[token];
 function buildLocalizeFn(args) {
 	return (value, options$1) => {
 		const context = options$1?.context ? String(options$1.context) : "standalone";
@@ -58928,12 +59066,12 @@ function buildLocalizeFn(args) {
 		return valuesArray[index$1];
 	};
 }
-var eraValues$1 = {
+var eraValues = {
 	narrow: ["B", "A"],
 	abbreviated: ["BC", "AD"],
 	wide: ["Before Christ", "Anno Domini"]
 };
-var quarterValues$1 = {
+var quarterValues = {
 	narrow: [
 		"1",
 		"2",
@@ -58953,7 +59091,7 @@ var quarterValues$1 = {
 		"4th quarter"
 	]
 };
-var monthValues$1 = {
+var monthValues = {
 	narrow: [
 		"J",
 		"F",
@@ -58997,7 +59135,7 @@ var monthValues$1 = {
 		"December"
 	]
 };
-var dayValues$1 = {
+var dayValues = {
 	narrow: [
 		"S",
 		"M",
@@ -59035,7 +59173,7 @@ var dayValues$1 = {
 		"Saturday"
 	]
 };
-var dayPeriodValues$1 = {
+var dayPeriodValues = {
 	narrow: {
 		am: "a",
 		pm: "p",
@@ -59067,7 +59205,7 @@ var dayPeriodValues$1 = {
 		night: "night"
 	}
 };
-var formattingDayPeriodValues$1 = {
+var formattingDayPeriodValues = {
 	narrow: {
 		am: "a",
 		pm: "p",
@@ -59099,7 +59237,7 @@ var formattingDayPeriodValues$1 = {
 		night: "at night"
 	}
 };
-var ordinalNumber$1 = (dirtyNumber, _options) => {
+var ordinalNumber = (dirtyNumber, _options) => {
 	const number$5 = Number(dirtyNumber);
 	const rem100 = number$5 % 100;
 	if (rem100 > 20 || rem100 < 10) switch (rem100 % 10) {
@@ -59109,29 +59247,29 @@ var ordinalNumber$1 = (dirtyNumber, _options) => {
 	}
 	return number$5 + "th";
 };
-const localize$1 = {
-	ordinalNumber: ordinalNumber$1,
+const localize = {
+	ordinalNumber,
 	era: buildLocalizeFn({
-		values: eraValues$1,
+		values: eraValues,
 		defaultWidth: "wide"
 	}),
 	quarter: buildLocalizeFn({
-		values: quarterValues$1,
+		values: quarterValues,
 		defaultWidth: "wide",
 		argumentCallback: (quarter) => quarter - 1
 	}),
 	month: buildLocalizeFn({
-		values: monthValues$1,
+		values: monthValues,
 		defaultWidth: "wide"
 	}),
 	day: buildLocalizeFn({
-		values: dayValues$1,
+		values: dayValues,
 		defaultWidth: "wide"
 	}),
 	dayPeriod: buildLocalizeFn({
-		values: dayPeriodValues$1,
+		values: dayPeriodValues,
 		defaultWidth: "wide",
-		formattingValues: formattingDayPeriodValues$1,
+		formattingValues: formattingDayPeriodValues,
 		defaultFormattingWidth: "wide"
 	})
 };
@@ -59178,10 +59316,10 @@ function buildMatchPatternFn(args) {
 }
 const enUS = {
 	code: "en-US",
-	formatDistance: formatDistance$1,
-	formatLong: formatLong$1,
-	formatRelative: formatRelative$1,
-	localize: localize$1,
+	formatDistance,
+	formatLong,
+	formatRelative,
+	localize,
 	match: {
 		ordinalNumber: buildMatchPatternFn({
 			matchPattern: /^(\d+)(th|st|nd|rd)?/i,
@@ -59403,30 +59541,30 @@ var dayPeriodEnum = {
 	night: "night"
 };
 const formatters = {
-	G: function(date$3, token, localize$2) {
+	G: function(date$3, token, localize$1) {
 		const era = date$3.getFullYear() > 0 ? 1 : 0;
 		switch (token) {
 			case "G":
 			case "GG":
-			case "GGG": return localize$2.era(era, { width: "abbreviated" });
-			case "GGGGG": return localize$2.era(era, { width: "narrow" });
+			case "GGG": return localize$1.era(era, { width: "abbreviated" });
+			case "GGGGG": return localize$1.era(era, { width: "narrow" });
 			case "GGGG":
-			default: return localize$2.era(era, { width: "wide" });
+			default: return localize$1.era(era, { width: "wide" });
 		}
 	},
-	y: function(date$3, token, localize$2) {
+	y: function(date$3, token, localize$1) {
 		if (token === "yo") {
 			const signedYear = date$3.getFullYear();
 			const year = signedYear > 0 ? signedYear : 1 - signedYear;
-			return localize$2.ordinalNumber(year, { unit: "year" });
+			return localize$1.ordinalNumber(year, { unit: "year" });
 		}
 		return lightFormatters.y(date$3, token);
 	},
-	Y: function(date$3, token, localize$2, options$1) {
+	Y: function(date$3, token, localize$1, options$1) {
 		const signedWeekYear = getWeekYear(date$3, options$1);
 		const weekYear = signedWeekYear > 0 ? signedWeekYear : 1 - signedWeekYear;
 		if (token === "YY") return addLeadingZeros(weekYear % 100, 2);
-		if (token === "Yo") return localize$2.ordinalNumber(weekYear, { unit: "year" });
+		if (token === "Yo") return localize$1.ordinalNumber(weekYear, { unit: "year" });
 		return addLeadingZeros(weekYear, token.length);
 	},
 	R: function(date$3, token) {
@@ -59435,235 +59573,235 @@ const formatters = {
 	u: function(date$3, token) {
 		return addLeadingZeros(date$3.getFullYear(), token.length);
 	},
-	Q: function(date$3, token, localize$2) {
+	Q: function(date$3, token, localize$1) {
 		const quarter = Math.ceil((date$3.getMonth() + 1) / 3);
 		switch (token) {
 			case "Q": return String(quarter);
 			case "QQ": return addLeadingZeros(quarter, 2);
-			case "Qo": return localize$2.ordinalNumber(quarter, { unit: "quarter" });
-			case "QQQ": return localize$2.quarter(quarter, {
+			case "Qo": return localize$1.ordinalNumber(quarter, { unit: "quarter" });
+			case "QQQ": return localize$1.quarter(quarter, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "QQQQQ": return localize$2.quarter(quarter, {
+			case "QQQQQ": return localize$1.quarter(quarter, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "QQQQ":
-			default: return localize$2.quarter(quarter, {
+			default: return localize$1.quarter(quarter, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	q: function(date$3, token, localize$2) {
+	q: function(date$3, token, localize$1) {
 		const quarter = Math.ceil((date$3.getMonth() + 1) / 3);
 		switch (token) {
 			case "q": return String(quarter);
 			case "qq": return addLeadingZeros(quarter, 2);
-			case "qo": return localize$2.ordinalNumber(quarter, { unit: "quarter" });
-			case "qqq": return localize$2.quarter(quarter, {
+			case "qo": return localize$1.ordinalNumber(quarter, { unit: "quarter" });
+			case "qqq": return localize$1.quarter(quarter, {
 				width: "abbreviated",
 				context: "standalone"
 			});
-			case "qqqqq": return localize$2.quarter(quarter, {
+			case "qqqqq": return localize$1.quarter(quarter, {
 				width: "narrow",
 				context: "standalone"
 			});
 			case "qqqq":
-			default: return localize$2.quarter(quarter, {
+			default: return localize$1.quarter(quarter, {
 				width: "wide",
 				context: "standalone"
 			});
 		}
 	},
-	M: function(date$3, token, localize$2) {
+	M: function(date$3, token, localize$1) {
 		const month = date$3.getMonth();
 		switch (token) {
 			case "M":
 			case "MM": return lightFormatters.M(date$3, token);
-			case "Mo": return localize$2.ordinalNumber(month + 1, { unit: "month" });
-			case "MMM": return localize$2.month(month, {
+			case "Mo": return localize$1.ordinalNumber(month + 1, { unit: "month" });
+			case "MMM": return localize$1.month(month, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "MMMMM": return localize$2.month(month, {
+			case "MMMMM": return localize$1.month(month, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "MMMM":
-			default: return localize$2.month(month, {
+			default: return localize$1.month(month, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	L: function(date$3, token, localize$2) {
+	L: function(date$3, token, localize$1) {
 		const month = date$3.getMonth();
 		switch (token) {
 			case "L": return String(month + 1);
 			case "LL": return addLeadingZeros(month + 1, 2);
-			case "Lo": return localize$2.ordinalNumber(month + 1, { unit: "month" });
-			case "LLL": return localize$2.month(month, {
+			case "Lo": return localize$1.ordinalNumber(month + 1, { unit: "month" });
+			case "LLL": return localize$1.month(month, {
 				width: "abbreviated",
 				context: "standalone"
 			});
-			case "LLLLL": return localize$2.month(month, {
+			case "LLLLL": return localize$1.month(month, {
 				width: "narrow",
 				context: "standalone"
 			});
 			case "LLLL":
-			default: return localize$2.month(month, {
+			default: return localize$1.month(month, {
 				width: "wide",
 				context: "standalone"
 			});
 		}
 	},
-	w: function(date$3, token, localize$2, options$1) {
+	w: function(date$3, token, localize$1, options$1) {
 		const week = getWeek(date$3, options$1);
-		if (token === "wo") return localize$2.ordinalNumber(week, { unit: "week" });
+		if (token === "wo") return localize$1.ordinalNumber(week, { unit: "week" });
 		return addLeadingZeros(week, token.length);
 	},
-	I: function(date$3, token, localize$2) {
+	I: function(date$3, token, localize$1) {
 		const isoWeek = getISOWeek(date$3);
-		if (token === "Io") return localize$2.ordinalNumber(isoWeek, { unit: "week" });
+		if (token === "Io") return localize$1.ordinalNumber(isoWeek, { unit: "week" });
 		return addLeadingZeros(isoWeek, token.length);
 	},
-	d: function(date$3, token, localize$2) {
-		if (token === "do") return localize$2.ordinalNumber(date$3.getDate(), { unit: "date" });
+	d: function(date$3, token, localize$1) {
+		if (token === "do") return localize$1.ordinalNumber(date$3.getDate(), { unit: "date" });
 		return lightFormatters.d(date$3, token);
 	},
-	D: function(date$3, token, localize$2) {
+	D: function(date$3, token, localize$1) {
 		const dayOfYear = getDayOfYear(date$3);
-		if (token === "Do") return localize$2.ordinalNumber(dayOfYear, { unit: "dayOfYear" });
+		if (token === "Do") return localize$1.ordinalNumber(dayOfYear, { unit: "dayOfYear" });
 		return addLeadingZeros(dayOfYear, token.length);
 	},
-	E: function(date$3, token, localize$2) {
+	E: function(date$3, token, localize$1) {
 		const dayOfWeek = date$3.getDay();
 		switch (token) {
 			case "E":
 			case "EE":
-			case "EEE": return localize$2.day(dayOfWeek, {
+			case "EEE": return localize$1.day(dayOfWeek, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "EEEEE": return localize$2.day(dayOfWeek, {
+			case "EEEEE": return localize$1.day(dayOfWeek, {
 				width: "narrow",
 				context: "formatting"
 			});
-			case "EEEEEE": return localize$2.day(dayOfWeek, {
+			case "EEEEEE": return localize$1.day(dayOfWeek, {
 				width: "short",
 				context: "formatting"
 			});
 			case "EEEE":
-			default: return localize$2.day(dayOfWeek, {
+			default: return localize$1.day(dayOfWeek, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	e: function(date$3, token, localize$2, options$1) {
+	e: function(date$3, token, localize$1, options$1) {
 		const dayOfWeek = date$3.getDay();
 		const localDayOfWeek = (dayOfWeek - options$1.weekStartsOn + 8) % 7 || 7;
 		switch (token) {
 			case "e": return String(localDayOfWeek);
 			case "ee": return addLeadingZeros(localDayOfWeek, 2);
-			case "eo": return localize$2.ordinalNumber(localDayOfWeek, { unit: "day" });
-			case "eee": return localize$2.day(dayOfWeek, {
+			case "eo": return localize$1.ordinalNumber(localDayOfWeek, { unit: "day" });
+			case "eee": return localize$1.day(dayOfWeek, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "eeeee": return localize$2.day(dayOfWeek, {
+			case "eeeee": return localize$1.day(dayOfWeek, {
 				width: "narrow",
 				context: "formatting"
 			});
-			case "eeeeee": return localize$2.day(dayOfWeek, {
+			case "eeeeee": return localize$1.day(dayOfWeek, {
 				width: "short",
 				context: "formatting"
 			});
 			case "eeee":
-			default: return localize$2.day(dayOfWeek, {
+			default: return localize$1.day(dayOfWeek, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	c: function(date$3, token, localize$2, options$1) {
+	c: function(date$3, token, localize$1, options$1) {
 		const dayOfWeek = date$3.getDay();
 		const localDayOfWeek = (dayOfWeek - options$1.weekStartsOn + 8) % 7 || 7;
 		switch (token) {
 			case "c": return String(localDayOfWeek);
 			case "cc": return addLeadingZeros(localDayOfWeek, token.length);
-			case "co": return localize$2.ordinalNumber(localDayOfWeek, { unit: "day" });
-			case "ccc": return localize$2.day(dayOfWeek, {
+			case "co": return localize$1.ordinalNumber(localDayOfWeek, { unit: "day" });
+			case "ccc": return localize$1.day(dayOfWeek, {
 				width: "abbreviated",
 				context: "standalone"
 			});
-			case "ccccc": return localize$2.day(dayOfWeek, {
+			case "ccccc": return localize$1.day(dayOfWeek, {
 				width: "narrow",
 				context: "standalone"
 			});
-			case "cccccc": return localize$2.day(dayOfWeek, {
+			case "cccccc": return localize$1.day(dayOfWeek, {
 				width: "short",
 				context: "standalone"
 			});
 			case "cccc":
-			default: return localize$2.day(dayOfWeek, {
+			default: return localize$1.day(dayOfWeek, {
 				width: "wide",
 				context: "standalone"
 			});
 		}
 	},
-	i: function(date$3, token, localize$2) {
+	i: function(date$3, token, localize$1) {
 		const dayOfWeek = date$3.getDay();
 		const isoDayOfWeek = dayOfWeek === 0 ? 7 : dayOfWeek;
 		switch (token) {
 			case "i": return String(isoDayOfWeek);
 			case "ii": return addLeadingZeros(isoDayOfWeek, token.length);
-			case "io": return localize$2.ordinalNumber(isoDayOfWeek, { unit: "day" });
-			case "iii": return localize$2.day(dayOfWeek, {
+			case "io": return localize$1.ordinalNumber(isoDayOfWeek, { unit: "day" });
+			case "iii": return localize$1.day(dayOfWeek, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "iiiii": return localize$2.day(dayOfWeek, {
+			case "iiiii": return localize$1.day(dayOfWeek, {
 				width: "narrow",
 				context: "formatting"
 			});
-			case "iiiiii": return localize$2.day(dayOfWeek, {
+			case "iiiiii": return localize$1.day(dayOfWeek, {
 				width: "short",
 				context: "formatting"
 			});
 			case "iiii":
-			default: return localize$2.day(dayOfWeek, {
+			default: return localize$1.day(dayOfWeek, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	a: function(date$3, token, localize$2) {
+	a: function(date$3, token, localize$1) {
 		const dayPeriodEnumValue = date$3.getHours() / 12 >= 1 ? "pm" : "am";
 		switch (token) {
 			case "a":
-			case "aa": return localize$2.dayPeriod(dayPeriodEnumValue, {
+			case "aa": return localize$1.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "aaa": return localize$2.dayPeriod(dayPeriodEnumValue, {
+			case "aaa": return localize$1.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			}).toLowerCase();
-			case "aaaaa": return localize$2.dayPeriod(dayPeriodEnumValue, {
+			case "aaaaa": return localize$1.dayPeriod(dayPeriodEnumValue, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "aaaa":
-			default: return localize$2.dayPeriod(dayPeriodEnumValue, {
+			default: return localize$1.dayPeriod(dayPeriodEnumValue, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	b: function(date$3, token, localize$2) {
+	b: function(date$3, token, localize$1) {
 		const hours = date$3.getHours();
 		let dayPeriodEnumValue;
 		if (hours === 12) dayPeriodEnumValue = dayPeriodEnum.noon;
@@ -59671,26 +59809,26 @@ const formatters = {
 		else dayPeriodEnumValue = hours / 12 >= 1 ? "pm" : "am";
 		switch (token) {
 			case "b":
-			case "bb": return localize$2.dayPeriod(dayPeriodEnumValue, {
+			case "bb": return localize$1.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "bbb": return localize$2.dayPeriod(dayPeriodEnumValue, {
+			case "bbb": return localize$1.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			}).toLowerCase();
-			case "bbbbb": return localize$2.dayPeriod(dayPeriodEnumValue, {
+			case "bbbbb": return localize$1.dayPeriod(dayPeriodEnumValue, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "bbbb":
-			default: return localize$2.dayPeriod(dayPeriodEnumValue, {
+			default: return localize$1.dayPeriod(dayPeriodEnumValue, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	B: function(date$3, token, localize$2) {
+	B: function(date$3, token, localize$1) {
 		const hours = date$3.getHours();
 		let dayPeriodEnumValue;
 		if (hours >= 17) dayPeriodEnumValue = dayPeriodEnum.evening;
@@ -59700,50 +59838,50 @@ const formatters = {
 		switch (token) {
 			case "B":
 			case "BB":
-			case "BBB": return localize$2.dayPeriod(dayPeriodEnumValue, {
+			case "BBB": return localize$1.dayPeriod(dayPeriodEnumValue, {
 				width: "abbreviated",
 				context: "formatting"
 			});
-			case "BBBBB": return localize$2.dayPeriod(dayPeriodEnumValue, {
+			case "BBBBB": return localize$1.dayPeriod(dayPeriodEnumValue, {
 				width: "narrow",
 				context: "formatting"
 			});
 			case "BBBB":
-			default: return localize$2.dayPeriod(dayPeriodEnumValue, {
+			default: return localize$1.dayPeriod(dayPeriodEnumValue, {
 				width: "wide",
 				context: "formatting"
 			});
 		}
 	},
-	h: function(date$3, token, localize$2) {
+	h: function(date$3, token, localize$1) {
 		if (token === "ho") {
 			let hours = date$3.getHours() % 12;
 			if (hours === 0) hours = 12;
-			return localize$2.ordinalNumber(hours, { unit: "hour" });
+			return localize$1.ordinalNumber(hours, { unit: "hour" });
 		}
 		return lightFormatters.h(date$3, token);
 	},
-	H: function(date$3, token, localize$2) {
-		if (token === "Ho") return localize$2.ordinalNumber(date$3.getHours(), { unit: "hour" });
+	H: function(date$3, token, localize$1) {
+		if (token === "Ho") return localize$1.ordinalNumber(date$3.getHours(), { unit: "hour" });
 		return lightFormatters.H(date$3, token);
 	},
-	K: function(date$3, token, localize$2) {
+	K: function(date$3, token, localize$1) {
 		const hours = date$3.getHours() % 12;
-		if (token === "Ko") return localize$2.ordinalNumber(hours, { unit: "hour" });
+		if (token === "Ko") return localize$1.ordinalNumber(hours, { unit: "hour" });
 		return addLeadingZeros(hours, token.length);
 	},
-	k: function(date$3, token, localize$2) {
+	k: function(date$3, token, localize$1) {
 		let hours = date$3.getHours();
 		if (hours === 0) hours = 24;
-		if (token === "ko") return localize$2.ordinalNumber(hours, { unit: "hour" });
+		if (token === "ko") return localize$1.ordinalNumber(hours, { unit: "hour" });
 		return addLeadingZeros(hours, token.length);
 	},
-	m: function(date$3, token, localize$2) {
-		if (token === "mo") return localize$2.ordinalNumber(date$3.getMinutes(), { unit: "minute" });
+	m: function(date$3, token, localize$1) {
+		if (token === "mo") return localize$1.ordinalNumber(date$3.getMinutes(), { unit: "minute" });
 		return lightFormatters.m(date$3, token);
 	},
-	s: function(date$3, token, localize$2) {
-		if (token === "so") return localize$2.ordinalNumber(date$3.getSeconds(), { unit: "second" });
+	s: function(date$3, token, localize$1) {
+		if (token === "so") return localize$1.ordinalNumber(date$3.getSeconds(), { unit: "second" });
 		return lightFormatters.s(date$3, token);
 	},
 	S: function(date$3, token) {
@@ -59818,46 +59956,46 @@ function formatTimezone(offset$3, delimiter = "") {
 	const minutes = addLeadingZeros(absOffset % 60, 2);
 	return sign$1 + hours + delimiter + minutes;
 }
-var dateLongFormatter = (pattern, formatLong$2) => {
+var dateLongFormatter = (pattern, formatLong$1) => {
 	switch (pattern) {
-		case "P": return formatLong$2.date({ width: "short" });
-		case "PP": return formatLong$2.date({ width: "medium" });
-		case "PPP": return formatLong$2.date({ width: "long" });
+		case "P": return formatLong$1.date({ width: "short" });
+		case "PP": return formatLong$1.date({ width: "medium" });
+		case "PPP": return formatLong$1.date({ width: "long" });
 		case "PPPP":
-		default: return formatLong$2.date({ width: "full" });
+		default: return formatLong$1.date({ width: "full" });
 	}
 };
-var timeLongFormatter = (pattern, formatLong$2) => {
+var timeLongFormatter = (pattern, formatLong$1) => {
 	switch (pattern) {
-		case "p": return formatLong$2.time({ width: "short" });
-		case "pp": return formatLong$2.time({ width: "medium" });
-		case "ppp": return formatLong$2.time({ width: "long" });
+		case "p": return formatLong$1.time({ width: "short" });
+		case "pp": return formatLong$1.time({ width: "medium" });
+		case "ppp": return formatLong$1.time({ width: "long" });
 		case "pppp":
-		default: return formatLong$2.time({ width: "full" });
+		default: return formatLong$1.time({ width: "full" });
 	}
 };
-var dateTimeLongFormatter = (pattern, formatLong$2) => {
+var dateTimeLongFormatter = (pattern, formatLong$1) => {
 	const matchResult = pattern.match(/(P+)(p+)?/) || [];
 	const datePattern = matchResult[1];
 	const timePattern = matchResult[2];
-	if (!timePattern) return dateLongFormatter(pattern, formatLong$2);
+	if (!timePattern) return dateLongFormatter(pattern, formatLong$1);
 	let dateTimeFormat;
 	switch (datePattern) {
 		case "P":
-			dateTimeFormat = formatLong$2.dateTime({ width: "short" });
+			dateTimeFormat = formatLong$1.dateTime({ width: "short" });
 			break;
 		case "PP":
-			dateTimeFormat = formatLong$2.dateTime({ width: "medium" });
+			dateTimeFormat = formatLong$1.dateTime({ width: "medium" });
 			break;
 		case "PPP":
-			dateTimeFormat = formatLong$2.dateTime({ width: "long" });
+			dateTimeFormat = formatLong$1.dateTime({ width: "long" });
 			break;
 		case "PPPP":
 		default:
-			dateTimeFormat = formatLong$2.dateTime({ width: "full" });
+			dateTimeFormat = formatLong$1.dateTime({ width: "full" });
 			break;
 	}
-	return dateTimeFormat.replace("{{date}}", dateLongFormatter(datePattern, formatLong$2)).replace("{{time}}", timeLongFormatter(timePattern, formatLong$2));
+	return dateTimeFormat.replace("{{date}}", dateLongFormatter(datePattern, formatLong$1)).replace("{{time}}", timeLongFormatter(timePattern, formatLong$1));
 };
 const longFormatters = {
 	p: timeLongFormatter,
@@ -60104,468 +60242,6 @@ function validateTime(hours, minutes, seconds$1) {
 function validateTimezone(_hours, minutes) {
 	return minutes >= 0 && minutes <= 59;
 }
-var formatDistanceLocale = {
-	lessThanXSeconds: {
-		one: "menos de um segundo",
-		other: "menos de {{count}} segundos"
-	},
-	xSeconds: {
-		one: "1 segundo",
-		other: "{{count}} segundos"
-	},
-	halfAMinute: "meio minuto",
-	lessThanXMinutes: {
-		one: "menos de um minuto",
-		other: "menos de {{count}} minutos"
-	},
-	xMinutes: {
-		one: "1 minuto",
-		other: "{{count}} minutos"
-	},
-	aboutXHours: {
-		one: "cerca de 1 hora",
-		other: "cerca de {{count}} horas"
-	},
-	xHours: {
-		one: "1 hora",
-		other: "{{count}} horas"
-	},
-	xDays: {
-		one: "1 dia",
-		other: "{{count}} dias"
-	},
-	aboutXWeeks: {
-		one: "cerca de 1 semana",
-		other: "cerca de {{count}} semanas"
-	},
-	xWeeks: {
-		one: "1 semana",
-		other: "{{count}} semanas"
-	},
-	aboutXMonths: {
-		one: "cerca de 1 mês",
-		other: "cerca de {{count}} meses"
-	},
-	xMonths: {
-		one: "1 mês",
-		other: "{{count}} meses"
-	},
-	aboutXYears: {
-		one: "cerca de 1 ano",
-		other: "cerca de {{count}} anos"
-	},
-	xYears: {
-		one: "1 ano",
-		other: "{{count}} anos"
-	},
-	overXYears: {
-		one: "mais de 1 ano",
-		other: "mais de {{count}} anos"
-	},
-	almostXYears: {
-		one: "quase 1 ano",
-		other: "quase {{count}} anos"
-	}
-};
-const formatDistance = (token, count$3, options$1) => {
-	let result;
-	const tokenValue = formatDistanceLocale[token];
-	if (typeof tokenValue === "string") result = tokenValue;
-	else if (count$3 === 1) result = tokenValue.one;
-	else result = tokenValue.other.replace("{{count}}", String(count$3));
-	if (options$1?.addSuffix) if (options$1.comparison && options$1.comparison > 0) return "em " + result;
-	else return "há " + result;
-	return result;
-};
-const formatLong = {
-	date: buildFormatLongFn({
-		formats: {
-			full: "EEEE, d 'de' MMMM 'de' y",
-			long: "d 'de' MMMM 'de' y",
-			medium: "d MMM y",
-			short: "dd/MM/yyyy"
-		},
-		defaultWidth: "full"
-	}),
-	time: buildFormatLongFn({
-		formats: {
-			full: "HH:mm:ss zzzz",
-			long: "HH:mm:ss z",
-			medium: "HH:mm:ss",
-			short: "HH:mm"
-		},
-		defaultWidth: "full"
-	}),
-	dateTime: buildFormatLongFn({
-		formats: {
-			full: "{{date}} 'às' {{time}}",
-			long: "{{date}} 'às' {{time}}",
-			medium: "{{date}}, {{time}}",
-			short: "{{date}}, {{time}}"
-		},
-		defaultWidth: "full"
-	})
-};
-var formatRelativeLocale = {
-	lastWeek: (date$3) => {
-		const weekday = date$3.getDay();
-		return "'" + (weekday === 0 || weekday === 6 ? "último" : "última") + "' eeee 'às' p";
-	},
-	yesterday: "'ontem às' p",
-	today: "'hoje às' p",
-	tomorrow: "'amanhã às' p",
-	nextWeek: "eeee 'às' p",
-	other: "P"
-};
-const formatRelative = (token, date$3, _baseDate, _options) => {
-	const format$2 = formatRelativeLocale[token];
-	if (typeof format$2 === "function") return format$2(date$3);
-	return format$2;
-};
-var eraValues = {
-	narrow: ["AC", "DC"],
-	abbreviated: ["AC", "DC"],
-	wide: ["antes de cristo", "depois de cristo"]
-};
-var quarterValues = {
-	narrow: [
-		"1",
-		"2",
-		"3",
-		"4"
-	],
-	abbreviated: [
-		"T1",
-		"T2",
-		"T3",
-		"T4"
-	],
-	wide: [
-		"1º trimestre",
-		"2º trimestre",
-		"3º trimestre",
-		"4º trimestre"
-	]
-};
-var monthValues = {
-	narrow: [
-		"j",
-		"f",
-		"m",
-		"a",
-		"m",
-		"j",
-		"j",
-		"a",
-		"s",
-		"o",
-		"n",
-		"d"
-	],
-	abbreviated: [
-		"jan",
-		"fev",
-		"mar",
-		"abr",
-		"mai",
-		"jun",
-		"jul",
-		"ago",
-		"set",
-		"out",
-		"nov",
-		"dez"
-	],
-	wide: [
-		"janeiro",
-		"fevereiro",
-		"março",
-		"abril",
-		"maio",
-		"junho",
-		"julho",
-		"agosto",
-		"setembro",
-		"outubro",
-		"novembro",
-		"dezembro"
-	]
-};
-var dayValues = {
-	narrow: [
-		"D",
-		"S",
-		"T",
-		"Q",
-		"Q",
-		"S",
-		"S"
-	],
-	short: [
-		"dom",
-		"seg",
-		"ter",
-		"qua",
-		"qui",
-		"sex",
-		"sab"
-	],
-	abbreviated: [
-		"domingo",
-		"segunda",
-		"terça",
-		"quarta",
-		"quinta",
-		"sexta",
-		"sábado"
-	],
-	wide: [
-		"domingo",
-		"segunda-feira",
-		"terça-feira",
-		"quarta-feira",
-		"quinta-feira",
-		"sexta-feira",
-		"sábado"
-	]
-};
-var dayPeriodValues = {
-	narrow: {
-		am: "a",
-		pm: "p",
-		midnight: "mn",
-		noon: "md",
-		morning: "manhã",
-		afternoon: "tarde",
-		evening: "tarde",
-		night: "noite"
-	},
-	abbreviated: {
-		am: "AM",
-		pm: "PM",
-		midnight: "meia-noite",
-		noon: "meio-dia",
-		morning: "manhã",
-		afternoon: "tarde",
-		evening: "tarde",
-		night: "noite"
-	},
-	wide: {
-		am: "a.m.",
-		pm: "p.m.",
-		midnight: "meia-noite",
-		noon: "meio-dia",
-		morning: "manhã",
-		afternoon: "tarde",
-		evening: "tarde",
-		night: "noite"
-	}
-};
-var formattingDayPeriodValues = {
-	narrow: {
-		am: "a",
-		pm: "p",
-		midnight: "mn",
-		noon: "md",
-		morning: "da manhã",
-		afternoon: "da tarde",
-		evening: "da tarde",
-		night: "da noite"
-	},
-	abbreviated: {
-		am: "AM",
-		pm: "PM",
-		midnight: "meia-noite",
-		noon: "meio-dia",
-		morning: "da manhã",
-		afternoon: "da tarde",
-		evening: "da tarde",
-		night: "da noite"
-	},
-	wide: {
-		am: "a.m.",
-		pm: "p.m.",
-		midnight: "meia-noite",
-		noon: "meio-dia",
-		morning: "da manhã",
-		afternoon: "da tarde",
-		evening: "da tarde",
-		night: "da noite"
-	}
-};
-var ordinalNumber = (dirtyNumber, options$1) => {
-	const number$5 = Number(dirtyNumber);
-	if (options$1?.unit === "week") return number$5 + "ª";
-	return number$5 + "º";
-};
-const ptBR = {
-	code: "pt-BR",
-	formatDistance,
-	formatLong,
-	formatRelative,
-	localize: {
-		ordinalNumber,
-		era: buildLocalizeFn({
-			values: eraValues,
-			defaultWidth: "wide"
-		}),
-		quarter: buildLocalizeFn({
-			values: quarterValues,
-			defaultWidth: "wide",
-			argumentCallback: (quarter) => quarter - 1
-		}),
-		month: buildLocalizeFn({
-			values: monthValues,
-			defaultWidth: "wide"
-		}),
-		day: buildLocalizeFn({
-			values: dayValues,
-			defaultWidth: "wide"
-		}),
-		dayPeriod: buildLocalizeFn({
-			values: dayPeriodValues,
-			defaultWidth: "wide",
-			formattingValues: formattingDayPeriodValues,
-			defaultFormattingWidth: "wide"
-		})
-	},
-	match: {
-		ordinalNumber: buildMatchPatternFn({
-			matchPattern: /^(\d+)[ºªo]?/i,
-			parsePattern: /\d+/i,
-			valueCallback: (value) => parseInt(value, 10)
-		}),
-		era: buildMatchFn({
-			matchPatterns: {
-				narrow: /^(ac|dc|a|d)/i,
-				abbreviated: /^(a\.?\s?c\.?|d\.?\s?c\.?)/i,
-				wide: /^(antes de cristo|depois de cristo)/i
-			},
-			defaultMatchWidth: "wide",
-			parsePatterns: {
-				any: [/^ac/i, /^dc/i],
-				wide: [/^antes de cristo/i, /^depois de cristo/i]
-			},
-			defaultParseWidth: "any"
-		}),
-		quarter: buildMatchFn({
-			matchPatterns: {
-				narrow: /^[1234]/i,
-				abbreviated: /^T[1234]/i,
-				wide: /^[1234](º)? trimestre/i
-			},
-			defaultMatchWidth: "wide",
-			parsePatterns: { any: [
-				/1/i,
-				/2/i,
-				/3/i,
-				/4/i
-			] },
-			defaultParseWidth: "any",
-			valueCallback: (index$1) => index$1 + 1
-		}),
-		month: buildMatchFn({
-			matchPatterns: {
-				narrow: /^[jfmajsond]/i,
-				abbreviated: /^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)/i,
-				wide: /^(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)/i
-			},
-			defaultMatchWidth: "wide",
-			parsePatterns: {
-				narrow: [
-					/^j/i,
-					/^f/i,
-					/^m/i,
-					/^a/i,
-					/^m/i,
-					/^j/i,
-					/^j/i,
-					/^a/i,
-					/^s/i,
-					/^o/i,
-					/^n/i,
-					/^d/i
-				],
-				any: [
-					/^ja/i,
-					/^fev/i,
-					/^mar/i,
-					/^abr/i,
-					/^mai/i,
-					/^jun/i,
-					/^jul/i,
-					/^ago/i,
-					/^set/i,
-					/^out/i,
-					/^nov/i,
-					/^dez/i
-				]
-			},
-			defaultParseWidth: "any"
-		}),
-		day: buildMatchFn({
-			matchPatterns: {
-				narrow: /^(dom|[23456]ª?|s[aá]b)/i,
-				short: /^(dom|[23456]ª?|s[aá]b)/i,
-				abbreviated: /^(dom|seg|ter|qua|qui|sex|s[aá]b)/i,
-				wide: /^(domingo|(segunda|ter[cç]a|quarta|quinta|sexta)([- ]feira)?|s[aá]bado)/i
-			},
-			defaultMatchWidth: "wide",
-			parsePatterns: {
-				short: [
-					/^d/i,
-					/^2/i,
-					/^3/i,
-					/^4/i,
-					/^5/i,
-					/^6/i,
-					/^s[aá]/i
-				],
-				narrow: [
-					/^d/i,
-					/^2/i,
-					/^3/i,
-					/^4/i,
-					/^5/i,
-					/^6/i,
-					/^s[aá]/i
-				],
-				any: [
-					/^d/i,
-					/^seg/i,
-					/^t/i,
-					/^qua/i,
-					/^qui/i,
-					/^sex/i,
-					/^s[aá]b/i
-				]
-			},
-			defaultParseWidth: "any"
-		}),
-		dayPeriod: buildMatchFn({
-			matchPatterns: {
-				narrow: /^(a|p|mn|md|(da) (manhã|tarde|noite))/i,
-				any: /^([ap]\.?\s?m\.?|meia[-\s]noite|meio[-\s]dia|(da) (manhã|tarde|noite))/i
-			},
-			defaultMatchWidth: "any",
-			parsePatterns: { any: {
-				am: /^a/i,
-				pm: /^p/i,
-				midnight: /^mn|^meia[-\s]noite/i,
-				noon: /^md|^meio[-\s]dia/i,
-				morning: /manhã/i,
-				afternoon: /tarde/i,
-				evening: /tarde/i,
-				night: /noite/i
-			} },
-			defaultParseWidth: "any"
-		})
-	},
-	options: {
-		weekStartsOn: 0,
-		firstWeekContainsDate: 1
-	}
-};
 function OrderReports() {
 	const { orders } = orderStore_default();
 	const [selectedYear, setSelectedYear] = (0, import_react.useState)((/* @__PURE__ */ new Date()).getFullYear().toString());
@@ -60583,8 +60259,8 @@ function OrderReports() {
 			const monthDate = new Date(parseInt(selectedYear), i$2, 1);
 			return {
 				monthIdx: i$2,
-				monthName: format(monthDate, "MMM", { locale: ptBR }),
-				fullMonthName: format(monthDate, "MMMM", { locale: ptBR }),
+				monthName: format(monthDate, "MMM", { locale: enUS }),
+				fullMonthName: format(monthDate, "MMMM", { locale: enUS }),
 				revenueUSD: 0,
 				revenueRMB: 0,
 				expensesRMB: 0,
@@ -60643,19 +60319,19 @@ function OrderReports() {
 	}, [reportData]);
 	const chartConfig = {
 		revenueUSD: {
-			label: "Faturamento (USD)",
+			label: "Revenue (USD)",
 			color: "hsl(var(--chart-1))"
 		},
 		revenueRMB: {
-			label: "Faturamento (RMB)",
+			label: "Revenue (RMB)",
 			color: "hsl(var(--chart-2))"
 		},
 		expensesRMB: {
-			label: "Despesas (RMB)",
+			label: "Expenses (RMB)",
 			color: "hsl(var(--chart-5))"
 		},
 		profitRMB: {
-			label: "Lucro Líquido (RMB)",
+			label: "Net Profit (RMB)",
 			color: "hsl(var(--chart-3))"
 		}
 	};
@@ -60666,16 +60342,16 @@ function OrderReports() {
 				className: "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 					className: "text-3xl font-bold tracking-tight",
-					children: "Relatórios Financeiros"
+					children: "Financial Reports"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-muted-foreground mt-1",
-					children: "Análise de fluxo de caixa baseada em pagamentos efetivados (Cash Basis)."
+					children: "Cash flow analysis based on actual payments (Cash Basis)."
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "w-[180px]",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 						value: selectedYear,
 						onValueChange: setSelectedYear,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Ano" }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: availableYears.map((year) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Year" }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: availableYears.map((year) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 							value: year,
 							children: year
 						}, year)) })]
@@ -60691,7 +60367,7 @@ function OrderReports() {
 							className: "pb-2 p-4",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-blue-800 uppercase tracking-wider",
-								children: "Total Faturado (USD)"
+								children: "Total Revenue (USD)"
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
 							className: "p-4 pt-0",
@@ -60707,7 +60383,7 @@ function OrderReports() {
 							className: "pb-2 p-4",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-indigo-800 uppercase tracking-wider",
-								children: "Total Faturado (RMB)"
+								children: "Total Revenue (RMB)"
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
 							className: "p-4 pt-0",
@@ -60727,7 +60403,7 @@ function OrderReports() {
 							className: "pb-2 p-4",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-orange-800 uppercase tracking-wider",
-								children: "Total Despesas (RMB)"
+								children: "Total Expenses (RMB)"
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
 							className: "p-4 pt-0",
@@ -60747,7 +60423,7 @@ function OrderReports() {
 							className: "pb-2 p-4",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: `text-sm font-medium uppercase tracking-wider ${totals.profitRMB >= 0 ? "text-green-800" : "text-red-800"}`,
-								children: "Lucro Líquido (RMB)"
+								children: "Net Profit (RMB)"
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 							className: "p-4 pt-0",
@@ -60761,7 +60437,7 @@ function OrderReports() {
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 								className: "text-xs text-muted-foreground mt-1",
 								children: [
-									"Margem:",
+									"Margin:",
 									" ",
 									totals.revenueRMB > 0 ? (totals.profitRMB / totals.revenueRMB * 100).toFixed(1) : 0,
 									"%"
@@ -60773,7 +60449,7 @@ function OrderReports() {
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid gap-6 md:grid-cols-2",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Faturamento Mensal (USD)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Entradas confirmadas em Dólar" })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Monthly Revenue (USD)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Confirmed entries in Dollar" })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
 					config: chartConfig,
 					className: "min-h-[300px] w-full",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(BarChart, {
@@ -60813,7 +60489,7 @@ function OrderReports() {
 							})
 						]
 					})
-				}) })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Fluxo de Caixa (RMB)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Comparativo: Receita vs Despesas vs Lucro" })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
+				}) })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Cash Flow (RMB)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Comparison: Revenue vs Expenses vs Profit" })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
 					config: chartConfig,
 					className: "min-h-[300px] w-full",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ComposedChart, {
@@ -60843,7 +60519,7 @@ function OrderReports() {
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartLegend, { content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartLegendContent, {}) }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bar, {
 								dataKey: "revenueRMB",
-								name: "Receita",
+								name: "Revenue",
 								fill: "var(--color-revenueRMB)",
 								radius: [
 									4,
@@ -60855,7 +60531,7 @@ function OrderReports() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bar, {
 								dataKey: "expensesRMB",
-								name: "Despesas",
+								name: "Expenses",
 								fill: "var(--color-expensesRMB)",
 								radius: [
 									4,
@@ -60868,7 +60544,7 @@ function OrderReports() {
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Line, {
 								type: "monotone",
 								dataKey: "profitRMB",
-								name: "Lucro Líquido",
+								name: "Net Profit",
 								stroke: "var(--color-profitRMB)",
 								strokeWidth: 3,
 								dot: { r: 4 }
@@ -60877,27 +60553,27 @@ function OrderReports() {
 					})
 				}) })] })]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Detalhamento Mensal" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Dados consolidados por mês de referência." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Mês" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Monthly Details" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Consolidated data by reference month." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Month" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 					className: "text-right",
-					children: "Faturamento (USD)"
+					children: "Revenue (USD)"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 					className: "text-right",
-					children: "Faturamento (RMB)"
+					children: "Revenue (RMB)"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 					className: "text-right",
-					children: "Despesas (RMB)"
+					children: "Expenses (RMB)"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 					className: "text-right",
-					children: "Lucro Líquido (RMB)"
+					children: "Net Profit (RMB)"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 					className: "text-right",
-					children: "Margem"
+					children: "Margin"
 				})
 			] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableBody, { children: [reportData.map((row) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
@@ -60939,7 +60615,7 @@ function OrderReports() {
 			] }, row.monthIdx)), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
 				className: "bg-muted/50 font-bold",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: "TOTAL ANUAL" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: "TOTAL ANNUAL" }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 						className: "text-right font-mono",
 						children: ["$ ", totals.revenueUSD.toLocaleString()]
@@ -61172,10 +60848,12 @@ var AlertDialogCancel = import_react.forwardRef(({ className, ...props }, ref) =
 AlertDialogCancel.displayName = Cancel.displayName;
 function ProductCategories() {
 	const { categories, addCategory, updateCategory, deleteCategory, files } = useProductStore();
+	const { currentUser } = useUserStore();
 	const [isDialogOpen, setIsDialogOpen] = (0, import_react.useState)(false);
 	const [editingCategory, setEditingCategory] = (0, import_react.useState)(null);
 	const [categoryName, setCategoryName] = (0, import_react.useState)("");
 	const [deletingId, setDeletingId] = (0, import_react.useState)(null);
+	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const handleOpenDialog = (category) => {
 		if (category) {
 			setEditingCategory(category);
@@ -61188,15 +60866,15 @@ function ProductCategories() {
 	};
 	const handleSave = () => {
 		if (!categoryName.trim()) {
-			toast.error("O nome da categoria é obrigatório");
+			toast.error("Category name is required");
 			return;
 		}
 		if (editingCategory) {
 			updateCategory(editingCategory.id, categoryName);
-			toast.success("Categoria atualizada com sucesso");
+			toast.success("Category updated successfully");
 		} else {
 			addCategory(categoryName);
-			toast.success("Categoria criada com sucesso");
+			toast.success("Category created successfully");
 		}
 		setIsDialogOpen(false);
 	};
@@ -61204,7 +60882,7 @@ function ProductCategories() {
 		if (deletingId) {
 			deleteCategory(deletingId);
 			setDeletingId(null);
-			toast.success("Categoria removida com sucesso");
+			toast.success("Category deleted successfully");
 		}
 	};
 	const getFileCount = (categoryId) => {
@@ -61217,14 +60895,14 @@ function ProductCategories() {
 				className: "flex flex-col gap-4 md:flex-row md:items-center md:justify-between",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 					className: "text-3xl font-bold tracking-tight",
-					children: "Produtos"
+					children: "Products"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-muted-foreground mt-1",
-					children: "Gerencie categorias e arquivos de produtos."
-				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+					children: "Manage product categories and files."
+				})] }), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 					onClick: () => handleOpenDialog(),
 					className: "gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), " Nova Categoria"]
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), " New Category"]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -61245,11 +60923,11 @@ function ProductCategories() {
 									children: category.name
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 									className: "text-sm text-muted-foreground mt-1",
-									children: [getFileCount(category.id), " arquivos"]
+									children: [getFileCount(category.id), " files"]
 								})]
 							})]
 						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardFooter, {
+					}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardFooter, {
 						className: "flex justify-end border-t p-2 bg-muted/20",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenu, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuTrigger, {
 							asChild: true,
@@ -61259,18 +60937,18 @@ function ProductCategories() {
 								className: "h-8 w-8 p-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "sr-only",
-									children: "Abrir menu"
+									children: "Open menu"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ellipsis, { className: "h-4 w-4" })]
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuContent, {
 							align: "end",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
 								onClick: () => handleOpenDialog(category),
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "mr-2 h-4 w-4" }), " Renomear"]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "mr-2 h-4 w-4" }), " Rename"]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
 								className: "text-destructive focus:text-destructive",
 								onClick: () => setDeletingId(category.id),
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "mr-2 h-4 w-4" }), " Excluir"]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "mr-2 h-4 w-4" }), " Delete"]
 							})]
 						})] })
 					})]
@@ -61283,16 +60961,16 @@ function ProductCategories() {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 							className: "font-semibold text-lg",
-							children: "Nenhuma categoria encontrada"
+							children: "No categories found"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-muted-foreground mb-4 max-w-sm",
-							children: "Comece criando uma categoria para organizar seus arquivos de produtos."
+							children: "Start by creating a category to organize your product files."
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							onClick: () => handleOpenDialog(),
 							variant: "outline",
-							children: "Criar Primeira Categoria"
+							children: "Create First Category"
 						})
 					]
 				})]
@@ -61301,19 +60979,19 @@ function ProductCategories() {
 				open: isDialogOpen,
 				onOpenChange: setIsDialogOpen,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: editingCategory ? "Renomear Categoria" : "Nova Categoria" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, { children: editingCategory ? "Altere o nome da categoria abaixo." : "Crie uma nova categoria para organizar seus arquivos." })] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: editingCategory ? "Rename Category" : "New Category" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, { children: editingCategory ? "Change the category name below." : "Create a new category to organize files." })] }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "grid gap-4 py-4",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "grid gap-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
 								htmlFor: "name",
-								children: "Nome"
+								children: "Name"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 								id: "name",
 								value: categoryName,
 								onChange: (e) => setCategoryName(e.target.value),
-								placeholder: "Ex: Eletrodomésticos",
+								placeholder: "Ex: Appliances",
 								autoFocus: true
 							})]
 						})
@@ -61321,20 +60999,20 @@ function ProductCategories() {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						variant: "outline",
 						onClick: () => setIsDialogOpen(false),
-						children: "Cancelar"
+						children: "Cancel"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						onClick: handleSave,
-						children: "Salvar"
+						children: "Save"
 					})] })
 				] })
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialog, {
 				open: !!deletingId,
 				onOpenChange: (open) => !open && setDeletingId(null),
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogTitle, { children: "Tem certeza absoluta?" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogDescription, { children: "Esta ação não pode ser desfeita. Isso excluirá permanentemente a categoria e todos os arquivos associados a ela." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogCancel, { children: "Cancelar" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogAction, {
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogTitle, { children: "Are you sure?" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogDescription, { children: "This action cannot be undone. This will permanently delete the category and all associated files." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogCancel, { children: "Cancel" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogAction, {
 					onClick: handleDelete,
 					className: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-					children: "Excluir"
+					children: "Delete"
 				})] })] })
 			})
 		]
@@ -61349,20 +61027,22 @@ var Textarea = import_react.forwardRef(({ className, ...props }, ref) => {
 });
 Textarea.displayName = "Textarea";
 var fileSchema = object({
-	name: string().min(1, "Nome é obrigatório"),
+	name: string().min(1, "Name is required"),
 	description: string().optional(),
 	date: string().optional(),
-	attachment: any().refine((file) => !!file, "Arquivo é obrigatório")
+	attachment: any().refine((file) => !!file, "File is required")
 });
 function CategoryDetail() {
 	const { categoryId } = useParams();
 	const navigate = useNavigate();
 	const { categories, files, addFile, deleteFile } = useProductStore();
+	const { currentUser } = useUserStore();
 	const category = categories.find((c$1) => c$1.id === categoryId);
 	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
 	const [sortBy$4, setSortBy] = (0, import_react.useState)("date");
 	const [isAddDialogOpen, setIsAddDialogOpen] = (0, import_react.useState)(false);
 	const [deletingFileId, setDeletingFileId] = (0, import_react.useState)(null);
+	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const form = useForm({
 		resolver: a(fileSchema),
 		defaultValues: {
@@ -61396,10 +61076,10 @@ function CategoryDetail() {
 		className: "flex flex-col items-center justify-center h-[60vh] text-center",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 			className: "text-2xl font-bold mb-2",
-			children: "Categoria não encontrada"
+			children: "Category Not Found"
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 			onClick: () => navigate("/products"),
-			children: "Voltar para Produtos"
+			children: "Back to Products"
 		})]
 	});
 	const onSubmit = (data) => {
@@ -61414,7 +61094,7 @@ function CategoryDetail() {
 			type: fileObj.type,
 			size: fileObj.size
 		});
-		toast.success("Arquivo adicionado com sucesso!");
+		toast.success("File added successfully!");
 		setIsAddDialogOpen(false);
 		form.reset();
 	};
@@ -61422,7 +61102,7 @@ function CategoryDetail() {
 		if (deletingFileId) {
 			deleteFile(deletingFileId);
 			setDeletingFileId(null);
-			toast.success("Arquivo removido com sucesso");
+			toast.success("File removed successfully");
 		}
 	};
 	const formatFileSize = (bytes) => {
@@ -61458,12 +61138,12 @@ function CategoryDetail() {
 						children: category.name
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 						className: "text-muted-foreground text-sm",
-						children: [filteredFiles.length, " arquivos encontrados"]
+						children: [filteredFiles.length, " files found"]
 					})] })]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+				}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 					onClick: () => setIsAddDialogOpen(true),
 					className: "gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4" }), " Adicionar Arquivo"]
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4" }), " Add File"]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -61471,7 +61151,7 @@ function CategoryDetail() {
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "relative w-full sm:max-w-xs",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-						placeholder: "Buscar arquivos...",
+						placeholder: "Search files...",
 						className: "pl-9",
 						value: searchQuery,
 						onChange: (e) => setSearchQuery(e.target.value)
@@ -61486,24 +61166,24 @@ function CategoryDetail() {
 							className: "gap-2 w-full sm:w-auto",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpDown, { className: "h-4 w-4" }),
-								"Ordenar por: ",
-								sortBy$4 === "name" ? "Nome" : "Data"
+								"Sort by: ",
+								sortBy$4 === "name" ? "Name" : "Date"
 							]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuContent, {
 						align: "end",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuLabel, { children: "Ordenar por" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuLabel, { children: "Sort by" }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuRadioGroup, {
 								value: sortBy$4,
 								onValueChange: (val) => setSortBy(val),
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuRadioItem, {
 									value: "name",
-									children: "Nome (A-Z)"
+									children: "Name (A-Z)"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuRadioItem, {
 									value: "date",
-									children: "Data (Mais recente)"
+									children: "Date (Newest)"
 								})]
 							})
 						]
@@ -61514,26 +61194,26 @@ function CategoryDetail() {
 				className: "border rounded-lg bg-card shadow-sm overflow-hidden",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "w-[50px]" }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Nome" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Name" }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 						className: "hidden md:table-cell",
-						children: "Descrição"
+						children: "Description"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Data" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Date" }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 						className: "hidden sm:table-cell text-right",
-						children: "Tamanho"
+						children: "Size"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 						className: "text-right",
-						children: "Ações"
+						children: "Actions"
 					})
 				] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: filteredFiles.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 					colSpan: 6,
 					className: "text-center h-32 text-muted-foreground",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-col items-center justify-center gap-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "h-8 w-8 opacity-20" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Nenhum arquivo encontrado nesta categoria." })]
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "h-8 w-8 opacity-20" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "No files found in this category." })]
 					})
 				}) }) : filteredFiles.map((file) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
 					className: "group",
@@ -61573,7 +61253,7 @@ function CategoryDetail() {
 									size: "icon",
 									className: "h-8 w-8 text-muted-foreground hover:text-primary",
 									asChild: true,
-									title: "Visualizar/Download",
+									title: "View/Download",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 										href: file.url,
 										target: "_blank",
@@ -61591,23 +61271,19 @@ function CategoryDetail() {
 									})
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuContent, {
 									align: "end",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, {
-											asChild: true,
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-												href: file.url,
-												target: "_blank",
-												rel: "noreferrer",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "mr-2 h-4 w-4" }), " Visualizar"]
-											})
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
-											className: "text-destructive focus:text-destructive",
-											onClick: () => setDeletingFileId(file.id),
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "mr-2 h-4 w-4" }), " Excluir"]
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, {
+										asChild: true,
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+											href: file.url,
+											target: "_blank",
+											rel: "noreferrer",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "mr-2 h-4 w-4" }), " View"]
 										})
-									]
+									}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
+										className: "text-destructive focus:text-destructive",
+										onClick: () => setDeletingFileId(file.id),
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "mr-2 h-4 w-4" }), " Delete"]
+									})] })]
 								})] })]
 							})
 						})
@@ -61619,7 +61295,7 @@ function CategoryDetail() {
 				onOpenChange: setIsAddDialogOpen,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
 					className: "sm:max-w-[500px]",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Adicionar Arquivo" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, { children: "Preencha os detalhes e anexe o arquivo abaixo." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Add File" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, { children: "Fill in the details and attach the file below." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
 						...form,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 							onSubmit: form.handleSubmit(onSubmit),
@@ -61629,9 +61305,9 @@ function CategoryDetail() {
 									control: form.control,
 									name: "name",
 									render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Nome do Arquivo / Catálogo" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "File Name" }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-											placeholder: "Ex: Catálogo Verão 2024",
+											placeholder: "Ex: Summer Catalog 2024",
 											...field
 										}) }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
@@ -61641,9 +61317,9 @@ function CategoryDetail() {
 									control: form.control,
 									name: "description",
 									render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Descrição (Opcional)" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Description (Optional)" }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Textarea, {
-											placeholder: "Detalhes adicionais sobre o arquivo...",
+											placeholder: "Additional details about the file...",
 											...field
 										}) }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
@@ -61653,7 +61329,7 @@ function CategoryDetail() {
 									control: form.control,
 									name: "date",
 									render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Data de Referência" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Reference Date" }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											type: "date",
 											...field
@@ -61665,7 +61341,7 @@ function CategoryDetail() {
 									control: form.control,
 									name: "attachment",
 									render: ({ field: { value, onChange, ...fieldProps } }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Anexo" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Attachment" }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											...fieldProps,
 											type: "file",
@@ -61684,10 +61360,10 @@ function CategoryDetail() {
 										type: "button",
 										variant: "outline",
 										onClick: () => setIsAddDialogOpen(false),
-										children: "Cancelar"
+										children: "Cancel"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 										type: "submit",
-										children: "Adicionar"
+										children: "Add"
 									})]
 								})
 							]
@@ -61698,13 +61374,304 @@ function CategoryDetail() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialog, {
 				open: !!deletingFileId,
 				onOpenChange: (open) => !open && setDeletingFileId(null),
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogTitle, { children: "Excluir arquivo?" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogDescription, { children: "Esta ação não pode ser desfeita. O arquivo será removido permanentemente desta categoria." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogCancel, { children: "Cancelar" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogAction, {
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogTitle, { children: "Delete file?" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogDescription, { children: "This action cannot be undone. The file will be permanently removed from this category." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AlertDialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogCancel, { children: "Cancel" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlertDialogAction, {
 					onClick: handleDeleteFile,
 					className: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-					children: "Excluir"
+					children: "Delete"
 				})] })] })
 			})
 		]
+	});
+}
+function UserManagement() {
+	const { users, currentUser, addUser, updateUser, toggleUserStatus } = useUserStore();
+	const navigate = useNavigate();
+	const [isOpen, setIsOpen] = (0, import_react.useState)(false);
+	const [editingUser, setEditingUser] = (0, import_react.useState)(null);
+	const [formData, setFormData] = (0, import_react.useState)({
+		name: "",
+		email: "",
+		role: "Staff",
+		password: ""
+	});
+	if (currentUser?.role !== "Admin") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex flex-col items-center justify-center h-[50vh] gap-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+				className: "text-2xl font-bold",
+				children: "Access Denied"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-muted-foreground",
+				children: "You do not have permission to view this page."
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				onClick: () => navigate("/orders-amount"),
+				children: "Back to Dashboard"
+			})
+		]
+	});
+	const handleOpen = (userId) => {
+		if (userId) {
+			const user = users.find((u) => u.id === userId);
+			if (user) {
+				setEditingUser(userId);
+				setFormData({
+					name: user.name,
+					email: user.email,
+					role: user.role,
+					password: ""
+				});
+			}
+		} else {
+			setEditingUser(null);
+			setFormData({
+				name: "",
+				email: "",
+				role: "Staff",
+				password: ""
+			});
+		}
+		setIsOpen(true);
+	};
+	const handleSave = () => {
+		if (!formData.name || !formData.email) {
+			toast.error("Name and Email are required");
+			return;
+		}
+		if (editingUser) {
+			updateUser(editingUser, {
+				name: formData.name,
+				email: formData.email,
+				role: formData.role
+			});
+			toast.success("User updated successfully");
+		} else {
+			addUser({
+				name: formData.name,
+				email: formData.email,
+				role: formData.role,
+				active: true,
+				password: formData.password || "123456",
+				avatar: `https://img.usecurling.com/ppl/thumbnail?gender=male&seed=${Math.floor(Math.random() * 100)}`
+			});
+			toast.success("User created successfully");
+		}
+		setIsOpen(false);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-6 animate-in fade-in duration-500",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center justify-between",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+					className: "text-3xl font-bold tracking-tight",
+					children: "User Management"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-muted-foreground",
+					children: "Manage system access and roles."
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+					onClick: () => handleOpen(),
+					className: "gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), " New User"]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "border rounded-lg bg-card shadow-sm",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "User" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Email" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Role" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Status" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-right",
+						children: "Actions"
+					})
+				] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: users.map((user) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+						className: "font-medium flex items-center gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: user.avatar,
+							alt: user.name,
+							className: "h-8 w-8 rounded-full"
+						}), user.name]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: user.email }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+						variant: "outline",
+						children: user.role
+					}) }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+						className: user.active ? "bg-green-500" : "bg-gray-400",
+						children: user.active ? "Active" : "Inactive"
+					}) }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+						className: "text-right space-x-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							variant: "ghost",
+							size: "icon",
+							onClick: () => handleOpen(user.id),
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4" })
+						}), user.id !== currentUser.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							variant: "ghost",
+							size: "icon",
+							className: user.active ? "text-destructive" : "text-green-600",
+							onClick: () => toggleUserStatus(user.id),
+							title: user.active ? "Deactivate" : "Activate",
+							children: user.active ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PowerOff, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Power, { className: "h-4 w-4" })
+						})]
+					})
+				] }, user.id)) })] })
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, {
+				open: isOpen,
+				onOpenChange: setIsOpen,
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: editingUser ? "Edit User" : "Create User" }) }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid gap-4 py-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Name" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									value: formData.name,
+									onChange: (e) => setFormData({
+										...formData,
+										name: e.target.value
+									})
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Email" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									value: formData.email,
+									onChange: (e) => setFormData({
+										...formData,
+										email: e.target.value
+									})
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Role" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+									value: formData.role,
+									onValueChange: (v) => setFormData({
+										...formData,
+										role: v
+									}),
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Admin",
+											children: "Admin"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Manager",
+											children: "Manager"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Staff",
+											children: "Staff"
+										})
+									] })]
+								})]
+							}),
+							!editingUser && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Password" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									type: "password",
+									value: formData.password,
+									onChange: (e) => setFormData({
+										...formData,
+										password: e.target.value
+									}),
+									placeholder: "Default: 123456"
+								})]
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						variant: "outline",
+						onClick: () => setIsOpen(false),
+						children: "Cancel"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						onClick: handleSave,
+						children: "Save User"
+					})] })
+				] })
+			})
+		]
+	});
+}
+function ActivityLogs() {
+	const { logs, clearLogs } = useLogStore();
+	const { currentUser } = useUserStore();
+	const navigate = useNavigate();
+	if (currentUser?.role !== "Admin") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex flex-col items-center justify-center h-[50vh] gap-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+				className: "text-2xl font-bold",
+				children: "Access Denied"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-muted-foreground",
+				children: "You do not have permission to view logs."
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				onClick: () => navigate("/orders-amount"),
+				children: "Back to Dashboard"
+			})
+		]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-6 animate-in fade-in duration-500",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex items-center justify-between",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+				className: "text-3xl font-bold tracking-tight",
+				children: "Activity Logs"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-muted-foreground",
+				children: "Track all system actions and events."
+			})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+				variant: "outline",
+				onClick: clearLogs,
+				className: "gap-2 text-destructive hover:text-destructive",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" }), " Clear Logs"]
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "border rounded-lg bg-card shadow-sm overflow-hidden",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+					className: "w-[180px]",
+					children: "Timestamp"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "User" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Action" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Target" })
+			] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: logs.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+				colSpan: 4,
+				className: "text-center py-8 text-muted-foreground",
+				children: "No logs recorded yet."
+			}) }) : logs.map((log$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+					className: "text-muted-foreground text-xs",
+					children: format(new Date(log$1.timestamp), "yyyy-MM-dd HH:mm:ss")
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+					className: "font-medium",
+					children: log$1.userName
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10",
+					children: log$1.action
+				}) }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+					className: "text-sm",
+					children: log$1.target
+				})
+			] }, log$1.id)) })] })
+		})]
 	});
 }
 var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
@@ -61734,10 +61701,6 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderForm, {})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/orders-amount/import",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderImport, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 					path: "/orders-amount/reports",
 					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderReports, {})
 				}),
@@ -61756,6 +61719,14 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 					path: "/products/:categoryId",
 					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoryDetail, {})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+					path: "/users",
+					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserManagement, {})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+					path: "/logs",
+					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ActivityLogs, {})
 				})
 			]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
@@ -61767,4 +61738,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-ByecRD6z.js.map
+//# sourceMappingURL=index-IhGF7dbm.js.map

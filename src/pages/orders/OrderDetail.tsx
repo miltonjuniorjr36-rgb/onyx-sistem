@@ -1,5 +1,6 @@
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import useOrderStore from '@/stores/orderStore'
+import { useUserStore } from '@/stores/userStore'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ArrowLeft, Trash2, Edit, Paperclip, Download } from 'lucide-react'
@@ -11,7 +12,12 @@ import { cn } from '@/lib/utils'
 export default function OrderDetail() {
   const { customer_invoice } = useParams<{ customer_invoice: string }>()
   const { orders, deleteOrder } = useOrderStore()
+  const { currentUser } = useUserStore()
   const navigate = useNavigate()
+
+  // Permissions
+  const canEdit =
+    currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
 
   // Support finding by ID or Invoice No for flexible routing
   const order =
@@ -21,13 +27,11 @@ export default function OrderDetail() {
   if (!order) {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] text-center">
-        <h2 className="text-2xl font-bold mb-2">Pedido não encontrado</h2>
+        <h2 className="text-2xl font-bold mb-2">Order Not Found</h2>
         <p className="text-muted-foreground mb-6">
-          O pedido que você procura não existe ou foi removido.
+          The order you are looking for does not exist or has been removed.
         </p>
-        <Button onClick={() => navigate('/orders-amount')}>
-          Voltar para Lista
-        </Button>
+        <Button onClick={() => navigate('/orders-amount')}>Back to List</Button>
       </div>
     )
   }
@@ -35,7 +39,7 @@ export default function OrderDetail() {
   const handleDelete = () => {
     if (
       confirm(
-        'ATENÇÃO: Isso excluirá permanentemente o pedido e todos os registros financeiros associados. Continuar?',
+        'WARNING: This will permanently delete the order and all associated financial records. Continue?',
       )
     ) {
       deleteOrder(order.id)
@@ -89,7 +93,7 @@ export default function OrderDetail() {
                 </span>
               </span>
               <span className="w-1 h-1 rounded-full bg-border" />
-              <span>Data: {order.order_date}</span>
+              <span>Date: {order.order_date}</span>
               <span className="w-1 h-1 rounded-full bg-border" />
               <Badge
                 className={
@@ -105,22 +109,24 @@ export default function OrderDetail() {
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <Link to={`/orders-amount/${order.id}/edit`}>
-            <Button variant="outline" size="sm">
-              <Edit className="h-4 w-4 mr-2" /> Editar Dados
+        {canEdit && (
+          <div className="flex items-center gap-2">
+            <Link to={`/orders-amount/${order.id}/edit`}>
+              <Button variant="outline" size="sm">
+                <Edit className="h-4 w-4 mr-2" /> Edit Details
+              </Button>
+            </Link>
+            <Button variant="destructive" size="sm" onClick={handleDelete}>
+              <Trash2 className="h-4 w-4 mr-2" /> Delete
             </Button>
-          </Link>
-          <Button variant="destructive" size="sm" onClick={handleDelete}>
-            <Trash2 className="h-4 w-4 mr-2" /> Excluir
-          </Button>
-        </div>
+          </div>
+        )}
       </div>
 
       {/* Profit Analysis */}
       <section>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold">Resumo Financeiro</h2>
+          <h2 className="text-lg font-semibold">Financial Summary</h2>
         </div>
         <ProfitSummary order={order} />
       </section>
@@ -136,19 +142,19 @@ export default function OrderDetail() {
         {/* Right Column: Info & Actions */}
         <div className="space-y-6">
           <div className="rounded-xl border bg-card text-card-foreground shadow-sm p-6 sticky top-6">
-            <h3 className="font-semibold mb-4 text-lg">Detalhes do Pedido</h3>
+            <h3 className="font-semibold mb-4 text-lg">Order Details</h3>
             <div className="space-y-4 text-sm">
               <div className="flex justify-between py-2 border-b">
-                <span className="text-muted-foreground">ID Interno</span>
+                <span className="text-muted-foreground">Internal ID</span>
                 <span className="font-medium">{order.internal_id}</span>
               </div>
               <div className="flex justify-between py-2 border-b">
-                <span className="text-muted-foreground">Cliente</span>
+                <span className="text-muted-foreground">Customer</span>
                 <span className="font-medium">{order.customer_name}</span>
               </div>
               <div className="flex justify-between py-2 border-b">
                 <span className="text-muted-foreground">
-                  Valor Total (Contrato)
+                  Total Value (Contract)
                 </span>
                 <span className="font-medium">
                   {currencySymbol} {order.total_value.toLocaleString()}
@@ -156,7 +162,7 @@ export default function OrderDetail() {
               </div>
               {/* Added Financial Overview for immediate visibility */}
               <div className="flex justify-between py-2 border-b">
-                <span className="text-muted-foreground">Valor Recebido</span>
+                <span className="text-muted-foreground">Amount Received</span>
                 <span className="font-medium text-green-600">
                   {currencySymbol}{' '}
                   {totalReceived.toLocaleString(undefined, {
@@ -165,7 +171,7 @@ export default function OrderDetail() {
                 </span>
               </div>
               <div className="flex justify-between py-2 border-b">
-                <span className="text-muted-foreground">Saldo a Receber</span>
+                <span className="text-muted-foreground">Balance Due</span>
                 <span
                   className={cn(
                     'font-medium',
@@ -182,16 +188,14 @@ export default function OrderDetail() {
               </div>
 
               <div className="flex justify-between py-2 border-b">
-                <span className="text-muted-foreground">
-                  Fornecedores Vinculados
-                </span>
+                <span className="text-muted-foreground">Suppliers Linked</span>
                 <span className="font-medium">{order.suppliers.length}</span>
               </div>
 
               {order.invoice_attachment && (
                 <div className="flex justify-between py-2 border-b items-center">
                   <span className="text-muted-foreground">
-                    Anexo de Invoice
+                    Invoice Attachment
                   </span>
                   <a
                     href={order.invoice_attachment.url}
@@ -210,9 +214,9 @@ export default function OrderDetail() {
 
               <div className="pt-2">
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  O lucro é calculado subtraindo todos os pagamentos realizados
-                  a fornecedores e custos extras do valor total já recebido do
-                  cliente (convertido para RMB).
+                  Profit is calculated by subtracting all supplier payments and
+                  extra costs from the total amount received from the customer
+                  (converted to RMB).
                 </p>
               </div>
             </div>

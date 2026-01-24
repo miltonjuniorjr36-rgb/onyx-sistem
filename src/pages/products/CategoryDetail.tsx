@@ -12,7 +12,6 @@ import {
   Download,
   Eye,
   Trash2,
-  Filter,
   MoreHorizontal,
   ArrowUpDown,
 } from 'lucide-react'
@@ -66,20 +65,21 @@ import {
 } from '@/components/ui/form'
 import { Textarea } from '@/components/ui/textarea'
 import { useProductStore } from '@/stores/productStore'
+import { useUserStore } from '@/stores/userStore'
 import { toast } from 'sonner'
-import { cn } from '@/lib/utils'
 
 const fileSchema = z.object({
-  name: z.string().min(1, 'Nome é obrigatório'),
+  name: z.string().min(1, 'Name is required'),
   description: z.string().optional(),
   date: z.string().optional(),
-  attachment: z.any().refine((file) => !!file, 'Arquivo é obrigatório'),
+  attachment: z.any().refine((file) => !!file, 'File is required'),
 })
 
 export default function CategoryDetail() {
   const { categoryId } = useParams<{ categoryId: string }>()
   const navigate = useNavigate()
   const { categories, files, addFile, deleteFile } = useProductStore()
+  const { currentUser } = useUserStore()
 
   const category = categories.find((c) => c.id === categoryId)
 
@@ -88,6 +88,9 @@ export default function CategoryDetail() {
   const [sortBy, setSortBy] = useState<'name' | 'date'>('date')
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
   const [deletingFileId, setDeletingFileId] = useState<string | null>(null)
+
+  const canEdit =
+    currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
 
   // Form setup
   const form = useForm<z.infer<typeof fileSchema>>({
@@ -130,10 +133,8 @@ export default function CategoryDetail() {
   if (!category) {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] text-center">
-        <h2 className="text-2xl font-bold mb-2">Categoria não encontrada</h2>
-        <Button onClick={() => navigate('/products')}>
-          Voltar para Produtos
-        </Button>
+        <h2 className="text-2xl font-bold mb-2">Category Not Found</h2>
+        <Button onClick={() => navigate('/products')}>Back to Products</Button>
       </div>
     )
   }
@@ -156,7 +157,7 @@ export default function CategoryDetail() {
       size: fileObj.size,
     })
 
-    toast.success('Arquivo adicionado com sucesso!')
+    toast.success('File added successfully!')
     setIsAddDialogOpen(false)
     form.reset()
   }
@@ -165,7 +166,7 @@ export default function CategoryDetail() {
     if (deletingFileId) {
       deleteFile(deletingFileId)
       setDeletingFileId(null)
-      toast.success('Arquivo removido com sucesso')
+      toast.success('File removed successfully')
     }
   }
 
@@ -193,13 +194,15 @@ export default function CategoryDetail() {
               {category.name}
             </h1>
             <p className="text-muted-foreground text-sm">
-              {filteredFiles.length} arquivos encontrados
+              {filteredFiles.length} files found
             </p>
           </div>
         </div>
-        <Button onClick={() => setIsAddDialogOpen(true)} className="gap-2">
-          <Upload className="h-4 w-4" /> Adicionar Arquivo
-        </Button>
+        {canEdit && (
+          <Button onClick={() => setIsAddDialogOpen(true)} className="gap-2">
+            <Upload className="h-4 w-4" /> Add File
+          </Button>
+        )}
       </div>
 
       {/* Filters */}
@@ -207,7 +210,7 @@ export default function CategoryDetail() {
         <div className="relative w-full sm:max-w-xs">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Buscar arquivos..."
+            placeholder="Search files..."
             className="pl-9"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -223,21 +226,21 @@ export default function CategoryDetail() {
                 className="gap-2 w-full sm:w-auto"
               >
                 <ArrowUpDown className="h-4 w-4" />
-                Ordenar por: {sortBy === 'name' ? 'Nome' : 'Data'}
+                Sort by: {sortBy === 'name' ? 'Name' : 'Date'}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Ordenar por</DropdownMenuLabel>
+              <DropdownMenuLabel>Sort by</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuRadioGroup
                 value={sortBy}
                 onValueChange={(val) => setSortBy(val as 'name' | 'date')}
               >
                 <DropdownMenuRadioItem value="name">
-                  Nome (A-Z)
+                  Name (A-Z)
                 </DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="date">
-                  Data (Mais recente)
+                  Date (Newest)
                 </DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
             </DropdownMenuContent>
@@ -251,13 +254,15 @@ export default function CategoryDetail() {
           <TableHeader>
             <TableRow>
               <TableHead className="w-[50px]"></TableHead>
-              <TableHead>Nome</TableHead>
-              <TableHead className="hidden md:table-cell">Descrição</TableHead>
-              <TableHead>Data</TableHead>
-              <TableHead className="hidden sm:table-cell text-right">
-                Tamanho
+              <TableHead>Name</TableHead>
+              <TableHead className="hidden md:table-cell">
+                Description
               </TableHead>
-              <TableHead className="text-right">Ações</TableHead>
+              <TableHead>Date</TableHead>
+              <TableHead className="hidden sm:table-cell text-right">
+                Size
+              </TableHead>
+              <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -269,7 +274,7 @@ export default function CategoryDetail() {
                 >
                   <div className="flex flex-col items-center justify-center gap-2">
                     <FileText className="h-8 w-8 opacity-20" />
-                    <p>Nenhum arquivo encontrado nesta categoria.</p>
+                    <p>No files found in this category.</p>
                   </div>
                 </TableCell>
               </TableRow>
@@ -310,7 +315,7 @@ export default function CategoryDetail() {
                         size="icon"
                         className="h-8 w-8 text-muted-foreground hover:text-primary"
                         asChild
-                        title="Visualizar/Download"
+                        title="View/Download"
                       >
                         <a
                           href={file.url}
@@ -334,16 +339,20 @@ export default function CategoryDetail() {
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem asChild>
                             <a href={file.url} target="_blank" rel="noreferrer">
-                              <Eye className="mr-2 h-4 w-4" /> Visualizar
+                              <Eye className="mr-2 h-4 w-4" /> View
                             </a>
                           </DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            className="text-destructive focus:text-destructive"
-                            onClick={() => setDeletingFileId(file.id)}
-                          >
-                            <Trash2 className="mr-2 h-4 w-4" /> Excluir
-                          </DropdownMenuItem>
+                          {canEdit && (
+                            <>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem
+                                className="text-destructive focus:text-destructive"
+                                onClick={() => setDeletingFileId(file.id)}
+                              >
+                                <Trash2 className="mr-2 h-4 w-4" /> Delete
+                              </DropdownMenuItem>
+                            </>
+                          )}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>
@@ -359,9 +368,9 @@ export default function CategoryDetail() {
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
-            <DialogTitle>Adicionar Arquivo</DialogTitle>
+            <DialogTitle>Add File</DialogTitle>
             <DialogDescription>
-              Preencha os detalhes e anexe o arquivo abaixo.
+              Fill in the details and attach the file below.
             </DialogDescription>
           </DialogHeader>
 
@@ -375,9 +384,9 @@ export default function CategoryDetail() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nome do Arquivo / Catálogo</FormLabel>
+                    <FormLabel>File Name</FormLabel>
                     <FormControl>
-                      <Input placeholder="Ex: Catálogo Verão 2024" {...field} />
+                      <Input placeholder="Ex: Summer Catalog 2024" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -389,10 +398,10 @@ export default function CategoryDetail() {
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Descrição (Opcional)</FormLabel>
+                    <FormLabel>Description (Optional)</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Detalhes adicionais sobre o arquivo..."
+                        placeholder="Additional details about the file..."
                         {...field}
                       />
                     </FormControl>
@@ -406,7 +415,7 @@ export default function CategoryDetail() {
                 name="date"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Data de Referência</FormLabel>
+                    <FormLabel>Reference Date</FormLabel>
                     <FormControl>
                       <Input type="date" {...field} />
                     </FormControl>
@@ -420,7 +429,7 @@ export default function CategoryDetail() {
                 name="attachment"
                 render={({ field: { value, onChange, ...fieldProps } }) => (
                   <FormItem>
-                    <FormLabel>Anexo</FormLabel>
+                    <FormLabel>Attachment</FormLabel>
                     <FormControl>
                       <Input
                         {...fieldProps}
@@ -443,9 +452,9 @@ export default function CategoryDetail() {
                   variant="outline"
                   onClick={() => setIsAddDialogOpen(false)}
                 >
-                  Cancelar
+                  Cancel
                 </Button>
-                <Button type="submit">Adicionar</Button>
+                <Button type="submit">Add</Button>
               </DialogFooter>
             </form>
           </Form>
@@ -459,19 +468,19 @@ export default function CategoryDetail() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Excluir arquivo?</AlertDialogTitle>
+            <AlertDialogTitle>Delete file?</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação não pode ser desfeita. O arquivo será removido
-              permanentemente desta categoria.
+              This action cannot be undone. The file will be permanently removed
+              from this category.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDeleteFile}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Excluir
+              Delete
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

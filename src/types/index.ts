@@ -73,3 +73,24 @@ export interface ProductFile {
   type: string
   size?: number
 }
+
+export type Role = 'Admin' | 'Manager' | 'Staff'
+
+export interface User {
+  id: string
+  name: string
+  email: string
+  role: Role
+  active: boolean
+  avatar?: string
+  password?: string // Mock password
+}
+
+export interface LogEntry {
+  id: string
+  userId: string
+  userName: string
+  action: string
+  target: string
+  timestamp: string
+}

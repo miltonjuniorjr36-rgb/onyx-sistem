@@ -12,21 +12,36 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import { Link, useLocation } from 'react-router-dom'
-import { Home, FileInput, BarChart3, Clock, Package } from 'lucide-react'
+import {
+  Home,
+  BarChart3,
+  Clock,
+  Package,
+  Users,
+  ShieldAlert,
+} from 'lucide-react'
 import useOrderStore from '@/stores/orderStore'
+import { useUserStore } from '@/stores/userStore'
 import { cn } from '@/lib/utils'
 
 export function AppSidebar() {
   const location = useLocation()
   const { recentOrders } = useOrderStore()
+  const { currentUser } = useUserStore()
   const { state } = useSidebar()
   const isCollapsed = state === 'collapsed'
 
+  const isAdmin = currentUser?.role === 'Admin'
+
   const navItems = [
-    { label: 'Dashboard / Pedidos', icon: Home, path: '/orders-amount' },
-    { label: 'Importar', icon: FileInput, path: '/orders-amount/import' },
-    { label: 'Relatórios', icon: BarChart3, path: '/orders-amount/reports' },
-    { label: 'Produtos', icon: Package, path: '/products' },
+    { label: 'Dashboard / Orders', icon: Home, path: '/orders-amount' },
+    { label: 'Reports', icon: BarChart3, path: '/orders-amount/reports' },
+    { label: 'Products', icon: Package, path: '/products' },
+  ]
+
+  const adminItems = [
+    { label: 'User Management', icon: Users, path: '/users' },
+    { label: 'Activity Logs', icon: ShieldAlert, path: '/logs' },
   ]
 
   return (
@@ -47,7 +62,7 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Menu Principal</SidebarGroupLabel>
+          <SidebarGroupLabel>Main Menu</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => (
@@ -68,9 +83,33 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
+        {isAdmin && (
+          <SidebarGroup>
+            <SidebarGroupLabel>Administration</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {adminItems.map((item) => (
+                  <SidebarMenuItem key={item.path}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={location.pathname.startsWith(item.path)}
+                      tooltip={item.label}
+                    >
+                      <Link to={item.path}>
+                        <item.icon />
+                        <span>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
+
         {recentOrders.length > 0 && (
           <SidebarGroup>
-            <SidebarGroupLabel>Acesso Rápido</SidebarGroupLabel>
+            <SidebarGroupLabel>Quick Access</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {recentOrders.map((order) => (

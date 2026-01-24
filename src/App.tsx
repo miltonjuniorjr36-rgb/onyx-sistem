@@ -8,10 +8,11 @@ import Layout from './components/Layout'
 import OrdersList from './pages/orders/OrdersList'
 import OrderDetail from './pages/orders/OrderDetail'
 import OrderForm from './pages/orders/OrderForm'
-import OrderImport from './pages/orders/OrderImport'
 import OrderReports from './pages/orders/OrderReports'
 import ProductCategories from './pages/products/ProductCategories'
 import CategoryDetail from './pages/products/CategoryDetail'
+import UserManagement from './pages/users/UserManagement'
+import ActivityLogs from './pages/admin/ActivityLogs'
 
 const App = () => (
   <BrowserRouter
@@ -27,7 +28,6 @@ const App = () => (
           {/* Orders Routes */}
           <Route path="/orders-amount" element={<OrdersList />} />
           <Route path="/orders-amount/new" element={<OrderForm />} />
-          <Route path="/orders-amount/import" element={<OrderImport />} />
           <Route path="/orders-amount/reports" element={<OrderReports />} />
           <Route
             path="/orders-amount/:customer_invoice"
@@ -38,6 +38,10 @@ const App = () => (
           {/* Product Routes */}
           <Route path="/products" element={<ProductCategories />} />
           <Route path="/products/:categoryId" element={<CategoryDetail />} />
+
+          {/* Admin Routes */}
+          <Route path="/users" element={<UserManagement />} />
+          <Route path="/logs" element={<ActivityLogs />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>

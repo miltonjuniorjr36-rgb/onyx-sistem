@@ -52,7 +52,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
       <Card className="bg-blue-50/50 border-blue-100 shadow-sm">
         <CardHeader className="pb-2 p-4">
           <CardTitle className="text-xs font-bold uppercase tracking-wider text-blue-600">
-            Total Recebido (Cliente)
+            Total Received (Client)
           </CardTitle>
         </CardHeader>
         <CardContent className="p-4 pt-0">
@@ -63,7 +63,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
             })}
           </div>
           <p className="text-xs text-muted-foreground mt-1">
-            Soma das parcelas convertidas
+            Sum of converted payments
           </p>
         </CardContent>
       </Card>
@@ -71,7 +71,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
       <Card className="bg-orange-50/50 border-orange-100 shadow-sm">
         <CardHeader className="pb-2 p-4">
           <CardTitle className="text-xs font-bold uppercase tracking-wider text-orange-600">
-            Pago a Fornecedores
+            Paid to Suppliers
           </CardTitle>
         </CardHeader>
         <CardContent className="p-4 pt-0">
@@ -82,7 +82,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
             })}
           </div>
           <p className="text-xs text-muted-foreground mt-1">
-            Pagamentos realizados
+            Executed payments
           </p>
         </CardContent>
       </Card>
@@ -90,7 +90,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
       <Card className="bg-purple-50/50 border-purple-100 shadow-sm">
         <CardHeader className="pb-2 p-4">
           <CardTitle className="text-xs font-bold uppercase tracking-wider text-purple-600">
-            Custos Extras
+            Extra Costs
           </CardTitle>
         </CardHeader>
         <CardContent className="p-4 pt-0">
@@ -101,7 +101,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
             })}
           </div>
           <p className="text-xs text-muted-foreground mt-1">
-            Logística e Taxas
+            Logistics and Fees
           </p>
         </CardContent>
       </Card>
@@ -121,7 +121,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
               grossProfitRMB >= 0 ? 'text-green-600' : 'text-red-600',
             )}
           >
-            Lucro Real (Cash Flow)
+            Real Profit (Cash Flow)
           </CardTitle>
         </CardHeader>
         <CardContent className="p-4 pt-0">
@@ -137,7 +137,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
             })}
           </div>
           <p className="text-xs text-muted-foreground mt-1 font-medium">
-            Margem: {profitMargin.toFixed(1)}%
+            Margin: {profitMargin.toFixed(1)}%
           </p>
         </CardContent>
       </Card>

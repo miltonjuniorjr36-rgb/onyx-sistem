@@ -31,14 +31,14 @@ import {
 } from '@/components/ui/select'
 import { toast } from 'sonner'
 import { ArrowLeft, Paperclip, X } from 'lucide-react'
-import { Currency } from '@/types'
+import { useUserStore } from '@/stores/userStore'
 
 const orderSchema = z.object({
-  internal_id: z.string().min(1, 'ID Interno é obrigatório'),
-  customer_name: z.string().min(1, 'Nome do cliente é obrigatório'),
-  invoice_no: z.string().min(1, 'Fatura é obrigatória'),
-  order_date: z.string().min(1, 'Data é obrigatória'),
-  total_value: z.coerce.number().min(0, 'O valor deve ser positivo'),
+  internal_id: z.string().min(1, 'Internal ID is required'),
+  customer_name: z.string().min(1, 'Customer Name is required'),
+  invoice_no: z.string().min(1, 'Invoice No is required'),
+  order_date: z.string().min(1, 'Date is required'),
+  total_value: z.coerce.number().min(0, 'Value must be positive'),
   currency: z.enum(['USD', 'RMB']),
   status: z.enum([
     'Awaiting Payment',
@@ -61,9 +61,25 @@ export default function OrderForm() {
   const navigate = useNavigate()
   const { id } = useParams()
   const { addOrder, updateOrder, orders } = useOrderStore()
+  const { currentUser } = useUserStore()
 
   const isEdit = !!id
   const existingOrder = orders.find((o) => o.id === id)
+
+  // Security
+  if (currentUser?.role === 'Staff') {
+    return (
+      <div className="flex flex-col items-center justify-center h-[50vh] gap-4">
+        <h2 className="text-2xl font-bold">Access Denied</h2>
+        <p className="text-muted-foreground">
+          You do not have permission to edit orders.
+        </p>
+        <Button onClick={() => navigate('/orders-amount')}>
+          Back to Dashboard
+        </Button>
+      </div>
+    )
+  }
 
   const form = useForm<z.infer<typeof orderSchema>>({
     resolver: zodResolver(orderSchema),
@@ -97,14 +113,14 @@ export default function OrderForm() {
   const onSubmit = (data: z.infer<typeof orderSchema>) => {
     if (isEdit && id) {
       updateOrder(id, data)
-      toast.success('Pedido atualizado com sucesso!')
+      toast.success('Order updated successfully!')
     } else {
       addOrder({
         ...data,
         customer_payments: [],
         suppliers: [],
       })
-      toast.success('Pedido criado com sucesso!')
+      toast.success('Order created successfully!')
     }
     navigate('/orders-amount')
   }
@@ -117,10 +133,10 @@ export default function OrderForm() {
         </Button>
         <div>
           <h1 className="text-2xl font-bold">
-            {isEdit ? 'Editar Pedido' : 'Novo Pedido'}
+            {isEdit ? 'Edit Order' : 'New Order'}
           </h1>
           <p className="text-muted-foreground">
-            Preencha os dados principais do pedido.
+            Fill in the main order details.
           </p>
         </div>
       </div>
@@ -129,9 +145,9 @@ export default function OrderForm() {
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Dados Gerais</CardTitle>
+              <CardTitle>General Data</CardTitle>
               <CardDescription>
-                Estes dados identificam o pedido e o cliente.
+                Order and customer identification.
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-6">
@@ -141,7 +157,7 @@ export default function OrderForm() {
                   name="internal_id"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Nº Pedido / Ref</FormLabel>
+                      <FormLabel>Order No / Ref</FormLabel>
                       <FormControl>
                         <Input placeholder="ORD-000" {...field} />
                       </FormControl>
@@ -154,7 +170,7 @@ export default function OrderForm() {
                   name="order_date"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Data do Pedido</FormLabel>
+                      <FormLabel>Order Date</FormLabel>
                       <FormControl>
                         <Input type="date" {...field} />
                       </FormControl>
@@ -169,9 +185,9 @@ export default function OrderForm() {
                 name="customer_name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nome do Cliente</FormLabel>
+                    <FormLabel>Customer Name</FormLabel>
                     <FormControl>
-                      <Input placeholder="Ex: Cliente A" {...field} />
+                      <Input placeholder="Ex: Client A" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -184,7 +200,7 @@ export default function OrderForm() {
                   name="invoice_no"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Fatura (Invoice)</FormLabel>
+                      <FormLabel>Invoice No</FormLabel>
                       <FormControl>
                         <Input placeholder="INV-2024-..." {...field} />
                       </FormControl>
@@ -198,7 +214,7 @@ export default function OrderForm() {
                   name="invoice_attachment"
                   render={({ field: { value, onChange, ...fieldProps } }) => (
                     <FormItem>
-                      <FormLabel>Anexo de Invoice</FormLabel>
+                      <FormLabel>Invoice Attachment</FormLabel>
                       <FormControl>
                         <div className="space-y-2">
                           {!value ? (
@@ -253,7 +269,7 @@ export default function OrderForm() {
                   name="total_value"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Valor do Pedido</FormLabel>
+                      <FormLabel>Order Value</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Input type="number" step="0.01" {...field} />
@@ -269,7 +285,7 @@ export default function OrderForm() {
                   name="currency"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Moeda</FormLabel>
+                      <FormLabel>Currency</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
@@ -277,7 +293,7 @@ export default function OrderForm() {
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Selecione" />
+                            <SelectValue placeholder="Select" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -296,7 +312,7 @@ export default function OrderForm() {
                 name="status"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Status Inicial</FormLabel>
+                    <FormLabel>Initial Status</FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
@@ -304,18 +320,18 @@ export default function OrderForm() {
                     >
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Selecione" />
+                          <SelectValue placeholder="Select" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="Awaiting Payment">
-                          Aguardando Pagamento
+                          Awaiting Payment
                         </SelectItem>
                         <SelectItem value="In Production">
-                          Em Produção
+                          In Production
                         </SelectItem>
-                        <SelectItem value="Shipped">Enviado</SelectItem>
-                        <SelectItem value="Finished">Finalizado</SelectItem>
+                        <SelectItem value="Shipped">Shipped</SelectItem>
+                        <SelectItem value="Finished">Finished</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -331,10 +347,10 @@ export default function OrderForm() {
               variant="outline"
               onClick={() => navigate(-1)}
             >
-              Cancelar
+              Cancel
             </Button>
             <Button type="submit" className="min-w-[150px]">
-              {isEdit ? 'Salvar Alterações' : 'Criar Pedido'}
+              {isEdit ? 'Save Changes' : 'Create Order'}
             </Button>
           </div>
         </form>

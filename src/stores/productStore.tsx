@@ -1,20 +1,22 @@
 import React, { createContext, useContext, useState } from 'react'
 import { ProductCategory, ProductFile } from '@/types'
+import { useLogStore } from './logStore'
+import { useUserStore } from './userStore'
 
 // Mock Data
 const MOCK_CATEGORIES: ProductCategory[] = [
-  { id: '1', name: 'Casa' },
-  { id: '2', name: 'Eletrodomésticos' },
-  { id: '3', name: 'Brinquedos' },
-  { id: '4', name: 'Ferramentas' },
+  { id: '1', name: 'Home' },
+  { id: '2', name: 'Appliances' },
+  { id: '3', name: 'Toys' },
+  { id: '4', name: 'Tools' },
 ]
 
 const MOCK_FILES: ProductFile[] = [
   {
     id: 'f1',
     categoryId: '1',
-    name: 'Catálogo de Sofás 2024',
-    description: 'Coleção de inverno com novos tecidos',
+    name: 'Sofa Catalog 2024',
+    description: 'Winter collection with new fabrics',
     date: '2024-01-10',
     url: '#',
     type: 'application/pdf',
@@ -23,8 +25,8 @@ const MOCK_FILES: ProductFile[] = [
   {
     id: 'f2',
     categoryId: '2',
-    name: 'Manual Liquidificador Turbo',
-    description: 'Versão atualizada do manual técnico',
+    name: 'Turbo Blender Manual',
+    description: 'Updated technical manual',
     date: '2024-02-15',
     url: '#',
     type: 'application/pdf',
@@ -33,7 +35,7 @@ const MOCK_FILES: ProductFile[] = [
   {
     id: 'f3',
     categoryId: '3',
-    name: 'Lista de Preços - Bonecos',
+    name: 'Price List - Dolls',
     date: '2024-03-01',
     url: '#',
     type: 'image/jpeg',
@@ -60,22 +62,34 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({
     useState<ProductCategory[]>(MOCK_CATEGORIES)
   const [files, setFiles] = useState<ProductFile[]>(MOCK_FILES)
 
+  const { addLog } = useLogStore()
+  const { currentUser } = useUserStore()
+
+  const logAction = (action: string, target: string) => {
+    if (currentUser) {
+      addLog(currentUser.name, currentUser.id, action, target)
+    }
+  }
+
   const addCategory = (name: string) => {
     const newCategory: ProductCategory = {
       id: Math.random().toString(36).substring(7),
       name,
     }
     setCategories((prev) => [...prev, newCategory])
+    logAction('Category Created', name)
   }
 
   const updateCategory = (id: string, name: string) => {
     setCategories((prev) => prev.map((c) => (c.id === id ? { ...c, name } : c)))
+    logAction('Category Updated', name)
   }
 
   const deleteCategory = (id: string) => {
+    const cat = categories.find((c) => c.id === id)
     setCategories((prev) => prev.filter((c) => c.id !== id))
-    // Also cleanup files for this category
     setFiles((prev) => prev.filter((f) => f.categoryId !== id))
+    logAction('Category Deleted', cat?.name || id)
   }
 
   const addFile = (file: Omit<ProductFile, 'id'>) => {
@@ -84,10 +98,13 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({
       id: Math.random().toString(36).substring(7),
     }
     setFiles((prev) => [newFile, ...prev])
+    logAction('File Uploaded', newFile.name)
   }
 
   const deleteFile = (id: string) => {
+    const file = files.find((f) => f.id === id)
     setFiles((prev) => prev.filter((f) => f.id !== id))
+    logAction('File Deleted', file?.name || id)
   }
 
   return (

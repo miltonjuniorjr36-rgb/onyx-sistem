@@ -35,6 +35,7 @@ import {
 } from '@/components/ui/dialog'
 import { Plus, Trash2, Calendar } from 'lucide-react'
 import useOrderStore from '@/stores/orderStore'
+import { useUserStore } from '@/stores/userStore'
 import { cn } from '@/lib/utils'
 
 interface CustomerPaymentSectionProps {
@@ -43,7 +44,11 @@ interface CustomerPaymentSectionProps {
 
 export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
   const { addCustomerPayment, deleteCustomerPayment } = useOrderStore()
+  const { currentUser } = useUserStore()
   const [isOpen, setIsOpen] = useState(false)
+
+  const canEdit =
+    currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
 
   // State for new payment
   const [newPayment, setNewPayment] = useState({
@@ -109,118 +114,126 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
     <Card className="overflow-hidden">
       <CardHeader className="flex flex-row items-center justify-between pb-4 bg-muted/20">
         <div>
-          <CardTitle className="text-lg">Pagamentos do Cliente</CardTitle>
-          <CardDescription>Registre os pagamentos recebidos.</CardDescription>
+          <CardTitle className="text-lg">Customer Payments</CardTitle>
+          <CardDescription>Track received payments.</CardDescription>
         </div>
-        <Dialog open={isOpen} onOpenChange={setIsOpen}>
-          <DialogTrigger asChild>
-            <Button size="sm" className="gap-1 shadow-sm">
-              <Plus className="h-4 w-4" /> Nova Parcela
-            </Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Adicionar Pagamento</DialogTitle>
-            </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Data do Recebimento</Label>
-                  <Input
-                    type="date"
-                    value={newPayment.date}
-                    onChange={(e) =>
-                      setNewPayment({ ...newPayment, date: e.target.value })
-                    }
-                  />
+        {canEdit && (
+          <Dialog open={isOpen} onOpenChange={setIsOpen}>
+            <DialogTrigger asChild>
+              <Button size="sm" className="gap-1 shadow-sm">
+                <Plus className="h-4 w-4" /> New Payment
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Add Payment</DialogTitle>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label>Date Received</Label>
+                    <Input
+                      type="date"
+                      value={newPayment.date}
+                      onChange={(e) =>
+                        setNewPayment({ ...newPayment, date: e.target.value })
+                      }
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Currency</Label>
+                    <Select
+                      value={newPayment.currency}
+                      onValueChange={(v) =>
+                        setNewPayment({
+                          ...newPayment,
+                          currency: v as Currency,
+                        })
+                      }
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="USD">USD</SelectItem>
+                        <SelectItem value="RMB">RMB</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <Label>Moeda de Entrada</Label>
-                  <Select
-                    value={newPayment.currency}
-                    onValueChange={(v) =>
-                      setNewPayment({ ...newPayment, currency: v as Currency })
-                    }
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="USD">USD</SelectItem>
-                      <SelectItem value="RMB">RMB</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Valor Recebido</Label>
-                  <div className="relative">
-                    <span className="absolute left-3 top-2.5 text-muted-foreground text-sm">
-                      {newPayment.currency === 'USD' ? '$' : '¥'}
-                    </span>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label>Amount Received</Label>
+                    <div className="relative">
+                      <span className="absolute left-3 top-2.5 text-muted-foreground text-sm">
+                        {newPayment.currency === 'USD' ? '$' : '¥'}
+                      </span>
+                      <Input
+                        type="number"
+                        placeholder="0.00"
+                        className="pl-6"
+                        value={newPayment.amount}
+                        onChange={(e) =>
+                          setNewPayment({
+                            ...newPayment,
+                            amount: e.target.value,
+                          })
+                        }
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Exchange Rate (USD &rarr; RMB)</Label>
                     <Input
                       type="number"
-                      placeholder="0.00"
-                      className="pl-6"
-                      value={newPayment.amount}
+                      placeholder="Ex: 7.20"
+                      value={newPayment.exchange_rate}
                       onChange={(e) =>
-                        setNewPayment({ ...newPayment, amount: e.target.value })
+                        setNewPayment({
+                          ...newPayment,
+                          exchange_rate: e.target.value,
+                        })
                       }
                     />
                   </div>
                 </div>
+                {newPayment.amount && newPayment.exchange_rate && (
+                  <div className="bg-muted p-3 rounded-md text-sm text-center">
+                    Auto Conversion:{' '}
+                    <span className="font-bold text-blue-600">
+                      ¥ {parseFloat(previewRMB).toLocaleString()}
+                    </span>
+                  </div>
+                )}
                 <div className="space-y-2">
-                  <Label>Taxa Câmbio (USD &rarr; RMB)</Label>
+                  <Label>Note</Label>
                   <Input
-                    type="number"
-                    placeholder="Ex: 7.20"
-                    value={newPayment.exchange_rate}
+                    placeholder="Ex: Deposit 30%"
+                    value={newPayment.note}
                     onChange={(e) =>
-                      setNewPayment({
-                        ...newPayment,
-                        exchange_rate: e.target.value,
-                      })
+                      setNewPayment({ ...newPayment, note: e.target.value })
                     }
                   />
                 </div>
               </div>
-              {newPayment.amount && newPayment.exchange_rate && (
-                <div className="bg-muted p-3 rounded-md text-sm text-center">
-                  Conversão Automática:{' '}
-                  <span className="font-bold text-blue-600">
-                    ¥ {parseFloat(previewRMB).toLocaleString()}
-                  </span>
-                </div>
-              )}
-              <div className="space-y-2">
-                <Label>Observação</Label>
-                <Input
-                  placeholder="Ex: Entrada 30%"
-                  value={newPayment.note}
-                  onChange={(e) =>
-                    setNewPayment({ ...newPayment, note: e.target.value })
-                  }
-                />
-              </div>
-            </div>
-            <DialogFooter>
-              <Button
-                onClick={handleAdd}
-                disabled={!newPayment.amount || !newPayment.exchange_rate}
-              >
-                Confirmar Pagamento
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+              <DialogFooter>
+                <Button
+                  onClick={handleAdd}
+                  disabled={!newPayment.amount || !newPayment.exchange_rate}
+                >
+                  Confirm Payment
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        )}
       </CardHeader>
 
       {/* Financial Summary Strip */}
       <div className="grid grid-cols-2 md:grid-cols-4 divide-x border-b bg-card">
         <div className="p-4 text-center">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
-            Total Pedido ({order.currency})
+            Order Total ({order.currency})
           </span>
           <span className="font-bold text-lg text-foreground">
             {currencySymbol} {order.total_value.toLocaleString()}
@@ -228,7 +241,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
         </div>
         <div className="p-4 text-center">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
-            Recebido ({order.currency})
+            Received ({order.currency})
           </span>
           <span className="font-bold text-lg text-green-600">
             {currencySymbol}{' '}
@@ -239,7 +252,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
         </div>
         <div className="p-4 text-center bg-blue-50/30">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
-            Recebido (RMB Total)
+            Received (RMB Total)
           </span>
           <span className="font-bold text-lg text-blue-600">
             ¥{' '}
@@ -250,7 +263,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
         </div>
         <div className="p-4 text-center">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
-            A Receber ({order.currency})
+            To Receive ({order.currency})
           </span>
           <span
             className={cn(
@@ -268,24 +281,24 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
         <Table>
           <TableHeader>
             <TableRow className="bg-muted/5">
-              <TableHead className="w-[120px]">Data</TableHead>
-              <TableHead>Valor</TableHead>
-              <TableHead>Câmbio</TableHead>
-              <TableHead>Valor (RMB)</TableHead>
-              <TableHead>Obs</TableHead>
-              <TableHead className="w-[50px]"></TableHead>
+              <TableHead className="w-[120px]">Date</TableHead>
+              <TableHead>Amount</TableHead>
+              <TableHead>Rate</TableHead>
+              <TableHead>Value (RMB)</TableHead>
+              <TableHead>Note</TableHead>
+              {canEdit && <TableHead className="w-[50px]"></TableHead>}
             </TableRow>
           </TableHeader>
           <TableBody>
             {order.customer_payments.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={6}
+                  colSpan={canEdit ? 6 : 5}
                   className="text-center text-muted-foreground py-8 h-32"
                 >
                   <div className="flex flex-col items-center gap-2">
                     <Calendar className="h-8 w-8 opacity-20" />
-                    <p>Nenhum pagamento registrado.</p>
+                    <p>No payments recorded.</p>
                   </div>
                 </TableCell>
               </TableRow>
@@ -322,18 +335,20 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                     >
                       {payment.note || '-'}
                     </TableCell>
-                    <TableCell>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8 text-muted-foreground hover:text-destructive transition-colors"
-                        onClick={() =>
-                          deleteCustomerPayment(order.id, payment.id)
-                        }
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </TableCell>
+                    {canEdit && (
+                      <TableCell>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 text-muted-foreground hover:text-destructive transition-colors"
+                          onClick={() =>
+                            deleteCustomerPayment(order.id, payment.id)
+                          }
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </TableCell>
+                    )}
                   </TableRow>
                 )
               })

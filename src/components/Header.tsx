@@ -1,18 +1,26 @@
-import { Search, Bell, User, Plus } from 'lucide-react'
+import { Search, Bell, User as UserIcon, LogOut } from 'lucide-react'
 import { SidebarTrigger } from '@/components/ui/sidebar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
+import { useUserStore } from '@/stores/userStore'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 
 export function Header() {
   const navigate = useNavigate()
   const [searchQuery, setSearchQuery] = useState('')
+  const { currentUser, users, switchUser } = useUserStore()
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
-    // Implementation of global search could go here
-    // For now, it just navigates to the list with a query param mock
     console.log('Searching for:', searchQuery)
   }
 
@@ -26,7 +34,7 @@ export function Header() {
           className="flex w-full max-w-lg items-center gap-0"
         >
           <Input
-            placeholder="Pesquisar fatura ou cliente..."
+            placeholder="Search invoice or customer..."
             className="rounded-l-full rounded-r-none border-r-0 focus-visible:ring-0 focus-visible:ring-offset-0"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -37,34 +45,56 @@ export function Header() {
             className="rounded-l-none rounded-r-full border border-l-0 px-4 hover:bg-muted"
           >
             <Search className="h-4 w-4 text-muted-foreground" />
-            <span className="sr-only">Pesquisar</span>
+            <span className="sr-only">Search</span>
           </Button>
         </form>
       </div>
 
       <div className="flex items-center gap-2">
-        <Link to="/orders-amount/new">
-          <Button
-            size="icon"
-            variant="ghost"
-            className="text-primary hover:text-primary hover:bg-red-50"
-            title="Novo Pedido"
-          >
-            <Plus className="h-6 w-6" />
-          </Button>
-        </Link>
         <Button size="icon" variant="ghost">
           <Bell className="h-5 w-5" />
-          <span className="sr-only">Notificações</span>
+          <span className="sr-only">Notifications</span>
         </Button>
-        <Button
-          size="icon"
-          variant="ghost"
-          className="rounded-full bg-secondary"
-        >
-          <User className="h-5 w-5" />
-          <span className="sr-only">Perfil</span>
-        </Button>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className="gap-2 px-2">
+              <div className="h-8 w-8 rounded-full bg-secondary flex items-center justify-center overflow-hidden">
+                {currentUser?.avatar ? (
+                  <img src={currentUser.avatar} alt={currentUser.name} />
+                ) : (
+                  <UserIcon className="h-5 w-5" />
+                )}
+              </div>
+              <div className="hidden md:flex flex-col items-start text-xs">
+                <span className="font-medium">{currentUser?.name}</span>
+                <span className="text-muted-foreground">
+                  {currentUser?.role}
+                </span>
+              </div>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel className="font-normal text-xs text-muted-foreground">
+              Switch User (Dev Mode)
+            </DropdownMenuLabel>
+            {users.map((u) => (
+              <DropdownMenuItem
+                key={u.id}
+                onClick={() => switchUser(u.id)}
+                className={currentUser?.id === u.id ? 'bg-muted' : ''}
+              >
+                {u.name} - {u.role}
+              </DropdownMenuItem>
+            ))}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem className="text-destructive">
+              <LogOut className="mr-2 h-4 w-4" /> Log out
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   )

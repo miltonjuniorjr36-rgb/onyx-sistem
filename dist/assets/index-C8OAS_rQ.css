@@ -778,9 +778,6 @@ section[aria-label='Notifications alt+T'] {
 .mt-1\.5{
   margin-top: 0.375rem;
 }
-.mt-10{
-  margin-top: 2.5rem;
-}
 .mt-2{
   margin-top: 0.5rem;
 }
@@ -893,6 +890,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .h-\[1px\]{
   height: 1px;
+}
+.h-\[50vh\]{
+  height: 50vh;
 }
 .h-\[60vh\]{
   height: 60vh;
@@ -1275,6 +1275,11 @@ section[aria-label='Notifications alt+T'] {
   margin-right: calc(0.25rem * var(--tw-space-x-reverse));
   margin-left: calc(0.25rem * calc(1 - var(--tw-space-x-reverse)));
 }
+.space-x-2 > :not([hidden]) ~ :not([hidden]){
+  --tw-space-x-reverse: 0;
+  margin-right: calc(0.5rem * var(--tw-space-x-reverse));
+  margin-left: calc(0.5rem * calc(1 - var(--tw-space-x-reverse)));
+}
 .space-x-4 > :not([hidden]) ~ :not([hidden]){
   --tw-space-x-reverse: 0;
   margin-right: calc(1rem * var(--tw-space-x-reverse));
@@ -1461,19 +1466,12 @@ section[aria-label='Notifications alt+T'] {
   --tw-border-opacity: 1;
   border-color: rgb(220 252 231 / var(--tw-border-opacity, 1));
 }
-.border-green-500{
-  --tw-border-opacity: 1;
-  border-color: rgb(34 197 94 / var(--tw-border-opacity, 1));
-}
 .border-indigo-100{
   --tw-border-opacity: 1;
   border-color: rgb(224 231 255 / var(--tw-border-opacity, 1));
 }
 .border-input{
   border-color: hsl(var(--input));
-}
-.border-muted-foreground\/25{
-  border-color: hsl(var(--muted-foreground) / 0.25);
 }
 .border-orange-100{
   --tw-border-opacity: 1;
@@ -1567,13 +1565,13 @@ section[aria-label='Notifications alt+T'] {
   --tw-bg-opacity: 1;
   background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
 }
+.bg-gray-400{
+  --tw-bg-opacity: 1;
+  background-color: rgb(156 163 175 / var(--tw-bg-opacity, 1));
+}
 .bg-gray-500{
   --tw-bg-opacity: 1;
   background-color: rgb(107 114 128 / var(--tw-bg-opacity, 1));
-}
-.bg-green-100{
-  --tw-bg-opacity: 1;
-  background-color: rgb(220 252 231 / var(--tw-bg-opacity, 1));
 }
 .bg-green-50{
   --tw-bg-opacity: 1;
@@ -1622,9 +1620,6 @@ section[aria-label='Notifications alt+T'] {
 }
 .bg-primary\/10{
   background-color: hsl(var(--primary) / 0.1);
-}
-.bg-primary\/5{
-  background-color: hsl(var(--primary) / 0.05);
 }
 .bg-purple-50\/50{
   background-color: rgb(250 245 255 / 0.5);
@@ -2107,10 +2102,21 @@ section[aria-label='Notifications alt+T'] {
   --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color);
   box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
+.ring-1{
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
 .ring-2{
   --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
   --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
   box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+.ring-inset{
+  --tw-ring-inset: inset;
+}
+.ring-blue-700\/10{
+  --tw-ring-color: rgb(29 78 216 / 0.1);
 }
 .ring-ring{
   --tw-ring-color: hsl(var(--ring));
@@ -2376,10 +2382,6 @@ section[aria-label='Notifications alt+T'] {
 }
 .hover\:bg-primary\/90:hover{
   background-color: hsl(var(--primary) / 0.9);
-}
-.hover\:bg-red-50:hover{
-  --tw-bg-opacity: 1;
-  background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1));
 }
 .hover\:bg-secondary:hover{
   background-color: hsl(var(--secondary));

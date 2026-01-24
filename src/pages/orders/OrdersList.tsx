@@ -25,16 +25,20 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import useOrderStore from '@/stores/orderStore'
+import { useUserStore } from '@/stores/userStore'
 
 export default function OrdersList() {
   const { orders } = useOrderStore()
+  const { currentUser } = useUserStore()
   const navigate = useNavigate()
+
+  const canEdit =
+    currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
 
   const financialSummary = useMemo(() => {
     return orders.reduce(
       (acc, order) => {
         // 1. Customer Totals (Convert everything to USD for dashboard aggregate)
-        // If order is in RMB, we estimate USD value for the dashboard summary
         const orderValueUSD =
           order.currency === 'USD' ? order.total_value : order.total_value / 7.2
 
@@ -102,23 +106,25 @@ export default function OrdersList() {
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
-            Painel de Pedidos
+            Orders Dashboard
           </h1>
           <p className="text-muted-foreground mt-1">
-            Gerencie importações, pagamentos e fluxo de caixa.
+            Manage imports, payments, and cash flow.
           </p>
         </div>
         <div className="flex items-center gap-3">
           <Link to="/orders-amount/reports">
             <Button variant="outline" className="gap-2">
-              <TrendingUp className="h-4 w-4" /> Relatórios
+              <TrendingUp className="h-4 w-4" /> Reports
             </Button>
           </Link>
-          <Link to="/orders-amount/new">
-            <Button className="gap-2 shadow-md">
-              <Plus className="h-4 w-4" /> Novo Pedido
-            </Button>
-          </Link>
+          {canEdit && (
+            <Link to="/orders-amount/new">
+              <Button className="gap-2 shadow-md">
+                <Plus className="h-4 w-4" /> New Order
+              </Button>
+            </Link>
+          )}
         </div>
       </div>
 
@@ -127,7 +133,7 @@ export default function OrdersList() {
         <Card className="shadow-sm border-l-4 border-l-blue-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Recebido (Est. USD)
+              Total Received (Est. USD)
             </CardTitle>
             <DollarSign className="h-4 w-4 text-blue-500" />
           </CardHeader>
@@ -139,10 +145,10 @@ export default function OrdersList() {
               })}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
-              Cash In total acumulado
+              Accumulated Cash In
             </p>
             <div className="mt-3 text-xs font-medium text-blue-600 bg-blue-50 inline-block px-2 py-1 rounded">
-              A Receber: ${' '}
+              Receivable: ${' '}
               {financialSummary.receivableUSD.toLocaleString(undefined, {
                 maximumFractionDigits: 0,
               })}
@@ -153,7 +159,7 @@ export default function OrdersList() {
         <Card className="shadow-sm border-l-4 border-l-orange-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Saídas Totais (RMB)
+              Total Outflows (RMB)
             </CardTitle>
             <TrendingDown className="h-4 w-4 text-orange-500" />
           </CardHeader>
@@ -165,10 +171,10 @@ export default function OrdersList() {
               })}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
-              Fornecedores + Custos Extras
+              Suppliers + Extra Costs
             </p>
             <div className="mt-3 text-xs font-medium text-orange-600 bg-orange-50 inline-block px-2 py-1 rounded">
-              Comprometido Total: ¥{' '}
+              Total Committed: ¥{' '}
               {financialSummary.committedPayableRMB.toLocaleString(undefined, {
                 maximumFractionDigits: 0,
               })}
@@ -179,7 +185,7 @@ export default function OrdersList() {
         <Card className="shadow-sm border-l-4 border-l-green-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Pedidos Ativos
+              Active Orders
             </CardTitle>
             <div className="h-4 w-4 text-green-500 font-bold text-center leading-4">
               #
@@ -193,9 +199,9 @@ export default function OrdersList() {
                 ).length
               }
             </div>
-            <p className="text-xs text-muted-foreground mt-1">Em andamento</p>
+            <p className="text-xs text-muted-foreground mt-1">In Progress</p>
             <div className="mt-3 text-xs font-medium text-green-600 bg-green-50 inline-block px-2 py-1 rounded">
-              Total Registrados: {orders.length}
+              Total Registered: {orders.length}
             </div>
           </CardContent>
         </Card>
@@ -205,7 +211,7 @@ export default function OrdersList() {
       <div className="rounded-xl border bg-card shadow-sm overflow-hidden">
         <div className="p-4 border-b flex justify-between items-center bg-muted/30">
           <h3 className="font-semibold flex items-center gap-2">
-            Lista de Pedidos
+            Order List
             <Badge variant="secondary" className="text-xs font-normal">
               {orders.length}
             </Badge>
@@ -214,13 +220,13 @@ export default function OrdersList() {
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm" className="h-8 gap-1">
                 <Filter className="h-3.5 w-3.5" />
-                Filtrar
+                Filter
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>Todos</DropdownMenuItem>
-              <DropdownMenuItem>Pendentes</DropdownMenuItem>
-              <DropdownMenuItem>Finalizados</DropdownMenuItem>
+              <DropdownMenuItem>All</DropdownMenuItem>
+              <DropdownMenuItem>Pending</DropdownMenuItem>
+              <DropdownMenuItem>Finished</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -228,13 +234,13 @@ export default function OrdersList() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-[180px]">Ref / Data</TableHead>
-                <TableHead>Cliente</TableHead>
+                <TableHead className="w-[180px]">Ref / Date</TableHead>
+                <TableHead>Customer</TableHead>
                 <TableHead>Invoice</TableHead>
-                <TableHead>Valor Total</TableHead>
+                <TableHead>Total Value</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Progresso</TableHead>
-                <TableHead className="text-right">Ação</TableHead>
+                <TableHead>Progress</TableHead>
+                <TableHead className="text-right">Action</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -244,7 +250,7 @@ export default function OrdersList() {
                     colSpan={7}
                     className="text-center h-24 text-muted-foreground"
                   >
-                    Nenhum pedido encontrado. Crie um novo pedido para começar.
+                    No orders found. Create a new order to start.
                   </TableCell>
                 </TableRow>
               ) : (
@@ -315,7 +321,7 @@ export default function OrdersList() {
                       <TableCell>
                         <div className="w-full max-w-[120px] space-y-1.5">
                           <div className="flex justify-between text-xs">
-                            <span className="text-muted-foreground">Pago</span>
+                            <span className="text-muted-foreground">Paid</span>
                             <span className="font-medium">
                               {Math.round(percent)}%
                             </span>
@@ -330,7 +336,7 @@ export default function OrdersList() {
                       </TableCell>
                       <TableCell className="text-right">
                         <Button size="sm" variant="ghost">
-                          Ver Detalhes
+                          Details
                         </Button>
                       </TableCell>
                     </TableRow>
