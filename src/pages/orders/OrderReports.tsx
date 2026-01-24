@@ -89,7 +89,23 @@ export default function OrderReports() {
         }
       })
 
-      // Expenses (Supplier Payments & Extra Costs)
+      // Expenses (Supplier Payments & Extra Costs & FOB)
+      // For simplicity, we allocate FOB cost to the order date month or split it?
+      // Usually costs happen when paid, but FOB is a single value in this model.
+      // We'll allocate FOB cost to the order month for this report logic, or ignore if strict cash basis.
+      // Given the requirement "Integration of FOB Cost into the order's financial overview",
+      // let's assume it counts as an expense in the order month for now, or just ignore for cash flow if not paid.
+      // But since user asked for "track FOB costs", let's include it.
+      if (order.fob_cost && order.order_date) {
+        const date = parseISO(order.order_date)
+        if (isValid(date) && date.getFullYear().toString() === selectedYear) {
+          const monthIdx = date.getMonth()
+          const costRMB =
+            order.fob_currency === 'RMB' ? order.fob_cost : order.fob_cost * 7.2
+          data[monthIdx].expensesRMB += costRMB
+        }
+      }
+
       order.suppliers.forEach((supplier) => {
         supplier.payments.forEach((p) => {
           if (!p.date) return

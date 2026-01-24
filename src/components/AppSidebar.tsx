@@ -34,16 +34,19 @@ export function AppSidebar() {
   const isCollapsed = state === 'collapsed'
 
   const isAdmin = currentUser?.role === 'Admin'
+  const isProductsOnly = currentUser?.role === 'Products Only'
 
-  const navItems = [
-    { label: t('nav.dashboard'), icon: Home, path: '/orders-amount' },
-    {
-      label: t('nav.reports'),
-      icon: BarChart3,
-      path: '/orders-amount/reports',
-    },
-    { label: t('nav.products'), icon: Package, path: '/products' },
-  ]
+  const navItems = isProductsOnly
+    ? [{ label: t('nav.products'), icon: Package, path: '/products' }]
+    : [
+        { label: t('nav.dashboard'), icon: Home, path: '/orders-amount' },
+        {
+          label: t('nav.reports'),
+          icon: BarChart3,
+          path: '/orders-amount/reports',
+        },
+        { label: t('nav.products'), icon: Package, path: '/products' },
+      ]
 
   const adminItems = [
     { label: t('nav.users'), icon: Users, path: '/users' },
@@ -89,7 +92,7 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {isAdmin && (
+        {isAdmin && !isProductsOnly && (
           <SidebarGroup>
             <SidebarGroupLabel>{t('nav.admin')}</SidebarGroupLabel>
             <SidebarGroupContent>
@@ -113,7 +116,7 @@ export function AppSidebar() {
           </SidebarGroup>
         )}
 
-        {recentOrders.length > 0 && (
+        {recentOrders.length > 0 && !isProductsOnly && (
           <SidebarGroup>
             <SidebarGroupLabel>{t('nav.quick_access')}</SidebarGroupLabel>
             <SidebarGroupContent>

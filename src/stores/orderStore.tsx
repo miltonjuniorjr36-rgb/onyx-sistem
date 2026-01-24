@@ -14,6 +14,8 @@ const MOCK_ORDERS: Order[] = [
     total_value: 50000,
     currency: 'USD',
     status: 'Paid Partial',
+    fob_cost: 32000,
+    fob_currency: 'RMB',
     customer_payments: [
       {
         id: 'p1',

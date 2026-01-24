@@ -48,7 +48,9 @@ export default function ProductCategories() {
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
   const canEdit =
-    currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
+    currentUser?.role === 'Admin' ||
+    currentUser?.role === 'Manager' ||
+    currentUser?.role === 'Products Only'
 
   const handleOpenDialog = (category?: { id: string; name: string }) => {
     if (category) {

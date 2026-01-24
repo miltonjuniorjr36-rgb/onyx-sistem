@@ -1494,6 +1494,10 @@ section[aria-label='Notifications alt+T'] {
 .border-sidebar-border{
   border-color: hsl(var(--sidebar-border));
 }
+.border-teal-100{
+  --tw-border-opacity: 1;
+  border-color: rgb(204 251 241 / var(--tw-border-opacity, 1));
+}
 .border-transparent{
   border-color: transparent;
 }
@@ -1635,6 +1639,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .bg-sidebar-border{
   background-color: hsl(var(--sidebar-border));
+}
+.bg-teal-50\/50{
+  background-color: rgb(240 253 250 / 0.5);
 }
 .bg-transparent{
   background-color: transparent;
@@ -1864,6 +1871,9 @@ section[aria-label='Notifications alt+T'] {
 .capitalize{
   text-transform: capitalize;
 }
+.italic{
+  font-style: italic;
+}
 .tabular-nums{
   --tw-numeric-spacing: tabular-nums;
   font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
@@ -2029,6 +2039,14 @@ section[aria-label='Notifications alt+T'] {
 }
 .text-sidebar-foreground\/70{
   color: hsl(var(--sidebar-foreground) / 0.7);
+}
+.text-teal-600{
+  --tw-text-opacity: 1;
+  color: rgb(13 148 136 / var(--tw-text-opacity, 1));
+}
+.text-teal-700{
+  --tw-text-opacity: 1;
+  color: rgb(15 118 110 / var(--tw-text-opacity, 1));
 }
 .underline{
   text-decoration-line: underline;
@@ -3266,6 +3284,9 @@ section[aria-label='Notifications alt+T'] {
   }
   .lg\:grid-cols-4{
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .lg\:grid-cols-5{
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 .\[\&\:first-child\[data-selected\=true\]_button\]\:rounded-l-md:first-child[data-selected=true] button{

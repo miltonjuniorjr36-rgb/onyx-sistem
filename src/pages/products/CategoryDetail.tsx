@@ -85,7 +85,9 @@ export default function CategoryDetail() {
   const [deletingFileId, setDeletingFileId] = useState<string | null>(null)
 
   const canEdit =
-    currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
+    currentUser?.role === 'Admin' ||
+    currentUser?.role === 'Manager' ||
+    currentUser?.role === 'Products Only'
 
   // Memoize schema
   const fileSchema = useMemo(

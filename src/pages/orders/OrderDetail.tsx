@@ -7,6 +7,7 @@ import { ArrowLeft, Trash2, Edit, Paperclip, Download } from 'lucide-react'
 import { ProfitSummary } from '@/components/orders/ProfitSummary'
 import { CustomerPaymentSection } from '@/components/orders/CustomerPaymentSection'
 import { SupplierSection } from '@/components/orders/SupplierSection'
+import { FobCostSection } from '@/components/orders/FobCostSection'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/contexts/LanguageContext'
 
@@ -144,6 +145,7 @@ export default function OrderDetail() {
         {/* Left Column: Payments & Suppliers */}
         <div className="lg:col-span-2 space-y-8">
           <CustomerPaymentSection order={order} />
+          <FobCostSection order={order} />
           <SupplierSection order={order} />
         </div>
 

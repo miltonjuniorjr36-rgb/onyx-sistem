@@ -44,14 +44,24 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
     )
   }, 0)
 
-  const totalCostRMB = suppliersPaidRMB + extraCostsRMB
+  // 4. FOB Cost (RMB)
+  let fobCostRMB = 0
+  if (order.fob_cost) {
+    if (order.fob_currency === 'RMB') {
+      fobCostRMB = order.fob_cost
+    } else {
+      fobCostRMB = order.fob_cost * 7.2 // Fallback conversion if USD
+    }
+  }
+
+  const totalCostRMB = suppliersPaidRMB + extraCostsRMB + fobCostRMB
   const grossProfitRMB = customerReceivedRMB - totalCostRMB
 
   const profitMargin =
     customerReceivedRMB > 0 ? (grossProfitRMB / customerReceivedRMB) * 100 : 0
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
       <Card className="bg-blue-50/50 border-blue-100 shadow-sm">
         <CardHeader className="pb-2 p-4">
           <CardTitle className="text-xs font-bold uppercase tracking-wider text-blue-600">
@@ -105,6 +115,23 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
           </div>
           <p className="text-xs text-muted-foreground mt-1">
             {t('profit.logistics_fees')}
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card className="bg-teal-50/50 border-teal-100 shadow-sm">
+        <CardHeader className="pb-2 p-4">
+          <CardTitle className="text-xs font-bold uppercase tracking-wider text-teal-600">
+            {t('profit.fob_cost')}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="p-4 pt-0">
+          <div className="text-2xl font-bold text-teal-700">
+            ¥{' '}
+            {fobCostRMB.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+          </div>
+          <p className="text-xs text-muted-foreground mt-1">
+            {t('profit.cost_tracking')}
           </p>
         </CardContent>
       </Card>

@@ -26,6 +26,14 @@ const MOCK_USERS: User[] = [
     active: true,
     avatar: 'https://img.usecurling.com/ppl/thumbnail?gender=female&seed=3',
   },
+  {
+    id: '4',
+    name: 'Product Guy',
+    email: 'products@onyx.com',
+    role: 'Products Only',
+    active: true,
+    avatar: 'https://img.usecurling.com/ppl/thumbnail?gender=male&seed=4',
+  },
 ]
 
 interface UserContextType {

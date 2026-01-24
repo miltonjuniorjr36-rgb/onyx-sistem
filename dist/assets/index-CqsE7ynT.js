@@ -19179,6 +19179,10 @@ var Paperclip = createLucideIcon("paperclip", [["path", {
 	d: "m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551",
 	key: "1miecu"
 }]]);
+var Pen = createLucideIcon("pen", [["path", {
+	d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+	key: "1a8usu"
+}]]);
 var Plus = createLucideIcon("plus", [["path", {
 	d: "M5 12h14",
 	key: "1ays0h"
@@ -19232,6 +19236,28 @@ var ShieldAlert = createLucideIcon("shield-alert", [
 	["path", {
 		d: "M12 16h.01",
 		key: "1drbdi"
+	}]
+]);
+var Ship = createLucideIcon("ship", [
+	["path", {
+		d: "M12 10.189V14",
+		key: "1p8cqu"
+	}],
+	["path", {
+		d: "M12 2v3",
+		key: "qbqxhf"
+	}],
+	["path", {
+		d: "M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6",
+		key: "qpkstq"
+	}],
+	["path", {
+		d: "M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76",
+		key: "7tigtc"
+	}],
+	["path", {
+		d: "M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1",
+		key: "1924j5"
 	}]
 ]);
 var SquarePen = createLucideIcon("square-pen", [["path", {
@@ -25948,6 +25974,14 @@ var MOCK_USERS = [
 		role: "Staff",
 		active: true,
 		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=female&seed=3"
+	},
+	{
+		id: "4",
+		name: "Product Guy",
+		email: "products@onyx.com",
+		role: "Products Only",
+		active: true,
+		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=male&seed=4"
 	}
 ];
 var UserContext = (0, import_react.createContext)(void 0);
@@ -26008,6 +26042,8 @@ var MOCK_ORDERS = [{
 	total_value: 5e4,
 	currency: "USD",
 	status: "Paid Partial",
+	fob_cost: 32e3,
+	fob_currency: "RMB",
 	customer_payments: [{
 		id: "p1",
 		date: "2024-01-16",
@@ -27869,12 +27905,14 @@ const translations = {
 			amount_received: "Amount Received",
 			balance_due: "Balance Due",
 			suppliers_linked: "Suppliers Linked",
-			profit_note: "Profit is calculated by subtracting all supplier payments and extra costs from the total amount received from the customer (converted to RMB).",
+			profit_note: "Profit is calculated by subtracting all supplier payments, extra costs and FOB costs from the total amount received from the customer (converted to RMB).",
 			customer_payments: "Customer Payments",
 			supplier_management: "Supplier Management",
 			supplier_subtitle: "Manage suppliers, factories, and logistics costs.",
 			no_suppliers: "No suppliers registered",
-			add_supplier_hint: "Click \"Add Supplier\" to start tracking costs."
+			add_supplier_hint: "Click \"Add Supplier\" to start tracking costs.",
+			fob_cost: "FOB Cost",
+			fob_subtitle: "Record the Free On Board cost for this order."
 		},
 		profit: {
 			received_client: "Total Received (Client)",
@@ -27883,6 +27921,8 @@ const translations = {
 			executed_payments: "Executed payments",
 			extra_costs: "Extra Costs",
 			logistics_fees: "Logistics and Fees",
+			fob_cost: "FOB Cost",
+			cost_tracking: "Cost Tracking",
 			real_profit: "Real Profit (Cash Flow)",
 			margin: "Margin"
 		},
@@ -27933,7 +27973,13 @@ const translations = {
 			default_pass: "Default: 123456",
 			save_user: "Save User",
 			access_denied: "Access Denied",
-			access_denied_msg: "You do not have permission to view this page."
+			access_denied_msg: "You do not have permission to view this page.",
+			roles: {
+				admin: "Admin",
+				manager: "Manager",
+				staff: "Staff",
+				products_only: "Products Only"
+			}
 		},
 		logs: {
 			title: "Activity Logs",
@@ -28061,12 +28107,14 @@ const translations = {
 			amount_received: "Valor Recebido",
 			balance_due: "Saldo Devedor",
 			suppliers_linked: "Fornecedores Vinculados",
-			profit_note: "O lucro é calculado subtraindo todos os pagamentos a fornecedores e custos extras do valor total recebido do cliente (convertido para RMB).",
+			profit_note: "O lucro é calculado subtraindo todos os pagamentos a fornecedores, custos extras e custos FOB do valor total recebido do cliente (convertido para RMB).",
 			customer_payments: "Pagamentos do Cliente",
 			supplier_management: "Gestão de Fornecedores",
 			supplier_subtitle: "Gerencie fornecedores, fábricas e custos logísticos.",
 			no_suppliers: "Nenhum fornecedor registrado",
-			add_supplier_hint: "Clique em \"Adicionar Fornecedor\" para começar."
+			add_supplier_hint: "Clique em \"Adicionar Fornecedor\" para começar.",
+			fob_cost: "Custo FOB",
+			fob_subtitle: "Registre o custo Free On Board para este pedido."
 		},
 		profit: {
 			received_client: "Total Recebido (Cliente)",
@@ -28075,6 +28123,8 @@ const translations = {
 			executed_payments: "Pagamentos executados",
 			extra_costs: "Custos Extras",
 			logistics_fees: "Logística e Taxas",
+			fob_cost: "Custo FOB",
+			cost_tracking: "Rastreamento de Custo",
 			real_profit: "Lucro Real (Fluxo)",
 			margin: "Margem"
 		},
@@ -28125,7 +28175,13 @@ const translations = {
 			default_pass: "Padrão: 123456",
 			save_user: "Salvar Usuário",
 			access_denied: "Acesso Negado",
-			access_denied_msg: "Você não tem permissão para visualizar esta página."
+			access_denied_msg: "Você não tem permissão para visualizar esta página.",
+			roles: {
+				admin: "Admin",
+				manager: "Gerente",
+				staff: "Funcionário",
+				products_only: "Apenas Produtos"
+			}
 		},
 		logs: {
 			title: "Logs de Atividade",
@@ -28253,12 +28309,14 @@ const translations = {
 			amount_received: "已收金额",
 			balance_due: "应付余额",
 			suppliers_linked: "关联供应商",
-			profit_note: "利润是通过从客户收到的总金额（转换为人民币）中减去所有供应商付款和额外费用来计算的。",
+			profit_note: "利润是通过从客户收到的总金额（转换为人民币）中减去所有供应商付款、额外费用和 FOB 成本来计算的。",
 			customer_payments: "客户付款",
 			supplier_management: "供应商管理",
 			supplier_subtitle: "管理供应商、工厂和物流费用。",
 			no_suppliers: "未注册供应商",
-			add_supplier_hint: "点击“添加供应商”开始跟踪成本。"
+			add_supplier_hint: "点击“添加供应商”开始跟踪成本。",
+			fob_cost: "FOB 成本",
+			fob_subtitle: "记录此订单的离岸成本。"
 		},
 		profit: {
 			received_client: "总收入 (客户)",
@@ -28267,6 +28325,8 @@ const translations = {
 			executed_payments: "已执行付款",
 			extra_costs: "额外费用",
 			logistics_fees: "物流和费用",
+			fob_cost: "FOB 成本",
+			cost_tracking: "成本跟踪",
 			real_profit: "实际利润 (现金流)",
 			margin: "利润率"
 		},
@@ -28317,7 +28377,13 @@ const translations = {
 			default_pass: "默认: 123456",
 			save_user: "保存用户",
 			access_denied: "访问被拒绝",
-			access_denied_msg: "您没有权限查看此页面。"
+			access_denied_msg: "您没有权限查看此页面。",
+			roles: {
+				admin: "管理员",
+				manager: "经理",
+				staff: "员工",
+				products_only: "仅限产品"
+			}
 		},
 		logs: {
 			title: "活动日志",
@@ -28387,7 +28453,12 @@ function AppSidebar() {
 	const { t: t$1 } = useLanguage();
 	const isCollapsed = state === "collapsed";
 	const isAdmin = currentUser?.role === "Admin";
-	const navItems = [
+	const isProductsOnly = currentUser?.role === "Products Only";
+	const navItems = isProductsOnly ? [{
+		label: t$1("nav.products"),
+		icon: Package,
+		path: "/products"
+	}] : [
 		{
 			label: t$1("nav.dashboard"),
 			icon: House,
@@ -28442,7 +28513,7 @@ function AppSidebar() {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(item.icon, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
 					})
 				}) }, item.path)) }) })] }),
-				isAdmin && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.admin") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: adminItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+				isAdmin && !isProductsOnly && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.admin") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: adminItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
 					asChild: true,
 					isActive: location.pathname.startsWith(item.path),
 					tooltip: item.label,
@@ -28451,7 +28522,7 @@ function AppSidebar() {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(item.icon, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
 					})
 				}) }, item.path)) }) })] }),
-				recentOrders.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.quick_access") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: recentOrders.map((order) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+				recentOrders.length > 0 && !isProductsOnly && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.quick_access") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: recentOrders.map((order) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
 					asChild: true,
 					tooltip: order.customer_name,
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
@@ -29979,12 +30050,28 @@ const useProductStore = () => {
 	if (!context) throw new Error("useProductStore must be used within a ProductProvider");
 	return context;
 };
+function AccessControl() {
+	const { currentUser } = useUserStore();
+	const location = useLocation();
+	const navigate = useNavigate();
+	(0, import_react.useEffect)(() => {
+		if (currentUser?.role === "Products Only") {
+			if (!["/products"].some((path$1) => location.pathname.startsWith(path$1)) && location.pathname !== "/") navigate("/products", { replace: true });
+			if (location.pathname === "/") navigate("/products", { replace: true });
+		}
+	}, [
+		currentUser,
+		location,
+		navigate
+	]);
+	return null;
+}
 function Layout() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarProvider, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppSidebar, {}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarInset, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$1, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarInset, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$1, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 			className: "flex-1 overflow-auto bg-[#FAFAFA] dark:bg-zinc-950 p-4 md:p-8",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccessControl, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})]
 		})] }),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster$1, {})
 	] }) }) }) }) });
@@ -30415,10 +30502,13 @@ function ProfitSummary({ order }) {
 			return cAcc + c$1.amount * 7.2;
 		}, 0);
 	}, 0);
-	const grossProfitRMB = customerReceivedRMB - (suppliersPaidRMB + extraCostsRMB);
+	let fobCostRMB = 0;
+	if (order.fob_cost) if (order.fob_currency === "RMB") fobCostRMB = order.fob_cost;
+	else fobCostRMB = order.fob_cost * 7.2;
+	const grossProfitRMB = customerReceivedRMB - (suppliersPaidRMB + extraCostsRMB + fobCostRMB);
 	const profitMargin = customerReceivedRMB > 0 ? grossProfitRMB / customerReceivedRMB * 100 : 0;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "grid gap-4 sm:grid-cols-2 lg:grid-cols-4",
+		className: "grid gap-4 sm:grid-cols-2 lg:grid-cols-5",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
 				className: "bg-blue-50/50 border-blue-100 shadow-sm",
@@ -30486,6 +30576,29 @@ function ProfitSummary({ order }) {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-xs text-muted-foreground mt-1",
 						children: t$1("profit.logistics_fees")
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "bg-teal-50/50 border-teal-100 shadow-sm",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+					className: "pb-2 p-4",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: "text-xs font-bold uppercase tracking-wider text-teal-600",
+						children: t$1("profit.fob_cost")
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+					className: "p-4 pt-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-2xl font-bold text-teal-700",
+						children: [
+							"¥",
+							" ",
+							fobCostRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: t$1("profit.cost_tracking")
 					})]
 				})]
 			}),
@@ -32847,6 +32960,132 @@ function SupplierSection({ order }) {
 		]
 	});
 }
+function FobCostSection({ order }) {
+	const { updateOrder } = orderStore_default();
+	const { currentUser } = useUserStore();
+	const { t: t$1 } = useLanguage();
+	const [isOpen, setIsOpen] = (0, import_react.useState)(false);
+	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
+	const [fobData, setFobData] = (0, import_react.useState)({
+		amount: order.fob_cost?.toString() || "",
+		currency: order.fob_currency || "RMB"
+	});
+	const handleSave = () => {
+		const amount = parseFloat(fobData.amount);
+		if (isNaN(amount)) return;
+		updateOrder(order.id, {
+			fob_cost: amount,
+			fob_currency: fobData.currency
+		});
+		setIsOpen(false);
+	};
+	const handleOpen = () => {
+		setFobData({
+			amount: order.fob_cost?.toString() || "",
+			currency: order.fob_currency || "RMB"
+		});
+		setIsOpen(true);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+		className: "overflow-hidden",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
+			className: "flex flex-row items-center justify-between pb-4 bg-muted/20",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "bg-primary/10 p-2 rounded-full",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ship, { className: "h-5 w-5 text-primary" })
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+					className: "text-lg",
+					children: t$1("order_detail.fob_cost")
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: t$1("order_detail.fob_subtitle") })] })]
+			}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Dialog, {
+				open: isOpen,
+				onOpenChange: setIsOpen,
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTrigger, {
+					asChild: true,
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						variant: "outline",
+						size: "sm",
+						className: "gap-2",
+						onClick: handleOpen,
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pen, { className: "h-4 w-4" }),
+							" ",
+							t$1("common.edit")
+						]
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: t$1("order_detail.fob_cost") }) }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid gap-4 py-4",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.amount") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									type: "number",
+									placeholder: "0.00",
+									value: fobData.amount,
+									onChange: (e) => setFobData({
+										...fobData,
+										amount: e.target.value
+									})
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.currency") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+									value: fobData.currency,
+									onValueChange: (v) => setFobData({
+										...fobData,
+										currency: v
+									}),
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+										value: "RMB",
+										children: "RMB (¥)"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+										value: "USD",
+										children: "USD ($)"
+									})] })]
+								})]
+							})]
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooter, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						onClick: handleSave,
+						disabled: !fobData.amount,
+						children: t$1("common.save")
+					}) })
+				] })]
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+			className: "p-6",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center justify-between",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-sm text-muted-foreground",
+					children: t$1("profit.cost_tracking")
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "font-semibold text-lg",
+					children: "Free On Board (FOB)"
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-right",
+					children: order.fob_cost !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-2xl font-bold font-mono",
+						children: [
+							order.fob_currency === "USD" ? "$" : "¥",
+							" ",
+							order.fob_cost.toLocaleString()
+						]
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-muted-foreground italic",
+						children: "Not set"
+					})
+				})]
+			})
+		})]
+	});
+}
 function OrderDetail() {
 	const { customer_invoice } = useParams();
 	const { orders, deleteOrder } = orderStore_default();
@@ -32972,7 +33211,11 @@ function OrderDetail() {
 				className: "grid gap-8 lg:grid-cols-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "lg:col-span-2 space-y-8",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerPaymentSection, { order }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SupplierSection, { order })]
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerPaymentSection, { order }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FobCostSection, { order }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SupplierSection, { order })
+					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "space-y-6",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -61934,6 +62177,14 @@ function OrderReports() {
 					data[monthIdx].revenueRMB += payment.amount * rate;
 				}
 			});
+			if (order.fob_cost && order.order_date) {
+				const date$3 = parseISO(order.order_date);
+				if (isValid(date$3) && date$3.getFullYear().toString() === selectedYear) {
+					const monthIdx = date$3.getMonth();
+					const costRMB = order.fob_currency === "RMB" ? order.fob_cost : order.fob_cost * 7.2;
+					data[monthIdx].expensesRMB += costRMB;
+				}
+			}
 			order.suppliers.forEach((supplier) => {
 				supplier.payments.forEach((p) => {
 					if (!p.date) return;
@@ -62522,7 +62773,7 @@ function ProductCategories() {
 	const [editingCategory, setEditingCategory] = (0, import_react.useState)(null);
 	const [categoryName, setCategoryName] = (0, import_react.useState)("");
 	const [deletingId, setDeletingId] = (0, import_react.useState)(null);
-	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
+	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager" || currentUser?.role === "Products Only";
 	const handleOpenDialog = (category) => {
 		if (category) {
 			setEditingCategory(category);
@@ -62722,7 +62973,7 @@ function CategoryDetail() {
 	const [sortBy$4, setSortBy] = (0, import_react.useState)("date");
 	const [isAddDialogOpen, setIsAddDialogOpen] = (0, import_react.useState)(false);
 	const [deletingFileId, setDeletingFileId] = (0, import_react.useState)(null);
-	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
+	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager" || currentUser?.role === "Products Only";
 	const form = useForm({
 		resolver: a((0, import_react.useMemo)(() => object({
 			name: string().min(1, t$1("validation.required")),
@@ -63162,6 +63413,15 @@ function UserManagement() {
 		}
 		setIsOpen(false);
 	};
+	const getRoleLabel = (role) => {
+		switch (role) {
+			case "Admin": return t$1("users.roles.admin");
+			case "Manager": return t$1("users.roles.manager");
+			case "Staff": return t$1("users.roles.staff");
+			case "Products Only": return t$1("users.roles.products_only");
+			default: return role;
+		}
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-6 animate-in fade-in duration-500",
 		children: [
@@ -63206,7 +63466,7 @@ function UserManagement() {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: user.email }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 						variant: "outline",
-						children: user.role
+						children: getRoleLabel(user.role)
 					}) }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 						className: user.active ? "bg-green-500" : "bg-gray-400",
@@ -63269,15 +63529,19 @@ function UserManagement() {
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Admin",
-											children: "Admin"
+											children: t$1("users.roles.admin")
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Manager",
-											children: "Manager"
+											children: t$1("users.roles.manager")
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Staff",
-											children: "Staff"
+											children: t$1("users.roles.staff")
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Products Only",
+											children: t$1("users.roles.products_only")
 										})
 									] })]
 								})]
@@ -63450,4 +63714,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-DE-FKJKX.js.map
+//# sourceMappingURL=index-CqsE7ynT.js.map

@@ -106,6 +106,21 @@ export default function UserManagement() {
     setIsOpen(false)
   }
 
+  const getRoleLabel = (role: string) => {
+    switch (role) {
+      case 'Admin':
+        return t('users.roles.admin')
+      case 'Manager':
+        return t('users.roles.manager')
+      case 'Staff':
+        return t('users.roles.staff')
+      case 'Products Only':
+        return t('users.roles.products_only')
+      default:
+        return role
+    }
+  }
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       <div className="flex items-center justify-between">
@@ -146,7 +161,7 @@ export default function UserManagement() {
                 </TableCell>
                 <TableCell>{user.email}</TableCell>
                 <TableCell>
-                  <Badge variant="outline">{user.role}</Badge>
+                  <Badge variant="outline">{getRoleLabel(user.role)}</Badge>
                 </TableCell>
                 <TableCell>
                   <Badge
@@ -225,9 +240,18 @@ export default function UserManagement() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="Admin">Admin</SelectItem>
-                  <SelectItem value="Manager">Manager</SelectItem>
-                  <SelectItem value="Staff">Staff</SelectItem>
+                  <SelectItem value="Admin">
+                    {t('users.roles.admin')}
+                  </SelectItem>
+                  <SelectItem value="Manager">
+                    {t('users.roles.manager')}
+                  </SelectItem>
+                  <SelectItem value="Staff">
+                    {t('users.roles.staff')}
+                  </SelectItem>
+                  <SelectItem value="Products Only">
+                    {t('users.roles.products_only')}
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>

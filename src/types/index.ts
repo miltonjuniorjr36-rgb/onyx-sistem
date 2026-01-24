@@ -56,6 +56,8 @@ export interface Order {
   customer_payments: Payment[]
   suppliers: Supplier[]
   invoice_attachment?: InvoiceAttachment
+  fob_cost?: number
+  fob_currency?: Currency
 }
 
 export interface ProductCategory {
@@ -74,7 +76,7 @@ export interface ProductFile {
   size?: number
 }
 
-export type Role = 'Admin' | 'Manager' | 'Staff'
+export type Role = 'Admin' | 'Manager' | 'Staff' | 'Products Only'
 
 export interface User {
   id: string
