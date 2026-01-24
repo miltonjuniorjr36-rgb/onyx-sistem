@@ -10,6 +10,7 @@ const MOCK_ORDERS: Order[] = [
     invoice_no: 'INV-2024-001',
     order_date: '2024-01-15',
     total_value: 50000,
+    currency: 'USD',
     status: 'Paid Partial',
     customer_payments: [
       {
@@ -57,6 +58,7 @@ const MOCK_ORDERS: Order[] = [
     invoice_no: 'INV-2024-002',
     order_date: '2024-02-10',
     total_value: 12000,
+    currency: 'USD',
     status: 'Awaiting Payment',
     customer_payments: [],
     suppliers: [
@@ -118,13 +120,25 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const refreshOrderStatus = (order: Order): Order => {
     // Recalculate status based on payments
-    const totalReceived = order.customer_payments.reduce(
-      (acc, p) => acc + p.amount,
-      0,
-    )
+    // Calculate total received in Order's Currency
+    const totalReceived = order.customer_payments.reduce((acc, p) => {
+      if (p.currency === order.currency) {
+        return acc + p.amount
+      }
+      // Simple conversion for status check if currencies mismatch (fallback)
+      // If Order is USD and Payment is RMB: convert RMB to USD (divide by rate)
+      // If Order is RMB and Payment is USD: convert USD to RMB (multiply by rate)
+      const rate = p.exchange_rate || 7.2
+      if (order.currency === 'USD' && p.currency === 'RMB')
+        return acc + p.amount / rate
+      if (order.currency === 'RMB' && p.currency === 'USD')
+        return acc + p.amount * rate
+      return acc + p.amount
+    }, 0)
 
     let newStatus = order.status
-    if (totalReceived >= order.total_value && order.total_value > 0) {
+    // Tolerance for floating point
+    if (totalReceived >= order.total_value - 0.01 && order.total_value > 0) {
       newStatus = 'Paid Total'
     } else if (totalReceived > 0) {
       newStatus = 'Paid Partial'

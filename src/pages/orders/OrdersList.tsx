@@ -33,12 +33,19 @@ export default function OrdersList() {
   const financialSummary = useMemo(() => {
     return orders.reduce(
       (acc, order) => {
-        // 1. Customer Totals
-        const receivedUSD = order.customer_payments.reduce(
-          (sum, p) => sum + p.amount,
-          0,
-        )
-        const balanceUSD = Math.max(0, order.total_value - receivedUSD)
+        // 1. Customer Totals (Convert everything to USD for dashboard aggregate)
+        // If order is in RMB, we estimate USD value for the dashboard summary
+        const orderValueUSD =
+          order.currency === 'USD' ? order.total_value : order.total_value / 7.2
+
+        // Received Amount converted to USD
+        const receivedUSD = order.customer_payments.reduce((sum, p) => {
+          if (p.currency === 'USD') return sum + p.amount
+          const rate = p.exchange_rate || 7.2
+          return sum + p.amount / rate
+        }, 0)
+
+        const balanceUSD = Math.max(0, orderValueUSD - receivedUSD)
 
         // 2. Supplier Totals
         // Committed Payable (Total contract value with suppliers) - mostly in RMB but convert USD if needed for estimation
@@ -120,19 +127,25 @@ export default function OrdersList() {
         <Card className="shadow-sm border-l-4 border-l-blue-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Recebido (USD)
+              Total Recebido (Est. USD)
             </CardTitle>
             <DollarSign className="h-4 w-4 text-blue-500" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              $ {financialSummary.receivedUSD.toLocaleString()}
+              ${' '}
+              {financialSummary.receivedUSD.toLocaleString(undefined, {
+                maximumFractionDigits: 0,
+              })}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
               Cash In total acumulado
             </p>
             <div className="mt-3 text-xs font-medium text-blue-600 bg-blue-50 inline-block px-2 py-1 rounded">
-              A Receber: $ {financialSummary.receivableUSD.toLocaleString()}
+              A Receber: ${' '}
+              {financialSummary.receivableUSD.toLocaleString(undefined, {
+                maximumFractionDigits: 0,
+              })}
             </div>
           </CardContent>
         </Card>
@@ -218,7 +231,7 @@ export default function OrdersList() {
                 <TableHead className="w-[180px]">Ref / Data</TableHead>
                 <TableHead>Cliente</TableHead>
                 <TableHead>Invoice</TableHead>
-                <TableHead>Valor Total (USD)</TableHead>
+                <TableHead>Valor Total</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Progresso</TableHead>
                 <TableHead className="text-right">Ação</TableHead>
@@ -237,13 +250,24 @@ export default function OrdersList() {
               ) : (
                 orders.map((order) => {
                   const totalReceived = order.customer_payments.reduce(
-                    (acc, p) => acc + p.amount,
+                    (acc, p) => {
+                      if (p.currency === order.currency) return acc + p.amount
+                      // Conversion for progress bar only
+                      const rate = p.exchange_rate || 7.2
+                      if (order.currency === 'USD' && p.currency === 'RMB')
+                        return acc + p.amount / rate
+                      if (order.currency === 'RMB' && p.currency === 'USD')
+                        return acc + p.amount * rate
+                      return acc + p.amount
+                    },
                     0,
                   )
+
                   const percent =
                     order.total_value > 0
                       ? Math.min((totalReceived / order.total_value) * 100, 100)
                       : 0
+                  const currencySymbol = order.currency === 'USD' ? '$' : '¥'
 
                   return (
                     <TableRow
@@ -266,7 +290,7 @@ export default function OrdersList() {
                         {order.invoice_no}
                       </TableCell>
                       <TableCell className="font-mono font-medium">
-                        $ {order.total_value.toLocaleString()}
+                        {currencySymbol} {order.total_value.toLocaleString()}
                       </TableCell>
                       <TableCell>
                         <Badge

@@ -9,7 +9,10 @@ interface ProfitSummaryProps {
 export function ProfitSummary({ order }: ProfitSummaryProps) {
   // 1. Customer Total Received (RMB) - Based on actual exchange rates logged in payments
   const customerReceivedRMB = order.customer_payments.reduce((acc, p) => {
-    const rate = p.exchange_rate || 0
+    if (p.currency === 'RMB') {
+      return acc + p.amount
+    }
+    const rate = p.exchange_rate || 7.2
     return acc + p.amount * rate
   }, 0)
 

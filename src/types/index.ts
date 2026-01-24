@@ -44,7 +44,8 @@ export interface Order {
   customer_name: string
   invoice_no: string
   order_date: string
-  total_value: number // Always in USD
+  total_value: number
+  currency: Currency
   status: OrderStatus
   customer_payments: Payment[]
   suppliers: Supplier[]

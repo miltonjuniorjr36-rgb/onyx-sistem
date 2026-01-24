@@ -31,6 +31,7 @@ import {
 } from '@/components/ui/select'
 import { toast } from 'sonner'
 import { ArrowLeft } from 'lucide-react'
+import { Currency } from '@/types'
 
 const orderSchema = z.object({
   internal_id: z.string().min(1, 'ID Interno é obrigatório'),
@@ -38,6 +39,7 @@ const orderSchema = z.object({
   invoice_no: z.string().min(1, 'Fatura é obrigatória'),
   order_date: z.string().min(1, 'Data é obrigatória'),
   total_value: z.coerce.number().min(0, 'O valor deve ser positivo'),
+  currency: z.enum(['USD', 'RMB']),
   status: z.enum([
     'Awaiting Payment',
     'In Production',
@@ -64,6 +66,7 @@ export default function OrderForm() {
       invoice_no: '',
       order_date: new Date().toISOString().split('T')[0],
       total_value: 0,
+      currency: 'USD',
       status: 'Awaiting Payment',
     },
   })
@@ -76,6 +79,7 @@ export default function OrderForm() {
         invoice_no: existingOrder.invoice_no,
         order_date: existingOrder.order_date,
         total_value: existingOrder.total_value,
+        currency: existingOrder.currency,
         status: existingOrder.status,
       })
     }
@@ -179,29 +183,18 @@ export default function OrderForm() {
                 )}
               />
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-4 items-end">
                 <FormField
                   control={form.control}
                   name="total_value"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Valor Total (USD)</FormLabel>
+                      <FormLabel>Valor do Pedido</FormLabel>
                       <FormControl>
                         <div className="relative">
-                          <span className="absolute left-3 top-2.5 text-muted-foreground">
-                            $
-                          </span>
-                          <Input
-                            type="number"
-                            step="0.01"
-                            className="pl-7"
-                            {...field}
-                          />
+                          <Input type="number" step="0.01" {...field} />
                         </div>
                       </FormControl>
-                      <FormDescription>
-                        Valor total a receber do cliente.
-                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -209,10 +202,10 @@ export default function OrderForm() {
 
                 <FormField
                   control={form.control}
-                  name="status"
+                  name="currency"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Status Inicial</FormLabel>
+                      <FormLabel>Moeda</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
@@ -224,14 +217,8 @@ export default function OrderForm() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="Awaiting Payment">
-                            Aguardando Pagamento
-                          </SelectItem>
-                          <SelectItem value="In Production">
-                            Em Produção
-                          </SelectItem>
-                          <SelectItem value="Shipped">Enviado</SelectItem>
-                          <SelectItem value="Finished">Finalizado</SelectItem>
+                          <SelectItem value="USD">USD ($)</SelectItem>
+                          <SelectItem value="RMB">RMB (¥)</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -239,6 +226,38 @@ export default function OrderForm() {
                   )}
                 />
               </div>
+
+              <FormField
+                control={form.control}
+                name="status"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Status Inicial</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                      value={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Selecione" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="Awaiting Payment">
+                          Aguardando Pagamento
+                        </SelectItem>
+                        <SelectItem value="In Production">
+                          Em Produção
+                        </SelectItem>
+                        <SelectItem value="Shipped">Enviado</SelectItem>
+                        <SelectItem value="Finished">Finalizado</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </CardContent>
           </Card>
 

@@ -80,27 +80,37 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
     })
   }
 
-  const totalReceivedUSD = order.customer_payments.reduce(
-    (acc, p) => acc + p.amount,
+  const currencySymbol = order.currency === 'USD' ? '$' : '¥'
+
+  // Calculate total received in Order Currency
+  const totalReceivedInOrderCurrency = order.customer_payments.reduce(
+    (acc, p) => {
+      if (p.currency === order.currency) return acc + p.amount
+      const rate = p.exchange_rate || 7.2
+      if (order.currency === 'USD' && p.currency === 'RMB')
+        return acc + p.amount / rate
+      if (order.currency === 'RMB' && p.currency === 'USD')
+        return acc + p.amount * rate
+      return acc + p.amount
+    },
     0,
   )
 
-  // Calculate total RMB received based on individual payment rates
+  // Total RMB is always calculated for reference (as RMB is usually the base for Profit)
   const totalReceivedRMB = order.customer_payments.reduce((acc, p) => {
-    const rate = p.exchange_rate || 0
+    if (p.currency === 'RMB') return acc + p.amount
+    const rate = p.exchange_rate || 7.2
     return acc + p.amount * rate
   }, 0)
 
-  const balanceUSD = order.total_value - totalReceivedUSD
+  const balance = order.total_value - totalReceivedInOrderCurrency
 
   return (
     <Card className="overflow-hidden">
       <CardHeader className="flex flex-row items-center justify-between pb-4 bg-muted/20">
         <div>
           <CardTitle className="text-lg">Pagamentos do Cliente</CardTitle>
-          <CardDescription>
-            Registre os pagamentos recebidos em USD.
-          </CardDescription>
+          <CardDescription>Registre os pagamentos recebidos.</CardDescription>
         </div>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
@@ -137,16 +147,17 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="USD">USD</SelectItem>
+                      <SelectItem value="RMB">RMB</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Valor (USD)</Label>
+                  <Label>Valor Recebido</Label>
                   <div className="relative">
                     <span className="absolute left-3 top-2.5 text-muted-foreground text-sm">
-                      $
+                      {newPayment.currency === 'USD' ? '$' : '¥'}
                     </span>
                     <Input
                       type="number"
@@ -209,23 +220,26 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
       <div className="grid grid-cols-2 md:grid-cols-4 divide-x border-b bg-card">
         <div className="p-4 text-center">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
-            Total Pedido (USD)
+            Total Pedido ({order.currency})
           </span>
           <span className="font-bold text-lg text-foreground">
-            $ {order.total_value.toLocaleString()}
+            {currencySymbol} {order.total_value.toLocaleString()}
           </span>
         </div>
         <div className="p-4 text-center">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
-            Recebido (USD)
+            Recebido ({order.currency})
           </span>
           <span className="font-bold text-lg text-green-600">
-            $ {totalReceivedUSD.toLocaleString()}
+            {currencySymbol}{' '}
+            {totalReceivedInOrderCurrency.toLocaleString(undefined, {
+              maximumFractionDigits: 2,
+            })}
           </span>
         </div>
         <div className="p-4 text-center bg-blue-50/30">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
-            Recebido (RMB)
+            Recebido (RMB Total)
           </span>
           <span className="font-bold text-lg text-blue-600">
             ¥{' '}
@@ -236,15 +250,16 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
         </div>
         <div className="p-4 text-center">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
-            A Receber (USD)
+            A Receber ({order.currency})
           </span>
           <span
             className={cn(
               'font-bold text-lg',
-              balanceUSD > 0 ? 'text-red-600' : 'text-muted-foreground',
+              balance > 0 ? 'text-red-600' : 'text-muted-foreground',
             )}
           >
-            $ {balanceUSD.toLocaleString()}
+            {currencySymbol}{' '}
+            {balance.toLocaleString(undefined, { maximumFractionDigits: 2 })}
           </span>
         </div>
       </div>
@@ -254,7 +269,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
           <TableHeader>
             <TableRow className="bg-muted/5">
               <TableHead className="w-[120px]">Data</TableHead>
-              <TableHead>Valor (USD)</TableHead>
+              <TableHead>Valor</TableHead>
               <TableHead>Câmbio</TableHead>
               <TableHead>Valor (RMB)</TableHead>
               <TableHead>Obs</TableHead>
@@ -277,17 +292,23 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
             ) : (
               order.customer_payments.map((payment) => {
                 const rate = payment.exchange_rate || 0
-                const rmbValue = payment.amount * rate
+                const rmbValue =
+                  payment.currency === 'RMB'
+                    ? payment.amount
+                    : payment.amount * rate
                 return (
                   <TableRow key={payment.id} className="hover:bg-muted/10">
                     <TableCell className="font-medium text-muted-foreground">
                       {payment.date}
                     </TableCell>
                     <TableCell className="font-mono font-semibold">
-                      $ {payment.amount.toLocaleString()}
+                      {payment.currency === 'USD' ? '$' : '¥'}{' '}
+                      {payment.amount.toLocaleString()}
                     </TableCell>
                     <TableCell className="text-muted-foreground text-xs">
-                      x {rate.toFixed(4)}
+                      {payment.currency === 'USD'
+                        ? `x ${rate.toFixed(4)}`
+                        : '-'}
                     </TableCell>
                     <TableCell className="font-mono text-blue-600 font-medium">
                       ¥{' '}

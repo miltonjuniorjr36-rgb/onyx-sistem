@@ -43,10 +43,20 @@ export default function OrderDetail() {
     }
   }
 
-  const totalReceived = order.customer_payments.reduce(
-    (acc, p) => acc + p.amount,
-    0,
-  )
+  const currencySymbol = order.currency === 'USD' ? '$' : '¥'
+
+  // Calculate received in Order Currency
+  const totalReceived = order.customer_payments.reduce((acc, p) => {
+    if (p.currency === order.currency) return acc + p.amount
+    // Convert for display logic
+    const rate = p.exchange_rate || 7.2
+    if (order.currency === 'USD' && p.currency === 'RMB')
+      return acc + p.amount / rate
+    if (order.currency === 'RMB' && p.currency === 'USD')
+      return acc + p.amount * rate
+    return acc + p.amount
+  }, 0)
+
   const remainingBalance = order.total_value - totalReceived
 
   return (
@@ -141,14 +151,17 @@ export default function OrderDetail() {
                   Valor Total (Contrato)
                 </span>
                 <span className="font-medium">
-                  $ {order.total_value.toLocaleString()}
+                  {currencySymbol} {order.total_value.toLocaleString()}
                 </span>
               </div>
               {/* Added Financial Overview for immediate visibility */}
               <div className="flex justify-between py-2 border-b">
                 <span className="text-muted-foreground">Valor Recebido</span>
                 <span className="font-medium text-green-600">
-                  $ {totalReceived.toLocaleString()}
+                  {currencySymbol}{' '}
+                  {totalReceived.toLocaleString(undefined, {
+                    maximumFractionDigits: 2,
+                  })}
                 </span>
               </div>
               <div className="flex justify-between py-2 border-b">
@@ -161,7 +174,10 @@ export default function OrderDetail() {
                       : 'text-muted-foreground',
                   )}
                 >
-                  $ {remainingBalance.toLocaleString()}
+                  {currencySymbol}{' '}
+                  {remainingBalance.toLocaleString(undefined, {
+                    maximumFractionDigits: 2,
+                  })}
                 </span>
               </div>
 

@@ -25742,6 +25742,7 @@ var MOCK_ORDERS = [{
 	invoice_no: "INV-2024-001",
 	order_date: "2024-01-15",
 	total_value: 5e4,
+	currency: "USD",
 	status: "Paid Partial",
 	customer_payments: [{
 		id: "p1",
@@ -25780,6 +25781,7 @@ var MOCK_ORDERS = [{
 	invoice_no: "INV-2024-002",
 	order_date: "2024-02-10",
 	total_value: 12e3,
+	currency: "USD",
 	status: "Awaiting Payment",
 	customer_payments: [],
 	suppliers: [{
@@ -25798,9 +25800,15 @@ const OrderProvider = ({ children }) => {
 	const [orders, setOrders] = (0, import_react.useState)(MOCK_ORDERS);
 	const [recentIds, setRecentIds] = (0, import_react.useState)([]);
 	const refreshOrderStatus = (order) => {
-		const totalReceived = order.customer_payments.reduce((acc, p) => acc + p.amount, 0);
+		const totalReceived = order.customer_payments.reduce((acc, p) => {
+			if (p.currency === order.currency) return acc + p.amount;
+			const rate = p.exchange_rate || 7.2;
+			if (order.currency === "USD" && p.currency === "RMB") return acc + p.amount / rate;
+			if (order.currency === "RMB" && p.currency === "USD") return acc + p.amount * rate;
+			return acc + p.amount;
+		}, 0);
 		let newStatus = order.status;
-		if (totalReceived >= order.total_value && order.total_value > 0) newStatus = "Paid Total";
+		if (totalReceived >= order.total_value - .01 && order.total_value > 0) newStatus = "Paid Total";
 		else if (totalReceived > 0) newStatus = "Paid Partial";
 		else if (order.status === "Paid Total" || order.status === "Paid Partial") newStatus = "Awaiting Payment";
 		return {
@@ -27519,8 +27527,13 @@ function OrdersList() {
 	const navigate = useNavigate();
 	const financialSummary = (0, import_react.useMemo)(() => {
 		return orders.reduce((acc, order) => {
-			const receivedUSD = order.customer_payments.reduce((sum, p) => sum + p.amount, 0);
-			const balanceUSD = Math.max(0, order.total_value - receivedUSD);
+			const orderValueUSD = order.currency === "USD" ? order.total_value : order.total_value / 7.2;
+			const receivedUSD = order.customer_payments.reduce((sum, p) => {
+				if (p.currency === "USD") return sum + p.amount;
+				const rate = p.exchange_rate || 7.2;
+				return sum + p.amount / rate;
+			}, 0);
+			const balanceUSD = Math.max(0, orderValueUSD - receivedUSD);
 			const committedPayableRMB = order.suppliers.reduce((sum, s$3) => {
 				return sum + (s$3.currency === "RMB" ? s$3.total_payable : s$3.total_payable * 7.2);
 			}, 0);
@@ -27585,12 +27598,16 @@ function OrdersList() {
 							className: "flex flex-row items-center justify-between space-y-0 pb-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 								className: "text-sm font-medium text-muted-foreground",
-								children: "Total Recebido (USD)"
+								children: "Total Recebido (Est. USD)"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DollarSign, { className: "h-4 w-4 text-blue-500" })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "text-2xl font-bold",
-								children: ["$ ", financialSummary.receivedUSD.toLocaleString()]
+								children: [
+									"$",
+									" ",
+									financialSummary.receivedUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
+								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-muted-foreground mt-1",
@@ -27598,7 +27615,11 @@ function OrdersList() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mt-3 text-xs font-medium text-blue-600 bg-blue-50 inline-block px-2 py-1 rounded",
-								children: ["A Receber: $ ", financialSummary.receivableUSD.toLocaleString()]
+								children: [
+									"A Receber: $",
+									" ",
+									financialSummary.receivableUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
+								]
 							})
 						] })]
 					}),
@@ -27697,7 +27718,7 @@ function OrdersList() {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Cliente" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Invoice" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Valor Total (USD)" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Valor Total" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Status" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Progresso" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
@@ -27709,8 +27730,15 @@ function OrdersList() {
 						className: "text-center h-24 text-muted-foreground",
 						children: "Nenhum pedido encontrado. Crie um novo pedido para começar."
 					}) }) : orders.map((order) => {
-						const totalReceived = order.customer_payments.reduce((acc, p) => acc + p.amount, 0);
+						const totalReceived = order.customer_payments.reduce((acc, p) => {
+							if (p.currency === order.currency) return acc + p.amount;
+							const rate = p.exchange_rate || 7.2;
+							if (order.currency === "USD" && p.currency === "RMB") return acc + p.amount / rate;
+							if (order.currency === "RMB" && p.currency === "USD") return acc + p.amount * rate;
+							return acc + p.amount;
+						}, 0);
 						const percent = order.total_value > 0 ? Math.min(totalReceived / order.total_value * 100, 100) : 0;
+						const currencySymbol = order.currency === "USD" ? "$" : "¥";
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
 							className: "cursor-pointer hover:bg-muted/50",
 							onClick: () => navigate(`/orders-amount/${order.id}`),
@@ -27732,7 +27760,11 @@ function OrdersList() {
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 									className: "font-mono font-medium",
-									children: ["$ ", order.total_value.toLocaleString()]
+									children: [
+										currencySymbol,
+										" ",
+										order.total_value.toLocaleString()
+									]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 									variant: order.status === "Paid Total" ? "default" : order.status === "Paid Partial" ? "secondary" : order.status === "Awaiting Payment" ? "outline" : "secondary",
@@ -27776,7 +27808,8 @@ function OrdersList() {
 }
 function ProfitSummary({ order }) {
 	const customerReceivedRMB = order.customer_payments.reduce((acc, p) => {
-		const rate = p.exchange_rate || 0;
+		if (p.currency === "RMB") return acc + p.amount;
+		const rate = p.exchange_rate || 7.2;
 		return acc + p.amount * rate;
 	}, 0);
 	const suppliersPaidRMB = order.suppliers.reduce((acc, s$3) => {
@@ -29019,12 +29052,20 @@ function CustomerPaymentSection({ order }) {
 			note: ""
 		});
 	};
-	const totalReceivedUSD = order.customer_payments.reduce((acc, p) => acc + p.amount, 0);
+	const currencySymbol = order.currency === "USD" ? "$" : "¥";
+	const totalReceivedInOrderCurrency = order.customer_payments.reduce((acc, p) => {
+		if (p.currency === order.currency) return acc + p.amount;
+		const rate = p.exchange_rate || 7.2;
+		if (order.currency === "USD" && p.currency === "RMB") return acc + p.amount / rate;
+		if (order.currency === "RMB" && p.currency === "USD") return acc + p.amount * rate;
+		return acc + p.amount;
+	}, 0);
 	const totalReceivedRMB = order.customer_payments.reduce((acc, p) => {
-		const rate = p.exchange_rate || 0;
+		if (p.currency === "RMB") return acc + p.amount;
+		const rate = p.exchange_rate || 7.2;
 		return acc + p.amount * rate;
 	}, 0);
-	const balanceUSD = order.total_value - totalReceivedUSD;
+	const balance = order.total_value - totalReceivedInOrderCurrency;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
 		className: "overflow-hidden",
 		children: [
@@ -29033,7 +29074,7 @@ function CustomerPaymentSection({ order }) {
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 					className: "text-lg",
 					children: "Pagamentos do Cliente"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Registre os pagamentos recebidos em USD." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Dialog, {
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Registre os pagamentos recebidos." })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Dialog, {
 					open: isOpen,
 					onOpenChange: setIsOpen,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTrigger, {
@@ -29068,10 +29109,13 @@ function CustomerPaymentSection({ order }) {
 												...newPayment,
 												currency: v
 											}),
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 												value: "USD",
 												children: "USD"
-											}) })]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+												value: "RMB",
+												children: "RMB"
+											})] })]
 										})]
 									})]
 								}),
@@ -29079,11 +29123,11 @@ function CustomerPaymentSection({ order }) {
 									className: "grid grid-cols-2 gap-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label$1, { children: "Valor (USD)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label$1, { children: "Valor Recebido" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "relative",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 												className: "absolute left-3 top-2.5 text-muted-foreground text-sm",
-												children: "$"
+												children: newPayment.currency === "USD" ? "$" : "¥"
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 												type: "number",
 												placeholder: "0.00",
@@ -29145,29 +29189,45 @@ function CustomerPaymentSection({ order }) {
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "p-4 text-center",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
-							children: "Total Pedido (USD)"
+							children: [
+								"Total Pedido (",
+								order.currency,
+								")"
+							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "font-bold text-lg text-foreground",
-							children: ["$ ", order.total_value.toLocaleString()]
+							children: [
+								currencySymbol,
+								" ",
+								order.total_value.toLocaleString()
+							]
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "p-4 text-center",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
-							children: "Recebido (USD)"
+							children: [
+								"Recebido (",
+								order.currency,
+								")"
+							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "font-bold text-lg text-green-600",
-							children: ["$ ", totalReceivedUSD.toLocaleString()]
+							children: [
+								currencySymbol,
+								" ",
+								totalReceivedInOrderCurrency.toLocaleString(void 0, { maximumFractionDigits: 2 })
+							]
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "p-4 text-center bg-blue-50/30",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
-							children: "Recebido (RMB)"
+							children: "Recebido (RMB Total)"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "font-bold text-lg text-blue-600",
 							children: [
@@ -29179,12 +29239,20 @@ function CustomerPaymentSection({ order }) {
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "p-4 text-center",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
-							children: "A Receber (USD)"
+							children: [
+								"A Receber (",
+								order.currency,
+								")"
+							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: cn("font-bold text-lg", balanceUSD > 0 ? "text-red-600" : "text-muted-foreground"),
-							children: ["$ ", balanceUSD.toLocaleString()]
+							className: cn("font-bold text-lg", balance > 0 ? "text-red-600" : "text-muted-foreground"),
+							children: [
+								currencySymbol,
+								" ",
+								balance.toLocaleString(void 0, { maximumFractionDigits: 2 })
+							]
 						})]
 					})
 				]
@@ -29198,7 +29266,7 @@ function CustomerPaymentSection({ order }) {
 							className: "w-[120px]",
 							children: "Data"
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Valor (USD)" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Valor" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Câmbio" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Valor (RMB)" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Obs" }),
@@ -29213,7 +29281,7 @@ function CustomerPaymentSection({ order }) {
 					})
 				}) }) : order.customer_payments.map((payment) => {
 					const rate = payment.exchange_rate || 0;
-					const rmbValue = payment.amount * rate;
+					const rmbValue = payment.currency === "RMB" ? payment.amount : payment.amount * rate;
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
 						className: "hover:bg-muted/10",
 						children: [
@@ -29223,11 +29291,15 @@ function CustomerPaymentSection({ order }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 								className: "font-mono font-semibold",
-								children: ["$ ", payment.amount.toLocaleString()]
+								children: [
+									payment.currency === "USD" ? "$" : "¥",
+									" ",
+									payment.amount.toLocaleString()
+								]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 								className: "text-muted-foreground text-xs",
-								children: ["x ", rate.toFixed(4)]
+								children: payment.currency === "USD" ? `x ${rate.toFixed(4)}` : "-"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 								className: "font-mono text-blue-600 font-medium",
@@ -30173,7 +30245,14 @@ function OrderDetail() {
 			navigate("/orders-amount");
 		}
 	};
-	const totalReceived = order.customer_payments.reduce((acc, p) => acc + p.amount, 0);
+	const currencySymbol = order.currency === "USD" ? "$" : "¥";
+	const totalReceived = order.customer_payments.reduce((acc, p) => {
+		if (p.currency === order.currency) return acc + p.amount;
+		const rate = p.exchange_rate || 7.2;
+		if (order.currency === "USD" && p.currency === "RMB") return acc + p.amount / rate;
+		if (order.currency === "RMB" && p.currency === "USD") return acc + p.amount * rate;
+		return acc + p.amount;
+	}, 0);
 	const remainingBalance = order.total_value - totalReceived;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8 pb-10 max-w-7xl mx-auto animate-in fade-in duration-500",
@@ -30289,7 +30368,11 @@ function OrderDetail() {
 										children: "Valor Total (Contrato)"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: "font-medium",
-										children: ["$ ", order.total_value.toLocaleString()]
+										children: [
+											currencySymbol,
+											" ",
+											order.total_value.toLocaleString()
+										]
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -30299,7 +30382,11 @@ function OrderDetail() {
 										children: "Valor Recebido"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: "font-medium text-green-600",
-										children: ["$ ", totalReceived.toLocaleString()]
+										children: [
+											currencySymbol,
+											" ",
+											totalReceived.toLocaleString(void 0, { maximumFractionDigits: 2 })
+										]
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -30309,7 +30396,11 @@ function OrderDetail() {
 										children: "Saldo a Receber"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: cn("font-medium", remainingBalance > 0 ? "text-red-600" : "text-muted-foreground"),
-										children: ["$ ", remainingBalance.toLocaleString()]
+										children: [
+											currencySymbol,
+											" ",
+											remainingBalance.toLocaleString(void 0, { maximumFractionDigits: 2 })
+										]
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -35816,6 +35907,7 @@ var orderSchema = object({
 	invoice_no: string().min(1, "Fatura é obrigatória"),
 	order_date: string().min(1, "Data é obrigatória"),
 	total_value: number$3().min(0, "O valor deve ser positivo"),
+	currency: _enum(["USD", "RMB"]),
 	status: _enum([
 		"Awaiting Payment",
 		"In Production",
@@ -35839,6 +35931,7 @@ function OrderForm() {
 			invoice_no: "",
 			order_date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
 			total_value: 0,
+			currency: "USD",
 			status: "Awaiting Payment"
 		}
 	});
@@ -35849,6 +35942,7 @@ function OrderForm() {
 			invoice_no: existingOrder.invoice_no,
 			order_date: existingOrder.order_date,
 			total_value: existingOrder.total_value,
+			currency: existingOrder.currency,
 			status: existingOrder.status
 		});
 	}, [
@@ -35945,58 +36039,73 @@ function OrderForm() {
 							] })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-2 gap-4",
+							className: "grid grid-cols-2 gap-4 items-end",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
 								control: form.control,
 								name: "total_value",
 								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Valor Total (USD)" }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Valor do Pedido" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "relative",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "absolute left-3 top-2.5 text-muted-foreground",
-											children: "$"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											type: "number",
 											step: "0.01",
-											className: "pl-7",
 											...field
-										})]
+										})
 									}) }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormDescription, { children: "Valor total a receber do cliente." }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
 								] })
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
 								control: form.control,
-								name: "status",
+								name: "currency",
 								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Status Inicial" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Moeda" }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 										onValueChange: field.onChange,
 										defaultValue: field.value,
 										value: field.value,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Selecione" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-												value: "Awaiting Payment",
-												children: "Aguardando Pagamento"
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-												value: "In Production",
-												children: "Em Produção"
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-												value: "Shipped",
-												children: "Enviado"
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-												value: "Finished",
-												children: "Finalizado"
-											})
-										] })]
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Selecione" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "USD",
+											children: "USD ($)"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "RMB",
+											children: "RMB (¥)"
+										})] })]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
 								] })
 							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+							control: form.control,
+							name: "status",
+							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Status Inicial" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+									onValueChange: field.onChange,
+									defaultValue: field.value,
+									value: field.value,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Selecione" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Awaiting Payment",
+											children: "Aguardando Pagamento"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "In Production",
+											children: "Em Produção"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Shipped",
+											children: "Enviado"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Finished",
+											children: "Finalizado"
+										})
+									] })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+							] })
 						})
 					]
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -60634,4 +60743,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-B7Op8nYy.js.map
+//# sourceMappingURL=index-Dmht8XA4.js.map
