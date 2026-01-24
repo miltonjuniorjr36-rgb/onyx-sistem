@@ -7,20 +7,23 @@ interface ProfitSummaryProps {
 }
 
 export function ProfitSummary({ order }: ProfitSummaryProps) {
-  // Conversions for Profit Calculation (Standardize to RMB for calculation)
-  // Assumption: Order Exchange Rate is USD -> RMB
+  // Conversions for Profit Calculation
+  // We prioritize the individual payment exchange rate if available
 
   const toRMB = (amount: number, currency: string) => {
+    // For general conversion if not bound to a payment entry
     if (currency === 'RMB') return amount
     if (currency === 'USD') return amount * (order.exchange_rate || 7.2)
     return amount
   }
 
-  // 1. Customer Total Received
-  const customerReceivedRMB = order.customer_payments.reduce(
-    (acc, p) => acc + toRMB(p.amount, p.currency),
-    0,
-  )
+  // 1. Customer Total Received (RMB) - Based on actual payments * their specific rates
+  const customerReceivedRMB = order.customer_payments.reduce((acc, p) => {
+    const rate = p.exchange_rate || order.exchange_rate || 0
+    // If currency is already RMB (unlikely for customer but possible), use 1:1, else use rate
+    if (p.currency === 'RMB') return acc + p.amount
+    return acc + p.amount * rate
+  }, 0)
 
   // 2. Total Paid to Suppliers
   const suppliersPaidRMB = order.suppliers.reduce((acc, s) => {
@@ -117,7 +120,7 @@ export function ProfitSummary({ order }: ProfitSummaryProps) {
               grossProfitRMB >= 0 ? 'text-green-600' : 'text-red-600',
             )}
           >
-            Lucro Bruto Estimado
+            Lucro Bruto (Real)
           </CardTitle>
         </CardHeader>
         <CardContent>

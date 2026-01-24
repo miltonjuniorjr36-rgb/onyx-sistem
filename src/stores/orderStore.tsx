@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react'
-import { Order, Supplier, Payment, ExtraCost, Currency } from '@/types'
+import React, { createContext, useContext, useState } from 'react'
+import { Order, Supplier, Payment, ExtraCost } from '@/types'
 
 // Mock Data
 const MOCK_ORDERS: Order[] = [
@@ -19,6 +19,7 @@ const MOCK_ORDERS: Order[] = [
         date: '2024-01-16',
         amount: 20000,
         currency: 'USD',
+        exchange_rate: 7.22,
         note: 'Deposit',
       },
     ],
@@ -119,8 +120,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
       (acc, p) => acc + p.amount,
       0,
     )
-    // Assuming payments are same currency as order for simplicity of status check
-    // In real app, we would convert. Here we assume user enters correct currency or we compare raw values if currency matches.
 
     let newStatus = order.status
     if (totalReceived >= order.total_value) {

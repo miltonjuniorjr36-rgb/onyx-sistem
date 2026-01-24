@@ -13,6 +13,7 @@ export interface Payment {
   date: string
   amount: number
   currency: Currency
+  exchange_rate?: number
   note?: string
 }
 

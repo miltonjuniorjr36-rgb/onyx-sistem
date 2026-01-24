@@ -22,25 +22,73 @@ import {
   Cell,
 } from 'recharts'
 import useOrderStore from '@/stores/orderStore'
+import { startOfYear, format, parseISO } from 'date-fns'
 
 export default function OrderReports() {
   const { orders } = useOrderStore()
 
-  // Simplified chart data for demonstration
-  // Real implementation would aggregate data by month from all payments
-  const monthlyData = [
-    { month: 'Jan', usd: 45000, rmb: 120000 },
-    { month: 'Feb', usd: 32000, rmb: 95000 },
-    { month: 'Mar', usd: 58000, rmb: 150000 },
+  // Dynamic Chart Data Calculation
+  const monthlyDataMap: Record<
+    string,
+    { month: string; usd: number; rmb: number }
+  > = {}
+
+  // Initialize current year months
+  const currentYear = new Date().getFullYear()
+  for (let i = 0; i < 12; i++) {
+    const d = new Date(currentYear, i, 1)
+    const key = format(d, 'MMM')
+    monthlyDataMap[key] = { month: key, usd: 0, rmb: 0 }
+  }
+
+  orders.forEach((order) => {
+    // REVENUE CALCULATION: Strictly based on actual payments received (Total Received USD)
+    // We attribute the payment to the month it occurred
+    order.customer_payments.forEach((payment) => {
+      try {
+        const date = parseISO(payment.date)
+        // Only count if it's current year for this simple chart
+        if (date.getFullYear() === currentYear) {
+          const key = format(date, 'MMM')
+          if (monthlyDataMap[key]) {
+            monthlyDataMap[key].usd += payment.amount
+            // Calculate RMB based on payment rate
+            const rate = payment.exchange_rate || order.exchange_rate || 0
+            monthlyDataMap[key].rmb += payment.amount * rate
+          }
+        }
+      } catch (e) {
+        // ignore invalid dates
+      }
+    })
+  })
+
+  // Convert map to array and sort by month index
+  const monthOrder = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ]
+  const monthlyData = Object.values(monthlyDataMap).sort((a, b) => {
+    return monthOrder.indexOf(a.month) - monthOrder.indexOf(b.month)
+  })
 
   const chartConfig = {
     usd: {
-      label: 'USD (Volume)',
+      label: 'USD (Recebido)',
       color: 'hsl(var(--chart-1))',
     },
     rmb: {
-      label: 'RMB (Volume)',
+      label: 'RMB (Calculado)',
       color: 'hsl(var(--chart-2))',
     },
   }
@@ -49,6 +97,7 @@ export default function OrderReports() {
   const supplierVolume: Record<string, number> = {}
   orders.forEach((o) => {
     o.suppliers.forEach((s) => {
+      // Supplier volume based on total payable in RMB equivalent
       const val = s.currency === 'RMB' ? s.total_payable : s.total_payable * 7.2
       supplierVolume[s.name] = (supplierVolume[s.name] || 0) + val
     })
@@ -56,12 +105,15 @@ export default function OrderReports() {
 
   const pieData = Object.entries(supplierVolume)
     .map(([name, value]) => ({ name, value }))
+    .sort((a, b) => b.value - a.value)
     .slice(0, 5)
+
   const pieColors = [
     'hsl(var(--chart-1))',
     'hsl(var(--chart-2))',
     'hsl(var(--chart-3))',
     'hsl(var(--chart-4))',
+    'hsl(var(--chart-5))',
   ]
 
   return (
@@ -71,8 +123,10 @@ export default function OrderReports() {
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Volume Mensal (Exemplo)</CardTitle>
-            <CardDescription>Movimentação Estimada</CardDescription>
+            <CardTitle>Receita Mensal (Real)</CardTitle>
+            <CardDescription>
+              Baseado nos pagamentos efetivados em {currentYear}
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer
@@ -125,6 +179,7 @@ export default function OrderReports() {
                     ))}
                   </Pie>
                   <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+                  <ChartLegend content={<ChartLegendContent />} />
                 </PieChart>
               </ChartContainer>
             </div>
