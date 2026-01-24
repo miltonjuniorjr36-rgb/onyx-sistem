@@ -19015,6 +19015,52 @@ var Building = createLucideIcon("building", [
 		key: "1uxh74"
 	}]
 ]);
+var CalendarDays = createLucideIcon("calendar-days", [
+	["path", {
+		d: "M8 2v4",
+		key: "1cmpym"
+	}],
+	["path", {
+		d: "M16 2v4",
+		key: "4m81vk"
+	}],
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "4",
+		rx: "2",
+		key: "1hopcy"
+	}],
+	["path", {
+		d: "M3 10h18",
+		key: "8toen8"
+	}],
+	["path", {
+		d: "M8 14h.01",
+		key: "6423bh"
+	}],
+	["path", {
+		d: "M12 14h.01",
+		key: "1etili"
+	}],
+	["path", {
+		d: "M16 14h.01",
+		key: "1gbofw"
+	}],
+	["path", {
+		d: "M8 18h.01",
+		key: "lrp35t"
+	}],
+	["path", {
+		d: "M12 18h.01",
+		key: "mhygvu"
+	}],
+	["path", {
+		d: "M16 18h.01",
+		key: "kzsmim"
+	}]
+]);
 var Calendar = createLucideIcon("calendar", [
 	["path", {
 		d: "M8 2v4",
@@ -24224,7 +24270,7 @@ function createSlot$1(ownerName) {
 	Slot2.displayName = `${ownerName}.Slot`;
 	return Slot2;
 }
-var Slot$1 = /* @__PURE__ */ createSlot$1("Slot");
+var Slot = /* @__PURE__ */ createSlot$1("Slot");
 /* @__NO_SIDE_EFFECTS__ */
 function createSlotClone(ownerName) {
 	const SlotClone = import_react.forwardRef((props, forwardedRef) => {
@@ -24314,7 +24360,7 @@ var buttonVariants = cva("inline-flex items-center justify-center gap-2 whitespa
 	}
 });
 var Button = import_react.forwardRef(({ className, variant, size: size$3, asChild = false, ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot$1 : "button", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot : "button", {
 		className: cn(buttonVariants({
 			variant,
 			size: size$3,
@@ -25857,7 +25903,7 @@ var SidebarGroup = import_react.forwardRef(({ className, ...props }, ref) => {
 });
 SidebarGroup.displayName = "SidebarGroup";
 var SidebarGroupLabel = import_react.forwardRef(({ className, asChild = false, ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot$1 : "div", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot : "div", {
 		ref,
 		"data-sidebar": "group-label",
 		className: cn("flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 outline-none ring-sidebar-ring transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0", "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0", className),
@@ -25866,7 +25912,7 @@ var SidebarGroupLabel = import_react.forwardRef(({ className, asChild = false, .
 });
 SidebarGroupLabel.displayName = "SidebarGroupLabel";
 var SidebarGroupAction = import_react.forwardRef(({ className, asChild = false, ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot$1 : "button", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot : "button", {
 		ref,
 		"data-sidebar": "group-action",
 		className: cn("absolute right-3 top-3.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground outline-none ring-sidebar-ring transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0", "after:absolute after:-inset-2 after:md:hidden", "group-data-[collapsible=icon]:hidden", className),
@@ -25913,7 +25959,7 @@ var sidebarMenuButtonVariants = cva("peer/menu-button flex w-full items-center g
 	}
 });
 var SidebarMenuButton = import_react.forwardRef(({ asChild = false, isActive = false, variant = "default", size: size$3 = "default", tooltip, className, ...props }, ref) => {
-	const Comp = asChild ? Slot$1 : "button";
+	const Comp = asChild ? Slot : "button";
 	const { isMobile, state } = useSidebar();
 	const button = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Comp, {
 		ref,
@@ -25940,7 +25986,7 @@ var SidebarMenuButton = import_react.forwardRef(({ asChild = false, isActive = f
 });
 SidebarMenuButton.displayName = "SidebarMenuButton";
 var SidebarMenuAction = import_react.forwardRef(({ className, asChild = false, showOnHover = false, ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot$1 : "button", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot : "button", {
 		ref,
 		"data-sidebar": "menu-action",
 		className: cn("absolute right-1 top-1.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground outline-none ring-sidebar-ring transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 peer-hover/menu-button:text-sidebar-accent-foreground [&>svg]:size-4 [&>svg]:shrink-0", "after:absolute after:-inset-2 after:md:hidden", "peer-data-[size=sm]/menu-button:top-1", "peer-data-[size=default]/menu-button:top-1.5", "peer-data-[size=lg]/menu-button:top-2.5", "group-data-[collapsible=icon]:hidden", showOnHover && "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 peer-data-[active=true]/menu-button:text-sidebar-accent-foreground md:opacity-0", className),
@@ -25988,7 +26034,7 @@ var SidebarMenuSubItem = import_react.forwardRef(({ ...props }, ref) => /* @__PU
 }));
 SidebarMenuSubItem.displayName = "SidebarMenuSubItem";
 var SidebarMenuSubButton = import_react.forwardRef(({ asChild = false, size: size$3 = "md", isActive, className, ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot$1 : "a", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot : "a", {
 		ref,
 		"data-sidebar": "menu-sub-button",
 		"data-size": size$3,
@@ -26193,6 +26239,7 @@ const OrderProvider = ({ children }) => {
 		if (currentUser) addLog(currentUser.name, currentUser.id, action, target);
 	};
 	const refreshOrderStatus = (order) => {
+		if (order.status === "Cancelled") return order;
 		const totalReceived = order.customer_payments.reduce((acc, p$1) => {
 			if (p$1.currency === order.currency) return acc + p$1.amount;
 			const rate = p$1.exchange_rate || 7.2;
@@ -27934,7 +27981,8 @@ const translations = {
 			no: "No",
 			warning: "Warning",
 			loading: "Loading",
-			select: "Select"
+			select: "Select",
+			clear_filters: "Clear Filters"
 		},
 		status: {
 			awaiting_payment: "Awaiting Payment",
@@ -27943,11 +27991,24 @@ const translations = {
 			finished: "Finished",
 			paid_total: "Paid Total",
 			paid_partial: "Paid Partial",
+			cancelled: "Cancelled",
 			active: "Active",
 			inactive: "Inactive",
 			unpaid: "Unpaid",
 			partial: "Partial",
 			paid: "Paid"
+		},
+		filters: {
+			customer: "Customer",
+			date_type: "Date Filter",
+			date_range: "Date Range",
+			specific_month: "Specific Month",
+			all_time: "All Time",
+			all_customers: "All Customers",
+			all_statuses: "All Statuses",
+			select_month: "Select Month",
+			select_year: "Select Year",
+			pick_date: "Pick a date"
 		},
 		dashboard: {
 			title: "Orders Dashboard",
@@ -27962,7 +28023,7 @@ const translations = {
 			in_progress: "In Progress",
 			total_registered: "Total Registered",
 			order_list: "Order List",
-			no_orders: "No orders found. Create a new order to start.",
+			no_orders: "No orders found for the selected filters.",
 			ref_date: "Ref / Date",
 			customer: "Customer",
 			invoice: "Invoice",
@@ -28192,7 +28253,8 @@ const translations = {
 			no: "Não",
 			warning: "Aviso",
 			loading: "Carregando",
-			select: "Selecionar"
+			select: "Selecionar",
+			clear_filters: "Limpar Filtros"
 		},
 		status: {
 			awaiting_payment: "Aguardando Pagto",
@@ -28201,11 +28263,24 @@ const translations = {
 			finished: "Finalizado",
 			paid_total: "Pago Total",
 			paid_partial: "Pago Parcial",
+			cancelled: "Cancelado",
 			active: "Ativo",
 			inactive: "Inativo",
 			unpaid: "Não Pago",
 			partial: "Parcial",
 			paid: "Pago"
+		},
+		filters: {
+			customer: "Cliente",
+			date_type: "Tipo de Data",
+			date_range: "Intervalo de Datas",
+			specific_month: "Mês Específico",
+			all_time: "Todo o Período",
+			all_customers: "Todos os Clientes",
+			all_statuses: "Todos os Status",
+			select_month: "Selecione o Mês",
+			select_year: "Selecione o Ano",
+			pick_date: "Selecione uma data"
 		},
 		dashboard: {
 			title: "Painel de Pedidos",
@@ -28220,7 +28295,7 @@ const translations = {
 			in_progress: "Em Andamento",
 			total_registered: "Total Registrado",
 			order_list: "Lista de Pedidos",
-			no_orders: "Nenhum pedido encontrado. Crie um novo para começar.",
+			no_orders: "Nenhum pedido encontrado com os filtros selecionados.",
 			ref_date: "Ref / Data",
 			customer: "Cliente",
 			invoice: "Invoice",
@@ -28450,7 +28525,8 @@ const translations = {
 			no: "否",
 			warning: "警告",
 			loading: "加载中",
-			select: "选择"
+			select: "选择",
+			clear_filters: "清除筛选"
 		},
 		status: {
 			awaiting_payment: "等待付款",
@@ -28459,11 +28535,24 @@ const translations = {
 			finished: "已完成",
 			paid_total: "全额支付",
 			paid_partial: "部分支付",
+			cancelled: "已取消",
 			active: "活跃",
 			inactive: "不活跃",
 			unpaid: "未付",
 			partial: "部分",
 			paid: "已付"
+		},
+		filters: {
+			customer: "客户",
+			date_type: "日期筛选",
+			date_range: "日期范围",
+			specific_month: "特定月份",
+			all_time: "所有时间",
+			all_customers: "所有客户",
+			all_statuses: "所有状态",
+			select_month: "选择月份",
+			select_year: "选择年份",
+			pick_date: "选择日期"
 		},
 		dashboard: {
 			title: "订单仪表板",
@@ -28478,7 +28567,7 @@ const translations = {
 			in_progress: "进行中",
 			total_registered: "总注册",
 			order_list: "订单列表",
-			no_orders: "未找到订单。创建一个新订单以开始。",
+			no_orders: "未找到符合所选筛选条件的订单。",
 			ref_date: "参考 / 日期",
 			customer: "客户",
 			invoice: "发票",
@@ -30773,333 +30862,6 @@ function OrdersTable({ orders }) {
 		}) })] })
 	});
 }
-var escapeXML = (str) => {
-	if (str === void 0 || str === null) return "";
-	return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
-};
-var formatDate = (date$2) => {
-	if (!date$2) return "";
-	const d = new Date(date$2);
-	if (isNaN(d.getTime())) return "";
-	return d.toISOString();
-};
-const exportToExcel = (sheets, filename) => {
-	try {
-		let xml = "<?xml version=\"1.0\"?>\n";
-		xml += "<?mso-application progid=\"Excel.Sheet\"?>\n";
-		xml += "<Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\"\n";
-		xml += " xmlns:o=\"urn:schemas-microsoft-com:office:office\"\n";
-		xml += " xmlns:x=\"urn:schemas-microsoft-com:office:excel\"\n";
-		xml += " xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\"\n";
-		xml += " xmlns:html=\"http://www.w3.org/TR/REC-html40\">\n";
-		xml += " <Styles>\n";
-		xml += "  <Style ss:ID=\"Default\" ss:Name=\"Normal\">\n";
-		xml += "   <Alignment ss:Vertical=\"Bottom\"/>\n";
-		xml += "   <Borders/>\n";
-		xml += "   <Font ss:FontName=\"Calibri\" x:Family=\"Swiss\" ss:Size=\"11\" ss:Color=\"#000000\"/>\n";
-		xml += "   <Interior/>\n";
-		xml += "   <NumberFormat/>\n";
-		xml += "   <Protection/>\n";
-		xml += "  </Style>\n";
-		xml += "  <Style ss:ID=\"Header\">\n";
-		xml += "   <Font ss:FontName=\"Calibri\" x:Family=\"Swiss\" ss:Size=\"11\" ss:Color=\"#FFFFFF\" ss:Bold=\"1\"/>\n";
-		xml += "   <Interior ss:Color=\"#4472C4\" ss:Pattern=\"Solid\"/>\n";
-		xml += "  </Style>\n";
-		xml += "  <Style ss:ID=\"Date\">\n";
-		xml += "   <NumberFormat ss:Format=\"Short Date\"/>\n";
-		xml += "  </Style>\n";
-		xml += "  <Style ss:ID=\"Decimal\">\n";
-		xml += "   <NumberFormat ss:Format=\"#,##0.00\"/>\n";
-		xml += "  </Style>\n";
-		xml += " </Styles>\n";
-		sheets.forEach((sheet) => {
-			xml += ` <Worksheet ss:Name="${escapeXML(sheet.name)}">\n`;
-			xml += "  <Table>\n";
-			sheet.columns.forEach((col) => {
-				xml += `   <Column ss:Width="${col.width || 100}"/>\n`;
-			});
-			xml += "   <Row>\n";
-			sheet.columns.forEach((col) => {
-				xml += `    <Cell ss:StyleID="Header"><Data ss:Type="String">${escapeXML(col.header)}</Data></Cell>\n`;
-			});
-			xml += "   </Row>\n";
-			sheet.data.forEach((row) => {
-				xml += "   <Row>\n";
-				sheet.columns.forEach((col) => {
-					let value = row[col.key];
-					let type = "String";
-					let styleID = "";
-					if (col.type === "Number") {
-						type = "Number";
-						styleID = "ss:StyleID=\"Decimal\"";
-						if (value === void 0 || value === null || isNaN(Number(value))) value = 0;
-					} else if (col.type === "DateTime") {
-						type = "DateTime";
-						styleID = "ss:StyleID=\"Date\"";
-						value = formatDate(value);
-						if (!value) {
-							type = "String";
-							value = "";
-							styleID = "";
-						}
-					} else {
-						type = "String";
-						if (value === void 0 || value === null) value = "";
-					}
-					xml += `    <Cell ${styleID}><Data ss:Type="${type}">${escapeXML(value)}</Data></Cell>\n`;
-				});
-				xml += "   </Row>\n";
-			});
-			xml += "  </Table>\n";
-			if (sheet.data.length > 0) {
-				xml += "  <WorksheetOptions xmlns=\"urn:schemas-microsoft-com:office:excel\">\n";
-				xml += "   <Selected/>\n";
-				xml += "   <FreezePanes/>\n";
-				xml += "   <FrozenNoSplit/>\n";
-				xml += "   <SplitHorizontal>1</SplitHorizontal>\n";
-				xml += "   <TopRowBottomPane>1</TopRowBottomPane>\n";
-				xml += `   <AutoFilter x:Range="R1C1:R1C${sheet.columns.length}" />\n`;
-				xml += "  </WorksheetOptions>\n";
-			}
-			xml += " </Worksheet>\n";
-		});
-		xml += "</Workbook>";
-		const blob = new Blob([xml], { type: "application/vnd.ms-excel" });
-		const link = document.createElement("a");
-		if (link.download !== void 0) {
-			const url = URL.createObjectURL(blob);
-			link.setAttribute("href", url);
-			link.setAttribute("download", filename.endsWith(".xls") ? filename : `${filename}.xls`);
-			link.style.visibility = "hidden";
-			document.body.appendChild(link);
-			link.click();
-			document.body.removeChild(link);
-			toast.success("Export started successfully");
-		}
-	} catch (error) {
-		console.error("Export failed", error);
-		toast.error("Failed to export data");
-	}
-};
-const exportToCSV = (data, filename) => {
-	try {
-		if (!data || data.length === 0) {
-			toast.error("No data to export");
-			return;
-		}
-		const headers = Object.keys(data[0]);
-		const csvContent = [headers.join(","), ...data.map((row) => headers.map((header) => {
-			const value = row[header];
-			const stringValue = value === null || value === void 0 ? "" : String(value);
-			if (stringValue.includes(",") || stringValue.includes("\"") || stringValue.includes("\n")) return `"${stringValue.replace(/"/g, "\"\"")}"`;
-			return stringValue;
-		}).join(","))].join("\n");
-		const blob = new Blob(["﻿" + csvContent], { type: "text/csv;charset=utf-8;" });
-		const link = document.createElement("a");
-		if (link.download !== void 0) {
-			const url = URL.createObjectURL(blob);
-			link.setAttribute("href", url);
-			link.setAttribute("download", filename.endsWith(".csv") ? filename : `${filename}.csv`);
-			link.style.visibility = "hidden";
-			document.body.appendChild(link);
-			link.click();
-			document.body.removeChild(link);
-			toast.success("CSV Export started successfully");
-		}
-	} catch (error) {
-		console.error("CSV Export failed", error);
-		toast.error("Failed to export CSV");
-	}
-};
-const prepareGlobalExportData = (orders, customers) => {
-	const ordersData = orders.map((order) => {
-		const toOrderCurrency = (amount, currency, rate = 7.2) => {
-			if (currency === order.currency) return amount;
-			if (order.currency === "USD" && currency === "RMB") return amount / rate;
-			if (order.currency === "RMB" && currency === "USD") return amount * rate;
-			return amount;
-		};
-		const totalReceived = order.customer_payments.reduce((sum, p$1) => {
-			return sum + toOrderCurrency(p$1.amount, p$1.currency, p$1.exchange_rate);
-		}, 0);
-		const outstanding = Math.max(0, order.total_value - totalReceived);
-		const fobCost = toOrderCurrency(order.fob_cost || 0, order.fob_currency || order.currency);
-		const supplierPayments = order.suppliers.reduce((sum, s$2) => {
-			return sum + s$2.payments.reduce((psum, p$1) => psum + toOrderCurrency(p$1.amount, p$1.currency, p$1.exchange_rate), 0);
-		}, 0);
-		const extraCosts = order.suppliers.reduce((sum, s$2) => {
-			return sum + s$2.extra_costs.reduce((esum, c) => esum + toOrderCurrency(c.amount, c.currency), 0);
-		}, 0);
-		const netProfit = order.total_value - fobCost - supplierPayments - extraCosts;
-		return {
-			internal_id: order.internal_id,
-			customer_name: order.customer_name,
-			order_date: order.order_date,
-			total_value: order.total_value,
-			currency: order.currency,
-			total_received: totalReceived,
-			outstanding_balance: outstanding,
-			fob_cost: order.fob_cost || 0,
-			supplier_payments: supplierPayments,
-			extra_costs: extraCosts,
-			net_profit: netProfit,
-			status: order.status
-		};
-	});
-	const ordersColumns = [
-		{
-			header: "Order ID",
-			key: "internal_id",
-			type: "String",
-			width: 100
-		},
-		{
-			header: "Customer Name",
-			key: "customer_name",
-			type: "String",
-			width: 150
-		},
-		{
-			header: "Order Date",
-			key: "order_date",
-			type: "DateTime",
-			width: 100
-		},
-		{
-			header: "Total Value",
-			key: "total_value",
-			type: "Number",
-			width: 100
-		},
-		{
-			header: "Currency",
-			key: "currency",
-			type: "String",
-			width: 60
-		},
-		{
-			header: "Total Received",
-			key: "total_received",
-			type: "Number",
-			width: 100
-		},
-		{
-			header: "Outstanding Balance",
-			key: "outstanding_balance",
-			type: "Number",
-			width: 120
-		},
-		{
-			header: "FOB Cost",
-			key: "fob_cost",
-			type: "Number",
-			width: 100
-		},
-		{
-			header: "Supplier Payments",
-			key: "supplier_payments",
-			type: "Number",
-			width: 120
-		},
-		{
-			header: "Extra Costs",
-			key: "extra_costs",
-			type: "Number",
-			width: 100
-		},
-		{
-			header: "Net Profit",
-			key: "net_profit",
-			type: "Number",
-			width: 100
-		},
-		{
-			header: "Status",
-			key: "status",
-			type: "String",
-			width: 120
-		}
-	];
-	const customersData = customers.map((customer) => {
-		const customerOrders = orders.filter((o$1) => o$1.customer_id === customer.id);
-		const totalOrders = customerOrders.length;
-		let totalValueUSD = 0;
-		let totalReceivedUSD = 0;
-		let lastOrderDate = "";
-		customerOrders.forEach((o$1) => {
-			const valUSD = o$1.currency === "USD" ? o$1.total_value : o$1.total_value / 7.2;
-			totalValueUSD += valUSD;
-			const recUSD = o$1.customer_payments.reduce((sum, p$1) => {
-				if (p$1.currency === "USD") return sum + p$1.amount;
-				return sum + p$1.amount / (p$1.exchange_rate || 7.2);
-			}, 0);
-			totalReceivedUSD += recUSD;
-			if (o$1.order_date > lastOrderDate) lastOrderDate = o$1.order_date;
-		});
-		const outstanding = Math.max(0, totalValueUSD - totalReceivedUSD);
-		return {
-			name: customer.name,
-			total_orders: totalOrders,
-			total_value: totalValueUSD,
-			total_received: totalReceivedUSD,
-			outstanding_balance: outstanding,
-			last_order_date: lastOrderDate,
-			notes: customer.notes || ""
-		};
-	});
-	return [{
-		name: "Orders",
-		columns: ordersColumns,
-		data: ordersData
-	}, {
-		name: "Customers",
-		columns: [
-			{
-				header: "Customer Name",
-				key: "name",
-				type: "String",
-				width: 150
-			},
-			{
-				header: "Total Orders",
-				key: "total_orders",
-				type: "Number",
-				width: 80
-			},
-			{
-				header: "Total Value (USD)",
-				key: "total_value",
-				type: "Number",
-				width: 120
-			},
-			{
-				header: "Total Received (USD)",
-				key: "total_received",
-				type: "Number",
-				width: 120
-			},
-			{
-				header: "Outstanding Balance (USD)",
-				key: "outstanding_balance",
-				type: "Number",
-				width: 150
-			},
-			{
-				header: "Last Order Date",
-				key: "last_order_date",
-				type: "DateTime",
-				width: 100
-			},
-			{
-				header: "Notes",
-				key: "notes",
-				type: "String",
-				width: 200
-			}
-		],
-		data: customersData
-	}];
-};
 function addDays(date$2, amount, options$1) {
 	const _date = toDate(date$2, options$1?.in);
 	if (isNaN(amount)) return constructFrom(options$1?.in || date$2, NaN);
@@ -32151,318 +31913,2521 @@ function setYear(date$2, year, options$1) {
 	date_.setFullYear(year);
 	return date_;
 }
-function OrdersList() {
-	const { orders } = orderStore_default();
-	const { customers } = useCustomerStore();
-	const { currentUser } = useUserStore();
-	const { t: t$1 } = useLanguage();
-	const [statusFilter, setStatusFilter] = (0, import_react.useState)("all");
-	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
-	const filteredOrders = (0, import_react.useMemo)(() => {
-		if (statusFilter === "all") return orders;
-		if (statusFilter === "partial") return orders.filter((o$1) => o$1.status === "Paid Partial" || o$1.status === "Partial");
-		if (statusFilter === "finished") return orders.filter((o$1) => o$1.status === "Paid Total" || o$1.status === "Finished");
-		return orders;
-	}, [orders, statusFilter]);
-	const financialSummary = (0, import_react.useMemo)(() => {
-		return orders.reduce((acc, order) => {
-			const orderValueUSD = order.currency === "USD" ? order.total_value : order.total_value / 7.2;
-			const receivedUSD = order.customer_payments.reduce((sum, p$1) => {
-				if (p$1.currency === "USD") return sum + p$1.amount;
-				const rate = p$1.exchange_rate || 7.2;
-				return sum + p$1.amount / rate;
-			}, 0);
-			const balanceUSD = Math.max(0, orderValueUSD - receivedUSD);
-			const committedPayableRMB = order.suppliers.reduce((sum, s$2) => {
-				return sum + (s$2.currency === "RMB" ? s$2.total_payable : s$2.total_payable * 7.2);
-			}, 0);
-			const paidSupplierRMB = order.suppliers.reduce((sum, s$2) => {
-				return sum + s$2.payments.reduce((pSum, p$1) => {
-					return pSum + (p$1.currency === "RMB" ? p$1.amount : p$1.amount * (p$1.exchange_rate || 7.2));
-				}, 0) + s$2.extra_costs.reduce((cSum, c) => {
-					return cSum + (c.currency === "RMB" ? c.amount : c.amount * 7.2);
-				}, 0);
-			}, 0);
-			return {
-				receivedUSD: acc.receivedUSD + receivedUSD,
-				receivableUSD: acc.receivableUSD + balanceUSD,
-				paidSupplierRMB: acc.paidSupplierRMB + paidSupplierRMB,
-				committedPayableRMB: acc.committedPayableRMB + committedPayableRMB
-			};
-		}, {
-			receivedUSD: 0,
-			receivableUSD: 0,
-			paidSupplierRMB: 0,
-			committedPayableRMB: 0
-		});
-	}, [orders]);
-	const handleExport = () => {
-		exportToExcel(prepareGlobalExportData(filteredOrders, customers), `orders_data_${format(/* @__PURE__ */ new Date(), "yyyy-MM-dd")}.xls`);
+function tzName(timeZone, date$2, format$1 = "long") {
+	return new Intl.DateTimeFormat("en-US", {
+		hour: "numeric",
+		timeZone,
+		timeZoneName: format$1
+	}).format(date$2).split(/\s/g).slice(2).join(" ");
+}
+var offsetFormatCache = {};
+var offsetCache = {};
+function tzOffset(timeZone, date$2) {
+	try {
+		const offsetStr = (offsetFormatCache[timeZone] ||= new Intl.DateTimeFormat("en-US", {
+			timeZone,
+			timeZoneName: "longOffset"
+		}).format)(date$2).split("GMT")[1];
+		if (offsetStr in offsetCache) return offsetCache[offsetStr];
+		return calcOffset(offsetStr, offsetStr.split(":"));
+	} catch {
+		if (timeZone in offsetCache) return offsetCache[timeZone];
+		const captures = timeZone?.match(offsetRe);
+		if (captures) return calcOffset(timeZone, captures.slice(1));
+		return NaN;
+	}
+}
+var offsetRe = /([+-]\d\d):?(\d\d)?/;
+function calcOffset(cacheStr, values) {
+	const hours = +(values[0] || 0);
+	const minutes = +(values[1] || 0);
+	const seconds = +(values[2] || 0) / 60;
+	return offsetCache[cacheStr] = hours * 60 + minutes > 0 ? hours * 60 + minutes + seconds : hours * 60 - minutes - seconds;
+}
+var TZDateMini = class TZDateMini extends Date {
+	constructor(...args) {
+		super();
+		if (args.length > 1 && typeof args[args.length - 1] === "string") this.timeZone = args.pop();
+		this.internal = /* @__PURE__ */ new Date();
+		if (isNaN(tzOffset(this.timeZone, this))) this.setTime(NaN);
+		else if (!args.length) this.setTime(Date.now());
+		else if (typeof args[0] === "number" && (args.length === 1 || args.length === 2 && typeof args[1] !== "number")) this.setTime(args[0]);
+		else if (typeof args[0] === "string") this.setTime(+new Date(args[0]));
+		else if (args[0] instanceof Date) this.setTime(+args[0]);
+		else {
+			this.setTime(+new Date(...args));
+			adjustToSystemTZ(this, NaN);
+			syncToInternal(this);
+		}
+	}
+	static tz(tz, ...args) {
+		return args.length ? new TZDateMini(...args, tz) : new TZDateMini(Date.now(), tz);
+	}
+	withTimeZone(timeZone) {
+		return new TZDateMini(+this, timeZone);
+	}
+	getTimezoneOffset() {
+		const offset$3 = -tzOffset(this.timeZone, this);
+		return offset$3 > 0 ? Math.floor(offset$3) : Math.ceil(offset$3);
+	}
+	setTime(time$2) {
+		Date.prototype.setTime.apply(this, arguments);
+		syncToInternal(this);
+		return +this;
+	}
+	[Symbol.for("constructDateFrom")](date$2) {
+		return new TZDateMini(+new Date(date$2), this.timeZone);
+	}
+};
+var re = /^(get|set)(?!UTC)/;
+Object.getOwnPropertyNames(Date.prototype).forEach((method) => {
+	if (!re.test(method)) return;
+	const utcMethod = method.replace(re, "$1UTC");
+	if (!TZDateMini.prototype[utcMethod]) return;
+	if (method.startsWith("get")) TZDateMini.prototype[method] = function() {
+		return this.internal[utcMethod]();
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-8 animate-in fade-in duration-500",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex flex-col gap-4 md:flex-row md:items-center md:justify-between",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-					className: "text-3xl font-bold tracking-tight",
-					children: t$1("dashboard.title")
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-muted-foreground mt-1",
-					children: t$1("dashboard.subtitle")
-				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-3",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-							variant: "outline",
-							className: "gap-2",
-							onClick: handleExport,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4" }), " Export"]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-							to: "/orders-amount/reports",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-								variant: "outline",
-								className: "gap-2",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingUp, { className: "h-4 w-4" }),
-									" ",
-									t$1("nav.reports")
-								]
-							})
-						}),
-						canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-							to: "/orders-amount/new",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-								className: "gap-2 shadow-md",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
-									" ",
-									t$1("order_form.title_new")
-								]
-							})
-						})
-					]
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrdersStats, {
-				financialSummary,
-				activeOrdersCount: orders.filter((o$1) => o$1.status !== "Finished" && o$1.status !== "Paid Total").length,
-				totalOrdersCount: orders.length
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-xl border bg-card shadow-sm overflow-hidden",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "p-4 border-b flex justify-between items-center bg-muted/30",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
-						className: "font-semibold flex items-center gap-2",
-						children: [t$1("dashboard.order_list"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-							variant: "secondary",
-							className: "text-xs font-normal",
-							children: filteredOrders.length
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenu, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuTrigger, {
-						asChild: true,
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-							variant: "outline",
-							size: "sm",
-							className: "h-8 gap-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "h-3.5 w-3.5" }), statusFilter === "all" ? t$1("common.all") : statusFilter === "partial" ? t$1("status.partial") : t$1("status.finished")]
-						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuContent, {
-						align: "end",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, {
-								onClick: () => setStatusFilter("all"),
-								children: t$1("common.all")
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, {
-								onClick: () => setStatusFilter("partial"),
-								children: t$1("status.partial")
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuItem, {
-								onClick: () => setStatusFilter("finished"),
-								children: t$1("status.finished")
-							})
-						]
-					})] })]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrdersTable, { orders: filteredOrders })]
-			})
-		]
+	else {
+		TZDateMini.prototype[method] = function() {
+			Date.prototype[utcMethod].apply(this.internal, arguments);
+			syncFromInternal(this);
+			return +this;
+		};
+		TZDateMini.prototype[utcMethod] = function() {
+			Date.prototype[utcMethod].apply(this, arguments);
+			syncToInternal(this);
+			return +this;
+		};
+	}
+});
+function syncToInternal(date$2) {
+	date$2.internal.setTime(+date$2);
+	date$2.internal.setUTCSeconds(date$2.internal.getUTCSeconds() - Math.round(-tzOffset(date$2.timeZone, date$2) * 60));
+}
+function syncFromInternal(date$2) {
+	Date.prototype.setFullYear.call(date$2, date$2.internal.getUTCFullYear(), date$2.internal.getUTCMonth(), date$2.internal.getUTCDate());
+	Date.prototype.setHours.call(date$2, date$2.internal.getUTCHours(), date$2.internal.getUTCMinutes(), date$2.internal.getUTCSeconds(), date$2.internal.getUTCMilliseconds());
+	adjustToSystemTZ(date$2);
+}
+function adjustToSystemTZ(date$2) {
+	const baseOffset = tzOffset(date$2.timeZone, date$2);
+	const offset$3 = baseOffset > 0 ? Math.floor(baseOffset) : Math.ceil(baseOffset);
+	const prevHour = /* @__PURE__ */ new Date(+date$2);
+	prevHour.setUTCHours(prevHour.getUTCHours() - 1);
+	const systemOffset = -(/* @__PURE__ */ new Date(+date$2)).getTimezoneOffset();
+	const systemDSTChange = systemOffset - -(/* @__PURE__ */ new Date(+prevHour)).getTimezoneOffset();
+	const dstShift = Date.prototype.getHours.apply(date$2) !== date$2.internal.getUTCHours();
+	if (systemDSTChange && dstShift) date$2.internal.setUTCMinutes(date$2.internal.getUTCMinutes() + systemDSTChange);
+	const offsetDiff = systemOffset - offset$3;
+	if (offsetDiff) Date.prototype.setUTCMinutes.call(date$2, Date.prototype.getUTCMinutes.call(date$2) + offsetDiff);
+	const systemDate = /* @__PURE__ */ new Date(+date$2);
+	systemDate.setUTCSeconds(0);
+	const systemSecondsOffset = systemOffset > 0 ? systemDate.getSeconds() : (systemDate.getSeconds() - 60) % 60;
+	const secondsOffset = Math.round(-(tzOffset(date$2.timeZone, date$2) * 60)) % 60;
+	if (secondsOffset || systemSecondsOffset) {
+		date$2.internal.setUTCSeconds(date$2.internal.getUTCSeconds() + secondsOffset);
+		Date.prototype.setUTCSeconds.call(date$2, Date.prototype.getUTCSeconds.call(date$2) + secondsOffset + systemSecondsOffset);
+	}
+	const postBaseOffset = tzOffset(date$2.timeZone, date$2);
+	const postOffset = postBaseOffset > 0 ? Math.floor(postBaseOffset) : Math.ceil(postBaseOffset);
+	const postOffsetDiff = -(/* @__PURE__ */ new Date(+date$2)).getTimezoneOffset() - postOffset;
+	const offsetChanged = postOffset !== offset$3;
+	const postDiff = postOffsetDiff - offsetDiff;
+	if (offsetChanged && postDiff) {
+		Date.prototype.setUTCMinutes.call(date$2, Date.prototype.getUTCMinutes.call(date$2) + postDiff);
+		const newBaseOffset = tzOffset(date$2.timeZone, date$2);
+		const offsetChange = postOffset - (newBaseOffset > 0 ? Math.floor(newBaseOffset) : Math.ceil(newBaseOffset));
+		if (offsetChange) {
+			date$2.internal.setUTCMinutes(date$2.internal.getUTCMinutes() + offsetChange);
+			Date.prototype.setUTCMinutes.call(date$2, Date.prototype.getUTCMinutes.call(date$2) + offsetChange);
+		}
+	}
+}
+var TZDate = class TZDate extends TZDateMini {
+	static tz(tz, ...args) {
+		return args.length ? new TZDate(...args, tz) : new TZDate(Date.now(), tz);
+	}
+	toISOString() {
+		const [sign, hours, minutes] = this.tzComponents();
+		const tz = `${sign}${hours}:${minutes}`;
+		return this.internal.toISOString().slice(0, -1) + tz;
+	}
+	toString() {
+		return `${this.toDateString()} ${this.toTimeString()}`;
+	}
+	toDateString() {
+		const [day, date$2, month, year] = this.internal.toUTCString().split(" ");
+		return `${day?.slice(0, -1)} ${month} ${date$2} ${year}`;
+	}
+	toTimeString() {
+		const time$2 = this.internal.toUTCString().split(" ")[4];
+		const [sign, hours, minutes] = this.tzComponents();
+		return `${time$2} GMT${sign}${hours}${minutes} (${tzName(this.timeZone, this)})`;
+	}
+	toLocaleString(locales$1, options$1) {
+		return Date.prototype.toLocaleString.call(this, locales$1, {
+			...options$1,
+			timeZone: options$1?.timeZone || this.timeZone
+		});
+	}
+	toLocaleDateString(locales$1, options$1) {
+		return Date.prototype.toLocaleDateString.call(this, locales$1, {
+			...options$1,
+			timeZone: options$1?.timeZone || this.timeZone
+		});
+	}
+	toLocaleTimeString(locales$1, options$1) {
+		return Date.prototype.toLocaleTimeString.call(this, locales$1, {
+			...options$1,
+			timeZone: options$1?.timeZone || this.timeZone
+		});
+	}
+	tzComponents() {
+		const offset$3 = this.getTimezoneOffset();
+		return [
+			offset$3 > 0 ? "-" : "+",
+			String(Math.floor(Math.abs(offset$3) / 60)).padStart(2, "0"),
+			String(Math.abs(offset$3) % 60).padStart(2, "0")
+		];
+	}
+	withTimeZone(timeZone) {
+		return new TZDate(+this, timeZone);
+	}
+	[Symbol.for("constructDateFrom")](date$2) {
+		return new TZDate(+new Date(date$2), this.timeZone);
+	}
+};
+var FIVE_WEEKS = 5;
+var FOUR_WEEKS = 4;
+function getBroadcastWeeksInMonth(month, dateLib) {
+	const firstDayOfMonth = dateLib.startOfMonth(month);
+	const firstDayOfWeek = firstDayOfMonth.getDay() > 0 ? firstDayOfMonth.getDay() : 7;
+	const broadcastStartDate = dateLib.addDays(month, -firstDayOfWeek + 1);
+	const lastDateOfLastWeek = dateLib.addDays(broadcastStartDate, FIVE_WEEKS * 7 - 1);
+	return dateLib.getMonth(month) === dateLib.getMonth(lastDateOfLastWeek) ? FIVE_WEEKS : FOUR_WEEKS;
+}
+function startOfBroadcastWeek(date$2, dateLib) {
+	const firstOfMonth = dateLib.startOfMonth(date$2);
+	const dayOfWeek = firstOfMonth.getDay();
+	if (dayOfWeek === 1) return firstOfMonth;
+	else if (dayOfWeek === 0) return dateLib.addDays(firstOfMonth, -6);
+	else return dateLib.addDays(firstOfMonth, -1 * (dayOfWeek - 1));
+}
+function endOfBroadcastWeek(date$2, dateLib) {
+	const startDate = startOfBroadcastWeek(date$2, dateLib);
+	const numberOfWeeks = getBroadcastWeeksInMonth(date$2, dateLib);
+	return dateLib.addDays(startDate, numberOfWeeks * 7 - 1);
+}
+const enUS = {
+	...enUS$1,
+	labels: {
+		labelDayButton: (date$2, modifiers, options$1, dateLib) => {
+			let formatDate$1;
+			if (dateLib && typeof dateLib.format === "function") formatDate$1 = dateLib.format.bind(dateLib);
+			else formatDate$1 = (d, pattern) => format(d, pattern, {
+				locale: enUS$1,
+				...options$1
+			});
+			let label = formatDate$1(date$2, "PPPP");
+			if (modifiers.today) label = `Today, ${label}`;
+			if (modifiers.selected) label = `${label}, selected`;
+			return label;
+		},
+		labelMonthDropdown: "Choose the Month",
+		labelNext: "Go to the Next Month",
+		labelPrevious: "Go to the Previous Month",
+		labelWeekNumber: (weekNumber) => `Week ${weekNumber}`,
+		labelYearDropdown: "Choose the Year",
+		labelGrid: (date$2, options$1, dateLib) => {
+			let formatDate$1;
+			if (dateLib && typeof dateLib.format === "function") formatDate$1 = dateLib.format.bind(dateLib);
+			else formatDate$1 = (d, pattern) => format(d, pattern, {
+				locale: enUS$1,
+				...options$1
+			});
+			return formatDate$1(date$2, "LLLL yyyy");
+		},
+		labelGridcell: (date$2, modifiers, options$1, dateLib) => {
+			let formatDate$1;
+			if (dateLib && typeof dateLib.format === "function") formatDate$1 = dateLib.format.bind(dateLib);
+			else formatDate$1 = (d, pattern) => format(d, pattern, {
+				locale: enUS$1,
+				...options$1
+			});
+			let label = formatDate$1(date$2, "PPPP");
+			if (modifiers?.today) label = `Today, ${label}`;
+			return label;
+		},
+		labelNav: "Navigation bar",
+		labelWeekNumberHeader: "Week Number",
+		labelWeekday: (date$2, options$1, dateLib) => {
+			let formatDate$1;
+			if (dateLib && typeof dateLib.format === "function") formatDate$1 = dateLib.format.bind(dateLib);
+			else formatDate$1 = (d, pattern) => format(d, pattern, {
+				locale: enUS$1,
+				...options$1
+			});
+			return formatDate$1(date$2, "cccc");
+		}
+	}
+};
+var DateLib = class DateLib {
+	constructor(options$1, overrides) {
+		this.Date = Date;
+		this.today = () => {
+			if (this.overrides?.today) return this.overrides.today();
+			if (this.options.timeZone) return TZDate.tz(this.options.timeZone);
+			return new this.Date();
+		};
+		this.newDate = (year, monthIndex, date$2) => {
+			if (this.overrides?.newDate) return this.overrides.newDate(year, monthIndex, date$2);
+			if (this.options.timeZone) return new TZDate(year, monthIndex, date$2, this.options.timeZone);
+			return new Date(year, monthIndex, date$2);
+		};
+		this.addDays = (date$2, amount) => {
+			return this.overrides?.addDays ? this.overrides.addDays(date$2, amount) : addDays(date$2, amount);
+		};
+		this.addMonths = (date$2, amount) => {
+			return this.overrides?.addMonths ? this.overrides.addMonths(date$2, amount) : addMonths(date$2, amount);
+		};
+		this.addWeeks = (date$2, amount) => {
+			return this.overrides?.addWeeks ? this.overrides.addWeeks(date$2, amount) : addWeeks(date$2, amount);
+		};
+		this.addYears = (date$2, amount) => {
+			return this.overrides?.addYears ? this.overrides.addYears(date$2, amount) : addYears(date$2, amount);
+		};
+		this.differenceInCalendarDays = (dateLeft, dateRight) => {
+			return this.overrides?.differenceInCalendarDays ? this.overrides.differenceInCalendarDays(dateLeft, dateRight) : differenceInCalendarDays(dateLeft, dateRight);
+		};
+		this.differenceInCalendarMonths = (dateLeft, dateRight) => {
+			return this.overrides?.differenceInCalendarMonths ? this.overrides.differenceInCalendarMonths(dateLeft, dateRight) : differenceInCalendarMonths(dateLeft, dateRight);
+		};
+		this.eachMonthOfInterval = (interval) => {
+			return this.overrides?.eachMonthOfInterval ? this.overrides.eachMonthOfInterval(interval) : eachMonthOfInterval(interval);
+		};
+		this.eachYearOfInterval = (interval) => {
+			const years = this.overrides?.eachYearOfInterval ? this.overrides.eachYearOfInterval(interval) : eachYearOfInterval(interval);
+			const uniqueYears = new Set(years.map((d) => this.getYear(d)));
+			if (uniqueYears.size === years.length) return years;
+			const yearsArray = [];
+			uniqueYears.forEach((y) => {
+				yearsArray.push(new Date(y, 0, 1));
+			});
+			return yearsArray;
+		};
+		this.endOfBroadcastWeek = (date$2) => {
+			return this.overrides?.endOfBroadcastWeek ? this.overrides.endOfBroadcastWeek(date$2) : endOfBroadcastWeek(date$2, this);
+		};
+		this.endOfISOWeek = (date$2) => {
+			return this.overrides?.endOfISOWeek ? this.overrides.endOfISOWeek(date$2) : endOfISOWeek(date$2);
+		};
+		this.endOfMonth = (date$2) => {
+			return this.overrides?.endOfMonth ? this.overrides.endOfMonth(date$2) : endOfMonth(date$2);
+		};
+		this.endOfWeek = (date$2, options$2) => {
+			return this.overrides?.endOfWeek ? this.overrides.endOfWeek(date$2, options$2) : endOfWeek(date$2, this.options);
+		};
+		this.endOfYear = (date$2) => {
+			return this.overrides?.endOfYear ? this.overrides.endOfYear(date$2) : endOfYear(date$2);
+		};
+		this.format = (date$2, formatStr, _options) => {
+			const formatted = this.overrides?.format ? this.overrides.format(date$2, formatStr, this.options) : format(date$2, formatStr, this.options);
+			if (this.options.numerals && this.options.numerals !== "latn") return this.replaceDigits(formatted);
+			return formatted;
+		};
+		this.getISOWeek = (date$2) => {
+			return this.overrides?.getISOWeek ? this.overrides.getISOWeek(date$2) : getISOWeek(date$2);
+		};
+		this.getMonth = (date$2, _options) => {
+			return this.overrides?.getMonth ? this.overrides.getMonth(date$2, this.options) : getMonth(date$2, this.options);
+		};
+		this.getYear = (date$2, _options) => {
+			return this.overrides?.getYear ? this.overrides.getYear(date$2, this.options) : getYear(date$2, this.options);
+		};
+		this.getWeek = (date$2, _options) => {
+			return this.overrides?.getWeek ? this.overrides.getWeek(date$2, this.options) : getWeek(date$2, this.options);
+		};
+		this.isAfter = (date$2, dateToCompare) => {
+			return this.overrides?.isAfter ? this.overrides.isAfter(date$2, dateToCompare) : isAfter(date$2, dateToCompare);
+		};
+		this.isBefore = (date$2, dateToCompare) => {
+			return this.overrides?.isBefore ? this.overrides.isBefore(date$2, dateToCompare) : isBefore(date$2, dateToCompare);
+		};
+		this.isDate = (value) => {
+			return this.overrides?.isDate ? this.overrides.isDate(value) : isDate(value);
+		};
+		this.isSameDay = (dateLeft, dateRight) => {
+			return this.overrides?.isSameDay ? this.overrides.isSameDay(dateLeft, dateRight) : isSameDay(dateLeft, dateRight);
+		};
+		this.isSameMonth = (dateLeft, dateRight) => {
+			return this.overrides?.isSameMonth ? this.overrides.isSameMonth(dateLeft, dateRight) : isSameMonth(dateLeft, dateRight);
+		};
+		this.isSameYear = (dateLeft, dateRight) => {
+			return this.overrides?.isSameYear ? this.overrides.isSameYear(dateLeft, dateRight) : isSameYear(dateLeft, dateRight);
+		};
+		this.max = (dates) => {
+			return this.overrides?.max ? this.overrides.max(dates) : max(dates);
+		};
+		this.min = (dates) => {
+			return this.overrides?.min ? this.overrides.min(dates) : min(dates);
+		};
+		this.setMonth = (date$2, month) => {
+			return this.overrides?.setMonth ? this.overrides.setMonth(date$2, month) : setMonth(date$2, month);
+		};
+		this.setYear = (date$2, year) => {
+			return this.overrides?.setYear ? this.overrides.setYear(date$2, year) : setYear(date$2, year);
+		};
+		this.startOfBroadcastWeek = (date$2, _dateLib) => {
+			return this.overrides?.startOfBroadcastWeek ? this.overrides.startOfBroadcastWeek(date$2, this) : startOfBroadcastWeek(date$2, this);
+		};
+		this.startOfDay = (date$2) => {
+			return this.overrides?.startOfDay ? this.overrides.startOfDay(date$2) : startOfDay(date$2);
+		};
+		this.startOfISOWeek = (date$2) => {
+			return this.overrides?.startOfISOWeek ? this.overrides.startOfISOWeek(date$2) : startOfISOWeek(date$2);
+		};
+		this.startOfMonth = (date$2) => {
+			return this.overrides?.startOfMonth ? this.overrides.startOfMonth(date$2) : startOfMonth(date$2);
+		};
+		this.startOfWeek = (date$2, _options) => {
+			return this.overrides?.startOfWeek ? this.overrides.startOfWeek(date$2, this.options) : startOfWeek(date$2, this.options);
+		};
+		this.startOfYear = (date$2) => {
+			return this.overrides?.startOfYear ? this.overrides.startOfYear(date$2) : startOfYear(date$2);
+		};
+		this.options = {
+			locale: enUS,
+			...options$1
+		};
+		this.overrides = overrides;
+	}
+	getDigitMap() {
+		const { numerals = "latn" } = this.options;
+		const formatter = new Intl.NumberFormat("en-US", { numberingSystem: numerals });
+		const digitMap = {};
+		for (let i$2 = 0; i$2 < 10; i$2++) digitMap[i$2.toString()] = formatter.format(i$2);
+		return digitMap;
+	}
+	replaceDigits(input) {
+		const digitMap = this.getDigitMap();
+		return input.replace(/\d/g, (digit) => digitMap[digit] || digit);
+	}
+	formatNumber(value) {
+		return this.replaceDigits(value.toString());
+	}
+	getMonthYearOrder() {
+		const code = this.options.locale?.code;
+		if (!code) return "month-first";
+		return DateLib.yearFirstLocales.has(code) ? "year-first" : "month-first";
+	}
+	formatMonthYear(date$2) {
+		const { locale, timeZone, numerals } = this.options;
+		const localeCode = locale?.code;
+		if (localeCode && DateLib.yearFirstLocales.has(localeCode)) try {
+			return new Intl.DateTimeFormat(localeCode, {
+				month: "long",
+				year: "numeric",
+				timeZone,
+				numberingSystem: numerals
+			}).format(date$2);
+		} catch {}
+		const pattern = this.getMonthYearOrder() === "year-first" ? "y LLLL" : "LLLL y";
+		return this.format(date$2, pattern);
+	}
+};
+DateLib.yearFirstLocales = new Set([
+	"eu",
+	"hu",
+	"ja",
+	"ja-Hira",
+	"ja-JP",
+	"ko",
+	"ko-KR",
+	"lt",
+	"lt-LT",
+	"lv",
+	"lv-LV",
+	"mn",
+	"mn-MN",
+	"zh",
+	"zh-CN",
+	"zh-HK",
+	"zh-TW"
+]);
+const defaultDateLib = new DateLib();
+var CalendarDay = class {
+	constructor(date$2, displayMonth, dateLib = defaultDateLib) {
+		this.date = date$2;
+		this.displayMonth = displayMonth;
+		this.outside = Boolean(displayMonth && !dateLib.isSameMonth(date$2, displayMonth));
+		this.dateLib = dateLib;
+		this.isoDate = dateLib.format(date$2, "yyyy-MM-dd");
+		this.displayMonthId = dateLib.format(displayMonth, "yyyy-MM");
+		this.dateMonthId = dateLib.format(date$2, "yyyy-MM");
+	}
+	isEqualTo(day) {
+		return this.dateLib.isSameDay(day.date, this.date) && this.dateLib.isSameMonth(day.displayMonth, this.displayMonth);
+	}
+};
+var CalendarMonth = class {
+	constructor(month, weeks) {
+		this.date = month;
+		this.weeks = weeks;
+	}
+};
+var CalendarWeek = class {
+	constructor(weekNumber, days) {
+		this.days = days;
+		this.weekNumber = weekNumber;
+	}
+};
+function Button$1(props) {
+	return import_react.createElement("button", { ...props });
+}
+function CaptionLabel(props) {
+	return import_react.createElement("span", { ...props });
+}
+function Chevron(props) {
+	const { size: size$3 = 24, orientation = "left", className } = props;
+	return import_react.createElement("svg", {
+		className,
+		width: size$3,
+		height: size$3,
+		viewBox: "0 0 24 24"
+	}, orientation === "up" && import_react.createElement("polygon", { points: "6.77 17 12.5 11.43 18.24 17 20 15.28 12.5 8 5 15.28" }), orientation === "down" && import_react.createElement("polygon", { points: "6.77 8 12.5 13.57 18.24 8 20 9.72 12.5 17 5 9.72" }), orientation === "left" && import_react.createElement("polygon", { points: "16 18.112 9.81111111 12 16 5.87733333 14.0888889 4 6 12 14.0888889 20" }), orientation === "right" && import_react.createElement("polygon", { points: "8 18.112 14.18888889 12 8 5.87733333 9.91111111 4 18 12 9.91111111 20" }));
+}
+function Day(props) {
+	const { day, modifiers, ...tdProps } = props;
+	return import_react.createElement("td", { ...tdProps });
+}
+function DayButton(props) {
+	const { day, modifiers, ...buttonProps } = props;
+	const ref = import_react.useRef(null);
+	import_react.useEffect(() => {
+		if (modifiers.focused) ref.current?.focus();
+	}, [modifiers.focused]);
+	return import_react.createElement("button", {
+		ref,
+		...buttonProps
 	});
 }
-function ProfitSummary({ order }) {
-	const { t: t$1 } = useLanguage();
-	const customerReceivedRMB = order.customer_payments.reduce((acc, p$1) => {
-		if (p$1.currency === "RMB") return acc + p$1.amount;
-		const rate = p$1.exchange_rate || 7.2;
-		return acc + p$1.amount * rate;
-	}, 0);
-	const suppliersPaidRMB = order.suppliers.reduce((acc, s$2) => {
-		return acc + s$2.payments.reduce((pAcc, p$1) => {
-			if (p$1.currency === "RMB") return pAcc + p$1.amount;
-			const rate = p$1.exchange_rate || 7.2;
-			return pAcc + p$1.amount * rate;
-		}, 0);
-	}, 0);
-	const extraCostsRMB = order.suppliers.reduce((acc, s$2) => {
-		return acc + s$2.extra_costs.reduce((cAcc, c) => {
-			if (c.currency === "RMB") return cAcc + c.amount;
-			return cAcc + c.amount * 7.2;
-		}, 0);
-	}, 0);
-	let fobCostRMB = 0;
-	if (order.fob_cost) if (order.fob_currency === "RMB") fobCostRMB = order.fob_cost;
-	else fobCostRMB = order.fob_cost * 7.2;
-	const grossProfitRMB = customerReceivedRMB - (suppliersPaidRMB + extraCostsRMB + fobCostRMB);
-	const profitMargin = customerReceivedRMB > 0 ? grossProfitRMB / customerReceivedRMB * 100 : 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "grid gap-4 sm:grid-cols-2 lg:grid-cols-5",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				className: "bg-blue-50/50 border-blue-100 shadow-sm",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-					className: "pb-2 p-4",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-						className: "text-xs font-bold uppercase tracking-wider text-blue-600",
-						children: t$1("profit.received_client")
-					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-					className: "p-4 pt-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "text-2xl font-bold text-blue-700",
-						children: [
-							"¥",
-							" ",
-							customerReceivedRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs text-muted-foreground mt-1",
-						children: t$1("profit.sum_converted")
-					})]
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				className: "bg-orange-50/50 border-orange-100 shadow-sm",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-					className: "pb-2 p-4",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-						className: "text-xs font-bold uppercase tracking-wider text-orange-600",
-						children: t$1("profit.paid_suppliers")
-					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-					className: "p-4 pt-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "text-2xl font-bold text-orange-700",
-						children: [
-							"¥",
-							" ",
-							suppliersPaidRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs text-muted-foreground mt-1",
-						children: t$1("profit.executed_payments")
-					})]
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				className: "bg-purple-50/50 border-purple-100 shadow-sm",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-					className: "pb-2 p-4",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-						className: "text-xs font-bold uppercase tracking-wider text-purple-600",
-						children: t$1("profit.extra_costs")
-					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-					className: "p-4 pt-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "text-2xl font-bold text-purple-700",
-						children: [
-							"¥",
-							" ",
-							extraCostsRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs text-muted-foreground mt-1",
-						children: t$1("profit.logistics_fees")
-					})]
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				className: "bg-teal-50/50 border-teal-100 shadow-sm",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-					className: "pb-2 p-4",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-						className: "text-xs font-bold uppercase tracking-wider text-teal-600",
-						children: t$1("profit.fob_cost")
-					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-					className: "p-4 pt-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "text-2xl font-bold text-teal-700",
-						children: [
-							"¥",
-							" ",
-							fobCostRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs text-muted-foreground mt-1",
-						children: t$1("profit.cost_tracking")
-					})]
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				className: cn("border-l-4 shadow-sm", grossProfitRMB >= 0 ? "border-l-green-500 bg-green-50/50 border-green-100" : "border-l-red-500 bg-red-50/50 border-red-100"),
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-					className: "pb-2 p-4",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-						className: cn("text-xs font-bold uppercase tracking-wider", grossProfitRMB >= 0 ? "text-green-600" : "text-red-600"),
-						children: t$1("profit.real_profit")
-					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-					className: "p-4 pt-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: cn("text-2xl font-bold", grossProfitRMB >= 0 ? "text-green-700" : "text-red-700"),
-						children: [
-							"¥",
-							" ",
-							grossProfitRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-xs text-muted-foreground mt-1 font-medium",
-						children: [
-							t$1("profit.margin"),
-							": ",
-							profitMargin.toFixed(1),
-							"%"
-						]
-					})]
-				})]
-			})
-		]
+var UI;
+(function(UI$1) {
+	UI$1["Root"] = "root";
+	UI$1["Chevron"] = "chevron";
+	UI$1["Day"] = "day";
+	UI$1["DayButton"] = "day_button";
+	UI$1["CaptionLabel"] = "caption_label";
+	UI$1["Dropdowns"] = "dropdowns";
+	UI$1["Dropdown"] = "dropdown";
+	UI$1["DropdownRoot"] = "dropdown_root";
+	UI$1["Footer"] = "footer";
+	UI$1["MonthGrid"] = "month_grid";
+	UI$1["MonthCaption"] = "month_caption";
+	UI$1["MonthsDropdown"] = "months_dropdown";
+	UI$1["Month"] = "month";
+	UI$1["Months"] = "months";
+	UI$1["Nav"] = "nav";
+	UI$1["NextMonthButton"] = "button_next";
+	UI$1["PreviousMonthButton"] = "button_previous";
+	UI$1["Week"] = "week";
+	UI$1["Weeks"] = "weeks";
+	UI$1["Weekday"] = "weekday";
+	UI$1["Weekdays"] = "weekdays";
+	UI$1["WeekNumber"] = "week_number";
+	UI$1["WeekNumberHeader"] = "week_number_header";
+	UI$1["YearsDropdown"] = "years_dropdown";
+})(UI || (UI = {}));
+var DayFlag;
+(function(DayFlag$1) {
+	DayFlag$1["disabled"] = "disabled";
+	DayFlag$1["hidden"] = "hidden";
+	DayFlag$1["outside"] = "outside";
+	DayFlag$1["focused"] = "focused";
+	DayFlag$1["today"] = "today";
+})(DayFlag || (DayFlag = {}));
+var SelectionState;
+(function(SelectionState$1) {
+	SelectionState$1["range_end"] = "range_end";
+	SelectionState$1["range_middle"] = "range_middle";
+	SelectionState$1["range_start"] = "range_start";
+	SelectionState$1["selected"] = "selected";
+})(SelectionState || (SelectionState = {}));
+var Animation;
+(function(Animation$1) {
+	Animation$1["weeks_before_enter"] = "weeks_before_enter";
+	Animation$1["weeks_before_exit"] = "weeks_before_exit";
+	Animation$1["weeks_after_enter"] = "weeks_after_enter";
+	Animation$1["weeks_after_exit"] = "weeks_after_exit";
+	Animation$1["caption_after_enter"] = "caption_after_enter";
+	Animation$1["caption_after_exit"] = "caption_after_exit";
+	Animation$1["caption_before_enter"] = "caption_before_enter";
+	Animation$1["caption_before_exit"] = "caption_before_exit";
+})(Animation || (Animation = {}));
+function Dropdown(props) {
+	const { options: options$1, className, components, classNames, ...selectProps } = props;
+	const cssClassSelect = [classNames[UI.Dropdown], className].join(" ");
+	const selectedOption = options$1?.find(({ value }) => value === selectProps.value);
+	return import_react.createElement("span", {
+		"data-disabled": selectProps.disabled,
+		className: classNames[UI.DropdownRoot]
+	}, import_react.createElement(components.Select, {
+		className: cssClassSelect,
+		...selectProps
+	}, options$1?.map(({ value, label, disabled }) => import_react.createElement(components.Option, {
+		key: value,
+		value,
+		disabled
+	}, label))), import_react.createElement("span", {
+		className: classNames[UI.CaptionLabel],
+		"aria-hidden": true
+	}, selectedOption?.label, import_react.createElement(components.Chevron, {
+		orientation: "down",
+		size: 18,
+		className: classNames[UI.Chevron]
+	})));
+}
+function DropdownNav(props) {
+	return import_react.createElement("div", { ...props });
+}
+function Footer(props) {
+	return import_react.createElement("div", { ...props });
+}
+function Month(props) {
+	const { calendarMonth, displayIndex, ...divProps } = props;
+	return import_react.createElement("div", { ...divProps }, props.children);
+}
+function MonthCaption(props) {
+	const { calendarMonth, displayIndex, ...divProps } = props;
+	return import_react.createElement("div", { ...divProps });
+}
+function MonthGrid(props) {
+	return import_react.createElement("table", { ...props });
+}
+function Months(props) {
+	return import_react.createElement("div", { ...props });
+}
+const dayPickerContext = (0, import_react.createContext)(void 0);
+function useDayPicker() {
+	const context = (0, import_react.useContext)(dayPickerContext);
+	if (context === void 0) throw new Error("useDayPicker() must be used within a custom component.");
+	return context;
+}
+function MonthsDropdown(props) {
+	const { components } = useDayPicker();
+	return import_react.createElement(components.Dropdown, { ...props });
+}
+function Nav(props) {
+	const { onPreviousClick, onNextClick, previousMonth, nextMonth, ...navProps } = props;
+	const { components, classNames, labels: { labelPrevious: labelPrevious$1, labelNext: labelNext$1 } } = useDayPicker();
+	const handleNextClick = (0, import_react.useCallback)((e) => {
+		if (nextMonth) onNextClick?.(e);
+	}, [nextMonth, onNextClick]);
+	const handlePreviousClick = (0, import_react.useCallback)((e) => {
+		if (previousMonth) onPreviousClick?.(e);
+	}, [previousMonth, onPreviousClick]);
+	return import_react.createElement("nav", { ...navProps }, import_react.createElement(components.PreviousMonthButton, {
+		type: "button",
+		className: classNames[UI.PreviousMonthButton],
+		tabIndex: previousMonth ? void 0 : -1,
+		"aria-disabled": previousMonth ? void 0 : true,
+		"aria-label": labelPrevious$1(previousMonth),
+		onClick: handlePreviousClick
+	}, import_react.createElement(components.Chevron, {
+		disabled: previousMonth ? void 0 : true,
+		className: classNames[UI.Chevron],
+		orientation: "left"
+	})), import_react.createElement(components.NextMonthButton, {
+		type: "button",
+		className: classNames[UI.NextMonthButton],
+		tabIndex: nextMonth ? void 0 : -1,
+		"aria-disabled": nextMonth ? void 0 : true,
+		"aria-label": labelNext$1(nextMonth),
+		onClick: handleNextClick
+	}, import_react.createElement(components.Chevron, {
+		disabled: nextMonth ? void 0 : true,
+		orientation: "right",
+		className: classNames[UI.Chevron]
+	})));
+}
+function NextMonthButton(props) {
+	const { components } = useDayPicker();
+	return import_react.createElement(components.Button, { ...props });
+}
+function Option(props) {
+	return import_react.createElement("option", { ...props });
+}
+function PreviousMonthButton(props) {
+	const { components } = useDayPicker();
+	return import_react.createElement(components.Button, { ...props });
+}
+function Root$2(props) {
+	const { rootRef, ...rest } = props;
+	return import_react.createElement("div", {
+		...rest,
+		ref: rootRef
 	});
 }
-var NAME = "Label";
-var Label$2 = import_react.forwardRef((props, forwardedRef) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive$1.label, {
+function Select$2(props) {
+	return import_react.createElement("select", { ...props });
+}
+function Week(props) {
+	const { week, ...trProps } = props;
+	return import_react.createElement("tr", { ...trProps });
+}
+function Weekday(props) {
+	return import_react.createElement("th", { ...props });
+}
+function Weekdays(props) {
+	return import_react.createElement("thead", { "aria-hidden": true }, import_react.createElement("tr", { ...props }));
+}
+function WeekNumber(props) {
+	const { week, ...thProps } = props;
+	return import_react.createElement("th", { ...thProps });
+}
+function WeekNumberHeader(props) {
+	return import_react.createElement("th", { ...props });
+}
+function Weeks(props) {
+	return import_react.createElement("tbody", { ...props });
+}
+function YearsDropdown(props) {
+	const { components } = useDayPicker();
+	return import_react.createElement(components.Dropdown, { ...props });
+}
+var custom_components_exports = /* @__PURE__ */ __export({
+	Button: () => Button$1,
+	CaptionLabel: () => CaptionLabel,
+	Chevron: () => Chevron,
+	Day: () => Day,
+	DayButton: () => DayButton,
+	Dropdown: () => Dropdown,
+	DropdownNav: () => DropdownNav,
+	Footer: () => Footer,
+	Month: () => Month,
+	MonthCaption: () => MonthCaption,
+	MonthGrid: () => MonthGrid,
+	Months: () => Months,
+	MonthsDropdown: () => MonthsDropdown,
+	Nav: () => Nav,
+	NextMonthButton: () => NextMonthButton,
+	Option: () => Option,
+	PreviousMonthButton: () => PreviousMonthButton,
+	Root: () => Root$2,
+	Select: () => Select$2,
+	Week: () => Week,
+	WeekNumber: () => WeekNumber,
+	WeekNumberHeader: () => WeekNumberHeader,
+	Weekday: () => Weekday,
+	Weekdays: () => Weekdays,
+	Weeks: () => Weeks,
+	YearsDropdown: () => YearsDropdown
+}, 1);
+function rangeIncludesDate(range, date$2, excludeEnds = false, dateLib = defaultDateLib) {
+	let { from, to } = range;
+	const { differenceInCalendarDays: differenceInCalendarDays$1, isSameDay: isSameDay$1 } = dateLib;
+	if (from && to) {
+		if (differenceInCalendarDays$1(to, from) < 0) [from, to] = [to, from];
+		return differenceInCalendarDays$1(date$2, from) >= (excludeEnds ? 1 : 0) && differenceInCalendarDays$1(to, date$2) >= (excludeEnds ? 1 : 0);
+	}
+	if (!excludeEnds && to) return isSameDay$1(to, date$2);
+	if (!excludeEnds && from) return isSameDay$1(from, date$2);
+	return false;
+}
+function isDateInterval(matcher) {
+	return Boolean(matcher && typeof matcher === "object" && "before" in matcher && "after" in matcher);
+}
+function isDateRange(value) {
+	return Boolean(value && typeof value === "object" && "from" in value);
+}
+function isDateAfterType(value) {
+	return Boolean(value && typeof value === "object" && "after" in value);
+}
+function isDateBeforeType(value) {
+	return Boolean(value && typeof value === "object" && "before" in value);
+}
+function isDayOfWeekType(value) {
+	return Boolean(value && typeof value === "object" && "dayOfWeek" in value);
+}
+function isDatesArray(value, dateLib) {
+	return Array.isArray(value) && value.every(dateLib.isDate);
+}
+function dateMatchModifiers(date$2, matchers, dateLib = defaultDateLib) {
+	const matchersArr = !Array.isArray(matchers) ? [matchers] : matchers;
+	const { isSameDay: isSameDay$1, differenceInCalendarDays: differenceInCalendarDays$1, isAfter: isAfter$1 } = dateLib;
+	return matchersArr.some((matcher) => {
+		if (typeof matcher === "boolean") return matcher;
+		if (dateLib.isDate(matcher)) return isSameDay$1(date$2, matcher);
+		if (isDatesArray(matcher, dateLib)) return matcher.some((matcherDate) => isSameDay$1(date$2, matcherDate));
+		if (isDateRange(matcher)) return rangeIncludesDate(matcher, date$2, false, dateLib);
+		if (isDayOfWeekType(matcher)) {
+			if (!Array.isArray(matcher.dayOfWeek)) return matcher.dayOfWeek === date$2.getDay();
+			return matcher.dayOfWeek.includes(date$2.getDay());
+		}
+		if (isDateInterval(matcher)) {
+			const diffBefore = differenceInCalendarDays$1(matcher.before, date$2);
+			const diffAfter = differenceInCalendarDays$1(matcher.after, date$2);
+			const isDayBefore = diffBefore > 0;
+			const isDayAfter = diffAfter < 0;
+			if (isAfter$1(matcher.before, matcher.after)) return isDayAfter && isDayBefore;
+			else return isDayBefore || isDayAfter;
+		}
+		if (isDateAfterType(matcher)) return differenceInCalendarDays$1(date$2, matcher.after) > 0;
+		if (isDateBeforeType(matcher)) return differenceInCalendarDays$1(matcher.before, date$2) > 0;
+		if (typeof matcher === "function") return matcher(date$2);
+		return false;
+	});
+}
+function createGetModifiers(days, props, navStart, navEnd, dateLib) {
+	const { disabled, hidden, modifiers, showOutsideDays, broadcastCalendar, today = dateLib.today() } = props;
+	const { isSameDay: isSameDay$1, isSameMonth: isSameMonth$1, startOfMonth: startOfMonth$1, isBefore: isBefore$1, endOfMonth: endOfMonth$1, isAfter: isAfter$1 } = dateLib;
+	const computedNavStart = navStart && startOfMonth$1(navStart);
+	const computedNavEnd = navEnd && endOfMonth$1(navEnd);
+	const internalModifiersMap = {
+		[DayFlag.focused]: [],
+		[DayFlag.outside]: [],
+		[DayFlag.disabled]: [],
+		[DayFlag.hidden]: [],
+		[DayFlag.today]: []
+	};
+	const customModifiersMap = {};
+	for (const day of days) {
+		const { date: date$2, displayMonth } = day;
+		const isOutside = Boolean(displayMonth && !isSameMonth$1(date$2, displayMonth));
+		const isBeforeNavStart = Boolean(computedNavStart && isBefore$1(date$2, computedNavStart));
+		const isAfterNavEnd = Boolean(computedNavEnd && isAfter$1(date$2, computedNavEnd));
+		const isDisabled = Boolean(disabled && dateMatchModifiers(date$2, disabled, dateLib));
+		const isHidden$1 = Boolean(hidden && dateMatchModifiers(date$2, hidden, dateLib)) || isBeforeNavStart || isAfterNavEnd || !broadcastCalendar && !showOutsideDays && isOutside || broadcastCalendar && showOutsideDays === false && isOutside;
+		const isToday = isSameDay$1(date$2, today);
+		if (isOutside) internalModifiersMap.outside.push(day);
+		if (isDisabled) internalModifiersMap.disabled.push(day);
+		if (isHidden$1) internalModifiersMap.hidden.push(day);
+		if (isToday) internalModifiersMap.today.push(day);
+		if (modifiers) Object.keys(modifiers).forEach((name) => {
+			const modifierValue = modifiers?.[name];
+			if (!(modifierValue ? dateMatchModifiers(date$2, modifierValue, dateLib) : false)) return;
+			if (customModifiersMap[name]) customModifiersMap[name].push(day);
+			else customModifiersMap[name] = [day];
+		});
+	}
+	return (day) => {
+		const dayFlags = {
+			[DayFlag.focused]: false,
+			[DayFlag.disabled]: false,
+			[DayFlag.hidden]: false,
+			[DayFlag.outside]: false,
+			[DayFlag.today]: false
+		};
+		const customModifiers = {};
+		for (const name in internalModifiersMap) dayFlags[name] = internalModifiersMap[name].some((d) => d === day);
+		for (const name in customModifiersMap) customModifiers[name] = customModifiersMap[name].some((d) => d === day);
+		return {
+			...dayFlags,
+			...customModifiers
+		};
+	};
+}
+function getClassNamesForModifiers(modifiers, classNames, modifiersClassNames = {}) {
+	return Object.entries(modifiers).filter(([, active]) => active === true).reduce((previousValue, [key]) => {
+		if (modifiersClassNames[key]) previousValue.push(modifiersClassNames[key]);
+		else if (classNames[DayFlag[key]]) previousValue.push(classNames[DayFlag[key]]);
+		else if (classNames[SelectionState[key]]) previousValue.push(classNames[SelectionState[key]]);
+		return previousValue;
+	}, [classNames[UI.Day]]);
+}
+function getComponents(customComponents) {
+	return {
+		...custom_components_exports,
+		...customComponents
+	};
+}
+function getDataAttributes(props) {
+	const dataAttributes = {
+		"data-mode": props.mode ?? void 0,
+		"data-required": "required" in props ? props.required : void 0,
+		"data-multiple-months": props.numberOfMonths && props.numberOfMonths > 1 || void 0,
+		"data-week-numbers": props.showWeekNumber || void 0,
+		"data-broadcast-calendar": props.broadcastCalendar || void 0,
+		"data-nav-layout": props.navLayout || void 0
+	};
+	Object.entries(props).forEach(([key, val]) => {
+		if (key.startsWith("data-")) dataAttributes[key] = val;
+	});
+	return dataAttributes;
+}
+function getDefaultClassNames() {
+	const classNames = {};
+	for (const key in UI) classNames[UI[key]] = `rdp-${UI[key]}`;
+	for (const key in DayFlag) classNames[DayFlag[key]] = `rdp-${DayFlag[key]}`;
+	for (const key in SelectionState) classNames[SelectionState[key]] = `rdp-${SelectionState[key]}`;
+	for (const key in Animation) classNames[Animation[key]] = `rdp-${Animation[key]}`;
+	return classNames;
+}
+function formatCaption(month, options$1, dateLib) {
+	return (dateLib ?? new DateLib(options$1)).formatMonthYear(month);
+}
+const formatMonthCaption = formatCaption;
+function formatDay(date$2, options$1, dateLib) {
+	return (dateLib ?? new DateLib(options$1)).format(date$2, "d");
+}
+function formatMonthDropdown(month, dateLib = defaultDateLib) {
+	return dateLib.format(month, "LLLL");
+}
+function formatWeekdayName(weekday, options$1, dateLib) {
+	return (dateLib ?? new DateLib(options$1)).format(weekday, "cccccc");
+}
+function formatWeekNumber(weekNumber, dateLib = defaultDateLib) {
+	if (weekNumber < 10) return dateLib.formatNumber(`0${weekNumber.toLocaleString()}`);
+	return dateLib.formatNumber(`${weekNumber.toLocaleString()}`);
+}
+function formatWeekNumberHeader() {
+	return ``;
+}
+function formatYearDropdown(year, dateLib = defaultDateLib) {
+	return dateLib.format(year, "yyyy");
+}
+const formatYearCaption = formatYearDropdown;
+var formatters_exports = /* @__PURE__ */ __export({
+	formatCaption: () => formatCaption,
+	formatDay: () => formatDay,
+	formatMonthCaption: () => formatMonthCaption,
+	formatMonthDropdown: () => formatMonthDropdown,
+	formatWeekNumber: () => formatWeekNumber,
+	formatWeekNumberHeader: () => formatWeekNumberHeader,
+	formatWeekdayName: () => formatWeekdayName,
+	formatYearCaption: () => formatYearCaption,
+	formatYearDropdown: () => formatYearDropdown
+}, 1);
+function getFormatters(customFormatters) {
+	if (customFormatters?.formatMonthCaption && !customFormatters.formatCaption) customFormatters.formatCaption = customFormatters.formatMonthCaption;
+	if (customFormatters?.formatYearCaption && !customFormatters.formatYearDropdown) customFormatters.formatYearDropdown = customFormatters.formatYearCaption;
+	return {
+		...formatters_exports,
+		...customFormatters
+	};
+}
+function labelDayButton(date$2, modifiers, options$1, dateLib) {
+	let label = (dateLib ?? new DateLib(options$1)).format(date$2, "PPPP");
+	if (modifiers.today) label = `Today, ${label}`;
+	if (modifiers.selected) label = `${label}, selected`;
+	return label;
+}
+const labelDay = labelDayButton;
+function labelGrid(date$2, options$1, dateLib) {
+	return (dateLib ?? new DateLib(options$1)).formatMonthYear(date$2);
+}
+const labelCaption = labelGrid;
+function labelGridcell(date$2, modifiers, options$1, dateLib) {
+	let label = (dateLib ?? new DateLib(options$1)).format(date$2, "PPPP");
+	if (modifiers?.today) label = `Today, ${label}`;
+	return label;
+}
+function labelMonthDropdown(_options) {
+	return "Choose the Month";
+}
+function labelNav() {
+	return "";
+}
+var defaultLabel = "Go to the Next Month";
+function labelNext(_month, _options) {
+	return defaultLabel;
+}
+function labelPrevious(_month) {
+	return "Go to the Previous Month";
+}
+function labelWeekday(date$2, options$1, dateLib) {
+	return (dateLib ?? new DateLib(options$1)).format(date$2, "cccc");
+}
+function labelWeekNumber(weekNumber, _options) {
+	return `Week ${weekNumber}`;
+}
+function labelWeekNumberHeader(_options) {
+	return "Week Number";
+}
+function labelYearDropdown(_options) {
+	return "Choose the Year";
+}
+var labels_exports = /* @__PURE__ */ __export({
+	labelCaption: () => labelCaption,
+	labelDay: () => labelDay,
+	labelDayButton: () => labelDayButton,
+	labelGrid: () => labelGrid,
+	labelGridcell: () => labelGridcell,
+	labelMonthDropdown: () => labelMonthDropdown,
+	labelNav: () => labelNav,
+	labelNext: () => labelNext,
+	labelPrevious: () => labelPrevious,
+	labelWeekNumber: () => labelWeekNumber,
+	labelWeekNumberHeader: () => labelWeekNumberHeader,
+	labelWeekday: () => labelWeekday,
+	labelYearDropdown: () => labelYearDropdown
+}, 1);
+var resolveLabel = (defaultLabel$1, customLabel, localeLabel) => {
+	if (customLabel) return customLabel;
+	if (localeLabel) return typeof localeLabel === "function" ? localeLabel : (..._args) => localeLabel;
+	return defaultLabel$1;
+};
+function getLabels(customLabels, options$1) {
+	const localeLabels = options$1.locale?.labels ?? {};
+	return {
+		...labels_exports,
+		...customLabels ?? {},
+		labelDayButton: resolveLabel(labelDayButton, customLabels?.labelDayButton, localeLabels.labelDayButton),
+		labelMonthDropdown: resolveLabel(labelMonthDropdown, customLabels?.labelMonthDropdown, localeLabels.labelMonthDropdown),
+		labelNext: resolveLabel(labelNext, customLabels?.labelNext, localeLabels.labelNext),
+		labelPrevious: resolveLabel(labelPrevious, customLabels?.labelPrevious, localeLabels.labelPrevious),
+		labelWeekNumber: resolveLabel(labelWeekNumber, customLabels?.labelWeekNumber, localeLabels.labelWeekNumber),
+		labelYearDropdown: resolveLabel(labelYearDropdown, customLabels?.labelYearDropdown, localeLabels.labelYearDropdown),
+		labelGrid: resolveLabel(labelGrid, customLabels?.labelGrid, localeLabels.labelGrid),
+		labelGridcell: resolveLabel(labelGridcell, customLabels?.labelGridcell, localeLabels.labelGridcell),
+		labelNav: resolveLabel(labelNav, customLabels?.labelNav, localeLabels.labelNav),
+		labelWeekNumberHeader: resolveLabel(labelWeekNumberHeader, customLabels?.labelWeekNumberHeader, localeLabels.labelWeekNumberHeader),
+		labelWeekday: resolveLabel(labelWeekday, customLabels?.labelWeekday, localeLabels.labelWeekday)
+	};
+}
+function getMonthOptions(displayMonth, navStart, navEnd, formatters$1, dateLib) {
+	const { startOfMonth: startOfMonth$1, startOfYear: startOfYear$1, endOfYear: endOfYear$1, eachMonthOfInterval: eachMonthOfInterval$1, getMonth: getMonth$1 } = dateLib;
+	return eachMonthOfInterval$1({
+		start: startOfYear$1(displayMonth),
+		end: endOfYear$1(displayMonth)
+	}).map((month) => {
+		const label = formatters$1.formatMonthDropdown(month, dateLib);
+		return {
+			value: getMonth$1(month),
+			label,
+			disabled: navStart && month < startOfMonth$1(navStart) || navEnd && month > startOfMonth$1(navEnd) || false
+		};
+	});
+}
+function getStyleForModifiers(dayModifiers, styles = {}, modifiersStyles = {}) {
+	let style = { ...styles?.[UI.Day] };
+	Object.entries(dayModifiers).filter(([, active]) => active === true).forEach(([modifier]) => {
+		style = {
+			...style,
+			...modifiersStyles?.[modifier]
+		};
+	});
+	return style;
+}
+function getWeekdays(dateLib, ISOWeek, broadcastCalendar, today) {
+	const referenceToday = today ?? dateLib.today();
+	const start = broadcastCalendar ? dateLib.startOfBroadcastWeek(referenceToday, dateLib) : ISOWeek ? dateLib.startOfISOWeek(referenceToday) : dateLib.startOfWeek(referenceToday);
+	const days = [];
+	for (let i$2 = 0; i$2 < 7; i$2++) {
+		const day = dateLib.addDays(start, i$2);
+		days.push(day);
+	}
+	return days;
+}
+function getYearOptions(navStart, navEnd, formatters$1, dateLib, reverse = false) {
+	if (!navStart) return void 0;
+	if (!navEnd) return void 0;
+	const { startOfYear: startOfYear$1, endOfYear: endOfYear$1, eachYearOfInterval: eachYearOfInterval$1, getYear: getYear$1 } = dateLib;
+	const years = eachYearOfInterval$1({
+		start: startOfYear$1(navStart),
+		end: endOfYear$1(navEnd)
+	});
+	if (reverse) years.reverse();
+	return years.map((year) => {
+		const label = formatters$1.formatYearDropdown(year, dateLib);
+		return {
+			value: getYear$1(year),
+			label,
+			disabled: false
+		};
+	});
+}
+function createNoonOverrides(timeZone, options$1 = {}) {
+	const { weekStartsOn, locale } = options$1;
+	const fallbackWeekStartsOn = weekStartsOn ?? locale?.options?.weekStartsOn ?? 0;
+	const toNoonTZDate = (date$2) => {
+		const normalizedDate = typeof date$2 === "number" || typeof date$2 === "string" ? new Date(date$2) : date$2;
+		return new TZDate(normalizedDate.getFullYear(), normalizedDate.getMonth(), normalizedDate.getDate(), 12, 0, 0, timeZone);
+	};
+	const toCalendarDate = (date$2) => {
+		const zoned = toNoonTZDate(date$2);
+		return new Date(zoned.getFullYear(), zoned.getMonth(), zoned.getDate(), 0, 0, 0, 0);
+	};
+	return {
+		today: () => {
+			return toNoonTZDate(TZDate.tz(timeZone));
+		},
+		newDate: (year, monthIndex, date$2) => {
+			return new TZDate(year, monthIndex, date$2, 12, 0, 0, timeZone);
+		},
+		startOfDay: (date$2) => {
+			return toNoonTZDate(date$2);
+		},
+		startOfWeek: (date$2, options$2) => {
+			const base = toNoonTZDate(date$2);
+			const weekStartsOnValue = options$2?.weekStartsOn ?? fallbackWeekStartsOn;
+			const diff = (base.getDay() - weekStartsOnValue + 7) % 7;
+			base.setDate(base.getDate() - diff);
+			return base;
+		},
+		startOfISOWeek: (date$2) => {
+			const base = toNoonTZDate(date$2);
+			const diff = (base.getDay() - 1 + 7) % 7;
+			base.setDate(base.getDate() - diff);
+			return base;
+		},
+		startOfMonth: (date$2) => {
+			const base = toNoonTZDate(date$2);
+			base.setDate(1);
+			return base;
+		},
+		startOfYear: (date$2) => {
+			const base = toNoonTZDate(date$2);
+			base.setMonth(0, 1);
+			return base;
+		},
+		endOfWeek: (date$2, options$2) => {
+			const base = toNoonTZDate(date$2);
+			const diff = (((options$2?.weekStartsOn ?? fallbackWeekStartsOn) + 6) % 7 - base.getDay() + 7) % 7;
+			base.setDate(base.getDate() + diff);
+			return base;
+		},
+		endOfISOWeek: (date$2) => {
+			const base = toNoonTZDate(date$2);
+			const diff = (7 - base.getDay()) % 7;
+			base.setDate(base.getDate() + diff);
+			return base;
+		},
+		endOfMonth: (date$2) => {
+			const base = toNoonTZDate(date$2);
+			base.setMonth(base.getMonth() + 1, 0);
+			return base;
+		},
+		endOfYear: (date$2) => {
+			const base = toNoonTZDate(date$2);
+			base.setMonth(11, 31);
+			return base;
+		},
+		eachMonthOfInterval: (interval) => {
+			const start = toNoonTZDate(interval.start);
+			const end = toNoonTZDate(interval.end);
+			const result = [];
+			const cursor = new TZDate(start.getFullYear(), start.getMonth(), 1, 12, 0, 0, timeZone);
+			const endKey = end.getFullYear() * 12 + end.getMonth();
+			while (cursor.getFullYear() * 12 + cursor.getMonth() <= endKey) {
+				result.push(new TZDate(cursor, timeZone));
+				cursor.setMonth(cursor.getMonth() + 1, 1);
+			}
+			return result;
+		},
+		addDays: (date$2, amount) => {
+			const base = toNoonTZDate(date$2);
+			base.setDate(base.getDate() + amount);
+			return base;
+		},
+		addWeeks: (date$2, amount) => {
+			const base = toNoonTZDate(date$2);
+			base.setDate(base.getDate() + amount * 7);
+			return base;
+		},
+		addMonths: (date$2, amount) => {
+			const base = toNoonTZDate(date$2);
+			base.setMonth(base.getMonth() + amount);
+			return base;
+		},
+		addYears: (date$2, amount) => {
+			const base = toNoonTZDate(date$2);
+			base.setFullYear(base.getFullYear() + amount);
+			return base;
+		},
+		eachYearOfInterval: (interval) => {
+			const start = toNoonTZDate(interval.start);
+			const end = toNoonTZDate(interval.end);
+			const years = [];
+			const cursor = new TZDate(start.getFullYear(), 0, 1, 12, 0, 0, timeZone);
+			while (cursor.getFullYear() <= end.getFullYear()) {
+				years.push(new TZDate(cursor, timeZone));
+				cursor.setFullYear(cursor.getFullYear() + 1, 0, 1);
+			}
+			return years;
+		},
+		getWeek: (date$2, options$2) => {
+			return getWeek(toCalendarDate(date$2), {
+				weekStartsOn: options$2?.weekStartsOn ?? fallbackWeekStartsOn,
+				firstWeekContainsDate: options$2?.firstWeekContainsDate ?? locale?.options?.firstWeekContainsDate ?? 1
+			});
+		},
+		getISOWeek: (date$2) => {
+			return getISOWeek(toCalendarDate(date$2));
+		},
+		differenceInCalendarDays: (dateLeft, dateRight) => {
+			return differenceInCalendarDays(toCalendarDate(dateLeft), toCalendarDate(dateRight));
+		},
+		differenceInCalendarMonths: (dateLeft, dateRight) => {
+			return differenceInCalendarMonths(toCalendarDate(dateLeft), toCalendarDate(dateRight));
+		}
+	};
+}
+var asHtmlElement = (element) => {
+	if (element instanceof HTMLElement) return element;
+	return null;
+};
+var queryMonthEls = (element) => [...element.querySelectorAll("[data-animated-month]") ?? []];
+var queryMonthEl = (element) => asHtmlElement(element.querySelector("[data-animated-month]"));
+var queryCaptionEl = (element) => asHtmlElement(element.querySelector("[data-animated-caption]"));
+var queryWeeksEl = (element) => asHtmlElement(element.querySelector("[data-animated-weeks]"));
+var queryNavEl = (element) => asHtmlElement(element.querySelector("[data-animated-nav]"));
+var queryWeekdaysEl = (element) => asHtmlElement(element.querySelector("[data-animated-weekdays]"));
+function useAnimation(rootElRef, enabled, { classNames, months, focused, dateLib }) {
+	const previousRootElSnapshotRef = (0, import_react.useRef)(null);
+	const previousMonthsRef = (0, import_react.useRef)(months);
+	const animatingRef = (0, import_react.useRef)(false);
+	(0, import_react.useLayoutEffect)(() => {
+		const previousMonths = previousMonthsRef.current;
+		previousMonthsRef.current = months;
+		if (!enabled || !rootElRef.current || !(rootElRef.current instanceof HTMLElement) || months.length === 0 || previousMonths.length === 0 || months.length !== previousMonths.length) return;
+		const isSameMonth$1 = dateLib.isSameMonth(months[0].date, previousMonths[0].date);
+		const isAfterPreviousMonth = dateLib.isAfter(months[0].date, previousMonths[0].date);
+		const captionAnimationClass = isAfterPreviousMonth ? classNames[Animation.caption_after_enter] : classNames[Animation.caption_before_enter];
+		const weeksAnimationClass = isAfterPreviousMonth ? classNames[Animation.weeks_after_enter] : classNames[Animation.weeks_before_enter];
+		const previousRootElSnapshot = previousRootElSnapshotRef.current;
+		const rootElSnapshot = rootElRef.current.cloneNode(true);
+		if (rootElSnapshot instanceof HTMLElement) {
+			queryMonthEls(rootElSnapshot).forEach((currentMonthElSnapshot) => {
+				if (!(currentMonthElSnapshot instanceof HTMLElement)) return;
+				const previousMonthElSnapshot = queryMonthEl(currentMonthElSnapshot);
+				if (previousMonthElSnapshot && currentMonthElSnapshot.contains(previousMonthElSnapshot)) currentMonthElSnapshot.removeChild(previousMonthElSnapshot);
+				const captionEl = queryCaptionEl(currentMonthElSnapshot);
+				if (captionEl) captionEl.classList.remove(captionAnimationClass);
+				const weeksEl = queryWeeksEl(currentMonthElSnapshot);
+				if (weeksEl) weeksEl.classList.remove(weeksAnimationClass);
+			});
+			previousRootElSnapshotRef.current = rootElSnapshot;
+		} else previousRootElSnapshotRef.current = null;
+		if (animatingRef.current || isSameMonth$1 || focused) return;
+		const previousMonthEls = previousRootElSnapshot instanceof HTMLElement ? queryMonthEls(previousRootElSnapshot) : [];
+		const currentMonthEls = queryMonthEls(rootElRef.current);
+		if (currentMonthEls?.every((el) => el instanceof HTMLElement) && previousMonthEls && previousMonthEls.every((el) => el instanceof HTMLElement)) {
+			animatingRef.current = true;
+			const cleanUpFunctions = [];
+			rootElRef.current.style.isolation = "isolate";
+			const navEl = queryNavEl(rootElRef.current);
+			if (navEl) navEl.style.zIndex = "1";
+			currentMonthEls.forEach((currentMonthEl, index$1) => {
+				const previousMonthEl = previousMonthEls[index$1];
+				if (!previousMonthEl) return;
+				currentMonthEl.style.position = "relative";
+				currentMonthEl.style.overflow = "hidden";
+				const captionEl = queryCaptionEl(currentMonthEl);
+				if (captionEl) captionEl.classList.add(captionAnimationClass);
+				const weeksEl = queryWeeksEl(currentMonthEl);
+				if (weeksEl) weeksEl.classList.add(weeksAnimationClass);
+				const cleanUp = () => {
+					animatingRef.current = false;
+					if (rootElRef.current) rootElRef.current.style.isolation = "";
+					if (navEl) navEl.style.zIndex = "";
+					if (captionEl) captionEl.classList.remove(captionAnimationClass);
+					if (weeksEl) weeksEl.classList.remove(weeksAnimationClass);
+					currentMonthEl.style.position = "";
+					currentMonthEl.style.overflow = "";
+					if (currentMonthEl.contains(previousMonthEl)) currentMonthEl.removeChild(previousMonthEl);
+				};
+				cleanUpFunctions.push(cleanUp);
+				previousMonthEl.style.pointerEvents = "none";
+				previousMonthEl.style.position = "absolute";
+				previousMonthEl.style.overflow = "hidden";
+				previousMonthEl.setAttribute("aria-hidden", "true");
+				const previousWeekdaysEl = queryWeekdaysEl(previousMonthEl);
+				if (previousWeekdaysEl) previousWeekdaysEl.style.opacity = "0";
+				const previousCaptionEl = queryCaptionEl(previousMonthEl);
+				if (previousCaptionEl) {
+					previousCaptionEl.classList.add(isAfterPreviousMonth ? classNames[Animation.caption_before_exit] : classNames[Animation.caption_after_exit]);
+					previousCaptionEl.addEventListener("animationend", cleanUp);
+				}
+				const previousWeeksEl = queryWeeksEl(previousMonthEl);
+				if (previousWeeksEl) previousWeeksEl.classList.add(isAfterPreviousMonth ? classNames[Animation.weeks_before_exit] : classNames[Animation.weeks_after_exit]);
+				currentMonthEl.insertBefore(previousMonthEl, currentMonthEl.firstChild);
+			});
+		}
+	});
+}
+function getDates(displayMonths, maxDate, props, dateLib) {
+	const firstMonth = displayMonths[0];
+	const lastMonth = displayMonths[displayMonths.length - 1];
+	const { ISOWeek, fixedWeeks, broadcastCalendar } = props ?? {};
+	const { addDays: addDays$1, differenceInCalendarDays: differenceInCalendarDays$1, differenceInCalendarMonths: differenceInCalendarMonths$1, endOfBroadcastWeek: endOfBroadcastWeek$1, endOfISOWeek: endOfISOWeek$1, endOfMonth: endOfMonth$1, endOfWeek: endOfWeek$1, isAfter: isAfter$1, startOfBroadcastWeek: startOfBroadcastWeek$1, startOfISOWeek: startOfISOWeek$1, startOfWeek: startOfWeek$1 } = dateLib;
+	const startWeekFirstDate = broadcastCalendar ? startOfBroadcastWeek$1(firstMonth, dateLib) : ISOWeek ? startOfISOWeek$1(firstMonth) : startOfWeek$1(firstMonth);
+	const displayMonthsWeekEnd = broadcastCalendar ? endOfBroadcastWeek$1(lastMonth) : ISOWeek ? endOfISOWeek$1(endOfMonth$1(lastMonth)) : endOfWeek$1(endOfMonth$1(lastMonth));
+	const constraintWeekEnd = maxDate && (broadcastCalendar ? endOfBroadcastWeek$1(maxDate) : ISOWeek ? endOfISOWeek$1(maxDate) : endOfWeek$1(maxDate));
+	const nOfDays = differenceInCalendarDays$1(constraintWeekEnd && isAfter$1(displayMonthsWeekEnd, constraintWeekEnd) ? constraintWeekEnd : displayMonthsWeekEnd, startWeekFirstDate);
+	const nOfMonths = differenceInCalendarMonths$1(lastMonth, firstMonth) + 1;
+	const dates = [];
+	for (let i$2 = 0; i$2 <= nOfDays; i$2++) {
+		const date$2 = addDays$1(startWeekFirstDate, i$2);
+		dates.push(date$2);
+	}
+	const extraDates = (broadcastCalendar ? 35 : 42) * nOfMonths;
+	if (fixedWeeks && dates.length < extraDates) {
+		const daysToAdd = extraDates - dates.length;
+		for (let i$2 = 0; i$2 < daysToAdd; i$2++) {
+			const date$2 = addDays$1(dates[dates.length - 1], 1);
+			dates.push(date$2);
+		}
+	}
+	return dates;
+}
+function getDays(calendarMonths) {
+	const initialDays = [];
+	return calendarMonths.reduce((days, month) => {
+		const weekDays = month.weeks.reduce((weekDays$1, week) => {
+			return weekDays$1.concat(week.days.slice());
+		}, initialDays.slice());
+		return days.concat(weekDays.slice());
+	}, initialDays.slice());
+}
+function getDisplayMonths(firstDisplayedMonth, calendarEndMonth, props, dateLib) {
+	const { numberOfMonths = 1 } = props;
+	const months = [];
+	for (let i$2 = 0; i$2 < numberOfMonths; i$2++) {
+		const month = dateLib.addMonths(firstDisplayedMonth, i$2);
+		if (calendarEndMonth && month > calendarEndMonth) break;
+		months.push(month);
+	}
+	return months;
+}
+function getInitialMonth(props, navStart, navEnd, dateLib) {
+	const { month, defaultMonth, today = dateLib.today(), numberOfMonths = 1 } = props;
+	let initialMonth = month || defaultMonth || today;
+	const { differenceInCalendarMonths: differenceInCalendarMonths$1, addMonths: addMonths$1, startOfMonth: startOfMonth$1 } = dateLib;
+	if (navEnd && differenceInCalendarMonths$1(navEnd, initialMonth) < numberOfMonths - 1) initialMonth = addMonths$1(navEnd, -1 * (numberOfMonths - 1));
+	if (navStart && differenceInCalendarMonths$1(initialMonth, navStart) < 0) initialMonth = navStart;
+	return startOfMonth$1(initialMonth);
+}
+function getMonths(displayMonths, dates, props, dateLib) {
+	const { addDays: addDays$1, endOfBroadcastWeek: endOfBroadcastWeek$1, endOfISOWeek: endOfISOWeek$1, endOfMonth: endOfMonth$1, endOfWeek: endOfWeek$1, getISOWeek: getISOWeek$1, getWeek: getWeek$1, startOfBroadcastWeek: startOfBroadcastWeek$1, startOfISOWeek: startOfISOWeek$1, startOfWeek: startOfWeek$1 } = dateLib;
+	const dayPickerMonths = displayMonths.reduce((months, month) => {
+		const firstDateOfFirstWeek = props.broadcastCalendar ? startOfBroadcastWeek$1(month, dateLib) : props.ISOWeek ? startOfISOWeek$1(month) : startOfWeek$1(month);
+		const lastDateOfLastWeek = props.broadcastCalendar ? endOfBroadcastWeek$1(month) : props.ISOWeek ? endOfISOWeek$1(endOfMonth$1(month)) : endOfWeek$1(endOfMonth$1(month));
+		const monthDates = dates.filter((date$2) => {
+			return date$2 >= firstDateOfFirstWeek && date$2 <= lastDateOfLastWeek;
+		});
+		const nrOfDaysWithFixedWeeks = props.broadcastCalendar ? 35 : 42;
+		if (props.fixedWeeks && monthDates.length < nrOfDaysWithFixedWeeks) {
+			const extraDates = dates.filter((date$2) => {
+				const daysToAdd = nrOfDaysWithFixedWeeks - monthDates.length;
+				return date$2 > lastDateOfLastWeek && date$2 <= addDays$1(lastDateOfLastWeek, daysToAdd);
+			});
+			monthDates.push(...extraDates);
+		}
+		const dayPickerMonth = new CalendarMonth(month, monthDates.reduce((weeks, date$2) => {
+			const weekNumber = props.ISOWeek ? getISOWeek$1(date$2) : getWeek$1(date$2);
+			const week = weeks.find((week$1) => week$1.weekNumber === weekNumber);
+			const day = new CalendarDay(date$2, month, dateLib);
+			if (!week) weeks.push(new CalendarWeek(weekNumber, [day]));
+			else week.days.push(day);
+			return weeks;
+		}, []));
+		months.push(dayPickerMonth);
+		return months;
+	}, []);
+	if (!props.reverseMonths) return dayPickerMonths;
+	else return dayPickerMonths.reverse();
+}
+function getNavMonths(props, dateLib) {
+	let { startMonth, endMonth } = props;
+	const { startOfYear: startOfYear$1, startOfDay: startOfDay$1, startOfMonth: startOfMonth$1, endOfMonth: endOfMonth$1, addYears: addYears$1, endOfYear: endOfYear$1, newDate, today } = dateLib;
+	const { fromYear, toYear, fromMonth, toMonth } = props;
+	if (!startMonth && fromMonth) startMonth = fromMonth;
+	if (!startMonth && fromYear) startMonth = dateLib.newDate(fromYear, 0, 1);
+	if (!endMonth && toMonth) endMonth = toMonth;
+	if (!endMonth && toYear) endMonth = newDate(toYear, 11, 31);
+	const hasYearDropdown = props.captionLayout === "dropdown" || props.captionLayout === "dropdown-years";
+	if (startMonth) startMonth = startOfMonth$1(startMonth);
+	else if (fromYear) startMonth = newDate(fromYear, 0, 1);
+	else if (!startMonth && hasYearDropdown) startMonth = startOfYear$1(addYears$1(props.today ?? today(), -100));
+	if (endMonth) endMonth = endOfMonth$1(endMonth);
+	else if (toYear) endMonth = newDate(toYear, 11, 31);
+	else if (!endMonth && hasYearDropdown) endMonth = endOfYear$1(props.today ?? today());
+	return [startMonth ? startOfDay$1(startMonth) : startMonth, endMonth ? startOfDay$1(endMonth) : endMonth];
+}
+function getNextMonth(firstDisplayedMonth, calendarEndMonth, options$1, dateLib) {
+	if (options$1.disableNavigation) return;
+	const { pagedNavigation, numberOfMonths = 1 } = options$1;
+	const { startOfMonth: startOfMonth$1, addMonths: addMonths$1, differenceInCalendarMonths: differenceInCalendarMonths$1 } = dateLib;
+	const offset$3 = pagedNavigation ? numberOfMonths : 1;
+	const month = startOfMonth$1(firstDisplayedMonth);
+	if (!calendarEndMonth) return addMonths$1(month, offset$3);
+	if (differenceInCalendarMonths$1(calendarEndMonth, firstDisplayedMonth) < numberOfMonths) return;
+	return addMonths$1(month, offset$3);
+}
+function getPreviousMonth(firstDisplayedMonth, calendarStartMonth, options$1, dateLib) {
+	if (options$1.disableNavigation) return;
+	const { pagedNavigation, numberOfMonths } = options$1;
+	const { startOfMonth: startOfMonth$1, addMonths: addMonths$1, differenceInCalendarMonths: differenceInCalendarMonths$1 } = dateLib;
+	const offset$3 = pagedNavigation ? numberOfMonths ?? 1 : 1;
+	const month = startOfMonth$1(firstDisplayedMonth);
+	if (!calendarStartMonth) return addMonths$1(month, -offset$3);
+	if (differenceInCalendarMonths$1(month, calendarStartMonth) <= 0) return;
+	return addMonths$1(month, -offset$3);
+}
+function getWeeks(months) {
+	return months.reduce((weeks, month) => {
+		return weeks.concat(month.weeks.slice());
+	}, [].slice());
+}
+function useControlledValue(defaultValue, controlledValue) {
+	const [uncontrolledValue, setValue] = (0, import_react.useState)(defaultValue);
+	return [controlledValue === void 0 ? uncontrolledValue : controlledValue, setValue];
+}
+function useCalendar(props, dateLib) {
+	const [navStart, navEnd] = getNavMonths(props, dateLib);
+	const { startOfMonth: startOfMonth$1, endOfMonth: endOfMonth$1 } = dateLib;
+	const initialMonth = getInitialMonth(props, navStart, navEnd, dateLib);
+	const [firstMonth, setFirstMonth] = useControlledValue(initialMonth, props.month ? initialMonth : void 0);
+	(0, import_react.useEffect)(() => {
+		setFirstMonth(getInitialMonth(props, navStart, navEnd, dateLib));
+	}, [props.timeZone]);
+	const { months, weeks, days, previousMonth, nextMonth } = (0, import_react.useMemo)(() => {
+		const displayMonths = getDisplayMonths(firstMonth, navEnd, { numberOfMonths: props.numberOfMonths }, dateLib);
+		const months$1 = getMonths(displayMonths, getDates(displayMonths, props.endMonth ? endOfMonth$1(props.endMonth) : void 0, {
+			ISOWeek: props.ISOWeek,
+			fixedWeeks: props.fixedWeeks,
+			broadcastCalendar: props.broadcastCalendar
+		}, dateLib), {
+			broadcastCalendar: props.broadcastCalendar,
+			fixedWeeks: props.fixedWeeks,
+			ISOWeek: props.ISOWeek,
+			reverseMonths: props.reverseMonths
+		}, dateLib);
+		return {
+			months: months$1,
+			weeks: getWeeks(months$1),
+			days: getDays(months$1),
+			previousMonth: getPreviousMonth(firstMonth, navStart, props, dateLib),
+			nextMonth: getNextMonth(firstMonth, navEnd, props, dateLib)
+		};
+	}, [
+		dateLib,
+		firstMonth.getTime(),
+		navEnd?.getTime(),
+		navStart?.getTime(),
+		props.disableNavigation,
+		props.broadcastCalendar,
+		props.endMonth?.getTime(),
+		props.fixedWeeks,
+		props.ISOWeek,
+		props.numberOfMonths,
+		props.pagedNavigation,
+		props.reverseMonths
+	]);
+	const { disableNavigation, onMonthChange } = props;
+	const isDayInCalendar = (day) => weeks.some((week) => week.days.some((d) => d.isEqualTo(day)));
+	const goToMonth = (date$2) => {
+		if (disableNavigation) return;
+		let newMonth = startOfMonth$1(date$2);
+		if (navStart && newMonth < startOfMonth$1(navStart)) newMonth = startOfMonth$1(navStart);
+		if (navEnd && newMonth > startOfMonth$1(navEnd)) newMonth = startOfMonth$1(navEnd);
+		setFirstMonth(newMonth);
+		onMonthChange?.(newMonth);
+	};
+	const goToDay = (day) => {
+		if (isDayInCalendar(day)) return;
+		goToMonth(day.date);
+	};
+	return {
+		months,
+		weeks,
+		days,
+		navStart,
+		navEnd,
+		previousMonth,
+		nextMonth,
+		goToMonth,
+		goToDay
+	};
+}
+var FocusTargetPriority;
+(function(FocusTargetPriority$1) {
+	FocusTargetPriority$1[FocusTargetPriority$1["Today"] = 0] = "Today";
+	FocusTargetPriority$1[FocusTargetPriority$1["Selected"] = 1] = "Selected";
+	FocusTargetPriority$1[FocusTargetPriority$1["LastFocused"] = 2] = "LastFocused";
+	FocusTargetPriority$1[FocusTargetPriority$1["FocusedModifier"] = 3] = "FocusedModifier";
+})(FocusTargetPriority || (FocusTargetPriority = {}));
+function isFocusableDay(modifiers) {
+	return !modifiers[DayFlag.disabled] && !modifiers[DayFlag.hidden] && !modifiers[DayFlag.outside];
+}
+function calculateFocusTarget(days, getModifiers, isSelected, lastFocused) {
+	let focusTarget;
+	let foundFocusTargetPriority = -1;
+	for (const day of days) {
+		const modifiers = getModifiers(day);
+		if (isFocusableDay(modifiers)) {
+			if (modifiers[DayFlag.focused] && foundFocusTargetPriority < FocusTargetPriority.FocusedModifier) {
+				focusTarget = day;
+				foundFocusTargetPriority = FocusTargetPriority.FocusedModifier;
+			} else if (lastFocused?.isEqualTo(day) && foundFocusTargetPriority < FocusTargetPriority.LastFocused) {
+				focusTarget = day;
+				foundFocusTargetPriority = FocusTargetPriority.LastFocused;
+			} else if (isSelected(day.date) && foundFocusTargetPriority < FocusTargetPriority.Selected) {
+				focusTarget = day;
+				foundFocusTargetPriority = FocusTargetPriority.Selected;
+			} else if (modifiers[DayFlag.today] && foundFocusTargetPriority < FocusTargetPriority.Today) {
+				focusTarget = day;
+				foundFocusTargetPriority = FocusTargetPriority.Today;
+			}
+		}
+	}
+	if (!focusTarget) focusTarget = days.find((day) => isFocusableDay(getModifiers(day)));
+	return focusTarget;
+}
+function getFocusableDate(moveBy, moveDir, refDate, navStart, navEnd, props, dateLib) {
+	const { ISOWeek, broadcastCalendar } = props;
+	const { addDays: addDays$1, addMonths: addMonths$1, addWeeks: addWeeks$1, addYears: addYears$1, endOfBroadcastWeek: endOfBroadcastWeek$1, endOfISOWeek: endOfISOWeek$1, endOfWeek: endOfWeek$1, max: max$2, min: min$2, startOfBroadcastWeek: startOfBroadcastWeek$1, startOfISOWeek: startOfISOWeek$1, startOfWeek: startOfWeek$1 } = dateLib;
+	let focusableDate = {
+		day: addDays$1,
+		week: addWeeks$1,
+		month: addMonths$1,
+		year: addYears$1,
+		startOfWeek: (date$2) => broadcastCalendar ? startOfBroadcastWeek$1(date$2, dateLib) : ISOWeek ? startOfISOWeek$1(date$2) : startOfWeek$1(date$2),
+		endOfWeek: (date$2) => broadcastCalendar ? endOfBroadcastWeek$1(date$2) : ISOWeek ? endOfISOWeek$1(date$2) : endOfWeek$1(date$2)
+	}[moveBy](refDate, moveDir === "after" ? 1 : -1);
+	if (moveDir === "before" && navStart) focusableDate = max$2([navStart, focusableDate]);
+	else if (moveDir === "after" && navEnd) focusableDate = min$2([navEnd, focusableDate]);
+	return focusableDate;
+}
+function getNextFocus(moveBy, moveDir, refDay, calendarStartMonth, calendarEndMonth, props, dateLib, attempt = 0) {
+	if (attempt > 365) return;
+	const focusableDate = getFocusableDate(moveBy, moveDir, refDay.date, calendarStartMonth, calendarEndMonth, props, dateLib);
+	const isDisabled = Boolean(props.disabled && dateMatchModifiers(focusableDate, props.disabled, dateLib));
+	const isHidden$1 = Boolean(props.hidden && dateMatchModifiers(focusableDate, props.hidden, dateLib));
+	const focusDay = new CalendarDay(focusableDate, focusableDate, dateLib);
+	if (!isDisabled && !isHidden$1) return focusDay;
+	return getNextFocus(moveBy, moveDir, focusDay, calendarStartMonth, calendarEndMonth, props, dateLib, attempt + 1);
+}
+function useFocus(props, calendar, getModifiers, isSelected, dateLib) {
+	const { autoFocus } = props;
+	const [lastFocused, setLastFocused] = (0, import_react.useState)();
+	const focusTarget = calculateFocusTarget(calendar.days, getModifiers, isSelected || (() => false), lastFocused);
+	const [focusedDay, setFocused] = (0, import_react.useState)(autoFocus ? focusTarget : void 0);
+	const blur = () => {
+		setLastFocused(focusedDay);
+		setFocused(void 0);
+	};
+	const moveFocus = (moveBy, moveDir) => {
+		if (!focusedDay) return;
+		const nextFocus = getNextFocus(moveBy, moveDir, focusedDay, calendar.navStart, calendar.navEnd, props, dateLib);
+		if (!nextFocus) return;
+		if (props.disableNavigation) {
+			if (!calendar.days.some((day) => day.isEqualTo(nextFocus))) return;
+		}
+		calendar.goToDay(nextFocus);
+		setFocused(nextFocus);
+	};
+	const isFocusTarget = (day) => {
+		return Boolean(focusTarget?.isEqualTo(day));
+	};
+	return {
+		isFocusTarget,
+		setFocused,
+		focused: focusedDay,
+		blur,
+		moveFocus
+	};
+}
+function useMulti(props, dateLib) {
+	const { selected: initiallySelected, required: required$1, onSelect } = props;
+	const [internallySelected, setSelected] = useControlledValue(initiallySelected, onSelect ? initiallySelected : void 0);
+	const selected = !onSelect ? internallySelected : initiallySelected;
+	const { isSameDay: isSameDay$1 } = dateLib;
+	const isSelected = (date$2) => {
+		return selected?.some((d) => isSameDay$1(d, date$2)) ?? false;
+	};
+	const { min: min$2, max: max$2 } = props;
+	const select = (triggerDate, modifiers, e) => {
+		let newDates = [...selected ?? []];
+		if (isSelected(triggerDate)) {
+			if (selected?.length === min$2) return;
+			if (required$1 && selected?.length === 1) return;
+			newDates = selected?.filter((d) => !isSameDay$1(d, triggerDate));
+		} else if (selected?.length === max$2) newDates = [triggerDate];
+		else newDates = [...newDates, triggerDate];
+		if (!onSelect) setSelected(newDates);
+		onSelect?.(newDates, triggerDate, modifiers, e);
+		return newDates;
+	};
+	return {
+		selected,
+		select,
+		isSelected
+	};
+}
+function addToRange(date$2, initialRange, min$2 = 0, max$2 = 0, required$1 = false, dateLib = defaultDateLib) {
+	const { from, to } = initialRange || {};
+	const { isSameDay: isSameDay$1, isAfter: isAfter$1, isBefore: isBefore$1 } = dateLib;
+	let range;
+	if (!from && !to) range = {
+		from: date$2,
+		to: min$2 > 0 ? void 0 : date$2
+	};
+	else if (from && !to) if (isSameDay$1(from, date$2)) if (min$2 === 0) range = {
+		from,
+		to: date$2
+	};
+	else if (required$1) range = {
+		from,
+		to: void 0
+	};
+	else range = void 0;
+	else if (isBefore$1(date$2, from)) range = {
+		from: date$2,
+		to: from
+	};
+	else range = {
+		from,
+		to: date$2
+	};
+	else if (from && to) if (isSameDay$1(from, date$2) && isSameDay$1(to, date$2)) if (required$1) range = {
+		from,
+		to
+	};
+	else range = void 0;
+	else if (isSameDay$1(from, date$2)) range = {
+		from,
+		to: min$2 > 0 ? void 0 : date$2
+	};
+	else if (isSameDay$1(to, date$2)) range = {
+		from: date$2,
+		to: min$2 > 0 ? void 0 : date$2
+	};
+	else if (isBefore$1(date$2, from)) range = {
+		from: date$2,
+		to
+	};
+	else if (isAfter$1(date$2, from)) range = {
+		from,
+		to: date$2
+	};
+	else if (isAfter$1(date$2, to)) range = {
+		from,
+		to: date$2
+	};
+	else throw new Error("Invalid range");
+	if (range?.from && range?.to) {
+		const diff = dateLib.differenceInCalendarDays(range.to, range.from);
+		if (max$2 > 0 && diff > max$2) range = {
+			from: date$2,
+			to: void 0
+		};
+		else if (min$2 > 1 && diff < min$2) range = {
+			from: date$2,
+			to: void 0
+		};
+	}
+	return range;
+}
+function rangeContainsDayOfWeek(range, dayOfWeek, dateLib = defaultDateLib) {
+	const dayOfWeekArr = !Array.isArray(dayOfWeek) ? [dayOfWeek] : dayOfWeek;
+	let date$2 = range.from;
+	const totalDays = dateLib.differenceInCalendarDays(range.to, range.from);
+	const totalDaysLimit = Math.min(totalDays, 6);
+	for (let i$2 = 0; i$2 <= totalDaysLimit; i$2++) {
+		if (dayOfWeekArr.includes(date$2.getDay())) return true;
+		date$2 = dateLib.addDays(date$2, 1);
+	}
+	return false;
+}
+function rangeOverlaps(rangeLeft, rangeRight, dateLib = defaultDateLib) {
+	return rangeIncludesDate(rangeLeft, rangeRight.from, false, dateLib) || rangeIncludesDate(rangeLeft, rangeRight.to, false, dateLib) || rangeIncludesDate(rangeRight, rangeLeft.from, false, dateLib) || rangeIncludesDate(rangeRight, rangeLeft.to, false, dateLib);
+}
+function rangeContainsModifiers(range, modifiers, dateLib = defaultDateLib) {
+	const matchers = Array.isArray(modifiers) ? modifiers : [modifiers];
+	if (matchers.filter((matcher) => typeof matcher !== "function").some((matcher) => {
+		if (typeof matcher === "boolean") return matcher;
+		if (dateLib.isDate(matcher)) return rangeIncludesDate(range, matcher, false, dateLib);
+		if (isDatesArray(matcher, dateLib)) return matcher.some((date$2) => rangeIncludesDate(range, date$2, false, dateLib));
+		if (isDateRange(matcher)) {
+			if (matcher.from && matcher.to) return rangeOverlaps(range, {
+				from: matcher.from,
+				to: matcher.to
+			}, dateLib);
+			return false;
+		}
+		if (isDayOfWeekType(matcher)) return rangeContainsDayOfWeek(range, matcher.dayOfWeek, dateLib);
+		if (isDateInterval(matcher)) {
+			if (dateLib.isAfter(matcher.before, matcher.after)) return rangeOverlaps(range, {
+				from: dateLib.addDays(matcher.after, 1),
+				to: dateLib.addDays(matcher.before, -1)
+			}, dateLib);
+			return dateMatchModifiers(range.from, matcher, dateLib) || dateMatchModifiers(range.to, matcher, dateLib);
+		}
+		if (isDateAfterType(matcher) || isDateBeforeType(matcher)) return dateMatchModifiers(range.from, matcher, dateLib) || dateMatchModifiers(range.to, matcher, dateLib);
+		return false;
+	})) return true;
+	const functionMatchers = matchers.filter((matcher) => typeof matcher === "function");
+	if (functionMatchers.length) {
+		let date$2 = range.from;
+		const totalDays = dateLib.differenceInCalendarDays(range.to, range.from);
+		for (let i$2 = 0; i$2 <= totalDays; i$2++) {
+			if (functionMatchers.some((matcher) => matcher(date$2))) return true;
+			date$2 = dateLib.addDays(date$2, 1);
+		}
+	}
+	return false;
+}
+function useRange(props, dateLib) {
+	const { disabled, excludeDisabled, selected: initiallySelected, required: required$1, onSelect } = props;
+	const [internallySelected, setSelected] = useControlledValue(initiallySelected, onSelect ? initiallySelected : void 0);
+	const selected = !onSelect ? internallySelected : initiallySelected;
+	const isSelected = (date$2) => selected && rangeIncludesDate(selected, date$2, false, dateLib);
+	const select = (triggerDate, modifiers, e) => {
+		const { min: min$2, max: max$2 } = props;
+		const newRange = triggerDate ? addToRange(triggerDate, selected, min$2, max$2, required$1, dateLib) : void 0;
+		if (excludeDisabled && disabled && newRange?.from && newRange.to) {
+			if (rangeContainsModifiers({
+				from: newRange.from,
+				to: newRange.to
+			}, disabled, dateLib)) {
+				newRange.from = triggerDate;
+				newRange.to = void 0;
+			}
+		}
+		if (!onSelect) setSelected(newRange);
+		onSelect?.(newRange, triggerDate, modifiers, e);
+		return newRange;
+	};
+	return {
+		selected,
+		select,
+		isSelected
+	};
+}
+function useSingle(props, dateLib) {
+	const { selected: initiallySelected, required: required$1, onSelect } = props;
+	const [internallySelected, setSelected] = useControlledValue(initiallySelected, onSelect ? initiallySelected : void 0);
+	const selected = !onSelect ? internallySelected : initiallySelected;
+	const { isSameDay: isSameDay$1 } = dateLib;
+	const isSelected = (compareDate) => {
+		return selected ? isSameDay$1(selected, compareDate) : false;
+	};
+	const select = (triggerDate, modifiers, e) => {
+		let newDate = triggerDate;
+		if (!required$1 && selected && selected && isSameDay$1(triggerDate, selected)) newDate = void 0;
+		if (!onSelect) setSelected(newDate);
+		if (required$1) onSelect?.(newDate, triggerDate, modifiers, e);
+		else onSelect?.(newDate, triggerDate, modifiers, e);
+		return newDate;
+	};
+	return {
+		selected,
+		select,
+		isSelected
+	};
+}
+function useSelection(props, dateLib) {
+	const single = useSingle(props, dateLib);
+	const multi = useMulti(props, dateLib);
+	const range = useRange(props, dateLib);
+	switch (props.mode) {
+		case "single": return single;
+		case "multiple": return multi;
+		case "range": return range;
+		default: return;
+	}
+}
+function toTimeZone(date$2, timeZone) {
+	if (date$2 instanceof TZDate && date$2.timeZone === timeZone) return date$2;
+	return new TZDate(date$2, timeZone);
+}
+function toZoneNoon(date$2, timeZone, noonSafe) {
+	if (!noonSafe) return toTimeZone(date$2, timeZone);
+	const zoned = toTimeZone(date$2, timeZone);
+	const noonZoned = new TZDate(zoned.getFullYear(), zoned.getMonth(), zoned.getDate(), 12, 0, 0, timeZone);
+	return new Date(noonZoned.getTime());
+}
+function convertMatcher(matcher, timeZone, noonSafe) {
+	if (typeof matcher === "boolean" || typeof matcher === "function") return matcher;
+	if (matcher instanceof Date) return toZoneNoon(matcher, timeZone, noonSafe);
+	if (Array.isArray(matcher)) return matcher.map((value) => value instanceof Date ? toZoneNoon(value, timeZone, noonSafe) : value);
+	if (isDateRange(matcher)) return {
+		...matcher,
+		from: matcher.from ? toTimeZone(matcher.from, timeZone) : matcher.from,
+		to: matcher.to ? toTimeZone(matcher.to, timeZone) : matcher.to
+	};
+	if (isDateInterval(matcher)) return {
+		before: toZoneNoon(matcher.before, timeZone, noonSafe),
+		after: toZoneNoon(matcher.after, timeZone, noonSafe)
+	};
+	if (isDateAfterType(matcher)) return { after: toZoneNoon(matcher.after, timeZone, noonSafe) };
+	if (isDateBeforeType(matcher)) return { before: toZoneNoon(matcher.before, timeZone, noonSafe) };
+	return matcher;
+}
+function convertMatchersToTimeZone(matchers, timeZone, noonSafe) {
+	if (!matchers) return matchers;
+	if (Array.isArray(matchers)) return matchers.map((matcher) => convertMatcher(matcher, timeZone, noonSafe));
+	return convertMatcher(matchers, timeZone, noonSafe);
+}
+function DayPicker(initialProps) {
+	let props = initialProps;
+	const timeZone = props.timeZone;
+	if (timeZone) {
+		props = {
+			...initialProps,
+			timeZone
+		};
+		if (props.today) props.today = toTimeZone(props.today, timeZone);
+		if (props.month) props.month = toTimeZone(props.month, timeZone);
+		if (props.defaultMonth) props.defaultMonth = toTimeZone(props.defaultMonth, timeZone);
+		if (props.startMonth) props.startMonth = toTimeZone(props.startMonth, timeZone);
+		if (props.endMonth) props.endMonth = toTimeZone(props.endMonth, timeZone);
+		if (props.mode === "single" && props.selected) props.selected = toTimeZone(props.selected, timeZone);
+		else if (props.mode === "multiple" && props.selected) props.selected = props.selected?.map((date$2) => toTimeZone(date$2, timeZone));
+		else if (props.mode === "range" && props.selected) props.selected = {
+			from: props.selected.from ? toTimeZone(props.selected.from, timeZone) : props.selected.from,
+			to: props.selected.to ? toTimeZone(props.selected.to, timeZone) : props.selected.to
+		};
+		if (props.disabled !== void 0) props.disabled = convertMatchersToTimeZone(props.disabled, timeZone);
+		if (props.hidden !== void 0) props.hidden = convertMatchersToTimeZone(props.hidden, timeZone);
+		if (props.modifiers) {
+			const nextModifiers = {};
+			Object.keys(props.modifiers).forEach((key) => {
+				nextModifiers[key] = convertMatchersToTimeZone(props.modifiers?.[key], timeZone);
+			});
+			props.modifiers = nextModifiers;
+		}
+	}
+	const { components, formatters: formatters$1, labels, dateLib, locale, classNames } = (0, import_react.useMemo)(() => {
+		const locale$1 = {
+			...enUS,
+			...props.locale
+		};
+		const weekStartsOn = props.broadcastCalendar ? 1 : props.weekStartsOn;
+		const noonOverrides = props.noonSafe && props.timeZone ? createNoonOverrides(props.timeZone, {
+			weekStartsOn,
+			locale: locale$1
+		}) : void 0;
+		const overrides = props.dateLib && noonOverrides ? {
+			...noonOverrides,
+			...props.dateLib
+		} : props.dateLib ?? noonOverrides;
+		const dateLib$1 = new DateLib({
+			locale: locale$1,
+			weekStartsOn,
+			firstWeekContainsDate: props.firstWeekContainsDate,
+			useAdditionalWeekYearTokens: props.useAdditionalWeekYearTokens,
+			useAdditionalDayOfYearTokens: props.useAdditionalDayOfYearTokens,
+			timeZone: props.timeZone,
+			numerals: props.numerals
+		}, overrides);
+		return {
+			dateLib: dateLib$1,
+			components: getComponents(props.components),
+			formatters: getFormatters(props.formatters),
+			labels: getLabels(props.labels, dateLib$1.options),
+			locale: locale$1,
+			classNames: {
+				...getDefaultClassNames(),
+				...props.classNames
+			}
+		};
+	}, [
+		props.locale,
+		props.broadcastCalendar,
+		props.weekStartsOn,
+		props.firstWeekContainsDate,
+		props.useAdditionalWeekYearTokens,
+		props.useAdditionalDayOfYearTokens,
+		props.timeZone,
+		props.numerals,
+		props.dateLib,
+		props.noonSafe,
+		props.components,
+		props.formatters,
+		props.labels,
+		props.classNames
+	]);
+	if (!props.today) props = {
+		...props,
+		today: dateLib.today()
+	};
+	const { captionLayout, mode, navLayout, numberOfMonths = 1, onDayBlur, onDayClick, onDayFocus, onDayKeyDown, onDayMouseEnter, onDayMouseLeave, onNextClick, onPrevClick, showWeekNumber, styles } = props;
+	const { formatCaption: formatCaption$1, formatDay: formatDay$1, formatMonthDropdown: formatMonthDropdown$1, formatWeekNumber: formatWeekNumber$1, formatWeekNumberHeader: formatWeekNumberHeader$1, formatWeekdayName: formatWeekdayName$1, formatYearDropdown: formatYearDropdown$1 } = formatters$1;
+	const calendar = useCalendar(props, dateLib);
+	const { days, months, navStart, navEnd, previousMonth, nextMonth, goToMonth } = calendar;
+	const getModifiers = createGetModifiers(days, props, navStart, navEnd, dateLib);
+	const { isSelected, select, selected: selectedValue } = useSelection(props, dateLib) ?? {};
+	const { blur, focused, isFocusTarget, moveFocus, setFocused } = useFocus(props, calendar, getModifiers, isSelected ?? (() => false), dateLib);
+	const { labelDayButton: labelDayButton$1, labelGridcell: labelGridcell$1, labelGrid: labelGrid$1, labelMonthDropdown: labelMonthDropdown$1, labelNav: labelNav$1, labelPrevious: labelPrevious$1, labelNext: labelNext$1, labelWeekday: labelWeekday$1, labelWeekNumber: labelWeekNumber$1, labelWeekNumberHeader: labelWeekNumberHeader$1, labelYearDropdown: labelYearDropdown$1 } = labels;
+	const weekdays = (0, import_react.useMemo)(() => getWeekdays(dateLib, props.ISOWeek, props.broadcastCalendar, props.today), [
+		dateLib,
+		props.ISOWeek,
+		props.broadcastCalendar,
+		props.today
+	]);
+	const isInteractive = mode !== void 0 || onDayClick !== void 0;
+	const handlePreviousClick = (0, import_react.useCallback)(() => {
+		if (!previousMonth) return;
+		goToMonth(previousMonth);
+		onPrevClick?.(previousMonth);
+	}, [
+		previousMonth,
+		goToMonth,
+		onPrevClick
+	]);
+	const handleNextClick = (0, import_react.useCallback)(() => {
+		if (!nextMonth) return;
+		goToMonth(nextMonth);
+		onNextClick?.(nextMonth);
+	}, [
+		goToMonth,
+		nextMonth,
+		onNextClick
+	]);
+	const handleDayClick = (0, import_react.useCallback)((day, m$1) => (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setFocused(day);
+		if (m$1.disabled) return;
+		select?.(day.date, m$1, e);
+		onDayClick?.(day.date, m$1, e);
+	}, [
+		select,
+		onDayClick,
+		setFocused
+	]);
+	const handleDayFocus = (0, import_react.useCallback)((day, m$1) => (e) => {
+		setFocused(day);
+		onDayFocus?.(day.date, m$1, e);
+	}, [onDayFocus, setFocused]);
+	const handleDayBlur = (0, import_react.useCallback)((day, m$1) => (e) => {
+		blur();
+		onDayBlur?.(day.date, m$1, e);
+	}, [blur, onDayBlur]);
+	const handleDayKeyDown = (0, import_react.useCallback)((day, modifiers) => (e) => {
+		const keyMap = {
+			ArrowLeft: [e.shiftKey ? "month" : "day", props.dir === "rtl" ? "after" : "before"],
+			ArrowRight: [e.shiftKey ? "month" : "day", props.dir === "rtl" ? "before" : "after"],
+			ArrowDown: [e.shiftKey ? "year" : "week", "after"],
+			ArrowUp: [e.shiftKey ? "year" : "week", "before"],
+			PageUp: [e.shiftKey ? "year" : "month", "before"],
+			PageDown: [e.shiftKey ? "year" : "month", "after"],
+			Home: ["startOfWeek", "before"],
+			End: ["endOfWeek", "after"]
+		};
+		if (keyMap[e.key]) {
+			e.preventDefault();
+			e.stopPropagation();
+			const [moveBy, moveDir] = keyMap[e.key];
+			moveFocus(moveBy, moveDir);
+		}
+		onDayKeyDown?.(day.date, modifiers, e);
+	}, [
+		moveFocus,
+		onDayKeyDown,
+		props.dir
+	]);
+	const handleDayMouseEnter = (0, import_react.useCallback)((day, modifiers) => (e) => {
+		onDayMouseEnter?.(day.date, modifiers, e);
+	}, [onDayMouseEnter]);
+	const handleDayMouseLeave = (0, import_react.useCallback)((day, modifiers) => (e) => {
+		onDayMouseLeave?.(day.date, modifiers, e);
+	}, [onDayMouseLeave]);
+	const handleMonthChange = (0, import_react.useCallback)((date$2) => (e) => {
+		const selectedMonth = Number(e.target.value);
+		goToMonth(dateLib.setMonth(dateLib.startOfMonth(date$2), selectedMonth));
+	}, [dateLib, goToMonth]);
+	const handleYearChange = (0, import_react.useCallback)((date$2) => (e) => {
+		const selectedYear = Number(e.target.value);
+		goToMonth(dateLib.setYear(dateLib.startOfMonth(date$2), selectedYear));
+	}, [dateLib, goToMonth]);
+	const { className, style } = (0, import_react.useMemo)(() => ({
+		className: [classNames[UI.Root], props.className].filter(Boolean).join(" "),
+		style: {
+			...styles?.[UI.Root],
+			...props.style
+		}
+	}), [
+		classNames,
+		props.className,
+		props.style,
+		styles
+	]);
+	const dataAttributes = getDataAttributes(props);
+	const rootElRef = (0, import_react.useRef)(null);
+	useAnimation(rootElRef, Boolean(props.animate), {
+		classNames,
+		months,
+		focused,
+		dateLib
+	});
+	const contextValue = {
+		dayPickerProps: props,
+		selected: selectedValue,
+		select,
+		isSelected,
+		months,
+		nextMonth,
+		previousMonth,
+		goToMonth,
+		getModifiers,
+		components,
+		classNames,
+		styles,
+		labels,
+		formatters: formatters$1
+	};
+	return import_react.createElement(dayPickerContext.Provider, { value: contextValue }, import_react.createElement(components.Root, {
+		rootRef: props.animate ? rootElRef : void 0,
+		className,
+		style,
+		dir: props.dir,
+		id: props.id,
+		lang: props.lang,
+		nonce: props.nonce,
+		title: props.title,
+		role: props.role,
+		"aria-label": props["aria-label"],
+		"aria-labelledby": props["aria-labelledby"],
+		...dataAttributes
+	}, import_react.createElement(components.Months, {
+		className: classNames[UI.Months],
+		style: styles?.[UI.Months]
+	}, !props.hideNavigation && !navLayout && import_react.createElement(components.Nav, {
+		"data-animated-nav": props.animate ? "true" : void 0,
+		className: classNames[UI.Nav],
+		style: styles?.[UI.Nav],
+		"aria-label": labelNav$1(),
+		onPreviousClick: handlePreviousClick,
+		onNextClick: handleNextClick,
+		previousMonth,
+		nextMonth
+	}), months.map((calendarMonth, displayIndex) => {
+		return import_react.createElement(components.Month, {
+			"data-animated-month": props.animate ? "true" : void 0,
+			className: classNames[UI.Month],
+			style: styles?.[UI.Month],
+			key: displayIndex,
+			displayIndex,
+			calendarMonth
+		}, navLayout === "around" && !props.hideNavigation && displayIndex === 0 && import_react.createElement(components.PreviousMonthButton, {
+			type: "button",
+			className: classNames[UI.PreviousMonthButton],
+			tabIndex: previousMonth ? void 0 : -1,
+			"aria-disabled": previousMonth ? void 0 : true,
+			"aria-label": labelPrevious$1(previousMonth),
+			onClick: handlePreviousClick,
+			"data-animated-button": props.animate ? "true" : void 0
+		}, import_react.createElement(components.Chevron, {
+			disabled: previousMonth ? void 0 : true,
+			className: classNames[UI.Chevron],
+			orientation: props.dir === "rtl" ? "right" : "left"
+		})), import_react.createElement(components.MonthCaption, {
+			"data-animated-caption": props.animate ? "true" : void 0,
+			className: classNames[UI.MonthCaption],
+			style: styles?.[UI.MonthCaption],
+			calendarMonth,
+			displayIndex
+		}, captionLayout?.startsWith("dropdown") ? import_react.createElement(components.DropdownNav, {
+			className: classNames[UI.Dropdowns],
+			style: styles?.[UI.Dropdowns]
+		}, (() => {
+			const monthControl = captionLayout === "dropdown" || captionLayout === "dropdown-months" ? import_react.createElement(components.MonthsDropdown, {
+				key: "month",
+				className: classNames[UI.MonthsDropdown],
+				"aria-label": labelMonthDropdown$1(),
+				classNames,
+				components,
+				disabled: Boolean(props.disableNavigation),
+				onChange: handleMonthChange(calendarMonth.date),
+				options: getMonthOptions(calendarMonth.date, navStart, navEnd, formatters$1, dateLib),
+				style: styles?.[UI.Dropdown],
+				value: dateLib.getMonth(calendarMonth.date)
+			}) : import_react.createElement("span", { key: "month" }, formatMonthDropdown$1(calendarMonth.date, dateLib));
+			const yearControl = captionLayout === "dropdown" || captionLayout === "dropdown-years" ? import_react.createElement(components.YearsDropdown, {
+				key: "year",
+				className: classNames[UI.YearsDropdown],
+				"aria-label": labelYearDropdown$1(dateLib.options),
+				classNames,
+				components,
+				disabled: Boolean(props.disableNavigation),
+				onChange: handleYearChange(calendarMonth.date),
+				options: getYearOptions(navStart, navEnd, formatters$1, dateLib, Boolean(props.reverseYears)),
+				style: styles?.[UI.Dropdown],
+				value: dateLib.getYear(calendarMonth.date)
+			}) : import_react.createElement("span", { key: "year" }, formatYearDropdown$1(calendarMonth.date, dateLib));
+			return dateLib.getMonthYearOrder() === "year-first" ? [yearControl, monthControl] : [monthControl, yearControl];
+		})(), import_react.createElement("span", {
+			role: "status",
+			"aria-live": "polite",
+			style: {
+				border: 0,
+				clip: "rect(0 0 0 0)",
+				height: "1px",
+				margin: "-1px",
+				overflow: "hidden",
+				padding: 0,
+				position: "absolute",
+				width: "1px",
+				whiteSpace: "nowrap",
+				wordWrap: "normal"
+			}
+		}, formatCaption$1(calendarMonth.date, dateLib.options, dateLib))) : import_react.createElement(components.CaptionLabel, {
+			className: classNames[UI.CaptionLabel],
+			role: "status",
+			"aria-live": "polite"
+		}, formatCaption$1(calendarMonth.date, dateLib.options, dateLib))), navLayout === "around" && !props.hideNavigation && displayIndex === numberOfMonths - 1 && import_react.createElement(components.NextMonthButton, {
+			type: "button",
+			className: classNames[UI.NextMonthButton],
+			tabIndex: nextMonth ? void 0 : -1,
+			"aria-disabled": nextMonth ? void 0 : true,
+			"aria-label": labelNext$1(nextMonth),
+			onClick: handleNextClick,
+			"data-animated-button": props.animate ? "true" : void 0
+		}, import_react.createElement(components.Chevron, {
+			disabled: nextMonth ? void 0 : true,
+			className: classNames[UI.Chevron],
+			orientation: props.dir === "rtl" ? "left" : "right"
+		})), displayIndex === numberOfMonths - 1 && navLayout === "after" && !props.hideNavigation && import_react.createElement(components.Nav, {
+			"data-animated-nav": props.animate ? "true" : void 0,
+			className: classNames[UI.Nav],
+			style: styles?.[UI.Nav],
+			"aria-label": labelNav$1(),
+			onPreviousClick: handlePreviousClick,
+			onNextClick: handleNextClick,
+			previousMonth,
+			nextMonth
+		}), import_react.createElement(components.MonthGrid, {
+			role: "grid",
+			"aria-multiselectable": mode === "multiple" || mode === "range",
+			"aria-label": labelGrid$1(calendarMonth.date, dateLib.options, dateLib) || void 0,
+			className: classNames[UI.MonthGrid],
+			style: styles?.[UI.MonthGrid]
+		}, !props.hideWeekdays && import_react.createElement(components.Weekdays, {
+			"data-animated-weekdays": props.animate ? "true" : void 0,
+			className: classNames[UI.Weekdays],
+			style: styles?.[UI.Weekdays]
+		}, showWeekNumber && import_react.createElement(components.WeekNumberHeader, {
+			"aria-label": labelWeekNumberHeader$1(dateLib.options),
+			className: classNames[UI.WeekNumberHeader],
+			style: styles?.[UI.WeekNumberHeader],
+			scope: "col"
+		}, formatWeekNumberHeader$1()), weekdays.map((weekday) => import_react.createElement(components.Weekday, {
+			"aria-label": labelWeekday$1(weekday, dateLib.options, dateLib),
+			className: classNames[UI.Weekday],
+			key: String(weekday),
+			style: styles?.[UI.Weekday],
+			scope: "col"
+		}, formatWeekdayName$1(weekday, dateLib.options, dateLib)))), import_react.createElement(components.Weeks, {
+			"data-animated-weeks": props.animate ? "true" : void 0,
+			className: classNames[UI.Weeks],
+			style: styles?.[UI.Weeks]
+		}, calendarMonth.weeks.map((week) => {
+			return import_react.createElement(components.Week, {
+				className: classNames[UI.Week],
+				key: week.weekNumber,
+				style: styles?.[UI.Week],
+				week
+			}, showWeekNumber && import_react.createElement(components.WeekNumber, {
+				week,
+				style: styles?.[UI.WeekNumber],
+				"aria-label": labelWeekNumber$1(week.weekNumber, { locale }),
+				className: classNames[UI.WeekNumber],
+				scope: "row",
+				role: "rowheader"
+			}, formatWeekNumber$1(week.weekNumber, dateLib)), week.days.map((day) => {
+				const { date: date$2 } = day;
+				const modifiers = getModifiers(day);
+				modifiers[DayFlag.focused] = !modifiers.hidden && Boolean(focused?.isEqualTo(day));
+				modifiers[SelectionState.selected] = isSelected?.(date$2) || modifiers.selected;
+				if (isDateRange(selectedValue)) {
+					const { from, to } = selectedValue;
+					modifiers[SelectionState.range_start] = Boolean(from && to && dateLib.isSameDay(date$2, from));
+					modifiers[SelectionState.range_end] = Boolean(from && to && dateLib.isSameDay(date$2, to));
+					modifiers[SelectionState.range_middle] = rangeIncludesDate(selectedValue, date$2, true, dateLib);
+				}
+				const style$1 = getStyleForModifiers(modifiers, styles, props.modifiersStyles);
+				const className$1 = getClassNamesForModifiers(modifiers, classNames, props.modifiersClassNames);
+				const ariaLabel = !isInteractive && !modifiers.hidden ? labelGridcell$1(date$2, modifiers, dateLib.options, dateLib) : void 0;
+				return import_react.createElement(components.Day, {
+					key: `${day.isoDate}_${day.displayMonthId}`,
+					day,
+					modifiers,
+					className: className$1.join(" "),
+					style: style$1,
+					role: "gridcell",
+					"aria-selected": modifiers.selected || void 0,
+					"aria-label": ariaLabel,
+					"data-day": day.isoDate,
+					"data-month": day.outside ? day.dateMonthId : void 0,
+					"data-selected": modifiers.selected || void 0,
+					"data-disabled": modifiers.disabled || void 0,
+					"data-hidden": modifiers.hidden || void 0,
+					"data-outside": day.outside || void 0,
+					"data-focused": modifiers.focused || void 0,
+					"data-today": modifiers.today || void 0
+				}, !modifiers.hidden && isInteractive ? import_react.createElement(components.DayButton, {
+					className: classNames[UI.DayButton],
+					style: styles?.[UI.DayButton],
+					type: "button",
+					day,
+					modifiers,
+					disabled: !modifiers.focused && modifiers.disabled || void 0,
+					"aria-disabled": modifiers.focused && modifiers.disabled || void 0,
+					tabIndex: isFocusTarget(day) ? 0 : -1,
+					"aria-label": labelDayButton$1(date$2, modifiers, dateLib.options, dateLib),
+					onClick: handleDayClick(day, modifiers),
+					onBlur: handleDayBlur(day, modifiers),
+					onFocus: handleDayFocus(day, modifiers),
+					onKeyDown: handleDayKeyDown(day, modifiers),
+					onMouseEnter: handleDayMouseEnter(day, modifiers),
+					onMouseLeave: handleDayMouseLeave(day, modifiers)
+				}, formatDay$1(date$2, dateLib.options, dateLib)) : !modifiers.hidden && formatDay$1(day.date, dateLib.options, dateLib));
+			}));
+		}))));
+	})), props.footer && import_react.createElement(components.Footer, {
+		className: classNames[UI.Footer],
+		style: styles?.[UI.Footer],
+		role: "status",
+		"aria-live": "polite"
+	}, props.footer)));
+}
+function Calendar$1({ className, classNames, showOutsideDays = true, captionLayout = "label", buttonVariant = "ghost", formatters: formatters$1, components, ...props }) {
+	const defaultClassNames = getDefaultClassNames();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DayPicker, {
+		showOutsideDays,
+		className: cn("bg-background group/calendar p-3 [--cell-size:2rem] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent", String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`, String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`, className),
+		captionLayout,
+		formatters: {
+			formatMonthDropdown: (date$2) => date$2.toLocaleString("default", { month: "short" }),
+			...formatters$1
+		},
+		classNames: {
+			root: cn("w-fit", defaultClassNames.root),
+			months: cn("relative flex flex-col gap-4 md:flex-row", defaultClassNames.months),
+			month: cn("flex w-full flex-col gap-4", defaultClassNames.month),
+			nav: cn("absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1", defaultClassNames.nav),
+			button_previous: cn(buttonVariants({ variant: buttonVariant }), "h-[--cell-size] w-[--cell-size] select-none p-0 aria-disabled:opacity-50", defaultClassNames.button_previous),
+			button_next: cn(buttonVariants({ variant: buttonVariant }), "h-[--cell-size] w-[--cell-size] select-none p-0 aria-disabled:opacity-50", defaultClassNames.button_next),
+			month_caption: cn("flex h-[--cell-size] w-full items-center justify-center px-[--cell-size]", defaultClassNames.month_caption),
+			dropdowns: cn("flex h-[--cell-size] w-full items-center justify-center gap-1.5 text-sm font-medium", defaultClassNames.dropdowns),
+			dropdown_root: cn("has-focus:border-ring border-input shadow-xs has-focus:ring-ring/50 has-focus:ring-[3px] relative rounded-md border", defaultClassNames.dropdown_root),
+			dropdown: cn("absolute inset-0 opacity-0", defaultClassNames.dropdown),
+			caption_label: cn("select-none font-medium", captionLayout === "label" ? "text-sm" : "[&>svg]:text-muted-foreground flex h-8 items-center gap-1 rounded-md pl-2 pr-1 text-sm [&>svg]:size-3.5", defaultClassNames.caption_label),
+			table: "w-full border-collapse",
+			weekdays: cn("flex", defaultClassNames.weekdays),
+			weekday: cn("text-muted-foreground flex-1 select-none rounded-md text-[0.8rem] font-normal", defaultClassNames.weekday),
+			week: cn("mt-2 flex w-full", defaultClassNames.week),
+			week_number_header: cn("w-[--cell-size] select-none", defaultClassNames.week_number_header),
+			week_number: cn("text-muted-foreground select-none text-[0.8rem]", defaultClassNames.week_number),
+			day: cn("group/day relative aspect-square h-full w-full select-none p-0 text-center [&:first-child[data-selected=true]_button]:rounded-l-md [&:last-child[data-selected=true]_button]:rounded-r-md", defaultClassNames.day),
+			range_start: cn("bg-accent rounded-l-md", defaultClassNames.range_start),
+			range_middle: cn("rounded-none", defaultClassNames.range_middle),
+			range_end: cn("bg-accent rounded-r-md", defaultClassNames.range_end),
+			today: cn("bg-accent text-accent-foreground rounded-md data-[selected=true]:rounded-none", defaultClassNames.today),
+			outside: cn("text-muted-foreground aria-selected:text-muted-foreground", defaultClassNames.outside),
+			disabled: cn("text-muted-foreground opacity-50", defaultClassNames.disabled),
+			hidden: cn("invisible", defaultClassNames.hidden),
+			...classNames
+		},
+		components: {
+			Root: ({ className: className$1, rootRef, ...props$1 }) => {
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					"data-slot": "calendar",
+					ref: rootRef,
+					className: cn(className$1),
+					...props$1
+				});
+			},
+			Chevron: ({ className: className$1, orientation, ...props$1 }) => {
+				if (orientation === "left") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, {
+					className: cn("size-4", className$1),
+					...props$1
+				});
+				if (orientation === "right") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, {
+					className: cn("size-4", className$1),
+					...props$1
+				});
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, {
+					className: cn("size-4", className$1),
+					...props$1
+				});
+			},
+			DayButton: CalendarDayButton,
+			WeekNumber: ({ children, ...props$1 }) => {
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+					...props$1,
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex size-[--cell-size] items-center justify-center text-center",
+						children
+					})
+				});
+			},
+			...components
+		},
+		...props
+	});
+}
+function CalendarDayButton({ className, day, modifiers, ...props }) {
+	const defaultClassNames = getDefaultClassNames();
+	const ref = import_react.useRef(null);
+	import_react.useEffect(() => {
+		if (modifiers.focused) ref.current?.focus();
+	}, [modifiers.focused]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+		ref,
+		variant: "ghost",
+		size: "icon",
+		"data-day": day.date.toLocaleDateString(),
+		"data-selected-single": modifiers.selected && !modifiers.range_start && !modifiers.range_end && !modifiers.range_middle,
+		"data-range-start": modifiers.range_start,
+		"data-range-end": modifiers.range_end,
+		"data-range-middle": modifiers.range_middle,
+		className: cn("data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 flex aspect-square h-auto w-full min-w-[--cell-size] flex-col gap-1 font-normal leading-none data-[range-end=true]:rounded-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70", defaultClassNames.day, className),
+		...props
+	});
+}
+var POPOVER_NAME = "Popover";
+var [createPopoverContext, createPopoverScope] = createContextScope(POPOVER_NAME, [createPopperScope]);
+var usePopperScope$1 = createPopperScope();
+var [PopoverProvider, usePopoverContext] = createPopoverContext(POPOVER_NAME);
+var Popover$1 = (props) => {
+	const { __scopePopover, children, open: openProp, defaultOpen, onOpenChange, modal = false } = props;
+	const popperScope = usePopperScope$1(__scopePopover);
+	const triggerRef = import_react.useRef(null);
+	const [hasCustomAnchor, setHasCustomAnchor] = import_react.useState(false);
+	const [open, setOpen] = useControllableState({
+		prop: openProp,
+		defaultProp: defaultOpen ?? false,
+		onChange: onOpenChange,
+		caller: POPOVER_NAME
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root2$6, {
+		...popperScope,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverProvider, {
+			scope: __scopePopover,
+			contentId: useId(),
+			triggerRef,
+			open,
+			onOpenChange: setOpen,
+			onOpenToggle: import_react.useCallback(() => setOpen((prevOpen) => !prevOpen), [setOpen]),
+			hasCustomAnchor,
+			onCustomAnchorAdd: import_react.useCallback(() => setHasCustomAnchor(true), []),
+			onCustomAnchorRemove: import_react.useCallback(() => setHasCustomAnchor(false), []),
+			modal,
+			children
+		})
+	});
+};
+Popover$1.displayName = POPOVER_NAME;
+var ANCHOR_NAME = "PopoverAnchor";
+var PopoverAnchor = import_react.forwardRef((props, forwardedRef) => {
+	const { __scopePopover, ...anchorProps } = props;
+	const context = usePopoverContext(ANCHOR_NAME, __scopePopover);
+	const popperScope = usePopperScope$1(__scopePopover);
+	const { onCustomAnchorAdd, onCustomAnchorRemove } = context;
+	import_react.useEffect(() => {
+		onCustomAnchorAdd();
+		return () => onCustomAnchorRemove();
+	}, [onCustomAnchorAdd, onCustomAnchorRemove]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Anchor, {
+		...popperScope,
+		...anchorProps,
+		ref: forwardedRef
+	});
+});
+PopoverAnchor.displayName = ANCHOR_NAME;
+var TRIGGER_NAME$5 = "PopoverTrigger";
+var PopoverTrigger$1 = import_react.forwardRef((props, forwardedRef) => {
+	const { __scopePopover, ...triggerProps } = props;
+	const context = usePopoverContext(TRIGGER_NAME$5, __scopePopover);
+	const popperScope = usePopperScope$1(__scopePopover);
+	const composedTriggerRef = useComposedRefs(forwardedRef, context.triggerRef);
+	const trigger = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.button, {
+		type: "button",
+		"aria-haspopup": "dialog",
+		"aria-expanded": context.open,
+		"aria-controls": context.contentId,
+		"data-state": getState$2(context.open),
+		...triggerProps,
+		ref: composedTriggerRef,
+		onClick: composeEventHandlers(props.onClick, context.onOpenToggle)
+	});
+	return context.hasCustomAnchor ? trigger : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Anchor, {
+		asChild: true,
+		...popperScope,
+		children: trigger
+	});
+});
+PopoverTrigger$1.displayName = TRIGGER_NAME$5;
+var PORTAL_NAME$2 = "PopoverPortal";
+var [PortalProvider, usePortalContext] = createPopoverContext(PORTAL_NAME$2, { forceMount: void 0 });
+var PopoverPortal = (props) => {
+	const { __scopePopover, forceMount, children, container } = props;
+	const context = usePopoverContext(PORTAL_NAME$2, __scopePopover);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PortalProvider, {
+		scope: __scopePopover,
+		forceMount,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Presence, {
+			present: forceMount || context.open,
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal, {
+				asChild: true,
+				container,
+				children
+			})
+		})
+	});
+};
+PopoverPortal.displayName = PORTAL_NAME$2;
+var CONTENT_NAME$5 = "PopoverContent";
+var PopoverContent$1 = import_react.forwardRef((props, forwardedRef) => {
+	const portalContext = usePortalContext(CONTENT_NAME$5, props.__scopePopover);
+	const { forceMount = portalContext.forceMount, ...contentProps } = props;
+	const context = usePopoverContext(CONTENT_NAME$5, props.__scopePopover);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Presence, {
+		present: forceMount || context.open,
+		children: context.modal ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContentModal, {
+			...contentProps,
+			ref: forwardedRef
+		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContentNonModal, {
+			...contentProps,
+			ref: forwardedRef
+		})
+	});
+});
+PopoverContent$1.displayName = CONTENT_NAME$5;
+var Slot$2 = /* @__PURE__ */ createSlot("PopoverContent.RemoveScroll");
+var PopoverContentModal = import_react.forwardRef((props, forwardedRef) => {
+	const context = usePopoverContext(CONTENT_NAME$5, props.__scopePopover);
+	const contentRef = import_react.useRef(null);
+	const composedRefs = useComposedRefs(forwardedRef, contentRef);
+	const isRightClickOutsideRef = import_react.useRef(false);
+	import_react.useEffect(() => {
+		const content = contentRef.current;
+		if (content) return hideOthers(content);
+	}, []);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Combination_default, {
+		as: Slot$2,
+		allowPinchZoom: true,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContentImpl, {
+			...props,
+			ref: composedRefs,
+			trapFocus: context.open,
+			disableOutsidePointerEvents: true,
+			onCloseAutoFocus: composeEventHandlers(props.onCloseAutoFocus, (event) => {
+				event.preventDefault();
+				if (!isRightClickOutsideRef.current) context.triggerRef.current?.focus();
+			}),
+			onPointerDownOutside: composeEventHandlers(props.onPointerDownOutside, (event) => {
+				const originalEvent = event.detail.originalEvent;
+				const ctrlLeftClick = originalEvent.button === 0 && originalEvent.ctrlKey === true;
+				isRightClickOutsideRef.current = originalEvent.button === 2 || ctrlLeftClick;
+			}, { checkForDefaultPrevented: false }),
+			onFocusOutside: composeEventHandlers(props.onFocusOutside, (event) => event.preventDefault(), { checkForDefaultPrevented: false })
+		})
+	});
+});
+var PopoverContentNonModal = import_react.forwardRef((props, forwardedRef) => {
+	const context = usePopoverContext(CONTENT_NAME$5, props.__scopePopover);
+	const hasInteractedOutsideRef = import_react.useRef(false);
+	const hasPointerDownOutsideRef = import_react.useRef(false);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContentImpl, {
 		...props,
 		ref: forwardedRef,
-		onMouseDown: (event) => {
-			if (event.target.closest("button, input, select, textarea")) return;
-			props.onMouseDown?.(event);
-			if (!event.defaultPrevented && event.detail > 1) event.preventDefault();
+		trapFocus: false,
+		disableOutsidePointerEvents: false,
+		onCloseAutoFocus: (event) => {
+			props.onCloseAutoFocus?.(event);
+			if (!event.defaultPrevented) {
+				if (!hasInteractedOutsideRef.current) context.triggerRef.current?.focus();
+				event.preventDefault();
+			}
+			hasInteractedOutsideRef.current = false;
+			hasPointerDownOutsideRef.current = false;
+		},
+		onInteractOutside: (event) => {
+			props.onInteractOutside?.(event);
+			if (!event.defaultPrevented) {
+				hasInteractedOutsideRef.current = true;
+				if (event.detail.originalEvent.type === "pointerdown") hasPointerDownOutsideRef.current = true;
+			}
+			const target = event.target;
+			if (context.triggerRef.current?.contains(target)) event.preventDefault();
+			if (event.detail.originalEvent.type === "focusin" && hasPointerDownOutsideRef.current) event.preventDefault();
 		}
 	});
 });
-Label$2.displayName = NAME;
-var Root$2 = Label$2;
-var labelVariants = cva("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70");
-var Label = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$2, {
+var PopoverContentImpl = import_react.forwardRef((props, forwardedRef) => {
+	const { __scopePopover, trapFocus, onOpenAutoFocus, onCloseAutoFocus, disableOutsidePointerEvents, onEscapeKeyDown, onPointerDownOutside, onFocusOutside, onInteractOutside, ...contentProps } = props;
+	const context = usePopoverContext(CONTENT_NAME$5, __scopePopover);
+	const popperScope = usePopperScope$1(__scopePopover);
+	useFocusGuards();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FocusScope, {
+		asChild: true,
+		loop: true,
+		trapped: trapFocus,
+		onMountAutoFocus: onOpenAutoFocus,
+		onUnmountAutoFocus: onCloseAutoFocus,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DismissableLayer, {
+			asChild: true,
+			disableOutsidePointerEvents,
+			onInteractOutside,
+			onEscapeKeyDown,
+			onPointerDownOutside,
+			onFocusOutside,
+			onDismiss: () => context.onOpenChange(false),
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content$3, {
+				"data-state": getState$2(context.open),
+				role: "dialog",
+				id: context.contentId,
+				...popperScope,
+				...contentProps,
+				ref: forwardedRef,
+				style: {
+					...contentProps.style,
+					"--radix-popover-content-transform-origin": "var(--radix-popper-transform-origin)",
+					"--radix-popover-content-available-width": "var(--radix-popper-available-width)",
+					"--radix-popover-content-available-height": "var(--radix-popper-available-height)",
+					"--radix-popover-trigger-width": "var(--radix-popper-anchor-width)",
+					"--radix-popover-trigger-height": "var(--radix-popper-anchor-height)"
+				}
+			})
+		})
+	});
+});
+var CLOSE_NAME = "PopoverClose";
+var PopoverClose = import_react.forwardRef((props, forwardedRef) => {
+	const { __scopePopover, ...closeProps } = props;
+	const context = usePopoverContext(CLOSE_NAME, __scopePopover);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.button, {
+		type: "button",
+		...closeProps,
+		ref: forwardedRef,
+		onClick: composeEventHandlers(props.onClick, () => context.onOpenChange(false))
+	});
+});
+PopoverClose.displayName = CLOSE_NAME;
+var ARROW_NAME$1 = "PopoverArrow";
+var PopoverArrow = import_react.forwardRef((props, forwardedRef) => {
+	const { __scopePopover, ...arrowProps } = props;
+	const popperScope = usePopperScope$1(__scopePopover);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		...popperScope,
+		...arrowProps,
+		ref: forwardedRef
+	});
+});
+PopoverArrow.displayName = ARROW_NAME$1;
+function getState$2(open) {
+	return open ? "open" : "closed";
+}
+var Root2$4 = Popover$1;
+var Trigger$3 = PopoverTrigger$1;
+var Portal$2 = PopoverPortal;
+var Content2$3 = PopoverContent$1;
+var Popover = Root2$4;
+var PopoverTrigger = Trigger$3;
+var PopoverContent = import_react.forwardRef(({ className, align = "center", sideOffset = 4, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal$2, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content2$3, {
 	ref,
-	className: cn(labelVariants(), className),
+	align,
+	sideOffset,
+	className: cn("z-50 w-72 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-popover-content-transform-origin]", className),
 	...props
-}));
-Label.displayName = Root$2.displayName;
+}) }));
+PopoverContent.displayName = Content2$3.displayName;
 function clamp(value, [min$2, max$2]) {
 	return Math.min(max$2, Math.max(min$2, value));
 }
@@ -32490,12 +34455,12 @@ var SELECTION_KEYS = [" ", "Enter"];
 var SELECT_NAME = "Select";
 var [Collection$1, useCollection$1, createCollectionScope$1] = createCollection(SELECT_NAME);
 var [createSelectContext, createSelectScope] = createContextScope(SELECT_NAME, [createCollectionScope$1, createPopperScope]);
-var usePopperScope$1 = createPopperScope();
+var usePopperScope = createPopperScope();
 var [SelectProvider, useSelectContext] = createSelectContext(SELECT_NAME);
 var [SelectNativeOptionsProvider, useSelectNativeOptionsContext] = createSelectContext(SELECT_NAME);
-var Select$2 = (props) => {
+var Select$1 = (props) => {
 	const { __scopeSelect, children, open: openProp, defaultOpen, onOpenChange, value: valueProp, defaultValue, onValueChange, dir, name, autoComplete, disabled, required: required$1, form } = props;
-	const popperScope = usePopperScope$1(__scopeSelect);
+	const popperScope = usePopperScope(__scopeSelect);
 	const [trigger, setTrigger] = import_react.useState(null);
 	const [valueNode, setValueNode] = import_react.useState(null);
 	const [valueNodeHasChildren, setValueNodeHasChildren] = import_react.useState(false);
@@ -32566,12 +34531,12 @@ var Select$2 = (props) => {
 		})
 	});
 };
-Select$2.displayName = SELECT_NAME;
-var TRIGGER_NAME$5 = "SelectTrigger";
+Select$1.displayName = SELECT_NAME;
+var TRIGGER_NAME$4 = "SelectTrigger";
 var SelectTrigger$1 = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeSelect, disabled = false, ...triggerProps } = props;
-	const popperScope = usePopperScope$1(__scopeSelect);
-	const context = useSelectContext(TRIGGER_NAME$5, __scopeSelect);
+	const popperScope = usePopperScope(__scopeSelect);
+	const context = useSelectContext(TRIGGER_NAME$4, __scopeSelect);
 	const isDisabled = context.disabled || disabled;
 	const composedRefs = useComposedRefs(forwardedRef, context.onTriggerChange);
 	const getItems = useCollection$1(__scopeSelect);
@@ -32633,7 +34598,7 @@ var SelectTrigger$1 = import_react.forwardRef((props, forwardedRef) => {
 		})
 	});
 });
-SelectTrigger$1.displayName = TRIGGER_NAME$5;
+SelectTrigger$1.displayName = TRIGGER_NAME$4;
 var VALUE_NAME = "SelectValue";
 var SelectValue$1 = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeSelect, className, style, children, placeholder = "", ...valueProps } = props;
@@ -32663,17 +34628,17 @@ var SelectIcon = import_react.forwardRef((props, forwardedRef) => {
 	});
 });
 SelectIcon.displayName = ICON_NAME;
-var PORTAL_NAME$2 = "SelectPortal";
+var PORTAL_NAME$1 = "SelectPortal";
 var SelectPortal = (props) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal, {
 		asChild: true,
 		...props
 	});
 };
-SelectPortal.displayName = PORTAL_NAME$2;
-var CONTENT_NAME$5 = "SelectContent";
+SelectPortal.displayName = PORTAL_NAME$1;
+var CONTENT_NAME$4 = "SelectContent";
 var SelectContent$1 = import_react.forwardRef((props, forwardedRef) => {
-	const context = useSelectContext(CONTENT_NAME$5, props.__scopeSelect);
+	const context = useSelectContext(CONTENT_NAME$4, props.__scopeSelect);
 	const [fragment, setFragment] = import_react.useState();
 	useLayoutEffect2(() => {
 		setFragment(new DocumentFragment());
@@ -32693,14 +34658,14 @@ var SelectContent$1 = import_react.forwardRef((props, forwardedRef) => {
 		ref: forwardedRef
 	});
 });
-SelectContent$1.displayName = CONTENT_NAME$5;
+SelectContent$1.displayName = CONTENT_NAME$4;
 var CONTENT_MARGIN = 10;
-var [SelectContentProvider, useSelectContentContext] = createSelectContext(CONTENT_NAME$5);
+var [SelectContentProvider, useSelectContentContext] = createSelectContext(CONTENT_NAME$4);
 var CONTENT_IMPL_NAME = "SelectContentImpl";
-var Slot$2 = /* @__PURE__ */ createSlot("SelectContent.RemoveScroll");
+var Slot$1 = /* @__PURE__ */ createSlot("SelectContent.RemoveScroll");
 var SelectContentImpl = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeSelect, position = "item-aligned", onCloseAutoFocus, onEscapeKeyDown, onPointerDownOutside, side, sideOffset, align, alignOffset, arrowPadding, collisionBoundary, collisionPadding, sticky, hideWhenDetached, avoidCollisions, ...contentProps } = props;
-	const context = useSelectContext(CONTENT_NAME$5, __scopeSelect);
+	const context = useSelectContext(CONTENT_NAME$4, __scopeSelect);
 	const [content, setContent] = import_react.useState(null);
 	const [viewport, setViewport] = import_react.useState(null);
 	const composedRefs = useComposedRefs(forwardedRef, (node) => setContent(node));
@@ -32824,7 +34789,7 @@ var SelectContentImpl = import_react.forwardRef((props, forwardedRef) => {
 		isPositioned,
 		searchRef,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Combination_default, {
-			as: Slot$2,
+			as: Slot$1,
 			allowPinchZoom: true,
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FocusScope, {
 				asChild: true,
@@ -32890,8 +34855,8 @@ SelectContentImpl.displayName = CONTENT_IMPL_NAME;
 var ITEM_ALIGNED_POSITION_NAME = "SelectItemAlignedPosition";
 var SelectItemAlignedPosition = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeSelect, onPlaced, ...popperProps } = props;
-	const context = useSelectContext(CONTENT_NAME$5, __scopeSelect);
-	const contentContext = useSelectContentContext(CONTENT_NAME$5, __scopeSelect);
+	const context = useSelectContext(CONTENT_NAME$4, __scopeSelect);
+	const contentContext = useSelectContentContext(CONTENT_NAME$4, __scopeSelect);
 	const [contentWrapper, setContentWrapper] = import_react.useState(null);
 	const [content, setContent] = import_react.useState(null);
 	const composedRefs = useComposedRefs(forwardedRef, (node) => setContent(node));
@@ -33016,7 +34981,7 @@ SelectItemAlignedPosition.displayName = ITEM_ALIGNED_POSITION_NAME;
 var POPPER_POSITION_NAME = "SelectPopperPosition";
 var SelectPopperPosition = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeSelect, align = "start", collisionPadding = CONTENT_MARGIN, ...popperProps } = props;
-	const popperScope = usePopperScope$1(__scopeSelect);
+	const popperScope = usePopperScope(__scopeSelect);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content$3, {
 		...popperScope,
 		...popperProps,
@@ -33035,7 +35000,7 @@ var SelectPopperPosition = import_react.forwardRef((props, forwardedRef) => {
 	});
 });
 SelectPopperPosition.displayName = POPPER_POSITION_NAME;
-var [SelectViewportProvider, useSelectViewportContext] = createSelectContext(CONTENT_NAME$5, {});
+var [SelectViewportProvider, useSelectViewportContext] = createSelectContext(CONTENT_NAME$4, {});
 var VIEWPORT_NAME = "SelectViewport";
 var SelectViewport = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeSelect, nonce, ...viewportProps } = props;
@@ -33335,19 +35300,19 @@ var SelectSeparator$1 = import_react.forwardRef((props, forwardedRef) => {
 	});
 });
 SelectSeparator$1.displayName = SEPARATOR_NAME;
-var ARROW_NAME$1 = "SelectArrow";
+var ARROW_NAME = "SelectArrow";
 var SelectArrow = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeSelect, ...arrowProps } = props;
-	const popperScope = usePopperScope$1(__scopeSelect);
-	const context = useSelectContext(ARROW_NAME$1, __scopeSelect);
-	const contentContext = useSelectContentContext(ARROW_NAME$1, __scopeSelect);
+	const popperScope = usePopperScope(__scopeSelect);
+	const context = useSelectContext(ARROW_NAME, __scopeSelect);
+	const contentContext = useSelectContentContext(ARROW_NAME, __scopeSelect);
 	return context.open && contentContext.position === "popper" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
 		...popperScope,
 		...arrowProps,
 		ref: forwardedRef
 	}) : null;
 });
-SelectArrow.displayName = ARROW_NAME$1;
+SelectArrow.displayName = ARROW_NAME;
 var BUBBLE_INPUT_NAME = "SelectBubbleInput";
 var SelectBubbleInput = import_react.forwardRef(({ __scopeSelect, value, ...props }, forwardedRef) => {
 	const ref = import_react.useRef(null);
@@ -33415,23 +35380,23 @@ function findNextItem(items, search, currentItem) {
 function wrapArray(array$1, startIndex) {
 	return array$1.map((_$1, index$1) => array$1[(startIndex + index$1) % array$1.length]);
 }
-var Root2$4 = Select$2;
-var Trigger$3 = SelectTrigger$1;
+var Root2$3 = Select$1;
+var Trigger$2 = SelectTrigger$1;
 var Value = SelectValue$1;
 var Icon = SelectIcon;
-var Portal$2 = SelectPortal;
-var Content2$3 = SelectContent$1;
+var Portal$1 = SelectPortal;
+var Content2$2 = SelectContent$1;
 var Viewport = SelectViewport;
-var Label$1 = SelectLabel$1;
+var Label$2 = SelectLabel$1;
 var Item$1 = SelectItem$1;
 var ItemText = SelectItemText;
 var ItemIndicator = SelectItemIndicator;
 var ScrollUpButton = SelectScrollUpButton$1;
 var ScrollDownButton = SelectScrollDownButton$1;
 var Separator = SelectSeparator$1;
-var Select = Root2$4;
+var Select = Root2$3;
 var SelectValue = Value;
-var SelectTrigger = import_react.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Trigger$3, {
+var SelectTrigger = import_react.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Trigger$2, {
 	ref,
 	className: cn("flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background data-[placeholder]:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1", className),
 	...props,
@@ -33440,7 +35405,7 @@ var SelectTrigger = import_react.forwardRef(({ className, children, ...props }, 
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "h-4 w-4 opacity-50" })
 	})]
 }));
-SelectTrigger.displayName = Trigger$3.displayName;
+SelectTrigger.displayName = Trigger$2.displayName;
 var SelectScrollUpButton = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScrollUpButton, {
 	ref,
 	className: cn("flex cursor-default items-center justify-center py-1", className),
@@ -33455,7 +35420,7 @@ var SelectScrollDownButton = import_react.forwardRef(({ className, ...props }, r
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "h-4 w-4" })
 }));
 SelectScrollDownButton.displayName = ScrollDownButton.displayName;
-var SelectContent = import_react.forwardRef(({ className, children, position = "popper", ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal$2, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Content2$3, {
+var SelectContent = import_react.forwardRef(({ className, children, position = "popper", ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal$1, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Content2$2, {
 	ref,
 	className: cn("relative z-50 max-h-[--radix-select-content-available-height] min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-md border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-select-content-transform-origin]", position === "popper" && "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1", className),
 	position,
@@ -33469,13 +35434,13 @@ var SelectContent = import_react.forwardRef(({ className, children, position = "
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectScrollDownButton, {})
 	]
 }) }));
-SelectContent.displayName = Content2$3.displayName;
-var SelectLabel = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label$1, {
+SelectContent.displayName = Content2$2.displayName;
+var SelectLabel = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label$2, {
 	ref,
 	className: cn("py-1.5 pl-8 pr-2 text-sm font-semibold", className),
 	...props
 }));
-SelectLabel.displayName = Label$1.displayName;
+SelectLabel.displayName = Label$2.displayName;
 var SelectItem = import_react.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Item$1, {
 	ref,
 	className: cn("relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50", className),
@@ -33492,6 +35457,468 @@ var SelectSeparator = import_react.forwardRef(({ className, ...props }, ref) => 
 	...props
 }));
 SelectSeparator.displayName = Separator.displayName;
+var U = 1, Y$1 = .9, H = .8, J = .17, p = .1, u = .999, $ = .9999;
+var k$1 = .99, m = /[\\\/_+.#"@\[\(\{&]/, B$1 = /[\\\/_+.#"@\[\(\{&]/g, K$1 = /[\s-]/, X$1 = /[\s-]/g;
+function G(_$1, C, h, P$1, A, f, O$1) {
+	if (f === C.length) return A === _$1.length ? U : k$1;
+	var T$1 = `${A},${f}`;
+	if (O$1[T$1] !== void 0) return O$1[T$1];
+	for (var L$1 = P$1.charAt(f), c = h.indexOf(L$1, A), S = 0, E$1, N$2, R, M$1; c >= 0;) E$1 = G(_$1, C, h, P$1, c + 1, f + 1, O$1), E$1 > S && (c === A ? E$1 *= U : m.test(_$1.charAt(c - 1)) ? (E$1 *= H, R = _$1.slice(A, c - 1).match(B$1), R && A > 0 && (E$1 *= Math.pow(u, R.length))) : K$1.test(_$1.charAt(c - 1)) ? (E$1 *= Y$1, M$1 = _$1.slice(A, c - 1).match(X$1), M$1 && A > 0 && (E$1 *= Math.pow(u, M$1.length))) : (E$1 *= J, A > 0 && (E$1 *= Math.pow(u, c - A))), _$1.charAt(c) !== C.charAt(f) && (E$1 *= $)), (E$1 < p && h.charAt(c - 1) === P$1.charAt(f + 1) || P$1.charAt(f + 1) === P$1.charAt(f) && h.charAt(c - 1) !== P$1.charAt(f)) && (N$2 = G(_$1, C, h, P$1, c + 1, f + 2, O$1), N$2 * p > E$1 && (E$1 = N$2 * p)), E$1 > S && (S = E$1), c = h.indexOf(L$1, c + 1);
+	return O$1[T$1] = S, S;
+}
+function D(_$1) {
+	return _$1.toLowerCase().replace(X$1, " ");
+}
+function W(_$1, C, h) {
+	return _$1 = h && h.length > 0 ? `${_$1 + " " + h.join(" ")}` : _$1, G(_$1, C, D(_$1), D(C), 0, 0, {});
+}
+var N = "[cmdk-group=\"\"]", Y = "[cmdk-group-items=\"\"]", be = "[cmdk-group-heading=\"\"]", le = "[cmdk-item=\"\"]", ce = `${le}:not([aria-disabled="true"])`, Z = "cmdk-item-select", T = "data-value", Re = (r$2, o$1, n$1) => W(r$2, o$1, n$1), ue = import_react.createContext(void 0), K = () => import_react.useContext(ue), de = import_react.createContext(void 0), ee = () => import_react.useContext(de), fe = import_react.createContext(void 0), me = import_react.forwardRef((r$2, o$1) => {
+	let n$1 = L(() => {
+		var e, a$1;
+		return {
+			search: "",
+			value: (a$1 = (e = r$2.value) != null ? e : r$2.defaultValue) != null ? a$1 : "",
+			selectedItemId: void 0,
+			filtered: {
+				count: 0,
+				items: /* @__PURE__ */ new Map(),
+				groups: /* @__PURE__ */ new Set()
+			}
+		};
+	}), u$1 = L(() => /* @__PURE__ */ new Set()), c = L(() => /* @__PURE__ */ new Map()), d = L(() => /* @__PURE__ */ new Map()), f = L(() => /* @__PURE__ */ new Set()), p$1 = pe(r$2), { label: b$1, children: m$1, value: R, onValueChange: x$1, filter: C, shouldFilter: S, loop: A, disablePointerSelection: ge = !1, vimBindings: j = !0, ...O$1 } = r$2, $$1 = useId(), q = useId(), _$1 = useId(), I$1 = import_react.useRef(null), v = ke();
+	k(() => {
+		if (R !== void 0) {
+			let e = R.trim();
+			n$1.current.value = e, E$1.emit();
+		}
+	}, [R]), k(() => {
+		v(6, ne);
+	}, []);
+	let E$1 = import_react.useMemo(() => ({
+		subscribe: (e) => (f.current.add(e), () => f.current.delete(e)),
+		snapshot: () => n$1.current,
+		setState: (e, a$1, s$2) => {
+			var i$2, l, g, y;
+			if (!Object.is(n$1.current[e], a$1)) {
+				if (n$1.current[e] = a$1, e === "search") J$2(), z$1(), v(1, W$2);
+				else if (e === "value") {
+					if (document.activeElement.hasAttribute("cmdk-input") || document.activeElement.hasAttribute("cmdk-root")) {
+						let h = document.getElementById(_$1);
+						h ? h.focus() : (i$2 = document.getElementById($$1)) == null || i$2.focus();
+					}
+					if (v(7, () => {
+						var h;
+						n$1.current.selectedItemId = (h = M$1()) == null ? void 0 : h.id, E$1.emit();
+					}), s$2 || v(5, ne), ((l = p$1.current) == null ? void 0 : l.value) !== void 0) {
+						let h = a$1 != null ? a$1 : "";
+						(y = (g = p$1.current).onValueChange) == null || y.call(g, h);
+						return;
+					}
+				}
+				E$1.emit();
+			}
+		},
+		emit: () => {
+			f.current.forEach((e) => e());
+		}
+	}), []), U$2 = import_react.useMemo(() => ({
+		value: (e, a$1, s$2) => {
+			var i$2;
+			a$1 !== ((i$2 = d.current.get(e)) == null ? void 0 : i$2.value) && (d.current.set(e, {
+				value: a$1,
+				keywords: s$2
+			}), n$1.current.filtered.items.set(e, te(a$1, s$2)), v(2, () => {
+				z$1(), E$1.emit();
+			}));
+		},
+		item: (e, a$1) => (u$1.current.add(e), a$1 && (c.current.has(a$1) ? c.current.get(a$1).add(e) : c.current.set(a$1, new Set([e]))), v(3, () => {
+			J$2(), z$1(), n$1.current.value || W$2(), E$1.emit();
+		}), () => {
+			d.current.delete(e), u$1.current.delete(e), n$1.current.filtered.items.delete(e);
+			let s$2 = M$1();
+			v(4, () => {
+				J$2(), (s$2 == null ? void 0 : s$2.getAttribute("id")) === e && W$2(), E$1.emit();
+			});
+		}),
+		group: (e) => (c.current.has(e) || c.current.set(e, /* @__PURE__ */ new Set()), () => {
+			d.current.delete(e), c.current.delete(e);
+		}),
+		filter: () => p$1.current.shouldFilter,
+		label: b$1 || r$2["aria-label"],
+		getDisablePointerSelection: () => p$1.current.disablePointerSelection,
+		listId: $$1,
+		inputId: _$1,
+		labelId: q,
+		listInnerRef: I$1
+	}), []);
+	function te(e, a$1) {
+		var i$2, l;
+		let s$2 = (l = (i$2 = p$1.current) == null ? void 0 : i$2.filter) != null ? l : Re;
+		return e ? s$2(e, n$1.current.search, a$1) : 0;
+	}
+	function z$1() {
+		if (!n$1.current.search || p$1.current.shouldFilter === !1) return;
+		let e = n$1.current.filtered.items, a$1 = [];
+		n$1.current.filtered.groups.forEach((i$2) => {
+			let l = c.current.get(i$2), g = 0;
+			l.forEach((y) => {
+				let h = e.get(y);
+				g = Math.max(h, g);
+			}), a$1.push([i$2, g]);
+		});
+		let s$2 = I$1.current;
+		V$1().sort((i$2, l) => {
+			var h, F;
+			let g = i$2.getAttribute("id"), y = l.getAttribute("id");
+			return ((h = e.get(y)) != null ? h : 0) - ((F = e.get(g)) != null ? F : 0);
+		}).forEach((i$2) => {
+			let l = i$2.closest(Y);
+			l ? l.appendChild(i$2.parentElement === l ? i$2 : i$2.closest(`${Y} > *`)) : s$2.appendChild(i$2.parentElement === s$2 ? i$2 : i$2.closest(`${Y} > *`));
+		}), a$1.sort((i$2, l) => l[1] - i$2[1]).forEach((i$2) => {
+			var g;
+			let l = (g = I$1.current) == null ? void 0 : g.querySelector(`${N}[${T}="${encodeURIComponent(i$2[0])}"]`);
+			l?.parentElement.appendChild(l);
+		});
+	}
+	function W$2() {
+		let e = V$1().find((s$2) => s$2.getAttribute("aria-disabled") !== "true"), a$1 = e == null ? void 0 : e.getAttribute(T);
+		E$1.setState("value", a$1 || void 0);
+	}
+	function J$2() {
+		var a$1, s$2, i$2, l;
+		if (!n$1.current.search || p$1.current.shouldFilter === !1) {
+			n$1.current.filtered.count = u$1.current.size;
+			return;
+		}
+		n$1.current.filtered.groups = /* @__PURE__ */ new Set();
+		let e = 0;
+		for (let g of u$1.current) {
+			let F = te((s$2 = (a$1 = d.current.get(g)) == null ? void 0 : a$1.value) != null ? s$2 : "", (l = (i$2 = d.current.get(g)) == null ? void 0 : i$2.keywords) != null ? l : []);
+			n$1.current.filtered.items.set(g, F), F > 0 && e++;
+		}
+		for (let [g, y] of c.current) for (let h of y) if (n$1.current.filtered.items.get(h) > 0) {
+			n$1.current.filtered.groups.add(g);
+			break;
+		}
+		n$1.current.filtered.count = e;
+	}
+	function ne() {
+		var a$1, s$2, i$2;
+		let e = M$1();
+		e && (((a$1 = e.parentElement) == null ? void 0 : a$1.firstChild) === e && ((i$2 = (s$2 = e.closest(N)) == null ? void 0 : s$2.querySelector(be)) == null || i$2.scrollIntoView({ block: "nearest" })), e.scrollIntoView({ block: "nearest" }));
+	}
+	function M$1() {
+		var e;
+		return (e = I$1.current) == null ? void 0 : e.querySelector(`${le}[aria-selected="true"]`);
+	}
+	function V$1() {
+		var e;
+		return Array.from(((e = I$1.current) == null ? void 0 : e.querySelectorAll(ce)) || []);
+	}
+	function X$2(e) {
+		let s$2 = V$1()[e];
+		s$2 && E$1.setState("value", s$2.getAttribute(T));
+	}
+	function Q(e) {
+		var g;
+		let a$1 = M$1(), s$2 = V$1(), i$2 = s$2.findIndex((y) => y === a$1), l = s$2[i$2 + e];
+		(g = p$1.current) != null && g.loop && (l = i$2 + e < 0 ? s$2[s$2.length - 1] : i$2 + e === s$2.length ? s$2[0] : s$2[i$2 + e]), l && E$1.setState("value", l.getAttribute(T));
+	}
+	function re$1(e) {
+		let a$1 = M$1(), s$2 = a$1 == null ? void 0 : a$1.closest(N), i$2;
+		for (; s$2 && !i$2;) s$2 = e > 0 ? we(s$2, N) : De(s$2, N), i$2 = s$2 == null ? void 0 : s$2.querySelector(ce);
+		i$2 ? E$1.setState("value", i$2.getAttribute(T)) : Q(e);
+	}
+	let oe = () => X$2(V$1().length - 1), ie = (e) => {
+		e.preventDefault(), e.metaKey ? oe() : e.altKey ? re$1(1) : Q(1);
+	}, se = (e) => {
+		e.preventDefault(), e.metaKey ? X$2(0) : e.altKey ? re$1(-1) : Q(-1);
+	};
+	return import_react.createElement(Primitive$1.div, {
+		ref: o$1,
+		tabIndex: -1,
+		...O$1,
+		"cmdk-root": "",
+		onKeyDown: (e) => {
+			var s$2;
+			(s$2 = O$1.onKeyDown) == null || s$2.call(O$1, e);
+			let a$1 = e.nativeEvent.isComposing || e.keyCode === 229;
+			if (!(e.defaultPrevented || a$1)) switch (e.key) {
+				case "n":
+				case "j":
+					j && e.ctrlKey && ie(e);
+					break;
+				case "ArrowDown":
+					ie(e);
+					break;
+				case "p":
+				case "k":
+					j && e.ctrlKey && se(e);
+					break;
+				case "ArrowUp":
+					se(e);
+					break;
+				case "Home":
+					e.preventDefault(), X$2(0);
+					break;
+				case "End":
+					e.preventDefault(), oe();
+					break;
+				case "Enter": {
+					e.preventDefault();
+					let i$2 = M$1();
+					if (i$2) {
+						let l = new Event(Z);
+						i$2.dispatchEvent(l);
+					}
+				}
+			}
+		}
+	}, import_react.createElement("label", {
+		"cmdk-label": "",
+		htmlFor: U$2.inputId,
+		id: U$2.labelId,
+		style: Te
+	}, b$1), B(r$2, (e) => import_react.createElement(de.Provider, { value: E$1 }, import_react.createElement(ue.Provider, { value: U$2 }, e))));
+}), he = import_react.forwardRef((r$2, o$1) => {
+	var _$1, I$1;
+	let n$1 = useId(), u$1 = import_react.useRef(null), c = import_react.useContext(fe), d = K(), f = pe(r$2), p$1 = (I$1 = (_$1 = f.current) == null ? void 0 : _$1.forceMount) != null ? I$1 : c == null ? void 0 : c.forceMount;
+	k(() => {
+		if (!p$1) return d.item(n$1, c == null ? void 0 : c.id);
+	}, [p$1]);
+	let b$1 = ve(n$1, u$1, [
+		r$2.value,
+		r$2.children,
+		u$1
+	], r$2.keywords), m$1 = ee(), R = P((v) => v.value && v.value === b$1.current), x$1 = P((v) => p$1 || d.filter() === !1 ? !0 : v.search ? v.filtered.items.get(n$1) > 0 : !0);
+	import_react.useEffect(() => {
+		let v = u$1.current;
+		if (!(!v || r$2.disabled)) return v.addEventListener(Z, C), () => v.removeEventListener(Z, C);
+	}, [
+		x$1,
+		r$2.onSelect,
+		r$2.disabled
+	]);
+	function C() {
+		var v, E$1;
+		S(), (E$1 = (v = f.current).onSelect) == null || E$1.call(v, b$1.current);
+	}
+	function S() {
+		m$1.setState("value", b$1.current, !0);
+	}
+	if (!x$1) return null;
+	let { disabled: A, value: ge, onSelect: j, forceMount: O$1, keywords: $$1, ...q } = r$2;
+	return import_react.createElement(Primitive$1.div, {
+		ref: composeRefs(u$1, o$1),
+		...q,
+		id: n$1,
+		"cmdk-item": "",
+		role: "option",
+		"aria-disabled": !!A,
+		"aria-selected": !!R,
+		"data-disabled": !!A,
+		"data-selected": !!R,
+		onPointerMove: A || d.getDisablePointerSelection() ? void 0 : S,
+		onClick: A ? void 0 : C
+	}, r$2.children);
+}), Ee = import_react.forwardRef((r$2, o$1) => {
+	let { heading: n$1, children: u$1, forceMount: c, ...d } = r$2, f = useId(), p$1 = import_react.useRef(null), b$1 = import_react.useRef(null), m$1 = useId(), R = K(), x$1 = P((S) => c || R.filter() === !1 ? !0 : S.search ? S.filtered.groups.has(f) : !0);
+	k(() => R.group(f), []), ve(f, p$1, [
+		r$2.value,
+		r$2.heading,
+		b$1
+	]);
+	let C = import_react.useMemo(() => ({
+		id: f,
+		forceMount: c
+	}), [c]);
+	return import_react.createElement(Primitive$1.div, {
+		ref: composeRefs(p$1, o$1),
+		...d,
+		"cmdk-group": "",
+		role: "presentation",
+		hidden: x$1 ? void 0 : !0
+	}, n$1 && import_react.createElement("div", {
+		ref: b$1,
+		"cmdk-group-heading": "",
+		"aria-hidden": !0,
+		id: m$1
+	}, n$1), B(r$2, (S) => import_react.createElement("div", {
+		"cmdk-group-items": "",
+		role: "group",
+		"aria-labelledby": n$1 ? m$1 : void 0
+	}, import_react.createElement(fe.Provider, { value: C }, S))));
+}), ye = import_react.forwardRef((r$2, o$1) => {
+	let { alwaysRender: n$1, ...u$1 } = r$2, c = import_react.useRef(null), d = P((f) => !f.search);
+	return !n$1 && !d ? null : import_react.createElement(Primitive$1.div, {
+		ref: composeRefs(c, o$1),
+		...u$1,
+		"cmdk-separator": "",
+		role: "separator"
+	});
+}), Se = import_react.forwardRef((r$2, o$1) => {
+	let { onValueChange: n$1, ...u$1 } = r$2, c = r$2.value != null, d = ee(), f = P((m$1) => m$1.search), p$1 = P((m$1) => m$1.selectedItemId), b$1 = K();
+	return import_react.useEffect(() => {
+		r$2.value != null && d.setState("search", r$2.value);
+	}, [r$2.value]), import_react.createElement(Primitive$1.input, {
+		ref: o$1,
+		...u$1,
+		"cmdk-input": "",
+		autoComplete: "off",
+		autoCorrect: "off",
+		spellCheck: !1,
+		"aria-autocomplete": "list",
+		role: "combobox",
+		"aria-expanded": !0,
+		"aria-controls": b$1.listId,
+		"aria-labelledby": b$1.labelId,
+		"aria-activedescendant": p$1,
+		id: b$1.inputId,
+		type: "text",
+		value: c ? r$2.value : f,
+		onChange: (m$1) => {
+			c || d.setState("search", m$1.target.value), n$1?.(m$1.target.value);
+		}
+	});
+}), Ce = import_react.forwardRef((r$2, o$1) => {
+	let { children: n$1, label: u$1 = "Suggestions", ...c } = r$2, d = import_react.useRef(null), f = import_react.useRef(null), p$1 = P((m$1) => m$1.selectedItemId), b$1 = K();
+	return import_react.useEffect(() => {
+		if (f.current && d.current) {
+			let m$1 = f.current, R = d.current, x$1, C = new ResizeObserver(() => {
+				x$1 = requestAnimationFrame(() => {
+					let S = m$1.offsetHeight;
+					R.style.setProperty("--cmdk-list-height", S.toFixed(1) + "px");
+				});
+			});
+			return C.observe(m$1), () => {
+				cancelAnimationFrame(x$1), C.unobserve(m$1);
+			};
+		}
+	}, []), import_react.createElement(Primitive$1.div, {
+		ref: composeRefs(d, o$1),
+		...c,
+		"cmdk-list": "",
+		role: "listbox",
+		tabIndex: -1,
+		"aria-activedescendant": p$1,
+		"aria-label": u$1,
+		id: b$1.listId
+	}, B(r$2, (m$1) => import_react.createElement("div", {
+		ref: composeRefs(f, b$1.listInnerRef),
+		"cmdk-list-sizer": ""
+	}, m$1)));
+}), xe = import_react.forwardRef((r$2, o$1) => {
+	let { open: n$1, onOpenChange: u$1, overlayClassName: c, contentClassName: d, container: f, ...p$1 } = r$2;
+	return import_react.createElement(Root$4, {
+		open: n$1,
+		onOpenChange: u$1
+	}, import_react.createElement(Portal$4, { container: f }, import_react.createElement(Overlay, {
+		"cmdk-overlay": "",
+		className: c
+	}), import_react.createElement(Content$2, {
+		"aria-label": r$2.label,
+		"cmdk-dialog": "",
+		className: d
+	}, import_react.createElement(me, {
+		ref: o$1,
+		...p$1
+	}))));
+}), Ie = import_react.forwardRef((r$2, o$1) => P((u$1) => u$1.filtered.count === 0) ? import_react.createElement(Primitive$1.div, {
+	ref: o$1,
+	...r$2,
+	"cmdk-empty": "",
+	role: "presentation"
+}) : null), Pe = import_react.forwardRef((r$2, o$1) => {
+	let { progress: n$1, children: u$1, label: c = "Loading...", ...d } = r$2;
+	return import_react.createElement(Primitive$1.div, {
+		ref: o$1,
+		...d,
+		"cmdk-loading": "",
+		role: "progressbar",
+		"aria-valuenow": n$1,
+		"aria-valuemin": 0,
+		"aria-valuemax": 100,
+		"aria-label": c
+	}, B(r$2, (f) => import_react.createElement("div", { "aria-hidden": !0 }, f)));
+}), _e = Object.assign(me, {
+	List: Ce,
+	Item: he,
+	Input: Se,
+	Group: Ee,
+	Separator: ye,
+	Dialog: xe,
+	Empty: Ie,
+	Loading: Pe
+});
+function we(r$2, o$1) {
+	let n$1 = r$2.nextElementSibling;
+	for (; n$1;) {
+		if (n$1.matches(o$1)) return n$1;
+		n$1 = n$1.nextElementSibling;
+	}
+}
+function De(r$2, o$1) {
+	let n$1 = r$2.previousElementSibling;
+	for (; n$1;) {
+		if (n$1.matches(o$1)) return n$1;
+		n$1 = n$1.previousElementSibling;
+	}
+}
+function pe(r$2) {
+	let o$1 = import_react.useRef(r$2);
+	return k(() => {
+		o$1.current = r$2;
+	}), o$1;
+}
+var k = typeof window == "undefined" ? import_react.useEffect : import_react.useLayoutEffect;
+function L(r$2) {
+	let o$1 = import_react.useRef();
+	return o$1.current === void 0 && (o$1.current = r$2()), o$1;
+}
+function P(r$2) {
+	let o$1 = ee(), n$1 = () => r$2(o$1.snapshot());
+	return import_react.useSyncExternalStore(o$1.subscribe, n$1, n$1);
+}
+function ve(r$2, o$1, n$1, u$1 = []) {
+	let c = import_react.useRef(), d = K();
+	return k(() => {
+		var b$1;
+		let f = (() => {
+			var m$1;
+			for (let R of n$1) {
+				if (typeof R == "string") return R.trim();
+				if (typeof R == "object" && "current" in R) return R.current ? (m$1 = R.current.textContent) == null ? void 0 : m$1.trim() : c.current;
+			}
+		})(), p$1 = u$1.map((m$1) => m$1.trim());
+		d.value(r$2, f, p$1), (b$1 = o$1.current) == null || b$1.setAttribute(T, f), c.current = f;
+	}), c;
+}
+var ke = () => {
+	let [r$2, o$1] = import_react.useState(), n$1 = L(() => /* @__PURE__ */ new Map());
+	return k(() => {
+		n$1.current.forEach((u$1) => u$1()), n$1.current = /* @__PURE__ */ new Map();
+	}, [r$2]), (u$1, c) => {
+		n$1.current.set(u$1, c), o$1({});
+	};
+};
+function Me(r$2) {
+	let o$1 = r$2.type;
+	return typeof o$1 == "function" ? o$1(r$2.props) : "render" in o$1 ? o$1.render(r$2.props) : r$2;
+}
+function B({ asChild: r$2, children: o$1 }, n$1) {
+	return r$2 && import_react.isValidElement(o$1) ? import_react.cloneElement(Me(o$1), { ref: o$1.ref }, n$1(o$1.props.children)) : n$1(o$1);
+}
+var Te = {
+	position: "absolute",
+	width: "1px",
+	height: "1px",
+	padding: "0",
+	margin: "-1px",
+	overflow: "hidden",
+	clip: "rect(0, 0, 0, 0)",
+	whiteSpace: "nowrap",
+	borderWidth: "0"
+};
 var Dialog = Root$4;
 var DialogTrigger = Trigger$5;
 var DialogPortal = Portal$4;
@@ -33536,6 +35963,895 @@ var DialogDescription = import_react.forwardRef(({ className, ...props }, ref) =
 	...props
 }));
 DialogDescription.displayName = Description.displayName;
+var Command = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e, {
+	ref,
+	className: cn("flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground", className),
+	...props
+}));
+Command.displayName = _e.displayName;
+var CommandInput = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	className: "flex items-center border-b px-3",
+	"cmdk-input-wrapper": "",
+	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "mr-2 h-4 w-4 shrink-0 opacity-50" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Input, {
+		ref,
+		className: cn("flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50", className),
+		...props
+	})]
+}));
+CommandInput.displayName = _e.Input.displayName;
+var CommandList = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.List, {
+	ref,
+	className: cn("max-h-[300px] overflow-y-auto overflow-x-hidden", className),
+	...props
+}));
+CommandList.displayName = _e.List.displayName;
+var CommandEmpty = import_react.forwardRef((props, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Empty, {
+	ref,
+	className: "py-6 text-center text-sm",
+	...props
+}));
+CommandEmpty.displayName = _e.Empty.displayName;
+var CommandGroup = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Group, {
+	ref,
+	className: cn("overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground", className),
+	...props
+}));
+CommandGroup.displayName = _e.Group.displayName;
+var CommandSeparator = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Separator, {
+	ref,
+	className: cn("-mx-1 h-px bg-border", className),
+	...props
+}));
+CommandSeparator.displayName = _e.Separator.displayName;
+var CommandItem = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Item, {
+	ref,
+	className: cn("relative flex cursor-default gap-2 select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none data-[disabled=true]:pointer-events-none data-[selected='true']:bg-accent data-[selected=true]:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0", className),
+	...props
+}));
+CommandItem.displayName = _e.Item.displayName;
+var CommandShortcut = ({ className, ...props }) => {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		className: cn("ml-auto text-xs tracking-widest text-muted-foreground", className),
+		...props
+	});
+};
+CommandShortcut.displayName = "CommandShortcut";
+function OrdersFilter({ customers, selectedCustomerId, onSelectCustomer, dateFilterType, onSelectDateFilterType, dateRange, onSelectDateRange, selectedMonth, onSelectMonth, statusFilter, onSelectStatus, onClearFilters }) {
+	const { t: t$1, locale } = useLanguage();
+	const [openCustomer, setOpenCustomer] = (0, import_react.useState)(false);
+	const currentYear = (/* @__PURE__ */ new Date()).getFullYear();
+	const years = Array.from({ length: 6 }, (_$1, i$2) => currentYear - 4 + i$2);
+	const months = Array.from({ length: 12 }, (_$1, i$2) => i$2);
+	const selectedMonthYear = selectedMonth?.getFullYear().toString();
+	const selectedMonthIndex = selectedMonth?.getMonth().toString();
+	const handleMonthChange = (monthIndex) => {
+		const year = selectedMonth ? selectedMonth.getFullYear() : currentYear;
+		onSelectMonth(new Date(year, parseInt(monthIndex), 1));
+	};
+	const handleYearChange = (yearStr) => {
+		const month = selectedMonth ? selectedMonth.getMonth() : 0;
+		onSelectMonth(new Date(parseInt(yearStr), month, 1));
+	};
+	const hasActiveFilters = selectedCustomerId !== "all" || dateFilterType !== "all" || statusFilter !== "all";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "bg-card border rounded-lg p-4 shadow-sm space-y-4 md:space-y-0 md:flex md:items-center md:gap-4 md:flex-wrap",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popover, {
+				open: openCustomer,
+				onOpenChange: setOpenCustomer,
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverTrigger, {
+					asChild: true,
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						variant: "outline",
+						role: "combobox",
+						"aria-expanded": openCustomer,
+						className: "w-full md:w-[200px] justify-between",
+						children: [selectedCustomerId === "all" ? t$1("filters.customer") : customers.find((c) => c.id === selectedCustomerId)?.name || t$1("filters.customer"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronsUpDown, { className: "ml-2 h-4 w-4 shrink-0 opacity-50" })]
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContent, {
+					className: "w-[200px] p-0",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Command, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CommandInput, { placeholder: t$1("common.search") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CommandList, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CommandEmpty, { children: t$1("customers.no_customers") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CommandGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CommandItem, {
+						value: "all",
+						onSelect: () => {
+							onSelectCustomer("all");
+							setOpenCustomer(false);
+						},
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: cn("mr-2 h-4 w-4", selectedCustomerId === "all" ? "opacity-100" : "opacity-0") }), t$1("filters.all_customers")]
+					}), customers.map((customer) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CommandItem, {
+						value: customer.name,
+						onSelect: () => {
+							onSelectCustomer(customer.id);
+							setOpenCustomer(false);
+						},
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: cn("mr-2 h-4 w-4", selectedCustomerId === customer.id ? "opacity-100" : "opacity-0") }), customer.name]
+					}, customer.id))] })] })] })
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+				value: statusFilter,
+				onValueChange: onSelectStatus,
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
+					className: "w-full md:w-[180px]",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: t$1("filters.all_statuses") })
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+						value: "all",
+						children: t$1("filters.all_statuses")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+						value: "Finished",
+						children: t$1("status.finished")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+						value: "Paid Partial",
+						children: t$1("status.partial")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+						value: "Awaiting Payment",
+						children: t$1("status.awaiting_payment")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+						value: "In Production",
+						children: t$1("status.in_production")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+						value: "Cancelled",
+						children: t$1("status.cancelled")
+					})
+				] })]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+				value: dateFilterType,
+				onValueChange: (val) => onSelectDateFilterType(val),
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
+					className: "w-full md:w-[160px]",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CalendarDays, { className: "h-4 w-4 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {})]
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+						value: "all",
+						children: t$1("filters.all_time")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+						value: "range",
+						children: t$1("filters.date_range")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+						value: "month",
+						children: t$1("filters.specific_month")
+					})
+				] })]
+			}),
+			dateFilterType === "range" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popover, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverTrigger, {
+				asChild: true,
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+					id: "date",
+					variant: "outline",
+					className: cn("w-full md:w-[260px] justify-start text-left font-normal", !dateRange && "text-muted-foreground"),
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "mr-2 h-4 w-4" }), dateRange?.from ? dateRange.to ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						format(dateRange.from, "LLL dd, y", { locale }),
+						" -",
+						" ",
+						format(dateRange.to, "LLL dd, y", { locale })
+					] }) : format(dateRange.from, "LLL dd, y", { locale }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1("filters.pick_date") })]
+				})
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContent, {
+				className: "w-auto p-0",
+				align: "start",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar$1, {
+					initialFocus: true,
+					mode: "range",
+					defaultMonth: dateRange?.from,
+					selected: dateRange,
+					onSelect: onSelectDateRange,
+					numberOfMonths: 2,
+					locale
+				})
+			})] }),
+			dateFilterType === "month" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+					value: selectedMonthIndex,
+					onValueChange: handleMonthChange,
+					defaultValue: (/* @__PURE__ */ new Date()).getMonth().toString(),
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
+						className: "w-[130px]",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: t$1("filters.select_month") })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: months.map((m$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+						value: m$1.toString(),
+						children: format(new Date(2e3, m$1, 1), "MMMM", { locale })
+					}, m$1)) })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+					value: selectedMonthYear,
+					onValueChange: handleYearChange,
+					defaultValue: currentYear.toString(),
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
+						className: "w-[100px]",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: t$1("filters.select_year") })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: years.map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+						value: y.toString(),
+						children: y
+					}, y)) })]
+				})]
+			}),
+			hasActiveFilters && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+				variant: "ghost",
+				onClick: onClearFilters,
+				className: "ml-auto text-muted-foreground hover:text-foreground",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "mr-2 h-4 w-4" }), t$1("common.clear_filters")]
+			})
+		]
+	});
+}
+var escapeXML = (str) => {
+	if (str === void 0 || str === null) return "";
+	return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+};
+var formatDate = (date$2) => {
+	if (!date$2) return "";
+	const d = new Date(date$2);
+	if (isNaN(d.getTime())) return "";
+	return d.toISOString();
+};
+const exportToExcel = (sheets, filename) => {
+	try {
+		let xml = "<?xml version=\"1.0\"?>\n";
+		xml += "<?mso-application progid=\"Excel.Sheet\"?>\n";
+		xml += "<Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\"\n";
+		xml += " xmlns:o=\"urn:schemas-microsoft-com:office:office\"\n";
+		xml += " xmlns:x=\"urn:schemas-microsoft-com:office:excel\"\n";
+		xml += " xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\"\n";
+		xml += " xmlns:html=\"http://www.w3.org/TR/REC-html40\">\n";
+		xml += " <Styles>\n";
+		xml += "  <Style ss:ID=\"Default\" ss:Name=\"Normal\">\n";
+		xml += "   <Alignment ss:Vertical=\"Bottom\"/>\n";
+		xml += "   <Borders/>\n";
+		xml += "   <Font ss:FontName=\"Calibri\" x:Family=\"Swiss\" ss:Size=\"11\" ss:Color=\"#000000\"/>\n";
+		xml += "   <Interior/>\n";
+		xml += "   <NumberFormat/>\n";
+		xml += "   <Protection/>\n";
+		xml += "  </Style>\n";
+		xml += "  <Style ss:ID=\"Header\">\n";
+		xml += "   <Font ss:FontName=\"Calibri\" x:Family=\"Swiss\" ss:Size=\"11\" ss:Color=\"#FFFFFF\" ss:Bold=\"1\"/>\n";
+		xml += "   <Interior ss:Color=\"#4472C4\" ss:Pattern=\"Solid\"/>\n";
+		xml += "  </Style>\n";
+		xml += "  <Style ss:ID=\"Date\">\n";
+		xml += "   <NumberFormat ss:Format=\"Short Date\"/>\n";
+		xml += "  </Style>\n";
+		xml += "  <Style ss:ID=\"Decimal\">\n";
+		xml += "   <NumberFormat ss:Format=\"#,##0.00\"/>\n";
+		xml += "  </Style>\n";
+		xml += " </Styles>\n";
+		sheets.forEach((sheet) => {
+			xml += ` <Worksheet ss:Name="${escapeXML(sheet.name)}">\n`;
+			xml += "  <Table>\n";
+			sheet.columns.forEach((col) => {
+				xml += `   <Column ss:Width="${col.width || 100}"/>\n`;
+			});
+			xml += "   <Row>\n";
+			sheet.columns.forEach((col) => {
+				xml += `    <Cell ss:StyleID="Header"><Data ss:Type="String">${escapeXML(col.header)}</Data></Cell>\n`;
+			});
+			xml += "   </Row>\n";
+			sheet.data.forEach((row) => {
+				xml += "   <Row>\n";
+				sheet.columns.forEach((col) => {
+					let value = row[col.key];
+					let type = "String";
+					let styleID = "";
+					if (col.type === "Number") {
+						type = "Number";
+						styleID = "ss:StyleID=\"Decimal\"";
+						if (value === void 0 || value === null || isNaN(Number(value))) value = 0;
+					} else if (col.type === "DateTime") {
+						type = "DateTime";
+						styleID = "ss:StyleID=\"Date\"";
+						value = formatDate(value);
+						if (!value) {
+							type = "String";
+							value = "";
+							styleID = "";
+						}
+					} else {
+						type = "String";
+						if (value === void 0 || value === null) value = "";
+					}
+					xml += `    <Cell ${styleID}><Data ss:Type="${type}">${escapeXML(value)}</Data></Cell>\n`;
+				});
+				xml += "   </Row>\n";
+			});
+			xml += "  </Table>\n";
+			if (sheet.data.length > 0) {
+				xml += "  <WorksheetOptions xmlns=\"urn:schemas-microsoft-com:office:excel\">\n";
+				xml += "   <Selected/>\n";
+				xml += "   <FreezePanes/>\n";
+				xml += "   <FrozenNoSplit/>\n";
+				xml += "   <SplitHorizontal>1</SplitHorizontal>\n";
+				xml += "   <TopRowBottomPane>1</TopRowBottomPane>\n";
+				xml += `   <AutoFilter x:Range="R1C1:R1C${sheet.columns.length}" />\n`;
+				xml += "  </WorksheetOptions>\n";
+			}
+			xml += " </Worksheet>\n";
+		});
+		xml += "</Workbook>";
+		const blob = new Blob([xml], { type: "application/vnd.ms-excel" });
+		const link = document.createElement("a");
+		if (link.download !== void 0) {
+			const url = URL.createObjectURL(blob);
+			link.setAttribute("href", url);
+			link.setAttribute("download", filename.endsWith(".xls") ? filename : `${filename}.xls`);
+			link.style.visibility = "hidden";
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+			toast.success("Export started successfully");
+		}
+	} catch (error) {
+		console.error("Export failed", error);
+		toast.error("Failed to export data");
+	}
+};
+const exportToCSV = (data, filename) => {
+	try {
+		if (!data || data.length === 0) {
+			toast.error("No data to export");
+			return;
+		}
+		const headers = Object.keys(data[0]);
+		const csvContent = [headers.join(","), ...data.map((row) => headers.map((header) => {
+			const value = row[header];
+			const stringValue = value === null || value === void 0 ? "" : String(value);
+			if (stringValue.includes(",") || stringValue.includes("\"") || stringValue.includes("\n")) return `"${stringValue.replace(/"/g, "\"\"")}"`;
+			return stringValue;
+		}).join(","))].join("\n");
+		const blob = new Blob(["﻿" + csvContent], { type: "text/csv;charset=utf-8;" });
+		const link = document.createElement("a");
+		if (link.download !== void 0) {
+			const url = URL.createObjectURL(blob);
+			link.setAttribute("href", url);
+			link.setAttribute("download", filename.endsWith(".csv") ? filename : `${filename}.csv`);
+			link.style.visibility = "hidden";
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+			toast.success("CSV Export started successfully");
+		}
+	} catch (error) {
+		console.error("CSV Export failed", error);
+		toast.error("Failed to export CSV");
+	}
+};
+const prepareGlobalExportData = (orders, customers) => {
+	const ordersData = orders.map((order) => {
+		const toOrderCurrency = (amount, currency, rate = 7.2) => {
+			if (currency === order.currency) return amount;
+			if (order.currency === "USD" && currency === "RMB") return amount / rate;
+			if (order.currency === "RMB" && currency === "USD") return amount * rate;
+			return amount;
+		};
+		const totalReceived = order.customer_payments.reduce((sum, p$1) => {
+			return sum + toOrderCurrency(p$1.amount, p$1.currency, p$1.exchange_rate);
+		}, 0);
+		const outstanding = Math.max(0, order.total_value - totalReceived);
+		const fobCost = toOrderCurrency(order.fob_cost || 0, order.fob_currency || order.currency);
+		const supplierPayments = order.suppliers.reduce((sum, s$2) => {
+			return sum + s$2.payments.reduce((psum, p$1) => psum + toOrderCurrency(p$1.amount, p$1.currency, p$1.exchange_rate), 0);
+		}, 0);
+		const extraCosts = order.suppliers.reduce((sum, s$2) => {
+			return sum + s$2.extra_costs.reduce((esum, c) => esum + toOrderCurrency(c.amount, c.currency), 0);
+		}, 0);
+		const netProfit = order.total_value - fobCost - supplierPayments - extraCosts;
+		return {
+			internal_id: order.internal_id,
+			customer_name: order.customer_name,
+			order_date: order.order_date,
+			total_value: order.total_value,
+			currency: order.currency,
+			total_received: totalReceived,
+			outstanding_balance: outstanding,
+			fob_cost: order.fob_cost || 0,
+			supplier_payments: supplierPayments,
+			extra_costs: extraCosts,
+			net_profit: netProfit,
+			status: order.status
+		};
+	});
+	const ordersColumns = [
+		{
+			header: "Order ID",
+			key: "internal_id",
+			type: "String",
+			width: 100
+		},
+		{
+			header: "Customer Name",
+			key: "customer_name",
+			type: "String",
+			width: 150
+		},
+		{
+			header: "Order Date",
+			key: "order_date",
+			type: "DateTime",
+			width: 100
+		},
+		{
+			header: "Total Value",
+			key: "total_value",
+			type: "Number",
+			width: 100
+		},
+		{
+			header: "Currency",
+			key: "currency",
+			type: "String",
+			width: 60
+		},
+		{
+			header: "Total Received",
+			key: "total_received",
+			type: "Number",
+			width: 100
+		},
+		{
+			header: "Outstanding Balance",
+			key: "outstanding_balance",
+			type: "Number",
+			width: 120
+		},
+		{
+			header: "FOB Cost",
+			key: "fob_cost",
+			type: "Number",
+			width: 100
+		},
+		{
+			header: "Supplier Payments",
+			key: "supplier_payments",
+			type: "Number",
+			width: 120
+		},
+		{
+			header: "Extra Costs",
+			key: "extra_costs",
+			type: "Number",
+			width: 100
+		},
+		{
+			header: "Net Profit",
+			key: "net_profit",
+			type: "Number",
+			width: 100
+		},
+		{
+			header: "Status",
+			key: "status",
+			type: "String",
+			width: 120
+		}
+	];
+	const customersData = customers.map((customer) => {
+		const customerOrders = orders.filter((o$1) => o$1.customer_id === customer.id);
+		const totalOrders = customerOrders.length;
+		let totalValueUSD = 0;
+		let totalReceivedUSD = 0;
+		let lastOrderDate = "";
+		customerOrders.forEach((o$1) => {
+			const valUSD = o$1.currency === "USD" ? o$1.total_value : o$1.total_value / 7.2;
+			totalValueUSD += valUSD;
+			const recUSD = o$1.customer_payments.reduce((sum, p$1) => {
+				if (p$1.currency === "USD") return sum + p$1.amount;
+				return sum + p$1.amount / (p$1.exchange_rate || 7.2);
+			}, 0);
+			totalReceivedUSD += recUSD;
+			if (o$1.order_date > lastOrderDate) lastOrderDate = o$1.order_date;
+		});
+		const outstanding = Math.max(0, totalValueUSD - totalReceivedUSD);
+		return {
+			name: customer.name,
+			total_orders: totalOrders,
+			total_value: totalValueUSD,
+			total_received: totalReceivedUSD,
+			outstanding_balance: outstanding,
+			last_order_date: lastOrderDate,
+			notes: customer.notes || ""
+		};
+	});
+	return [{
+		name: "Orders",
+		columns: ordersColumns,
+		data: ordersData
+	}, {
+		name: "Customers",
+		columns: [
+			{
+				header: "Customer Name",
+				key: "name",
+				type: "String",
+				width: 150
+			},
+			{
+				header: "Total Orders",
+				key: "total_orders",
+				type: "Number",
+				width: 80
+			},
+			{
+				header: "Total Value (USD)",
+				key: "total_value",
+				type: "Number",
+				width: 120
+			},
+			{
+				header: "Total Received (USD)",
+				key: "total_received",
+				type: "Number",
+				width: 120
+			},
+			{
+				header: "Outstanding Balance (USD)",
+				key: "outstanding_balance",
+				type: "Number",
+				width: 150
+			},
+			{
+				header: "Last Order Date",
+				key: "last_order_date",
+				type: "DateTime",
+				width: 100
+			},
+			{
+				header: "Notes",
+				key: "notes",
+				type: "String",
+				width: 200
+			}
+		],
+		data: customersData
+	}];
+};
+function OrdersList() {
+	const { orders } = orderStore_default();
+	const { customers } = useCustomerStore();
+	const { currentUser } = useUserStore();
+	const { t: t$1 } = useLanguage();
+	const [selectedCustomerId, setSelectedCustomerId] = (0, import_react.useState)("all");
+	const [dateFilterType, setDateFilterType] = (0, import_react.useState)("all");
+	const [dateRange, setDateRange] = (0, import_react.useState)();
+	const [selectedMonth, setSelectedMonth] = (0, import_react.useState)(/* @__PURE__ */ new Date());
+	const [statusFilter, setStatusFilter] = (0, import_react.useState)("all");
+	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
+	const filteredOrders = (0, import_react.useMemo)(() => {
+		return orders.filter((order) => {
+			if (selectedCustomerId !== "all" && order.customer_id !== selectedCustomerId) return false;
+			if (statusFilter !== "all") {
+				const status = order.status;
+				if (statusFilter === "Finished") {
+					if (status !== "Finished" && status !== "Paid Total") return false;
+				} else if (statusFilter === "In Production") {
+					if (status !== "In Production" && status !== "Shipped") return false;
+				} else if (status !== statusFilter) return false;
+			}
+			if (dateFilterType !== "all") {
+				const orderDate = parseISO(order.order_date);
+				if (dateFilterType === "range" && dateRange?.from) {
+					const from = dateRange.from;
+					if (!isWithinInterval(orderDate, {
+						start: from,
+						end: dateRange.to || dateRange.from
+					})) return false;
+				} else if (dateFilterType === "month" && selectedMonth) {
+					if (!isSameMonth(orderDate, selectedMonth) || !isSameYear(orderDate, selectedMonth)) return false;
+				}
+			}
+			return true;
+		});
+	}, [
+		orders,
+		selectedCustomerId,
+		statusFilter,
+		dateFilterType,
+		dateRange,
+		selectedMonth
+	]);
+	const handleClearFilters = () => {
+		setSelectedCustomerId("all");
+		setStatusFilter("all");
+		setDateFilterType("all");
+		setDateRange(void 0);
+		setSelectedMonth(/* @__PURE__ */ new Date());
+	};
+	const financialSummary = (0, import_react.useMemo)(() => {
+		return filteredOrders.reduce((acc, order) => {
+			const orderValueUSD = order.currency === "USD" ? order.total_value : order.total_value / 7.2;
+			const receivedUSD = order.customer_payments.reduce((sum, p$1) => {
+				if (p$1.currency === "USD") return sum + p$1.amount;
+				const rate = p$1.exchange_rate || 7.2;
+				return sum + p$1.amount / rate;
+			}, 0);
+			const balanceUSD = Math.max(0, orderValueUSD - receivedUSD);
+			const committedPayableRMB = order.suppliers.reduce((sum, s$2) => {
+				return sum + (s$2.currency === "RMB" ? s$2.total_payable : s$2.total_payable * 7.2);
+			}, 0);
+			const paidSupplierRMB = order.suppliers.reduce((sum, s$2) => {
+				return sum + s$2.payments.reduce((pSum, p$1) => {
+					return pSum + (p$1.currency === "RMB" ? p$1.amount : p$1.amount * (p$1.exchange_rate || 7.2));
+				}, 0) + s$2.extra_costs.reduce((cSum, c) => {
+					return cSum + (c.currency === "RMB" ? c.amount : c.amount * 7.2);
+				}, 0);
+			}, 0);
+			return {
+				receivedUSD: acc.receivedUSD + receivedUSD,
+				receivableUSD: acc.receivableUSD + balanceUSD,
+				paidSupplierRMB: acc.paidSupplierRMB + paidSupplierRMB,
+				committedPayableRMB: acc.committedPayableRMB + committedPayableRMB
+			};
+		}, {
+			receivedUSD: 0,
+			receivableUSD: 0,
+			paidSupplierRMB: 0,
+			committedPayableRMB: 0
+		});
+	}, [filteredOrders]);
+	const handleExport = () => {
+		exportToExcel(prepareGlobalExportData(filteredOrders, customers), `orders_data_${format(/* @__PURE__ */ new Date(), "yyyy-MM-dd")}.xls`);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-8 animate-in fade-in duration-500",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col gap-4 md:flex-row md:items-center md:justify-between",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+					className: "text-3xl font-bold tracking-tight",
+					children: t$1("dashboard.title")
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-muted-foreground mt-1",
+					children: t$1("dashboard.subtitle")
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+							variant: "outline",
+							className: "gap-2",
+							onClick: handleExport,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4" }), " Export"]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							to: "/orders-amount/reports",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+								variant: "outline",
+								className: "gap-2",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingUp, { className: "h-4 w-4" }),
+									" ",
+									t$1("nav.reports")
+								]
+							})
+						}),
+						canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							to: "/orders-amount/new",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+								className: "gap-2 shadow-md",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
+									" ",
+									t$1("order_form.title_new")
+								]
+							})
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrdersFilter, {
+				customers,
+				selectedCustomerId,
+				onSelectCustomer: setSelectedCustomerId,
+				dateFilterType,
+				onSelectDateFilterType: setDateFilterType,
+				dateRange,
+				onSelectDateRange: setDateRange,
+				selectedMonth,
+				onSelectMonth: setSelectedMonth,
+				statusFilter,
+				onSelectStatus: setStatusFilter,
+				onClearFilters: handleClearFilters
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrdersStats, {
+				financialSummary,
+				activeOrdersCount: filteredOrders.filter((o$1) => o$1.status !== "Finished" && o$1.status !== "Paid Total" && o$1.status !== "Cancelled").length,
+				totalOrdersCount: filteredOrders.length
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "rounded-xl border bg-card shadow-sm overflow-hidden",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "p-4 border-b flex justify-between items-center bg-muted/30",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
+						className: "font-semibold flex items-center gap-2",
+						children: [t$1("dashboard.order_list"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+							variant: "secondary",
+							className: "text-xs font-normal",
+							children: filteredOrders.length
+						})]
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrdersTable, { orders: filteredOrders })]
+			})
+		]
+	});
+}
+function ProfitSummary({ order }) {
+	const { t: t$1 } = useLanguage();
+	const customerReceivedRMB = order.customer_payments.reduce((acc, p$1) => {
+		if (p$1.currency === "RMB") return acc + p$1.amount;
+		const rate = p$1.exchange_rate || 7.2;
+		return acc + p$1.amount * rate;
+	}, 0);
+	const suppliersPaidRMB = order.suppliers.reduce((acc, s$2) => {
+		return acc + s$2.payments.reduce((pAcc, p$1) => {
+			if (p$1.currency === "RMB") return pAcc + p$1.amount;
+			const rate = p$1.exchange_rate || 7.2;
+			return pAcc + p$1.amount * rate;
+		}, 0);
+	}, 0);
+	const extraCostsRMB = order.suppliers.reduce((acc, s$2) => {
+		return acc + s$2.extra_costs.reduce((cAcc, c) => {
+			if (c.currency === "RMB") return cAcc + c.amount;
+			return cAcc + c.amount * 7.2;
+		}, 0);
+	}, 0);
+	let fobCostRMB = 0;
+	if (order.fob_cost) if (order.fob_currency === "RMB") fobCostRMB = order.fob_cost;
+	else fobCostRMB = order.fob_cost * 7.2;
+	const grossProfitRMB = customerReceivedRMB - (suppliersPaidRMB + extraCostsRMB + fobCostRMB);
+	const profitMargin = customerReceivedRMB > 0 ? grossProfitRMB / customerReceivedRMB * 100 : 0;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "grid gap-4 sm:grid-cols-2 lg:grid-cols-5",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "bg-blue-50/50 border-blue-100 shadow-sm",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+					className: "pb-2 p-4",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: "text-xs font-bold uppercase tracking-wider text-blue-600",
+						children: t$1("profit.received_client")
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+					className: "p-4 pt-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-2xl font-bold text-blue-700",
+						children: [
+							"¥",
+							" ",
+							customerReceivedRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: t$1("profit.sum_converted")
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "bg-orange-50/50 border-orange-100 shadow-sm",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+					className: "pb-2 p-4",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: "text-xs font-bold uppercase tracking-wider text-orange-600",
+						children: t$1("profit.paid_suppliers")
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+					className: "p-4 pt-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-2xl font-bold text-orange-700",
+						children: [
+							"¥",
+							" ",
+							suppliersPaidRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: t$1("profit.executed_payments")
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "bg-purple-50/50 border-purple-100 shadow-sm",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+					className: "pb-2 p-4",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: "text-xs font-bold uppercase tracking-wider text-purple-600",
+						children: t$1("profit.extra_costs")
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+					className: "p-4 pt-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-2xl font-bold text-purple-700",
+						children: [
+							"¥",
+							" ",
+							extraCostsRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: t$1("profit.logistics_fees")
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "bg-teal-50/50 border-teal-100 shadow-sm",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+					className: "pb-2 p-4",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: "text-xs font-bold uppercase tracking-wider text-teal-600",
+						children: t$1("profit.fob_cost")
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+					className: "p-4 pt-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-2xl font-bold text-teal-700",
+						children: [
+							"¥",
+							" ",
+							fobCostRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: t$1("profit.cost_tracking")
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: cn("border-l-4 shadow-sm", grossProfitRMB >= 0 ? "border-l-green-500 bg-green-50/50 border-green-100" : "border-l-red-500 bg-red-50/50 border-red-100"),
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+					className: "pb-2 p-4",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+						className: cn("text-xs font-bold uppercase tracking-wider", grossProfitRMB >= 0 ? "text-green-600" : "text-red-600"),
+						children: t$1("profit.real_profit")
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+					className: "p-4 pt-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: cn("text-2xl font-bold", grossProfitRMB >= 0 ? "text-green-700" : "text-red-700"),
+						children: [
+							"¥",
+							" ",
+							grossProfitRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "text-xs text-muted-foreground mt-1 font-medium",
+						children: [
+							t$1("profit.margin"),
+							": ",
+							profitMargin.toFixed(1),
+							"%"
+						]
+					})]
+				})]
+			})
+		]
+	});
+}
+var NAME = "Label";
+var Label$1 = import_react.forwardRef((props, forwardedRef) => {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive$1.label, {
+		...props,
+		ref: forwardedRef,
+		onMouseDown: (event) => {
+			if (event.target.closest("button, input, select, textarea")) return;
+			props.onMouseDown?.(event);
+			if (!event.defaultPrevented && event.detail > 1) event.preventDefault();
+		}
+	});
+});
+Label$1.displayName = NAME;
+var Root$1 = Label$1;
+var labelVariants = cva("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70");
+var Label = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$1, {
+	ref,
+	className: cn(labelVariants(), className),
+	...props
+}));
+Label.displayName = Root$1.displayName;
 function CustomerPaymentSection({ order }) {
 	const { addCustomerPayment, deleteCustomerPayment } = orderStore_default();
 	const { currentUser } = useUserStore();
@@ -33873,7 +37189,7 @@ var Collapsible = import_react.forwardRef((props, forwardedRef) => {
 		open,
 		onOpenToggle: import_react.useCallback(() => setOpen((prevOpen) => !prevOpen), [setOpen]),
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.div, {
-			"data-state": getState$2(open),
+			"data-state": getState$1(open),
 			"data-disabled": disabled ? "" : void 0,
 			...collapsibleProps,
 			ref: forwardedRef
@@ -33881,15 +37197,15 @@ var Collapsible = import_react.forwardRef((props, forwardedRef) => {
 	});
 });
 Collapsible.displayName = COLLAPSIBLE_NAME;
-var TRIGGER_NAME$4 = "CollapsibleTrigger";
+var TRIGGER_NAME$3 = "CollapsibleTrigger";
 var CollapsibleTrigger = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeCollapsible, ...triggerProps } = props;
-	const context = useCollapsibleContext(TRIGGER_NAME$4, __scopeCollapsible);
+	const context = useCollapsibleContext(TRIGGER_NAME$3, __scopeCollapsible);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.button, {
 		type: "button",
 		"aria-controls": context.contentId,
 		"aria-expanded": context.open || false,
-		"data-state": getState$2(context.open),
+		"data-state": getState$1(context.open),
 		"data-disabled": context.disabled ? "" : void 0,
 		disabled: context.disabled,
 		...triggerProps,
@@ -33897,11 +37213,11 @@ var CollapsibleTrigger = import_react.forwardRef((props, forwardedRef) => {
 		onClick: composeEventHandlers(props.onClick, context.onOpenToggle)
 	});
 });
-CollapsibleTrigger.displayName = TRIGGER_NAME$4;
-var CONTENT_NAME$4 = "CollapsibleContent";
+CollapsibleTrigger.displayName = TRIGGER_NAME$3;
+var CONTENT_NAME$3 = "CollapsibleContent";
 var CollapsibleContent = import_react.forwardRef((props, forwardedRef) => {
 	const { forceMount, ...contentProps } = props;
-	const context = useCollapsibleContext(CONTENT_NAME$4, props.__scopeCollapsible);
+	const context = useCollapsibleContext(CONTENT_NAME$3, props.__scopeCollapsible);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Presence, {
 		present: forceMount || context.open,
 		children: ({ present }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CollapsibleContentImpl, {
@@ -33911,10 +37227,10 @@ var CollapsibleContent = import_react.forwardRef((props, forwardedRef) => {
 		})
 	});
 });
-CollapsibleContent.displayName = CONTENT_NAME$4;
+CollapsibleContent.displayName = CONTENT_NAME$3;
 var CollapsibleContentImpl = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeCollapsible, present, children, ...contentProps } = props;
-	const context = useCollapsibleContext(CONTENT_NAME$4, __scopeCollapsible);
+	const context = useCollapsibleContext(CONTENT_NAME$3, __scopeCollapsible);
 	const [isPresent, setIsPresent] = import_react.useState(present);
 	const ref = import_react.useRef(null);
 	const composedRefs = useComposedRefs(forwardedRef, ref);
@@ -33949,7 +37265,7 @@ var CollapsibleContentImpl = import_react.forwardRef((props, forwardedRef) => {
 		}
 	}, [context.open, present]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.div, {
-		"data-state": getState$2(context.open),
+		"data-state": getState$1(context.open),
 		"data-disabled": context.disabled ? "" : void 0,
 		id: context.contentId,
 		hidden: !isOpen,
@@ -33963,11 +37279,11 @@ var CollapsibleContentImpl = import_react.forwardRef((props, forwardedRef) => {
 		children: isOpen && children
 	});
 });
-function getState$2(open) {
+function getState$1(open) {
 	return open ? "open" : "closed";
 }
-var Root$1 = Collapsible;
-var Trigger$2 = CollapsibleTrigger;
+var Root = Collapsible;
+var Trigger$1 = CollapsibleTrigger;
 var Content$1 = CollapsibleContent;
 var ACCORDION_NAME = "Accordion";
 var ACCORDION_KEYS = [
@@ -34127,9 +37443,9 @@ var AccordionItem$1 = import_react.forwardRef((props, forwardedRef) => {
 		open,
 		disabled,
 		triggerId,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$1, {
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root, {
 			"data-orientation": accordionContext.orientation,
-			"data-state": getState$1(open),
+			"data-state": getState(open),
 			...collapsibleScope,
 			...accordionItemProps,
 			ref: forwardedRef,
@@ -34150,23 +37466,23 @@ var AccordionHeader = import_react.forwardRef((props, forwardedRef) => {
 	const itemContext = useAccordionItemContext(HEADER_NAME, __scopeAccordion);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.h3, {
 		"data-orientation": accordionContext.orientation,
-		"data-state": getState$1(itemContext.open),
+		"data-state": getState(itemContext.open),
 		"data-disabled": itemContext.disabled ? "" : void 0,
 		...headerProps,
 		ref: forwardedRef
 	});
 });
 AccordionHeader.displayName = HEADER_NAME;
-var TRIGGER_NAME$3 = "AccordionTrigger";
+var TRIGGER_NAME$2 = "AccordionTrigger";
 var AccordionTrigger$1 = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeAccordion, ...triggerProps } = props;
 	const accordionContext = useAccordionContext(ACCORDION_NAME, __scopeAccordion);
-	const itemContext = useAccordionItemContext(TRIGGER_NAME$3, __scopeAccordion);
-	const collapsibleContext = useAccordionCollapsibleContext(TRIGGER_NAME$3, __scopeAccordion);
+	const itemContext = useAccordionItemContext(TRIGGER_NAME$2, __scopeAccordion);
+	const collapsibleContext = useAccordionCollapsibleContext(TRIGGER_NAME$2, __scopeAccordion);
 	const collapsibleScope = useCollapsibleScope(__scopeAccordion);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collection.ItemSlot, {
 		scope: __scopeAccordion,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trigger$2, {
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trigger$1, {
 			"aria-disabled": itemContext.open && !collapsibleContext.collapsible || void 0,
 			"data-orientation": accordionContext.orientation,
 			id: itemContext.triggerId,
@@ -34176,12 +37492,12 @@ var AccordionTrigger$1 = import_react.forwardRef((props, forwardedRef) => {
 		})
 	});
 });
-AccordionTrigger$1.displayName = TRIGGER_NAME$3;
-var CONTENT_NAME$3 = "AccordionContent";
+AccordionTrigger$1.displayName = TRIGGER_NAME$2;
+var CONTENT_NAME$2 = "AccordionContent";
 var AccordionContent$1 = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeAccordion, ...contentProps } = props;
 	const accordionContext = useAccordionContext(ACCORDION_NAME, __scopeAccordion);
-	const itemContext = useAccordionItemContext(CONTENT_NAME$3, __scopeAccordion);
+	const itemContext = useAccordionItemContext(CONTENT_NAME$2, __scopeAccordion);
 	const collapsibleScope = useCollapsibleScope(__scopeAccordion);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content$1, {
 		role: "region",
@@ -34197,16 +37513,16 @@ var AccordionContent$1 = import_react.forwardRef((props, forwardedRef) => {
 		}
 	});
 });
-AccordionContent$1.displayName = CONTENT_NAME$3;
-function getState$1(open) {
+AccordionContent$1.displayName = CONTENT_NAME$2;
+function getState(open) {
 	return open ? "open" : "closed";
 }
-var Root2$3 = Accordion$1;
+var Root2$2 = Accordion$1;
 var Item = AccordionItem$1;
 var Header = AccordionHeader;
 var Trigger2$1 = AccordionTrigger$1;
-var Content2$2 = AccordionContent$1;
-var Accordion = Root2$3;
+var Content2$1 = AccordionContent$1;
+var Accordion = Root2$2;
 var AccordionItem = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Item, {
 	ref,
 	className: cn("border-b", className),
@@ -34223,7 +37539,7 @@ var AccordionTrigger = import_react.forwardRef(({ className, children, ...props 
 	})
 }));
 AccordionTrigger.displayName = Trigger2$1.displayName;
-var AccordionContent = import_react.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content2$2, {
+var AccordionContent = import_react.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content2$1, {
 	ref,
 	className: "overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down",
 	...props,
@@ -34232,7 +37548,7 @@ var AccordionContent = import_react.forwardRef(({ className, children, ...props 
 		children
 	})
 }));
-AccordionContent.displayName = Content2$2.displayName;
+AccordionContent.displayName = Content2$1.displayName;
 function SupplierSection({ order }) {
 	const { addSupplier, deleteSupplier, addSupplierPayment, deleteSupplierPayment, addExtraCost, deleteExtraCost } = orderStore_default();
 	const { currentUser } = useUserStore();
@@ -40668,7 +43984,7 @@ var FormLabel = import_react.forwardRef(({ className, ...props }, ref) => {
 FormLabel.displayName = "FormLabel";
 var FormControl = import_react.forwardRef(({ ...props }, ref) => {
 	const { error, formItemId, formDescriptionId, formMessageId } = useFormField();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slot$1, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slot, {
 		ref,
 		id: formItemId,
 		"aria-describedby": !error ? `${formDescriptionId}` : `${formDescriptionId} ${formMessageId}`,
@@ -40700,769 +44016,6 @@ var FormMessage = import_react.forwardRef(({ className, children, ...props }, re
 	});
 });
 FormMessage.displayName = "FormMessage";
-var U = 1, Y$1 = .9, H = .8, J = .17, p = .1, u = .999, $ = .9999;
-var k$1 = .99, m = /[\\\/_+.#"@\[\(\{&]/, B$1 = /[\\\/_+.#"@\[\(\{&]/g, K$1 = /[\s-]/, X$1 = /[\s-]/g;
-function G(_$1, C, h, P$1, A, f, O$1) {
-	if (f === C.length) return A === _$1.length ? U : k$1;
-	var T$1 = `${A},${f}`;
-	if (O$1[T$1] !== void 0) return O$1[T$1];
-	for (var L$1 = P$1.charAt(f), c = h.indexOf(L$1, A), S = 0, E$1, N$2, R, M$1; c >= 0;) E$1 = G(_$1, C, h, P$1, c + 1, f + 1, O$1), E$1 > S && (c === A ? E$1 *= U : m.test(_$1.charAt(c - 1)) ? (E$1 *= H, R = _$1.slice(A, c - 1).match(B$1), R && A > 0 && (E$1 *= Math.pow(u, R.length))) : K$1.test(_$1.charAt(c - 1)) ? (E$1 *= Y$1, M$1 = _$1.slice(A, c - 1).match(X$1), M$1 && A > 0 && (E$1 *= Math.pow(u, M$1.length))) : (E$1 *= J, A > 0 && (E$1 *= Math.pow(u, c - A))), _$1.charAt(c) !== C.charAt(f) && (E$1 *= $)), (E$1 < p && h.charAt(c - 1) === P$1.charAt(f + 1) || P$1.charAt(f + 1) === P$1.charAt(f) && h.charAt(c - 1) !== P$1.charAt(f)) && (N$2 = G(_$1, C, h, P$1, c + 1, f + 2, O$1), N$2 * p > E$1 && (E$1 = N$2 * p)), E$1 > S && (S = E$1), c = h.indexOf(L$1, c + 1);
-	return O$1[T$1] = S, S;
-}
-function D(_$1) {
-	return _$1.toLowerCase().replace(X$1, " ");
-}
-function W(_$1, C, h) {
-	return _$1 = h && h.length > 0 ? `${_$1 + " " + h.join(" ")}` : _$1, G(_$1, C, D(_$1), D(C), 0, 0, {});
-}
-var N = "[cmdk-group=\"\"]", Y = "[cmdk-group-items=\"\"]", be = "[cmdk-group-heading=\"\"]", le = "[cmdk-item=\"\"]", ce = `${le}:not([aria-disabled="true"])`, Z = "cmdk-item-select", T = "data-value", Re = (r$2, o$1, n$1) => W(r$2, o$1, n$1), ue = import_react.createContext(void 0), K = () => import_react.useContext(ue), de = import_react.createContext(void 0), ee = () => import_react.useContext(de), fe = import_react.createContext(void 0), me = import_react.forwardRef((r$2, o$1) => {
-	let n$1 = L(() => {
-		var e, a$1;
-		return {
-			search: "",
-			value: (a$1 = (e = r$2.value) != null ? e : r$2.defaultValue) != null ? a$1 : "",
-			selectedItemId: void 0,
-			filtered: {
-				count: 0,
-				items: /* @__PURE__ */ new Map(),
-				groups: /* @__PURE__ */ new Set()
-			}
-		};
-	}), u$1 = L(() => /* @__PURE__ */ new Set()), c = L(() => /* @__PURE__ */ new Map()), d = L(() => /* @__PURE__ */ new Map()), f = L(() => /* @__PURE__ */ new Set()), p$1 = pe(r$2), { label: b$1, children: m$1, value: R, onValueChange: x$1, filter: C, shouldFilter: S, loop: A, disablePointerSelection: ge = !1, vimBindings: j = !0, ...O$1 } = r$2, $$1 = useId(), q = useId(), _$1 = useId(), I$1 = import_react.useRef(null), v = ke();
-	k(() => {
-		if (R !== void 0) {
-			let e = R.trim();
-			n$1.current.value = e, E$1.emit();
-		}
-	}, [R]), k(() => {
-		v(6, ne);
-	}, []);
-	let E$1 = import_react.useMemo(() => ({
-		subscribe: (e) => (f.current.add(e), () => f.current.delete(e)),
-		snapshot: () => n$1.current,
-		setState: (e, a$1, s$2) => {
-			var i$2, l, g, y;
-			if (!Object.is(n$1.current[e], a$1)) {
-				if (n$1.current[e] = a$1, e === "search") J$2(), z$1(), v(1, W$2);
-				else if (e === "value") {
-					if (document.activeElement.hasAttribute("cmdk-input") || document.activeElement.hasAttribute("cmdk-root")) {
-						let h = document.getElementById(_$1);
-						h ? h.focus() : (i$2 = document.getElementById($$1)) == null || i$2.focus();
-					}
-					if (v(7, () => {
-						var h;
-						n$1.current.selectedItemId = (h = M$1()) == null ? void 0 : h.id, E$1.emit();
-					}), s$2 || v(5, ne), ((l = p$1.current) == null ? void 0 : l.value) !== void 0) {
-						let h = a$1 != null ? a$1 : "";
-						(y = (g = p$1.current).onValueChange) == null || y.call(g, h);
-						return;
-					}
-				}
-				E$1.emit();
-			}
-		},
-		emit: () => {
-			f.current.forEach((e) => e());
-		}
-	}), []), U$2 = import_react.useMemo(() => ({
-		value: (e, a$1, s$2) => {
-			var i$2;
-			a$1 !== ((i$2 = d.current.get(e)) == null ? void 0 : i$2.value) && (d.current.set(e, {
-				value: a$1,
-				keywords: s$2
-			}), n$1.current.filtered.items.set(e, te(a$1, s$2)), v(2, () => {
-				z$1(), E$1.emit();
-			}));
-		},
-		item: (e, a$1) => (u$1.current.add(e), a$1 && (c.current.has(a$1) ? c.current.get(a$1).add(e) : c.current.set(a$1, new Set([e]))), v(3, () => {
-			J$2(), z$1(), n$1.current.value || W$2(), E$1.emit();
-		}), () => {
-			d.current.delete(e), u$1.current.delete(e), n$1.current.filtered.items.delete(e);
-			let s$2 = M$1();
-			v(4, () => {
-				J$2(), (s$2 == null ? void 0 : s$2.getAttribute("id")) === e && W$2(), E$1.emit();
-			});
-		}),
-		group: (e) => (c.current.has(e) || c.current.set(e, /* @__PURE__ */ new Set()), () => {
-			d.current.delete(e), c.current.delete(e);
-		}),
-		filter: () => p$1.current.shouldFilter,
-		label: b$1 || r$2["aria-label"],
-		getDisablePointerSelection: () => p$1.current.disablePointerSelection,
-		listId: $$1,
-		inputId: _$1,
-		labelId: q,
-		listInnerRef: I$1
-	}), []);
-	function te(e, a$1) {
-		var i$2, l;
-		let s$2 = (l = (i$2 = p$1.current) == null ? void 0 : i$2.filter) != null ? l : Re;
-		return e ? s$2(e, n$1.current.search, a$1) : 0;
-	}
-	function z$1() {
-		if (!n$1.current.search || p$1.current.shouldFilter === !1) return;
-		let e = n$1.current.filtered.items, a$1 = [];
-		n$1.current.filtered.groups.forEach((i$2) => {
-			let l = c.current.get(i$2), g = 0;
-			l.forEach((y) => {
-				let h = e.get(y);
-				g = Math.max(h, g);
-			}), a$1.push([i$2, g]);
-		});
-		let s$2 = I$1.current;
-		V$1().sort((i$2, l) => {
-			var h, F;
-			let g = i$2.getAttribute("id"), y = l.getAttribute("id");
-			return ((h = e.get(y)) != null ? h : 0) - ((F = e.get(g)) != null ? F : 0);
-		}).forEach((i$2) => {
-			let l = i$2.closest(Y);
-			l ? l.appendChild(i$2.parentElement === l ? i$2 : i$2.closest(`${Y} > *`)) : s$2.appendChild(i$2.parentElement === s$2 ? i$2 : i$2.closest(`${Y} > *`));
-		}), a$1.sort((i$2, l) => l[1] - i$2[1]).forEach((i$2) => {
-			var g;
-			let l = (g = I$1.current) == null ? void 0 : g.querySelector(`${N}[${T}="${encodeURIComponent(i$2[0])}"]`);
-			l?.parentElement.appendChild(l);
-		});
-	}
-	function W$2() {
-		let e = V$1().find((s$2) => s$2.getAttribute("aria-disabled") !== "true"), a$1 = e == null ? void 0 : e.getAttribute(T);
-		E$1.setState("value", a$1 || void 0);
-	}
-	function J$2() {
-		var a$1, s$2, i$2, l;
-		if (!n$1.current.search || p$1.current.shouldFilter === !1) {
-			n$1.current.filtered.count = u$1.current.size;
-			return;
-		}
-		n$1.current.filtered.groups = /* @__PURE__ */ new Set();
-		let e = 0;
-		for (let g of u$1.current) {
-			let F = te((s$2 = (a$1 = d.current.get(g)) == null ? void 0 : a$1.value) != null ? s$2 : "", (l = (i$2 = d.current.get(g)) == null ? void 0 : i$2.keywords) != null ? l : []);
-			n$1.current.filtered.items.set(g, F), F > 0 && e++;
-		}
-		for (let [g, y] of c.current) for (let h of y) if (n$1.current.filtered.items.get(h) > 0) {
-			n$1.current.filtered.groups.add(g);
-			break;
-		}
-		n$1.current.filtered.count = e;
-	}
-	function ne() {
-		var a$1, s$2, i$2;
-		let e = M$1();
-		e && (((a$1 = e.parentElement) == null ? void 0 : a$1.firstChild) === e && ((i$2 = (s$2 = e.closest(N)) == null ? void 0 : s$2.querySelector(be)) == null || i$2.scrollIntoView({ block: "nearest" })), e.scrollIntoView({ block: "nearest" }));
-	}
-	function M$1() {
-		var e;
-		return (e = I$1.current) == null ? void 0 : e.querySelector(`${le}[aria-selected="true"]`);
-	}
-	function V$1() {
-		var e;
-		return Array.from(((e = I$1.current) == null ? void 0 : e.querySelectorAll(ce)) || []);
-	}
-	function X$2(e) {
-		let s$2 = V$1()[e];
-		s$2 && E$1.setState("value", s$2.getAttribute(T));
-	}
-	function Q(e) {
-		var g;
-		let a$1 = M$1(), s$2 = V$1(), i$2 = s$2.findIndex((y) => y === a$1), l = s$2[i$2 + e];
-		(g = p$1.current) != null && g.loop && (l = i$2 + e < 0 ? s$2[s$2.length - 1] : i$2 + e === s$2.length ? s$2[0] : s$2[i$2 + e]), l && E$1.setState("value", l.getAttribute(T));
-	}
-	function re$1(e) {
-		let a$1 = M$1(), s$2 = a$1 == null ? void 0 : a$1.closest(N), i$2;
-		for (; s$2 && !i$2;) s$2 = e > 0 ? we(s$2, N) : De(s$2, N), i$2 = s$2 == null ? void 0 : s$2.querySelector(ce);
-		i$2 ? E$1.setState("value", i$2.getAttribute(T)) : Q(e);
-	}
-	let oe = () => X$2(V$1().length - 1), ie = (e) => {
-		e.preventDefault(), e.metaKey ? oe() : e.altKey ? re$1(1) : Q(1);
-	}, se = (e) => {
-		e.preventDefault(), e.metaKey ? X$2(0) : e.altKey ? re$1(-1) : Q(-1);
-	};
-	return import_react.createElement(Primitive$1.div, {
-		ref: o$1,
-		tabIndex: -1,
-		...O$1,
-		"cmdk-root": "",
-		onKeyDown: (e) => {
-			var s$2;
-			(s$2 = O$1.onKeyDown) == null || s$2.call(O$1, e);
-			let a$1 = e.nativeEvent.isComposing || e.keyCode === 229;
-			if (!(e.defaultPrevented || a$1)) switch (e.key) {
-				case "n":
-				case "j":
-					j && e.ctrlKey && ie(e);
-					break;
-				case "ArrowDown":
-					ie(e);
-					break;
-				case "p":
-				case "k":
-					j && e.ctrlKey && se(e);
-					break;
-				case "ArrowUp":
-					se(e);
-					break;
-				case "Home":
-					e.preventDefault(), X$2(0);
-					break;
-				case "End":
-					e.preventDefault(), oe();
-					break;
-				case "Enter": {
-					e.preventDefault();
-					let i$2 = M$1();
-					if (i$2) {
-						let l = new Event(Z);
-						i$2.dispatchEvent(l);
-					}
-				}
-			}
-		}
-	}, import_react.createElement("label", {
-		"cmdk-label": "",
-		htmlFor: U$2.inputId,
-		id: U$2.labelId,
-		style: Te
-	}, b$1), B(r$2, (e) => import_react.createElement(de.Provider, { value: E$1 }, import_react.createElement(ue.Provider, { value: U$2 }, e))));
-}), he = import_react.forwardRef((r$2, o$1) => {
-	var _$1, I$1;
-	let n$1 = useId(), u$1 = import_react.useRef(null), c = import_react.useContext(fe), d = K(), f = pe(r$2), p$1 = (I$1 = (_$1 = f.current) == null ? void 0 : _$1.forceMount) != null ? I$1 : c == null ? void 0 : c.forceMount;
-	k(() => {
-		if (!p$1) return d.item(n$1, c == null ? void 0 : c.id);
-	}, [p$1]);
-	let b$1 = ve(n$1, u$1, [
-		r$2.value,
-		r$2.children,
-		u$1
-	], r$2.keywords), m$1 = ee(), R = P((v) => v.value && v.value === b$1.current), x$1 = P((v) => p$1 || d.filter() === !1 ? !0 : v.search ? v.filtered.items.get(n$1) > 0 : !0);
-	import_react.useEffect(() => {
-		let v = u$1.current;
-		if (!(!v || r$2.disabled)) return v.addEventListener(Z, C), () => v.removeEventListener(Z, C);
-	}, [
-		x$1,
-		r$2.onSelect,
-		r$2.disabled
-	]);
-	function C() {
-		var v, E$1;
-		S(), (E$1 = (v = f.current).onSelect) == null || E$1.call(v, b$1.current);
-	}
-	function S() {
-		m$1.setState("value", b$1.current, !0);
-	}
-	if (!x$1) return null;
-	let { disabled: A, value: ge, onSelect: j, forceMount: O$1, keywords: $$1, ...q } = r$2;
-	return import_react.createElement(Primitive$1.div, {
-		ref: composeRefs(u$1, o$1),
-		...q,
-		id: n$1,
-		"cmdk-item": "",
-		role: "option",
-		"aria-disabled": !!A,
-		"aria-selected": !!R,
-		"data-disabled": !!A,
-		"data-selected": !!R,
-		onPointerMove: A || d.getDisablePointerSelection() ? void 0 : S,
-		onClick: A ? void 0 : C
-	}, r$2.children);
-}), Ee = import_react.forwardRef((r$2, o$1) => {
-	let { heading: n$1, children: u$1, forceMount: c, ...d } = r$2, f = useId(), p$1 = import_react.useRef(null), b$1 = import_react.useRef(null), m$1 = useId(), R = K(), x$1 = P((S) => c || R.filter() === !1 ? !0 : S.search ? S.filtered.groups.has(f) : !0);
-	k(() => R.group(f), []), ve(f, p$1, [
-		r$2.value,
-		r$2.heading,
-		b$1
-	]);
-	let C = import_react.useMemo(() => ({
-		id: f,
-		forceMount: c
-	}), [c]);
-	return import_react.createElement(Primitive$1.div, {
-		ref: composeRefs(p$1, o$1),
-		...d,
-		"cmdk-group": "",
-		role: "presentation",
-		hidden: x$1 ? void 0 : !0
-	}, n$1 && import_react.createElement("div", {
-		ref: b$1,
-		"cmdk-group-heading": "",
-		"aria-hidden": !0,
-		id: m$1
-	}, n$1), B(r$2, (S) => import_react.createElement("div", {
-		"cmdk-group-items": "",
-		role: "group",
-		"aria-labelledby": n$1 ? m$1 : void 0
-	}, import_react.createElement(fe.Provider, { value: C }, S))));
-}), ye = import_react.forwardRef((r$2, o$1) => {
-	let { alwaysRender: n$1, ...u$1 } = r$2, c = import_react.useRef(null), d = P((f) => !f.search);
-	return !n$1 && !d ? null : import_react.createElement(Primitive$1.div, {
-		ref: composeRefs(c, o$1),
-		...u$1,
-		"cmdk-separator": "",
-		role: "separator"
-	});
-}), Se = import_react.forwardRef((r$2, o$1) => {
-	let { onValueChange: n$1, ...u$1 } = r$2, c = r$2.value != null, d = ee(), f = P((m$1) => m$1.search), p$1 = P((m$1) => m$1.selectedItemId), b$1 = K();
-	return import_react.useEffect(() => {
-		r$2.value != null && d.setState("search", r$2.value);
-	}, [r$2.value]), import_react.createElement(Primitive$1.input, {
-		ref: o$1,
-		...u$1,
-		"cmdk-input": "",
-		autoComplete: "off",
-		autoCorrect: "off",
-		spellCheck: !1,
-		"aria-autocomplete": "list",
-		role: "combobox",
-		"aria-expanded": !0,
-		"aria-controls": b$1.listId,
-		"aria-labelledby": b$1.labelId,
-		"aria-activedescendant": p$1,
-		id: b$1.inputId,
-		type: "text",
-		value: c ? r$2.value : f,
-		onChange: (m$1) => {
-			c || d.setState("search", m$1.target.value), n$1?.(m$1.target.value);
-		}
-	});
-}), Ce = import_react.forwardRef((r$2, o$1) => {
-	let { children: n$1, label: u$1 = "Suggestions", ...c } = r$2, d = import_react.useRef(null), f = import_react.useRef(null), p$1 = P((m$1) => m$1.selectedItemId), b$1 = K();
-	return import_react.useEffect(() => {
-		if (f.current && d.current) {
-			let m$1 = f.current, R = d.current, x$1, C = new ResizeObserver(() => {
-				x$1 = requestAnimationFrame(() => {
-					let S = m$1.offsetHeight;
-					R.style.setProperty("--cmdk-list-height", S.toFixed(1) + "px");
-				});
-			});
-			return C.observe(m$1), () => {
-				cancelAnimationFrame(x$1), C.unobserve(m$1);
-			};
-		}
-	}, []), import_react.createElement(Primitive$1.div, {
-		ref: composeRefs(d, o$1),
-		...c,
-		"cmdk-list": "",
-		role: "listbox",
-		tabIndex: -1,
-		"aria-activedescendant": p$1,
-		"aria-label": u$1,
-		id: b$1.listId
-	}, B(r$2, (m$1) => import_react.createElement("div", {
-		ref: composeRefs(f, b$1.listInnerRef),
-		"cmdk-list-sizer": ""
-	}, m$1)));
-}), xe = import_react.forwardRef((r$2, o$1) => {
-	let { open: n$1, onOpenChange: u$1, overlayClassName: c, contentClassName: d, container: f, ...p$1 } = r$2;
-	return import_react.createElement(Root$4, {
-		open: n$1,
-		onOpenChange: u$1
-	}, import_react.createElement(Portal$4, { container: f }, import_react.createElement(Overlay, {
-		"cmdk-overlay": "",
-		className: c
-	}), import_react.createElement(Content$2, {
-		"aria-label": r$2.label,
-		"cmdk-dialog": "",
-		className: d
-	}, import_react.createElement(me, {
-		ref: o$1,
-		...p$1
-	}))));
-}), Ie = import_react.forwardRef((r$2, o$1) => P((u$1) => u$1.filtered.count === 0) ? import_react.createElement(Primitive$1.div, {
-	ref: o$1,
-	...r$2,
-	"cmdk-empty": "",
-	role: "presentation"
-}) : null), Pe = import_react.forwardRef((r$2, o$1) => {
-	let { progress: n$1, children: u$1, label: c = "Loading...", ...d } = r$2;
-	return import_react.createElement(Primitive$1.div, {
-		ref: o$1,
-		...d,
-		"cmdk-loading": "",
-		role: "progressbar",
-		"aria-valuenow": n$1,
-		"aria-valuemin": 0,
-		"aria-valuemax": 100,
-		"aria-label": c
-	}, B(r$2, (f) => import_react.createElement("div", { "aria-hidden": !0 }, f)));
-}), _e = Object.assign(me, {
-	List: Ce,
-	Item: he,
-	Input: Se,
-	Group: Ee,
-	Separator: ye,
-	Dialog: xe,
-	Empty: Ie,
-	Loading: Pe
-});
-function we(r$2, o$1) {
-	let n$1 = r$2.nextElementSibling;
-	for (; n$1;) {
-		if (n$1.matches(o$1)) return n$1;
-		n$1 = n$1.nextElementSibling;
-	}
-}
-function De(r$2, o$1) {
-	let n$1 = r$2.previousElementSibling;
-	for (; n$1;) {
-		if (n$1.matches(o$1)) return n$1;
-		n$1 = n$1.previousElementSibling;
-	}
-}
-function pe(r$2) {
-	let o$1 = import_react.useRef(r$2);
-	return k(() => {
-		o$1.current = r$2;
-	}), o$1;
-}
-var k = typeof window == "undefined" ? import_react.useEffect : import_react.useLayoutEffect;
-function L(r$2) {
-	let o$1 = import_react.useRef();
-	return o$1.current === void 0 && (o$1.current = r$2()), o$1;
-}
-function P(r$2) {
-	let o$1 = ee(), n$1 = () => r$2(o$1.snapshot());
-	return import_react.useSyncExternalStore(o$1.subscribe, n$1, n$1);
-}
-function ve(r$2, o$1, n$1, u$1 = []) {
-	let c = import_react.useRef(), d = K();
-	return k(() => {
-		var b$1;
-		let f = (() => {
-			var m$1;
-			for (let R of n$1) {
-				if (typeof R == "string") return R.trim();
-				if (typeof R == "object" && "current" in R) return R.current ? (m$1 = R.current.textContent) == null ? void 0 : m$1.trim() : c.current;
-			}
-		})(), p$1 = u$1.map((m$1) => m$1.trim());
-		d.value(r$2, f, p$1), (b$1 = o$1.current) == null || b$1.setAttribute(T, f), c.current = f;
-	}), c;
-}
-var ke = () => {
-	let [r$2, o$1] = import_react.useState(), n$1 = L(() => /* @__PURE__ */ new Map());
-	return k(() => {
-		n$1.current.forEach((u$1) => u$1()), n$1.current = /* @__PURE__ */ new Map();
-	}, [r$2]), (u$1, c) => {
-		n$1.current.set(u$1, c), o$1({});
-	};
-};
-function Me(r$2) {
-	let o$1 = r$2.type;
-	return typeof o$1 == "function" ? o$1(r$2.props) : "render" in o$1 ? o$1.render(r$2.props) : r$2;
-}
-function B({ asChild: r$2, children: o$1 }, n$1) {
-	return r$2 && import_react.isValidElement(o$1) ? import_react.cloneElement(Me(o$1), { ref: o$1.ref }, n$1(o$1.props.children)) : n$1(o$1);
-}
-var Te = {
-	position: "absolute",
-	width: "1px",
-	height: "1px",
-	padding: "0",
-	margin: "-1px",
-	overflow: "hidden",
-	clip: "rect(0, 0, 0, 0)",
-	whiteSpace: "nowrap",
-	borderWidth: "0"
-};
-var Command = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e, {
-	ref,
-	className: cn("flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground", className),
-	...props
-}));
-Command.displayName = _e.displayName;
-var CommandInput = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-	className: "flex items-center border-b px-3",
-	"cmdk-input-wrapper": "",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "mr-2 h-4 w-4 shrink-0 opacity-50" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Input, {
-		ref,
-		className: cn("flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50", className),
-		...props
-	})]
-}));
-CommandInput.displayName = _e.Input.displayName;
-var CommandList = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.List, {
-	ref,
-	className: cn("max-h-[300px] overflow-y-auto overflow-x-hidden", className),
-	...props
-}));
-CommandList.displayName = _e.List.displayName;
-var CommandEmpty = import_react.forwardRef((props, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Empty, {
-	ref,
-	className: "py-6 text-center text-sm",
-	...props
-}));
-CommandEmpty.displayName = _e.Empty.displayName;
-var CommandGroup = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Group, {
-	ref,
-	className: cn("overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground", className),
-	...props
-}));
-CommandGroup.displayName = _e.Group.displayName;
-var CommandSeparator = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Separator, {
-	ref,
-	className: cn("-mx-1 h-px bg-border", className),
-	...props
-}));
-CommandSeparator.displayName = _e.Separator.displayName;
-var CommandItem = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Item, {
-	ref,
-	className: cn("relative flex cursor-default gap-2 select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none data-[disabled=true]:pointer-events-none data-[selected='true']:bg-accent data-[selected=true]:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0", className),
-	...props
-}));
-CommandItem.displayName = _e.Item.displayName;
-var CommandShortcut = ({ className, ...props }) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-		className: cn("ml-auto text-xs tracking-widest text-muted-foreground", className),
-		...props
-	});
-};
-CommandShortcut.displayName = "CommandShortcut";
-var POPOVER_NAME = "Popover";
-var [createPopoverContext, createPopoverScope] = createContextScope(POPOVER_NAME, [createPopperScope]);
-var usePopperScope = createPopperScope();
-var [PopoverProvider, usePopoverContext] = createPopoverContext(POPOVER_NAME);
-var Popover$1 = (props) => {
-	const { __scopePopover, children, open: openProp, defaultOpen, onOpenChange, modal = false } = props;
-	const popperScope = usePopperScope(__scopePopover);
-	const triggerRef = import_react.useRef(null);
-	const [hasCustomAnchor, setHasCustomAnchor] = import_react.useState(false);
-	const [open, setOpen] = useControllableState({
-		prop: openProp,
-		defaultProp: defaultOpen ?? false,
-		onChange: onOpenChange,
-		caller: POPOVER_NAME
-	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root2$6, {
-		...popperScope,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverProvider, {
-			scope: __scopePopover,
-			contentId: useId(),
-			triggerRef,
-			open,
-			onOpenChange: setOpen,
-			onOpenToggle: import_react.useCallback(() => setOpen((prevOpen) => !prevOpen), [setOpen]),
-			hasCustomAnchor,
-			onCustomAnchorAdd: import_react.useCallback(() => setHasCustomAnchor(true), []),
-			onCustomAnchorRemove: import_react.useCallback(() => setHasCustomAnchor(false), []),
-			modal,
-			children
-		})
-	});
-};
-Popover$1.displayName = POPOVER_NAME;
-var ANCHOR_NAME = "PopoverAnchor";
-var PopoverAnchor = import_react.forwardRef((props, forwardedRef) => {
-	const { __scopePopover, ...anchorProps } = props;
-	const context = usePopoverContext(ANCHOR_NAME, __scopePopover);
-	const popperScope = usePopperScope(__scopePopover);
-	const { onCustomAnchorAdd, onCustomAnchorRemove } = context;
-	import_react.useEffect(() => {
-		onCustomAnchorAdd();
-		return () => onCustomAnchorRemove();
-	}, [onCustomAnchorAdd, onCustomAnchorRemove]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Anchor, {
-		...popperScope,
-		...anchorProps,
-		ref: forwardedRef
-	});
-});
-PopoverAnchor.displayName = ANCHOR_NAME;
-var TRIGGER_NAME$2 = "PopoverTrigger";
-var PopoverTrigger$1 = import_react.forwardRef((props, forwardedRef) => {
-	const { __scopePopover, ...triggerProps } = props;
-	const context = usePopoverContext(TRIGGER_NAME$2, __scopePopover);
-	const popperScope = usePopperScope(__scopePopover);
-	const composedTriggerRef = useComposedRefs(forwardedRef, context.triggerRef);
-	const trigger = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.button, {
-		type: "button",
-		"aria-haspopup": "dialog",
-		"aria-expanded": context.open,
-		"aria-controls": context.contentId,
-		"data-state": getState(context.open),
-		...triggerProps,
-		ref: composedTriggerRef,
-		onClick: composeEventHandlers(props.onClick, context.onOpenToggle)
-	});
-	return context.hasCustomAnchor ? trigger : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Anchor, {
-		asChild: true,
-		...popperScope,
-		children: trigger
-	});
-});
-PopoverTrigger$1.displayName = TRIGGER_NAME$2;
-var PORTAL_NAME$1 = "PopoverPortal";
-var [PortalProvider, usePortalContext] = createPopoverContext(PORTAL_NAME$1, { forceMount: void 0 });
-var PopoverPortal = (props) => {
-	const { __scopePopover, forceMount, children, container } = props;
-	const context = usePopoverContext(PORTAL_NAME$1, __scopePopover);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PortalProvider, {
-		scope: __scopePopover,
-		forceMount,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Presence, {
-			present: forceMount || context.open,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal, {
-				asChild: true,
-				container,
-				children
-			})
-		})
-	});
-};
-PopoverPortal.displayName = PORTAL_NAME$1;
-var CONTENT_NAME$2 = "PopoverContent";
-var PopoverContent$1 = import_react.forwardRef((props, forwardedRef) => {
-	const portalContext = usePortalContext(CONTENT_NAME$2, props.__scopePopover);
-	const { forceMount = portalContext.forceMount, ...contentProps } = props;
-	const context = usePopoverContext(CONTENT_NAME$2, props.__scopePopover);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Presence, {
-		present: forceMount || context.open,
-		children: context.modal ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContentModal, {
-			...contentProps,
-			ref: forwardedRef
-		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContentNonModal, {
-			...contentProps,
-			ref: forwardedRef
-		})
-	});
-});
-PopoverContent$1.displayName = CONTENT_NAME$2;
-var Slot = /* @__PURE__ */ createSlot("PopoverContent.RemoveScroll");
-var PopoverContentModal = import_react.forwardRef((props, forwardedRef) => {
-	const context = usePopoverContext(CONTENT_NAME$2, props.__scopePopover);
-	const contentRef = import_react.useRef(null);
-	const composedRefs = useComposedRefs(forwardedRef, contentRef);
-	const isRightClickOutsideRef = import_react.useRef(false);
-	import_react.useEffect(() => {
-		const content = contentRef.current;
-		if (content) return hideOthers(content);
-	}, []);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Combination_default, {
-		as: Slot,
-		allowPinchZoom: true,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContentImpl, {
-			...props,
-			ref: composedRefs,
-			trapFocus: context.open,
-			disableOutsidePointerEvents: true,
-			onCloseAutoFocus: composeEventHandlers(props.onCloseAutoFocus, (event) => {
-				event.preventDefault();
-				if (!isRightClickOutsideRef.current) context.triggerRef.current?.focus();
-			}),
-			onPointerDownOutside: composeEventHandlers(props.onPointerDownOutside, (event) => {
-				const originalEvent = event.detail.originalEvent;
-				const ctrlLeftClick = originalEvent.button === 0 && originalEvent.ctrlKey === true;
-				isRightClickOutsideRef.current = originalEvent.button === 2 || ctrlLeftClick;
-			}, { checkForDefaultPrevented: false }),
-			onFocusOutside: composeEventHandlers(props.onFocusOutside, (event) => event.preventDefault(), { checkForDefaultPrevented: false })
-		})
-	});
-});
-var PopoverContentNonModal = import_react.forwardRef((props, forwardedRef) => {
-	const context = usePopoverContext(CONTENT_NAME$2, props.__scopePopover);
-	const hasInteractedOutsideRef = import_react.useRef(false);
-	const hasPointerDownOutsideRef = import_react.useRef(false);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContentImpl, {
-		...props,
-		ref: forwardedRef,
-		trapFocus: false,
-		disableOutsidePointerEvents: false,
-		onCloseAutoFocus: (event) => {
-			props.onCloseAutoFocus?.(event);
-			if (!event.defaultPrevented) {
-				if (!hasInteractedOutsideRef.current) context.triggerRef.current?.focus();
-				event.preventDefault();
-			}
-			hasInteractedOutsideRef.current = false;
-			hasPointerDownOutsideRef.current = false;
-		},
-		onInteractOutside: (event) => {
-			props.onInteractOutside?.(event);
-			if (!event.defaultPrevented) {
-				hasInteractedOutsideRef.current = true;
-				if (event.detail.originalEvent.type === "pointerdown") hasPointerDownOutsideRef.current = true;
-			}
-			const target = event.target;
-			if (context.triggerRef.current?.contains(target)) event.preventDefault();
-			if (event.detail.originalEvent.type === "focusin" && hasPointerDownOutsideRef.current) event.preventDefault();
-		}
-	});
-});
-var PopoverContentImpl = import_react.forwardRef((props, forwardedRef) => {
-	const { __scopePopover, trapFocus, onOpenAutoFocus, onCloseAutoFocus, disableOutsidePointerEvents, onEscapeKeyDown, onPointerDownOutside, onFocusOutside, onInteractOutside, ...contentProps } = props;
-	const context = usePopoverContext(CONTENT_NAME$2, __scopePopover);
-	const popperScope = usePopperScope(__scopePopover);
-	useFocusGuards();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FocusScope, {
-		asChild: true,
-		loop: true,
-		trapped: trapFocus,
-		onMountAutoFocus: onOpenAutoFocus,
-		onUnmountAutoFocus: onCloseAutoFocus,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DismissableLayer, {
-			asChild: true,
-			disableOutsidePointerEvents,
-			onInteractOutside,
-			onEscapeKeyDown,
-			onPointerDownOutside,
-			onFocusOutside,
-			onDismiss: () => context.onOpenChange(false),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content$3, {
-				"data-state": getState(context.open),
-				role: "dialog",
-				id: context.contentId,
-				...popperScope,
-				...contentProps,
-				ref: forwardedRef,
-				style: {
-					...contentProps.style,
-					"--radix-popover-content-transform-origin": "var(--radix-popper-transform-origin)",
-					"--radix-popover-content-available-width": "var(--radix-popper-available-width)",
-					"--radix-popover-content-available-height": "var(--radix-popper-available-height)",
-					"--radix-popover-trigger-width": "var(--radix-popper-anchor-width)",
-					"--radix-popover-trigger-height": "var(--radix-popper-anchor-height)"
-				}
-			})
-		})
-	});
-});
-var CLOSE_NAME = "PopoverClose";
-var PopoverClose = import_react.forwardRef((props, forwardedRef) => {
-	const { __scopePopover, ...closeProps } = props;
-	const context = usePopoverContext(CLOSE_NAME, __scopePopover);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.button, {
-		type: "button",
-		...closeProps,
-		ref: forwardedRef,
-		onClick: composeEventHandlers(props.onClick, () => context.onOpenChange(false))
-	});
-});
-PopoverClose.displayName = CLOSE_NAME;
-var ARROW_NAME = "PopoverArrow";
-var PopoverArrow = import_react.forwardRef((props, forwardedRef) => {
-	const { __scopePopover, ...arrowProps } = props;
-	const popperScope = usePopperScope(__scopePopover);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
-		...popperScope,
-		...arrowProps,
-		ref: forwardedRef
-	});
-});
-PopoverArrow.displayName = ARROW_NAME;
-function getState(open) {
-	return open ? "open" : "closed";
-}
-var Root2$2 = Popover$1;
-var Trigger$1 = PopoverTrigger$1;
-var Portal$1 = PopoverPortal;
-var Content2$1 = PopoverContent$1;
-var Popover = Root2$2;
-var PopoverTrigger = Trigger$1;
-var PopoverContent = import_react.forwardRef(({ className, align = "center", sideOffset = 4, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal$1, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content2$1, {
-	ref,
-	align,
-	sideOffset,
-	className: cn("z-50 w-72 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-popover-content-transform-origin]", className),
-	...props
-}) }));
-PopoverContent.displayName = Content2$1.displayName;
 function OrderForm() {
 	const navigate = useNavigate();
 	const { id } = useParams();
@@ -41784,2273 +44337,6 @@ function OrderForm() {
 				})]
 			})
 		})]
-	});
-}
-function tzName(timeZone, date$2, format$1 = "long") {
-	return new Intl.DateTimeFormat("en-US", {
-		hour: "numeric",
-		timeZone,
-		timeZoneName: format$1
-	}).format(date$2).split(/\s/g).slice(2).join(" ");
-}
-var offsetFormatCache = {};
-var offsetCache = {};
-function tzOffset(timeZone, date$2) {
-	try {
-		const offsetStr = (offsetFormatCache[timeZone] ||= new Intl.DateTimeFormat("en-US", {
-			timeZone,
-			timeZoneName: "longOffset"
-		}).format)(date$2).split("GMT")[1];
-		if (offsetStr in offsetCache) return offsetCache[offsetStr];
-		return calcOffset(offsetStr, offsetStr.split(":"));
-	} catch {
-		if (timeZone in offsetCache) return offsetCache[timeZone];
-		const captures = timeZone?.match(offsetRe);
-		if (captures) return calcOffset(timeZone, captures.slice(1));
-		return NaN;
-	}
-}
-var offsetRe = /([+-]\d\d):?(\d\d)?/;
-function calcOffset(cacheStr, values) {
-	const hours = +(values[0] || 0);
-	const minutes = +(values[1] || 0);
-	const seconds = +(values[2] || 0) / 60;
-	return offsetCache[cacheStr] = hours * 60 + minutes > 0 ? hours * 60 + minutes + seconds : hours * 60 - minutes - seconds;
-}
-var TZDateMini = class TZDateMini extends Date {
-	constructor(...args) {
-		super();
-		if (args.length > 1 && typeof args[args.length - 1] === "string") this.timeZone = args.pop();
-		this.internal = /* @__PURE__ */ new Date();
-		if (isNaN(tzOffset(this.timeZone, this))) this.setTime(NaN);
-		else if (!args.length) this.setTime(Date.now());
-		else if (typeof args[0] === "number" && (args.length === 1 || args.length === 2 && typeof args[1] !== "number")) this.setTime(args[0]);
-		else if (typeof args[0] === "string") this.setTime(+new Date(args[0]));
-		else if (args[0] instanceof Date) this.setTime(+args[0]);
-		else {
-			this.setTime(+new Date(...args));
-			adjustToSystemTZ(this, NaN);
-			syncToInternal(this);
-		}
-	}
-	static tz(tz, ...args) {
-		return args.length ? new TZDateMini(...args, tz) : new TZDateMini(Date.now(), tz);
-	}
-	withTimeZone(timeZone) {
-		return new TZDateMini(+this, timeZone);
-	}
-	getTimezoneOffset() {
-		const offset$3 = -tzOffset(this.timeZone, this);
-		return offset$3 > 0 ? Math.floor(offset$3) : Math.ceil(offset$3);
-	}
-	setTime(time$2) {
-		Date.prototype.setTime.apply(this, arguments);
-		syncToInternal(this);
-		return +this;
-	}
-	[Symbol.for("constructDateFrom")](date$2) {
-		return new TZDateMini(+new Date(date$2), this.timeZone);
-	}
-};
-var re = /^(get|set)(?!UTC)/;
-Object.getOwnPropertyNames(Date.prototype).forEach((method) => {
-	if (!re.test(method)) return;
-	const utcMethod = method.replace(re, "$1UTC");
-	if (!TZDateMini.prototype[utcMethod]) return;
-	if (method.startsWith("get")) TZDateMini.prototype[method] = function() {
-		return this.internal[utcMethod]();
-	};
-	else {
-		TZDateMini.prototype[method] = function() {
-			Date.prototype[utcMethod].apply(this.internal, arguments);
-			syncFromInternal(this);
-			return +this;
-		};
-		TZDateMini.prototype[utcMethod] = function() {
-			Date.prototype[utcMethod].apply(this, arguments);
-			syncToInternal(this);
-			return +this;
-		};
-	}
-});
-function syncToInternal(date$2) {
-	date$2.internal.setTime(+date$2);
-	date$2.internal.setUTCSeconds(date$2.internal.getUTCSeconds() - Math.round(-tzOffset(date$2.timeZone, date$2) * 60));
-}
-function syncFromInternal(date$2) {
-	Date.prototype.setFullYear.call(date$2, date$2.internal.getUTCFullYear(), date$2.internal.getUTCMonth(), date$2.internal.getUTCDate());
-	Date.prototype.setHours.call(date$2, date$2.internal.getUTCHours(), date$2.internal.getUTCMinutes(), date$2.internal.getUTCSeconds(), date$2.internal.getUTCMilliseconds());
-	adjustToSystemTZ(date$2);
-}
-function adjustToSystemTZ(date$2) {
-	const baseOffset = tzOffset(date$2.timeZone, date$2);
-	const offset$3 = baseOffset > 0 ? Math.floor(baseOffset) : Math.ceil(baseOffset);
-	const prevHour = /* @__PURE__ */ new Date(+date$2);
-	prevHour.setUTCHours(prevHour.getUTCHours() - 1);
-	const systemOffset = -(/* @__PURE__ */ new Date(+date$2)).getTimezoneOffset();
-	const systemDSTChange = systemOffset - -(/* @__PURE__ */ new Date(+prevHour)).getTimezoneOffset();
-	const dstShift = Date.prototype.getHours.apply(date$2) !== date$2.internal.getUTCHours();
-	if (systemDSTChange && dstShift) date$2.internal.setUTCMinutes(date$2.internal.getUTCMinutes() + systemDSTChange);
-	const offsetDiff = systemOffset - offset$3;
-	if (offsetDiff) Date.prototype.setUTCMinutes.call(date$2, Date.prototype.getUTCMinutes.call(date$2) + offsetDiff);
-	const systemDate = /* @__PURE__ */ new Date(+date$2);
-	systemDate.setUTCSeconds(0);
-	const systemSecondsOffset = systemOffset > 0 ? systemDate.getSeconds() : (systemDate.getSeconds() - 60) % 60;
-	const secondsOffset = Math.round(-(tzOffset(date$2.timeZone, date$2) * 60)) % 60;
-	if (secondsOffset || systemSecondsOffset) {
-		date$2.internal.setUTCSeconds(date$2.internal.getUTCSeconds() + secondsOffset);
-		Date.prototype.setUTCSeconds.call(date$2, Date.prototype.getUTCSeconds.call(date$2) + secondsOffset + systemSecondsOffset);
-	}
-	const postBaseOffset = tzOffset(date$2.timeZone, date$2);
-	const postOffset = postBaseOffset > 0 ? Math.floor(postBaseOffset) : Math.ceil(postBaseOffset);
-	const postOffsetDiff = -(/* @__PURE__ */ new Date(+date$2)).getTimezoneOffset() - postOffset;
-	const offsetChanged = postOffset !== offset$3;
-	const postDiff = postOffsetDiff - offsetDiff;
-	if (offsetChanged && postDiff) {
-		Date.prototype.setUTCMinutes.call(date$2, Date.prototype.getUTCMinutes.call(date$2) + postDiff);
-		const newBaseOffset = tzOffset(date$2.timeZone, date$2);
-		const offsetChange = postOffset - (newBaseOffset > 0 ? Math.floor(newBaseOffset) : Math.ceil(newBaseOffset));
-		if (offsetChange) {
-			date$2.internal.setUTCMinutes(date$2.internal.getUTCMinutes() + offsetChange);
-			Date.prototype.setUTCMinutes.call(date$2, Date.prototype.getUTCMinutes.call(date$2) + offsetChange);
-		}
-	}
-}
-var TZDate = class TZDate extends TZDateMini {
-	static tz(tz, ...args) {
-		return args.length ? new TZDate(...args, tz) : new TZDate(Date.now(), tz);
-	}
-	toISOString() {
-		const [sign, hours, minutes] = this.tzComponents();
-		const tz = `${sign}${hours}:${minutes}`;
-		return this.internal.toISOString().slice(0, -1) + tz;
-	}
-	toString() {
-		return `${this.toDateString()} ${this.toTimeString()}`;
-	}
-	toDateString() {
-		const [day, date$2, month, year] = this.internal.toUTCString().split(" ");
-		return `${day?.slice(0, -1)} ${month} ${date$2} ${year}`;
-	}
-	toTimeString() {
-		const time$2 = this.internal.toUTCString().split(" ")[4];
-		const [sign, hours, minutes] = this.tzComponents();
-		return `${time$2} GMT${sign}${hours}${minutes} (${tzName(this.timeZone, this)})`;
-	}
-	toLocaleString(locales$1, options$1) {
-		return Date.prototype.toLocaleString.call(this, locales$1, {
-			...options$1,
-			timeZone: options$1?.timeZone || this.timeZone
-		});
-	}
-	toLocaleDateString(locales$1, options$1) {
-		return Date.prototype.toLocaleDateString.call(this, locales$1, {
-			...options$1,
-			timeZone: options$1?.timeZone || this.timeZone
-		});
-	}
-	toLocaleTimeString(locales$1, options$1) {
-		return Date.prototype.toLocaleTimeString.call(this, locales$1, {
-			...options$1,
-			timeZone: options$1?.timeZone || this.timeZone
-		});
-	}
-	tzComponents() {
-		const offset$3 = this.getTimezoneOffset();
-		return [
-			offset$3 > 0 ? "-" : "+",
-			String(Math.floor(Math.abs(offset$3) / 60)).padStart(2, "0"),
-			String(Math.abs(offset$3) % 60).padStart(2, "0")
-		];
-	}
-	withTimeZone(timeZone) {
-		return new TZDate(+this, timeZone);
-	}
-	[Symbol.for("constructDateFrom")](date$2) {
-		return new TZDate(+new Date(date$2), this.timeZone);
-	}
-};
-var FIVE_WEEKS = 5;
-var FOUR_WEEKS = 4;
-function getBroadcastWeeksInMonth(month, dateLib) {
-	const firstDayOfMonth = dateLib.startOfMonth(month);
-	const firstDayOfWeek = firstDayOfMonth.getDay() > 0 ? firstDayOfMonth.getDay() : 7;
-	const broadcastStartDate = dateLib.addDays(month, -firstDayOfWeek + 1);
-	const lastDateOfLastWeek = dateLib.addDays(broadcastStartDate, FIVE_WEEKS * 7 - 1);
-	return dateLib.getMonth(month) === dateLib.getMonth(lastDateOfLastWeek) ? FIVE_WEEKS : FOUR_WEEKS;
-}
-function startOfBroadcastWeek(date$2, dateLib) {
-	const firstOfMonth = dateLib.startOfMonth(date$2);
-	const dayOfWeek = firstOfMonth.getDay();
-	if (dayOfWeek === 1) return firstOfMonth;
-	else if (dayOfWeek === 0) return dateLib.addDays(firstOfMonth, -6);
-	else return dateLib.addDays(firstOfMonth, -1 * (dayOfWeek - 1));
-}
-function endOfBroadcastWeek(date$2, dateLib) {
-	const startDate = startOfBroadcastWeek(date$2, dateLib);
-	const numberOfWeeks = getBroadcastWeeksInMonth(date$2, dateLib);
-	return dateLib.addDays(startDate, numberOfWeeks * 7 - 1);
-}
-const enUS = {
-	...enUS$1,
-	labels: {
-		labelDayButton: (date$2, modifiers, options$1, dateLib) => {
-			let formatDate$1;
-			if (dateLib && typeof dateLib.format === "function") formatDate$1 = dateLib.format.bind(dateLib);
-			else formatDate$1 = (d, pattern) => format(d, pattern, {
-				locale: enUS$1,
-				...options$1
-			});
-			let label = formatDate$1(date$2, "PPPP");
-			if (modifiers.today) label = `Today, ${label}`;
-			if (modifiers.selected) label = `${label}, selected`;
-			return label;
-		},
-		labelMonthDropdown: "Choose the Month",
-		labelNext: "Go to the Next Month",
-		labelPrevious: "Go to the Previous Month",
-		labelWeekNumber: (weekNumber) => `Week ${weekNumber}`,
-		labelYearDropdown: "Choose the Year",
-		labelGrid: (date$2, options$1, dateLib) => {
-			let formatDate$1;
-			if (dateLib && typeof dateLib.format === "function") formatDate$1 = dateLib.format.bind(dateLib);
-			else formatDate$1 = (d, pattern) => format(d, pattern, {
-				locale: enUS$1,
-				...options$1
-			});
-			return formatDate$1(date$2, "LLLL yyyy");
-		},
-		labelGridcell: (date$2, modifiers, options$1, dateLib) => {
-			let formatDate$1;
-			if (dateLib && typeof dateLib.format === "function") formatDate$1 = dateLib.format.bind(dateLib);
-			else formatDate$1 = (d, pattern) => format(d, pattern, {
-				locale: enUS$1,
-				...options$1
-			});
-			let label = formatDate$1(date$2, "PPPP");
-			if (modifiers?.today) label = `Today, ${label}`;
-			return label;
-		},
-		labelNav: "Navigation bar",
-		labelWeekNumberHeader: "Week Number",
-		labelWeekday: (date$2, options$1, dateLib) => {
-			let formatDate$1;
-			if (dateLib && typeof dateLib.format === "function") formatDate$1 = dateLib.format.bind(dateLib);
-			else formatDate$1 = (d, pattern) => format(d, pattern, {
-				locale: enUS$1,
-				...options$1
-			});
-			return formatDate$1(date$2, "cccc");
-		}
-	}
-};
-var DateLib = class DateLib {
-	constructor(options$1, overrides) {
-		this.Date = Date;
-		this.today = () => {
-			if (this.overrides?.today) return this.overrides.today();
-			if (this.options.timeZone) return TZDate.tz(this.options.timeZone);
-			return new this.Date();
-		};
-		this.newDate = (year, monthIndex, date$2) => {
-			if (this.overrides?.newDate) return this.overrides.newDate(year, monthIndex, date$2);
-			if (this.options.timeZone) return new TZDate(year, monthIndex, date$2, this.options.timeZone);
-			return new Date(year, monthIndex, date$2);
-		};
-		this.addDays = (date$2, amount) => {
-			return this.overrides?.addDays ? this.overrides.addDays(date$2, amount) : addDays(date$2, amount);
-		};
-		this.addMonths = (date$2, amount) => {
-			return this.overrides?.addMonths ? this.overrides.addMonths(date$2, amount) : addMonths(date$2, amount);
-		};
-		this.addWeeks = (date$2, amount) => {
-			return this.overrides?.addWeeks ? this.overrides.addWeeks(date$2, amount) : addWeeks(date$2, amount);
-		};
-		this.addYears = (date$2, amount) => {
-			return this.overrides?.addYears ? this.overrides.addYears(date$2, amount) : addYears(date$2, amount);
-		};
-		this.differenceInCalendarDays = (dateLeft, dateRight) => {
-			return this.overrides?.differenceInCalendarDays ? this.overrides.differenceInCalendarDays(dateLeft, dateRight) : differenceInCalendarDays(dateLeft, dateRight);
-		};
-		this.differenceInCalendarMonths = (dateLeft, dateRight) => {
-			return this.overrides?.differenceInCalendarMonths ? this.overrides.differenceInCalendarMonths(dateLeft, dateRight) : differenceInCalendarMonths(dateLeft, dateRight);
-		};
-		this.eachMonthOfInterval = (interval) => {
-			return this.overrides?.eachMonthOfInterval ? this.overrides.eachMonthOfInterval(interval) : eachMonthOfInterval(interval);
-		};
-		this.eachYearOfInterval = (interval) => {
-			const years = this.overrides?.eachYearOfInterval ? this.overrides.eachYearOfInterval(interval) : eachYearOfInterval(interval);
-			const uniqueYears = new Set(years.map((d) => this.getYear(d)));
-			if (uniqueYears.size === years.length) return years;
-			const yearsArray = [];
-			uniqueYears.forEach((y) => {
-				yearsArray.push(new Date(y, 0, 1));
-			});
-			return yearsArray;
-		};
-		this.endOfBroadcastWeek = (date$2) => {
-			return this.overrides?.endOfBroadcastWeek ? this.overrides.endOfBroadcastWeek(date$2) : endOfBroadcastWeek(date$2, this);
-		};
-		this.endOfISOWeek = (date$2) => {
-			return this.overrides?.endOfISOWeek ? this.overrides.endOfISOWeek(date$2) : endOfISOWeek(date$2);
-		};
-		this.endOfMonth = (date$2) => {
-			return this.overrides?.endOfMonth ? this.overrides.endOfMonth(date$2) : endOfMonth(date$2);
-		};
-		this.endOfWeek = (date$2, options$2) => {
-			return this.overrides?.endOfWeek ? this.overrides.endOfWeek(date$2, options$2) : endOfWeek(date$2, this.options);
-		};
-		this.endOfYear = (date$2) => {
-			return this.overrides?.endOfYear ? this.overrides.endOfYear(date$2) : endOfYear(date$2);
-		};
-		this.format = (date$2, formatStr, _options) => {
-			const formatted = this.overrides?.format ? this.overrides.format(date$2, formatStr, this.options) : format(date$2, formatStr, this.options);
-			if (this.options.numerals && this.options.numerals !== "latn") return this.replaceDigits(formatted);
-			return formatted;
-		};
-		this.getISOWeek = (date$2) => {
-			return this.overrides?.getISOWeek ? this.overrides.getISOWeek(date$2) : getISOWeek(date$2);
-		};
-		this.getMonth = (date$2, _options) => {
-			return this.overrides?.getMonth ? this.overrides.getMonth(date$2, this.options) : getMonth(date$2, this.options);
-		};
-		this.getYear = (date$2, _options) => {
-			return this.overrides?.getYear ? this.overrides.getYear(date$2, this.options) : getYear(date$2, this.options);
-		};
-		this.getWeek = (date$2, _options) => {
-			return this.overrides?.getWeek ? this.overrides.getWeek(date$2, this.options) : getWeek(date$2, this.options);
-		};
-		this.isAfter = (date$2, dateToCompare) => {
-			return this.overrides?.isAfter ? this.overrides.isAfter(date$2, dateToCompare) : isAfter(date$2, dateToCompare);
-		};
-		this.isBefore = (date$2, dateToCompare) => {
-			return this.overrides?.isBefore ? this.overrides.isBefore(date$2, dateToCompare) : isBefore(date$2, dateToCompare);
-		};
-		this.isDate = (value) => {
-			return this.overrides?.isDate ? this.overrides.isDate(value) : isDate(value);
-		};
-		this.isSameDay = (dateLeft, dateRight) => {
-			return this.overrides?.isSameDay ? this.overrides.isSameDay(dateLeft, dateRight) : isSameDay(dateLeft, dateRight);
-		};
-		this.isSameMonth = (dateLeft, dateRight) => {
-			return this.overrides?.isSameMonth ? this.overrides.isSameMonth(dateLeft, dateRight) : isSameMonth(dateLeft, dateRight);
-		};
-		this.isSameYear = (dateLeft, dateRight) => {
-			return this.overrides?.isSameYear ? this.overrides.isSameYear(dateLeft, dateRight) : isSameYear(dateLeft, dateRight);
-		};
-		this.max = (dates) => {
-			return this.overrides?.max ? this.overrides.max(dates) : max(dates);
-		};
-		this.min = (dates) => {
-			return this.overrides?.min ? this.overrides.min(dates) : min(dates);
-		};
-		this.setMonth = (date$2, month) => {
-			return this.overrides?.setMonth ? this.overrides.setMonth(date$2, month) : setMonth(date$2, month);
-		};
-		this.setYear = (date$2, year) => {
-			return this.overrides?.setYear ? this.overrides.setYear(date$2, year) : setYear(date$2, year);
-		};
-		this.startOfBroadcastWeek = (date$2, _dateLib) => {
-			return this.overrides?.startOfBroadcastWeek ? this.overrides.startOfBroadcastWeek(date$2, this) : startOfBroadcastWeek(date$2, this);
-		};
-		this.startOfDay = (date$2) => {
-			return this.overrides?.startOfDay ? this.overrides.startOfDay(date$2) : startOfDay(date$2);
-		};
-		this.startOfISOWeek = (date$2) => {
-			return this.overrides?.startOfISOWeek ? this.overrides.startOfISOWeek(date$2) : startOfISOWeek(date$2);
-		};
-		this.startOfMonth = (date$2) => {
-			return this.overrides?.startOfMonth ? this.overrides.startOfMonth(date$2) : startOfMonth(date$2);
-		};
-		this.startOfWeek = (date$2, _options) => {
-			return this.overrides?.startOfWeek ? this.overrides.startOfWeek(date$2, this.options) : startOfWeek(date$2, this.options);
-		};
-		this.startOfYear = (date$2) => {
-			return this.overrides?.startOfYear ? this.overrides.startOfYear(date$2) : startOfYear(date$2);
-		};
-		this.options = {
-			locale: enUS,
-			...options$1
-		};
-		this.overrides = overrides;
-	}
-	getDigitMap() {
-		const { numerals = "latn" } = this.options;
-		const formatter = new Intl.NumberFormat("en-US", { numberingSystem: numerals });
-		const digitMap = {};
-		for (let i$2 = 0; i$2 < 10; i$2++) digitMap[i$2.toString()] = formatter.format(i$2);
-		return digitMap;
-	}
-	replaceDigits(input) {
-		const digitMap = this.getDigitMap();
-		return input.replace(/\d/g, (digit) => digitMap[digit] || digit);
-	}
-	formatNumber(value) {
-		return this.replaceDigits(value.toString());
-	}
-	getMonthYearOrder() {
-		const code = this.options.locale?.code;
-		if (!code) return "month-first";
-		return DateLib.yearFirstLocales.has(code) ? "year-first" : "month-first";
-	}
-	formatMonthYear(date$2) {
-		const { locale, timeZone, numerals } = this.options;
-		const localeCode = locale?.code;
-		if (localeCode && DateLib.yearFirstLocales.has(localeCode)) try {
-			return new Intl.DateTimeFormat(localeCode, {
-				month: "long",
-				year: "numeric",
-				timeZone,
-				numberingSystem: numerals
-			}).format(date$2);
-		} catch {}
-		const pattern = this.getMonthYearOrder() === "year-first" ? "y LLLL" : "LLLL y";
-		return this.format(date$2, pattern);
-	}
-};
-DateLib.yearFirstLocales = new Set([
-	"eu",
-	"hu",
-	"ja",
-	"ja-Hira",
-	"ja-JP",
-	"ko",
-	"ko-KR",
-	"lt",
-	"lt-LT",
-	"lv",
-	"lv-LV",
-	"mn",
-	"mn-MN",
-	"zh",
-	"zh-CN",
-	"zh-HK",
-	"zh-TW"
-]);
-const defaultDateLib = new DateLib();
-var CalendarDay = class {
-	constructor(date$2, displayMonth, dateLib = defaultDateLib) {
-		this.date = date$2;
-		this.displayMonth = displayMonth;
-		this.outside = Boolean(displayMonth && !dateLib.isSameMonth(date$2, displayMonth));
-		this.dateLib = dateLib;
-		this.isoDate = dateLib.format(date$2, "yyyy-MM-dd");
-		this.displayMonthId = dateLib.format(displayMonth, "yyyy-MM");
-		this.dateMonthId = dateLib.format(date$2, "yyyy-MM");
-	}
-	isEqualTo(day) {
-		return this.dateLib.isSameDay(day.date, this.date) && this.dateLib.isSameMonth(day.displayMonth, this.displayMonth);
-	}
-};
-var CalendarMonth = class {
-	constructor(month, weeks) {
-		this.date = month;
-		this.weeks = weeks;
-	}
-};
-var CalendarWeek = class {
-	constructor(weekNumber, days) {
-		this.days = days;
-		this.weekNumber = weekNumber;
-	}
-};
-function Button$1(props) {
-	return import_react.createElement("button", { ...props });
-}
-function CaptionLabel(props) {
-	return import_react.createElement("span", { ...props });
-}
-function Chevron(props) {
-	const { size: size$3 = 24, orientation = "left", className } = props;
-	return import_react.createElement("svg", {
-		className,
-		width: size$3,
-		height: size$3,
-		viewBox: "0 0 24 24"
-	}, orientation === "up" && import_react.createElement("polygon", { points: "6.77 17 12.5 11.43 18.24 17 20 15.28 12.5 8 5 15.28" }), orientation === "down" && import_react.createElement("polygon", { points: "6.77 8 12.5 13.57 18.24 8 20 9.72 12.5 17 5 9.72" }), orientation === "left" && import_react.createElement("polygon", { points: "16 18.112 9.81111111 12 16 5.87733333 14.0888889 4 6 12 14.0888889 20" }), orientation === "right" && import_react.createElement("polygon", { points: "8 18.112 14.18888889 12 8 5.87733333 9.91111111 4 18 12 9.91111111 20" }));
-}
-function Day(props) {
-	const { day, modifiers, ...tdProps } = props;
-	return import_react.createElement("td", { ...tdProps });
-}
-function DayButton(props) {
-	const { day, modifiers, ...buttonProps } = props;
-	const ref = import_react.useRef(null);
-	import_react.useEffect(() => {
-		if (modifiers.focused) ref.current?.focus();
-	}, [modifiers.focused]);
-	return import_react.createElement("button", {
-		ref,
-		...buttonProps
-	});
-}
-var UI;
-(function(UI$1) {
-	UI$1["Root"] = "root";
-	UI$1["Chevron"] = "chevron";
-	UI$1["Day"] = "day";
-	UI$1["DayButton"] = "day_button";
-	UI$1["CaptionLabel"] = "caption_label";
-	UI$1["Dropdowns"] = "dropdowns";
-	UI$1["Dropdown"] = "dropdown";
-	UI$1["DropdownRoot"] = "dropdown_root";
-	UI$1["Footer"] = "footer";
-	UI$1["MonthGrid"] = "month_grid";
-	UI$1["MonthCaption"] = "month_caption";
-	UI$1["MonthsDropdown"] = "months_dropdown";
-	UI$1["Month"] = "month";
-	UI$1["Months"] = "months";
-	UI$1["Nav"] = "nav";
-	UI$1["NextMonthButton"] = "button_next";
-	UI$1["PreviousMonthButton"] = "button_previous";
-	UI$1["Week"] = "week";
-	UI$1["Weeks"] = "weeks";
-	UI$1["Weekday"] = "weekday";
-	UI$1["Weekdays"] = "weekdays";
-	UI$1["WeekNumber"] = "week_number";
-	UI$1["WeekNumberHeader"] = "week_number_header";
-	UI$1["YearsDropdown"] = "years_dropdown";
-})(UI || (UI = {}));
-var DayFlag;
-(function(DayFlag$1) {
-	DayFlag$1["disabled"] = "disabled";
-	DayFlag$1["hidden"] = "hidden";
-	DayFlag$1["outside"] = "outside";
-	DayFlag$1["focused"] = "focused";
-	DayFlag$1["today"] = "today";
-})(DayFlag || (DayFlag = {}));
-var SelectionState;
-(function(SelectionState$1) {
-	SelectionState$1["range_end"] = "range_end";
-	SelectionState$1["range_middle"] = "range_middle";
-	SelectionState$1["range_start"] = "range_start";
-	SelectionState$1["selected"] = "selected";
-})(SelectionState || (SelectionState = {}));
-var Animation;
-(function(Animation$1) {
-	Animation$1["weeks_before_enter"] = "weeks_before_enter";
-	Animation$1["weeks_before_exit"] = "weeks_before_exit";
-	Animation$1["weeks_after_enter"] = "weeks_after_enter";
-	Animation$1["weeks_after_exit"] = "weeks_after_exit";
-	Animation$1["caption_after_enter"] = "caption_after_enter";
-	Animation$1["caption_after_exit"] = "caption_after_exit";
-	Animation$1["caption_before_enter"] = "caption_before_enter";
-	Animation$1["caption_before_exit"] = "caption_before_exit";
-})(Animation || (Animation = {}));
-function Dropdown(props) {
-	const { options: options$1, className, components, classNames, ...selectProps } = props;
-	const cssClassSelect = [classNames[UI.Dropdown], className].join(" ");
-	const selectedOption = options$1?.find(({ value }) => value === selectProps.value);
-	return import_react.createElement("span", {
-		"data-disabled": selectProps.disabled,
-		className: classNames[UI.DropdownRoot]
-	}, import_react.createElement(components.Select, {
-		className: cssClassSelect,
-		...selectProps
-	}, options$1?.map(({ value, label, disabled }) => import_react.createElement(components.Option, {
-		key: value,
-		value,
-		disabled
-	}, label))), import_react.createElement("span", {
-		className: classNames[UI.CaptionLabel],
-		"aria-hidden": true
-	}, selectedOption?.label, import_react.createElement(components.Chevron, {
-		orientation: "down",
-		size: 18,
-		className: classNames[UI.Chevron]
-	})));
-}
-function DropdownNav(props) {
-	return import_react.createElement("div", { ...props });
-}
-function Footer(props) {
-	return import_react.createElement("div", { ...props });
-}
-function Month(props) {
-	const { calendarMonth, displayIndex, ...divProps } = props;
-	return import_react.createElement("div", { ...divProps }, props.children);
-}
-function MonthCaption(props) {
-	const { calendarMonth, displayIndex, ...divProps } = props;
-	return import_react.createElement("div", { ...divProps });
-}
-function MonthGrid(props) {
-	return import_react.createElement("table", { ...props });
-}
-function Months(props) {
-	return import_react.createElement("div", { ...props });
-}
-const dayPickerContext = (0, import_react.createContext)(void 0);
-function useDayPicker() {
-	const context = (0, import_react.useContext)(dayPickerContext);
-	if (context === void 0) throw new Error("useDayPicker() must be used within a custom component.");
-	return context;
-}
-function MonthsDropdown(props) {
-	const { components } = useDayPicker();
-	return import_react.createElement(components.Dropdown, { ...props });
-}
-function Nav(props) {
-	const { onPreviousClick, onNextClick, previousMonth, nextMonth, ...navProps } = props;
-	const { components, classNames, labels: { labelPrevious: labelPrevious$1, labelNext: labelNext$1 } } = useDayPicker();
-	const handleNextClick = (0, import_react.useCallback)((e) => {
-		if (nextMonth) onNextClick?.(e);
-	}, [nextMonth, onNextClick]);
-	const handlePreviousClick = (0, import_react.useCallback)((e) => {
-		if (previousMonth) onPreviousClick?.(e);
-	}, [previousMonth, onPreviousClick]);
-	return import_react.createElement("nav", { ...navProps }, import_react.createElement(components.PreviousMonthButton, {
-		type: "button",
-		className: classNames[UI.PreviousMonthButton],
-		tabIndex: previousMonth ? void 0 : -1,
-		"aria-disabled": previousMonth ? void 0 : true,
-		"aria-label": labelPrevious$1(previousMonth),
-		onClick: handlePreviousClick
-	}, import_react.createElement(components.Chevron, {
-		disabled: previousMonth ? void 0 : true,
-		className: classNames[UI.Chevron],
-		orientation: "left"
-	})), import_react.createElement(components.NextMonthButton, {
-		type: "button",
-		className: classNames[UI.NextMonthButton],
-		tabIndex: nextMonth ? void 0 : -1,
-		"aria-disabled": nextMonth ? void 0 : true,
-		"aria-label": labelNext$1(nextMonth),
-		onClick: handleNextClick
-	}, import_react.createElement(components.Chevron, {
-		disabled: nextMonth ? void 0 : true,
-		orientation: "right",
-		className: classNames[UI.Chevron]
-	})));
-}
-function NextMonthButton(props) {
-	const { components } = useDayPicker();
-	return import_react.createElement(components.Button, { ...props });
-}
-function Option(props) {
-	return import_react.createElement("option", { ...props });
-}
-function PreviousMonthButton(props) {
-	const { components } = useDayPicker();
-	return import_react.createElement(components.Button, { ...props });
-}
-function Root(props) {
-	const { rootRef, ...rest } = props;
-	return import_react.createElement("div", {
-		...rest,
-		ref: rootRef
-	});
-}
-function Select$1(props) {
-	return import_react.createElement("select", { ...props });
-}
-function Week(props) {
-	const { week, ...trProps } = props;
-	return import_react.createElement("tr", { ...trProps });
-}
-function Weekday(props) {
-	return import_react.createElement("th", { ...props });
-}
-function Weekdays(props) {
-	return import_react.createElement("thead", { "aria-hidden": true }, import_react.createElement("tr", { ...props }));
-}
-function WeekNumber(props) {
-	const { week, ...thProps } = props;
-	return import_react.createElement("th", { ...thProps });
-}
-function WeekNumberHeader(props) {
-	return import_react.createElement("th", { ...props });
-}
-function Weeks(props) {
-	return import_react.createElement("tbody", { ...props });
-}
-function YearsDropdown(props) {
-	const { components } = useDayPicker();
-	return import_react.createElement(components.Dropdown, { ...props });
-}
-var custom_components_exports = /* @__PURE__ */ __export({
-	Button: () => Button$1,
-	CaptionLabel: () => CaptionLabel,
-	Chevron: () => Chevron,
-	Day: () => Day,
-	DayButton: () => DayButton,
-	Dropdown: () => Dropdown,
-	DropdownNav: () => DropdownNav,
-	Footer: () => Footer,
-	Month: () => Month,
-	MonthCaption: () => MonthCaption,
-	MonthGrid: () => MonthGrid,
-	Months: () => Months,
-	MonthsDropdown: () => MonthsDropdown,
-	Nav: () => Nav,
-	NextMonthButton: () => NextMonthButton,
-	Option: () => Option,
-	PreviousMonthButton: () => PreviousMonthButton,
-	Root: () => Root,
-	Select: () => Select$1,
-	Week: () => Week,
-	WeekNumber: () => WeekNumber,
-	WeekNumberHeader: () => WeekNumberHeader,
-	Weekday: () => Weekday,
-	Weekdays: () => Weekdays,
-	Weeks: () => Weeks,
-	YearsDropdown: () => YearsDropdown
-}, 1);
-function rangeIncludesDate(range, date$2, excludeEnds = false, dateLib = defaultDateLib) {
-	let { from, to } = range;
-	const { differenceInCalendarDays: differenceInCalendarDays$1, isSameDay: isSameDay$1 } = dateLib;
-	if (from && to) {
-		if (differenceInCalendarDays$1(to, from) < 0) [from, to] = [to, from];
-		return differenceInCalendarDays$1(date$2, from) >= (excludeEnds ? 1 : 0) && differenceInCalendarDays$1(to, date$2) >= (excludeEnds ? 1 : 0);
-	}
-	if (!excludeEnds && to) return isSameDay$1(to, date$2);
-	if (!excludeEnds && from) return isSameDay$1(from, date$2);
-	return false;
-}
-function isDateInterval(matcher) {
-	return Boolean(matcher && typeof matcher === "object" && "before" in matcher && "after" in matcher);
-}
-function isDateRange(value) {
-	return Boolean(value && typeof value === "object" && "from" in value);
-}
-function isDateAfterType(value) {
-	return Boolean(value && typeof value === "object" && "after" in value);
-}
-function isDateBeforeType(value) {
-	return Boolean(value && typeof value === "object" && "before" in value);
-}
-function isDayOfWeekType(value) {
-	return Boolean(value && typeof value === "object" && "dayOfWeek" in value);
-}
-function isDatesArray(value, dateLib) {
-	return Array.isArray(value) && value.every(dateLib.isDate);
-}
-function dateMatchModifiers(date$2, matchers, dateLib = defaultDateLib) {
-	const matchersArr = !Array.isArray(matchers) ? [matchers] : matchers;
-	const { isSameDay: isSameDay$1, differenceInCalendarDays: differenceInCalendarDays$1, isAfter: isAfter$1 } = dateLib;
-	return matchersArr.some((matcher) => {
-		if (typeof matcher === "boolean") return matcher;
-		if (dateLib.isDate(matcher)) return isSameDay$1(date$2, matcher);
-		if (isDatesArray(matcher, dateLib)) return matcher.some((matcherDate) => isSameDay$1(date$2, matcherDate));
-		if (isDateRange(matcher)) return rangeIncludesDate(matcher, date$2, false, dateLib);
-		if (isDayOfWeekType(matcher)) {
-			if (!Array.isArray(matcher.dayOfWeek)) return matcher.dayOfWeek === date$2.getDay();
-			return matcher.dayOfWeek.includes(date$2.getDay());
-		}
-		if (isDateInterval(matcher)) {
-			const diffBefore = differenceInCalendarDays$1(matcher.before, date$2);
-			const diffAfter = differenceInCalendarDays$1(matcher.after, date$2);
-			const isDayBefore = diffBefore > 0;
-			const isDayAfter = diffAfter < 0;
-			if (isAfter$1(matcher.before, matcher.after)) return isDayAfter && isDayBefore;
-			else return isDayBefore || isDayAfter;
-		}
-		if (isDateAfterType(matcher)) return differenceInCalendarDays$1(date$2, matcher.after) > 0;
-		if (isDateBeforeType(matcher)) return differenceInCalendarDays$1(matcher.before, date$2) > 0;
-		if (typeof matcher === "function") return matcher(date$2);
-		return false;
-	});
-}
-function createGetModifiers(days, props, navStart, navEnd, dateLib) {
-	const { disabled, hidden, modifiers, showOutsideDays, broadcastCalendar, today = dateLib.today() } = props;
-	const { isSameDay: isSameDay$1, isSameMonth: isSameMonth$1, startOfMonth: startOfMonth$1, isBefore: isBefore$1, endOfMonth: endOfMonth$1, isAfter: isAfter$1 } = dateLib;
-	const computedNavStart = navStart && startOfMonth$1(navStart);
-	const computedNavEnd = navEnd && endOfMonth$1(navEnd);
-	const internalModifiersMap = {
-		[DayFlag.focused]: [],
-		[DayFlag.outside]: [],
-		[DayFlag.disabled]: [],
-		[DayFlag.hidden]: [],
-		[DayFlag.today]: []
-	};
-	const customModifiersMap = {};
-	for (const day of days) {
-		const { date: date$2, displayMonth } = day;
-		const isOutside = Boolean(displayMonth && !isSameMonth$1(date$2, displayMonth));
-		const isBeforeNavStart = Boolean(computedNavStart && isBefore$1(date$2, computedNavStart));
-		const isAfterNavEnd = Boolean(computedNavEnd && isAfter$1(date$2, computedNavEnd));
-		const isDisabled = Boolean(disabled && dateMatchModifiers(date$2, disabled, dateLib));
-		const isHidden$1 = Boolean(hidden && dateMatchModifiers(date$2, hidden, dateLib)) || isBeforeNavStart || isAfterNavEnd || !broadcastCalendar && !showOutsideDays && isOutside || broadcastCalendar && showOutsideDays === false && isOutside;
-		const isToday = isSameDay$1(date$2, today);
-		if (isOutside) internalModifiersMap.outside.push(day);
-		if (isDisabled) internalModifiersMap.disabled.push(day);
-		if (isHidden$1) internalModifiersMap.hidden.push(day);
-		if (isToday) internalModifiersMap.today.push(day);
-		if (modifiers) Object.keys(modifiers).forEach((name) => {
-			const modifierValue = modifiers?.[name];
-			if (!(modifierValue ? dateMatchModifiers(date$2, modifierValue, dateLib) : false)) return;
-			if (customModifiersMap[name]) customModifiersMap[name].push(day);
-			else customModifiersMap[name] = [day];
-		});
-	}
-	return (day) => {
-		const dayFlags = {
-			[DayFlag.focused]: false,
-			[DayFlag.disabled]: false,
-			[DayFlag.hidden]: false,
-			[DayFlag.outside]: false,
-			[DayFlag.today]: false
-		};
-		const customModifiers = {};
-		for (const name in internalModifiersMap) dayFlags[name] = internalModifiersMap[name].some((d) => d === day);
-		for (const name in customModifiersMap) customModifiers[name] = customModifiersMap[name].some((d) => d === day);
-		return {
-			...dayFlags,
-			...customModifiers
-		};
-	};
-}
-function getClassNamesForModifiers(modifiers, classNames, modifiersClassNames = {}) {
-	return Object.entries(modifiers).filter(([, active]) => active === true).reduce((previousValue, [key]) => {
-		if (modifiersClassNames[key]) previousValue.push(modifiersClassNames[key]);
-		else if (classNames[DayFlag[key]]) previousValue.push(classNames[DayFlag[key]]);
-		else if (classNames[SelectionState[key]]) previousValue.push(classNames[SelectionState[key]]);
-		return previousValue;
-	}, [classNames[UI.Day]]);
-}
-function getComponents(customComponents) {
-	return {
-		...custom_components_exports,
-		...customComponents
-	};
-}
-function getDataAttributes(props) {
-	const dataAttributes = {
-		"data-mode": props.mode ?? void 0,
-		"data-required": "required" in props ? props.required : void 0,
-		"data-multiple-months": props.numberOfMonths && props.numberOfMonths > 1 || void 0,
-		"data-week-numbers": props.showWeekNumber || void 0,
-		"data-broadcast-calendar": props.broadcastCalendar || void 0,
-		"data-nav-layout": props.navLayout || void 0
-	};
-	Object.entries(props).forEach(([key, val]) => {
-		if (key.startsWith("data-")) dataAttributes[key] = val;
-	});
-	return dataAttributes;
-}
-function getDefaultClassNames() {
-	const classNames = {};
-	for (const key in UI) classNames[UI[key]] = `rdp-${UI[key]}`;
-	for (const key in DayFlag) classNames[DayFlag[key]] = `rdp-${DayFlag[key]}`;
-	for (const key in SelectionState) classNames[SelectionState[key]] = `rdp-${SelectionState[key]}`;
-	for (const key in Animation) classNames[Animation[key]] = `rdp-${Animation[key]}`;
-	return classNames;
-}
-function formatCaption(month, options$1, dateLib) {
-	return (dateLib ?? new DateLib(options$1)).formatMonthYear(month);
-}
-const formatMonthCaption = formatCaption;
-function formatDay(date$2, options$1, dateLib) {
-	return (dateLib ?? new DateLib(options$1)).format(date$2, "d");
-}
-function formatMonthDropdown(month, dateLib = defaultDateLib) {
-	return dateLib.format(month, "LLLL");
-}
-function formatWeekdayName(weekday, options$1, dateLib) {
-	return (dateLib ?? new DateLib(options$1)).format(weekday, "cccccc");
-}
-function formatWeekNumber(weekNumber, dateLib = defaultDateLib) {
-	if (weekNumber < 10) return dateLib.formatNumber(`0${weekNumber.toLocaleString()}`);
-	return dateLib.formatNumber(`${weekNumber.toLocaleString()}`);
-}
-function formatWeekNumberHeader() {
-	return ``;
-}
-function formatYearDropdown(year, dateLib = defaultDateLib) {
-	return dateLib.format(year, "yyyy");
-}
-const formatYearCaption = formatYearDropdown;
-var formatters_exports = /* @__PURE__ */ __export({
-	formatCaption: () => formatCaption,
-	formatDay: () => formatDay,
-	formatMonthCaption: () => formatMonthCaption,
-	formatMonthDropdown: () => formatMonthDropdown,
-	formatWeekNumber: () => formatWeekNumber,
-	formatWeekNumberHeader: () => formatWeekNumberHeader,
-	formatWeekdayName: () => formatWeekdayName,
-	formatYearCaption: () => formatYearCaption,
-	formatYearDropdown: () => formatYearDropdown
-}, 1);
-function getFormatters(customFormatters) {
-	if (customFormatters?.formatMonthCaption && !customFormatters.formatCaption) customFormatters.formatCaption = customFormatters.formatMonthCaption;
-	if (customFormatters?.formatYearCaption && !customFormatters.formatYearDropdown) customFormatters.formatYearDropdown = customFormatters.formatYearCaption;
-	return {
-		...formatters_exports,
-		...customFormatters
-	};
-}
-function labelDayButton(date$2, modifiers, options$1, dateLib) {
-	let label = (dateLib ?? new DateLib(options$1)).format(date$2, "PPPP");
-	if (modifiers.today) label = `Today, ${label}`;
-	if (modifiers.selected) label = `${label}, selected`;
-	return label;
-}
-const labelDay = labelDayButton;
-function labelGrid(date$2, options$1, dateLib) {
-	return (dateLib ?? new DateLib(options$1)).formatMonthYear(date$2);
-}
-const labelCaption = labelGrid;
-function labelGridcell(date$2, modifiers, options$1, dateLib) {
-	let label = (dateLib ?? new DateLib(options$1)).format(date$2, "PPPP");
-	if (modifiers?.today) label = `Today, ${label}`;
-	return label;
-}
-function labelMonthDropdown(_options) {
-	return "Choose the Month";
-}
-function labelNav() {
-	return "";
-}
-var defaultLabel = "Go to the Next Month";
-function labelNext(_month, _options) {
-	return defaultLabel;
-}
-function labelPrevious(_month) {
-	return "Go to the Previous Month";
-}
-function labelWeekday(date$2, options$1, dateLib) {
-	return (dateLib ?? new DateLib(options$1)).format(date$2, "cccc");
-}
-function labelWeekNumber(weekNumber, _options) {
-	return `Week ${weekNumber}`;
-}
-function labelWeekNumberHeader(_options) {
-	return "Week Number";
-}
-function labelYearDropdown(_options) {
-	return "Choose the Year";
-}
-var labels_exports = /* @__PURE__ */ __export({
-	labelCaption: () => labelCaption,
-	labelDay: () => labelDay,
-	labelDayButton: () => labelDayButton,
-	labelGrid: () => labelGrid,
-	labelGridcell: () => labelGridcell,
-	labelMonthDropdown: () => labelMonthDropdown,
-	labelNav: () => labelNav,
-	labelNext: () => labelNext,
-	labelPrevious: () => labelPrevious,
-	labelWeekNumber: () => labelWeekNumber,
-	labelWeekNumberHeader: () => labelWeekNumberHeader,
-	labelWeekday: () => labelWeekday,
-	labelYearDropdown: () => labelYearDropdown
-}, 1);
-var resolveLabel = (defaultLabel$1, customLabel, localeLabel) => {
-	if (customLabel) return customLabel;
-	if (localeLabel) return typeof localeLabel === "function" ? localeLabel : (..._args) => localeLabel;
-	return defaultLabel$1;
-};
-function getLabels(customLabels, options$1) {
-	const localeLabels = options$1.locale?.labels ?? {};
-	return {
-		...labels_exports,
-		...customLabels ?? {},
-		labelDayButton: resolveLabel(labelDayButton, customLabels?.labelDayButton, localeLabels.labelDayButton),
-		labelMonthDropdown: resolveLabel(labelMonthDropdown, customLabels?.labelMonthDropdown, localeLabels.labelMonthDropdown),
-		labelNext: resolveLabel(labelNext, customLabels?.labelNext, localeLabels.labelNext),
-		labelPrevious: resolveLabel(labelPrevious, customLabels?.labelPrevious, localeLabels.labelPrevious),
-		labelWeekNumber: resolveLabel(labelWeekNumber, customLabels?.labelWeekNumber, localeLabels.labelWeekNumber),
-		labelYearDropdown: resolveLabel(labelYearDropdown, customLabels?.labelYearDropdown, localeLabels.labelYearDropdown),
-		labelGrid: resolveLabel(labelGrid, customLabels?.labelGrid, localeLabels.labelGrid),
-		labelGridcell: resolveLabel(labelGridcell, customLabels?.labelGridcell, localeLabels.labelGridcell),
-		labelNav: resolveLabel(labelNav, customLabels?.labelNav, localeLabels.labelNav),
-		labelWeekNumberHeader: resolveLabel(labelWeekNumberHeader, customLabels?.labelWeekNumberHeader, localeLabels.labelWeekNumberHeader),
-		labelWeekday: resolveLabel(labelWeekday, customLabels?.labelWeekday, localeLabels.labelWeekday)
-	};
-}
-function getMonthOptions(displayMonth, navStart, navEnd, formatters$1, dateLib) {
-	const { startOfMonth: startOfMonth$1, startOfYear: startOfYear$1, endOfYear: endOfYear$1, eachMonthOfInterval: eachMonthOfInterval$1, getMonth: getMonth$1 } = dateLib;
-	return eachMonthOfInterval$1({
-		start: startOfYear$1(displayMonth),
-		end: endOfYear$1(displayMonth)
-	}).map((month) => {
-		const label = formatters$1.formatMonthDropdown(month, dateLib);
-		return {
-			value: getMonth$1(month),
-			label,
-			disabled: navStart && month < startOfMonth$1(navStart) || navEnd && month > startOfMonth$1(navEnd) || false
-		};
-	});
-}
-function getStyleForModifiers(dayModifiers, styles = {}, modifiersStyles = {}) {
-	let style = { ...styles?.[UI.Day] };
-	Object.entries(dayModifiers).filter(([, active]) => active === true).forEach(([modifier]) => {
-		style = {
-			...style,
-			...modifiersStyles?.[modifier]
-		};
-	});
-	return style;
-}
-function getWeekdays(dateLib, ISOWeek, broadcastCalendar, today) {
-	const referenceToday = today ?? dateLib.today();
-	const start = broadcastCalendar ? dateLib.startOfBroadcastWeek(referenceToday, dateLib) : ISOWeek ? dateLib.startOfISOWeek(referenceToday) : dateLib.startOfWeek(referenceToday);
-	const days = [];
-	for (let i$2 = 0; i$2 < 7; i$2++) {
-		const day = dateLib.addDays(start, i$2);
-		days.push(day);
-	}
-	return days;
-}
-function getYearOptions(navStart, navEnd, formatters$1, dateLib, reverse = false) {
-	if (!navStart) return void 0;
-	if (!navEnd) return void 0;
-	const { startOfYear: startOfYear$1, endOfYear: endOfYear$1, eachYearOfInterval: eachYearOfInterval$1, getYear: getYear$1 } = dateLib;
-	const years = eachYearOfInterval$1({
-		start: startOfYear$1(navStart),
-		end: endOfYear$1(navEnd)
-	});
-	if (reverse) years.reverse();
-	return years.map((year) => {
-		const label = formatters$1.formatYearDropdown(year, dateLib);
-		return {
-			value: getYear$1(year),
-			label,
-			disabled: false
-		};
-	});
-}
-function createNoonOverrides(timeZone, options$1 = {}) {
-	const { weekStartsOn, locale } = options$1;
-	const fallbackWeekStartsOn = weekStartsOn ?? locale?.options?.weekStartsOn ?? 0;
-	const toNoonTZDate = (date$2) => {
-		const normalizedDate = typeof date$2 === "number" || typeof date$2 === "string" ? new Date(date$2) : date$2;
-		return new TZDate(normalizedDate.getFullYear(), normalizedDate.getMonth(), normalizedDate.getDate(), 12, 0, 0, timeZone);
-	};
-	const toCalendarDate = (date$2) => {
-		const zoned = toNoonTZDate(date$2);
-		return new Date(zoned.getFullYear(), zoned.getMonth(), zoned.getDate(), 0, 0, 0, 0);
-	};
-	return {
-		today: () => {
-			return toNoonTZDate(TZDate.tz(timeZone));
-		},
-		newDate: (year, monthIndex, date$2) => {
-			return new TZDate(year, monthIndex, date$2, 12, 0, 0, timeZone);
-		},
-		startOfDay: (date$2) => {
-			return toNoonTZDate(date$2);
-		},
-		startOfWeek: (date$2, options$2) => {
-			const base = toNoonTZDate(date$2);
-			const weekStartsOnValue = options$2?.weekStartsOn ?? fallbackWeekStartsOn;
-			const diff = (base.getDay() - weekStartsOnValue + 7) % 7;
-			base.setDate(base.getDate() - diff);
-			return base;
-		},
-		startOfISOWeek: (date$2) => {
-			const base = toNoonTZDate(date$2);
-			const diff = (base.getDay() - 1 + 7) % 7;
-			base.setDate(base.getDate() - diff);
-			return base;
-		},
-		startOfMonth: (date$2) => {
-			const base = toNoonTZDate(date$2);
-			base.setDate(1);
-			return base;
-		},
-		startOfYear: (date$2) => {
-			const base = toNoonTZDate(date$2);
-			base.setMonth(0, 1);
-			return base;
-		},
-		endOfWeek: (date$2, options$2) => {
-			const base = toNoonTZDate(date$2);
-			const diff = (((options$2?.weekStartsOn ?? fallbackWeekStartsOn) + 6) % 7 - base.getDay() + 7) % 7;
-			base.setDate(base.getDate() + diff);
-			return base;
-		},
-		endOfISOWeek: (date$2) => {
-			const base = toNoonTZDate(date$2);
-			const diff = (7 - base.getDay()) % 7;
-			base.setDate(base.getDate() + diff);
-			return base;
-		},
-		endOfMonth: (date$2) => {
-			const base = toNoonTZDate(date$2);
-			base.setMonth(base.getMonth() + 1, 0);
-			return base;
-		},
-		endOfYear: (date$2) => {
-			const base = toNoonTZDate(date$2);
-			base.setMonth(11, 31);
-			return base;
-		},
-		eachMonthOfInterval: (interval) => {
-			const start = toNoonTZDate(interval.start);
-			const end = toNoonTZDate(interval.end);
-			const result = [];
-			const cursor = new TZDate(start.getFullYear(), start.getMonth(), 1, 12, 0, 0, timeZone);
-			const endKey = end.getFullYear() * 12 + end.getMonth();
-			while (cursor.getFullYear() * 12 + cursor.getMonth() <= endKey) {
-				result.push(new TZDate(cursor, timeZone));
-				cursor.setMonth(cursor.getMonth() + 1, 1);
-			}
-			return result;
-		},
-		addDays: (date$2, amount) => {
-			const base = toNoonTZDate(date$2);
-			base.setDate(base.getDate() + amount);
-			return base;
-		},
-		addWeeks: (date$2, amount) => {
-			const base = toNoonTZDate(date$2);
-			base.setDate(base.getDate() + amount * 7);
-			return base;
-		},
-		addMonths: (date$2, amount) => {
-			const base = toNoonTZDate(date$2);
-			base.setMonth(base.getMonth() + amount);
-			return base;
-		},
-		addYears: (date$2, amount) => {
-			const base = toNoonTZDate(date$2);
-			base.setFullYear(base.getFullYear() + amount);
-			return base;
-		},
-		eachYearOfInterval: (interval) => {
-			const start = toNoonTZDate(interval.start);
-			const end = toNoonTZDate(interval.end);
-			const years = [];
-			const cursor = new TZDate(start.getFullYear(), 0, 1, 12, 0, 0, timeZone);
-			while (cursor.getFullYear() <= end.getFullYear()) {
-				years.push(new TZDate(cursor, timeZone));
-				cursor.setFullYear(cursor.getFullYear() + 1, 0, 1);
-			}
-			return years;
-		},
-		getWeek: (date$2, options$2) => {
-			return getWeek(toCalendarDate(date$2), {
-				weekStartsOn: options$2?.weekStartsOn ?? fallbackWeekStartsOn,
-				firstWeekContainsDate: options$2?.firstWeekContainsDate ?? locale?.options?.firstWeekContainsDate ?? 1
-			});
-		},
-		getISOWeek: (date$2) => {
-			return getISOWeek(toCalendarDate(date$2));
-		},
-		differenceInCalendarDays: (dateLeft, dateRight) => {
-			return differenceInCalendarDays(toCalendarDate(dateLeft), toCalendarDate(dateRight));
-		},
-		differenceInCalendarMonths: (dateLeft, dateRight) => {
-			return differenceInCalendarMonths(toCalendarDate(dateLeft), toCalendarDate(dateRight));
-		}
-	};
-}
-var asHtmlElement = (element) => {
-	if (element instanceof HTMLElement) return element;
-	return null;
-};
-var queryMonthEls = (element) => [...element.querySelectorAll("[data-animated-month]") ?? []];
-var queryMonthEl = (element) => asHtmlElement(element.querySelector("[data-animated-month]"));
-var queryCaptionEl = (element) => asHtmlElement(element.querySelector("[data-animated-caption]"));
-var queryWeeksEl = (element) => asHtmlElement(element.querySelector("[data-animated-weeks]"));
-var queryNavEl = (element) => asHtmlElement(element.querySelector("[data-animated-nav]"));
-var queryWeekdaysEl = (element) => asHtmlElement(element.querySelector("[data-animated-weekdays]"));
-function useAnimation(rootElRef, enabled, { classNames, months, focused, dateLib }) {
-	const previousRootElSnapshotRef = (0, import_react.useRef)(null);
-	const previousMonthsRef = (0, import_react.useRef)(months);
-	const animatingRef = (0, import_react.useRef)(false);
-	(0, import_react.useLayoutEffect)(() => {
-		const previousMonths = previousMonthsRef.current;
-		previousMonthsRef.current = months;
-		if (!enabled || !rootElRef.current || !(rootElRef.current instanceof HTMLElement) || months.length === 0 || previousMonths.length === 0 || months.length !== previousMonths.length) return;
-		const isSameMonth$1 = dateLib.isSameMonth(months[0].date, previousMonths[0].date);
-		const isAfterPreviousMonth = dateLib.isAfter(months[0].date, previousMonths[0].date);
-		const captionAnimationClass = isAfterPreviousMonth ? classNames[Animation.caption_after_enter] : classNames[Animation.caption_before_enter];
-		const weeksAnimationClass = isAfterPreviousMonth ? classNames[Animation.weeks_after_enter] : classNames[Animation.weeks_before_enter];
-		const previousRootElSnapshot = previousRootElSnapshotRef.current;
-		const rootElSnapshot = rootElRef.current.cloneNode(true);
-		if (rootElSnapshot instanceof HTMLElement) {
-			queryMonthEls(rootElSnapshot).forEach((currentMonthElSnapshot) => {
-				if (!(currentMonthElSnapshot instanceof HTMLElement)) return;
-				const previousMonthElSnapshot = queryMonthEl(currentMonthElSnapshot);
-				if (previousMonthElSnapshot && currentMonthElSnapshot.contains(previousMonthElSnapshot)) currentMonthElSnapshot.removeChild(previousMonthElSnapshot);
-				const captionEl = queryCaptionEl(currentMonthElSnapshot);
-				if (captionEl) captionEl.classList.remove(captionAnimationClass);
-				const weeksEl = queryWeeksEl(currentMonthElSnapshot);
-				if (weeksEl) weeksEl.classList.remove(weeksAnimationClass);
-			});
-			previousRootElSnapshotRef.current = rootElSnapshot;
-		} else previousRootElSnapshotRef.current = null;
-		if (animatingRef.current || isSameMonth$1 || focused) return;
-		const previousMonthEls = previousRootElSnapshot instanceof HTMLElement ? queryMonthEls(previousRootElSnapshot) : [];
-		const currentMonthEls = queryMonthEls(rootElRef.current);
-		if (currentMonthEls?.every((el) => el instanceof HTMLElement) && previousMonthEls && previousMonthEls.every((el) => el instanceof HTMLElement)) {
-			animatingRef.current = true;
-			const cleanUpFunctions = [];
-			rootElRef.current.style.isolation = "isolate";
-			const navEl = queryNavEl(rootElRef.current);
-			if (navEl) navEl.style.zIndex = "1";
-			currentMonthEls.forEach((currentMonthEl, index$1) => {
-				const previousMonthEl = previousMonthEls[index$1];
-				if (!previousMonthEl) return;
-				currentMonthEl.style.position = "relative";
-				currentMonthEl.style.overflow = "hidden";
-				const captionEl = queryCaptionEl(currentMonthEl);
-				if (captionEl) captionEl.classList.add(captionAnimationClass);
-				const weeksEl = queryWeeksEl(currentMonthEl);
-				if (weeksEl) weeksEl.classList.add(weeksAnimationClass);
-				const cleanUp = () => {
-					animatingRef.current = false;
-					if (rootElRef.current) rootElRef.current.style.isolation = "";
-					if (navEl) navEl.style.zIndex = "";
-					if (captionEl) captionEl.classList.remove(captionAnimationClass);
-					if (weeksEl) weeksEl.classList.remove(weeksAnimationClass);
-					currentMonthEl.style.position = "";
-					currentMonthEl.style.overflow = "";
-					if (currentMonthEl.contains(previousMonthEl)) currentMonthEl.removeChild(previousMonthEl);
-				};
-				cleanUpFunctions.push(cleanUp);
-				previousMonthEl.style.pointerEvents = "none";
-				previousMonthEl.style.position = "absolute";
-				previousMonthEl.style.overflow = "hidden";
-				previousMonthEl.setAttribute("aria-hidden", "true");
-				const previousWeekdaysEl = queryWeekdaysEl(previousMonthEl);
-				if (previousWeekdaysEl) previousWeekdaysEl.style.opacity = "0";
-				const previousCaptionEl = queryCaptionEl(previousMonthEl);
-				if (previousCaptionEl) {
-					previousCaptionEl.classList.add(isAfterPreviousMonth ? classNames[Animation.caption_before_exit] : classNames[Animation.caption_after_exit]);
-					previousCaptionEl.addEventListener("animationend", cleanUp);
-				}
-				const previousWeeksEl = queryWeeksEl(previousMonthEl);
-				if (previousWeeksEl) previousWeeksEl.classList.add(isAfterPreviousMonth ? classNames[Animation.weeks_before_exit] : classNames[Animation.weeks_after_exit]);
-				currentMonthEl.insertBefore(previousMonthEl, currentMonthEl.firstChild);
-			});
-		}
-	});
-}
-function getDates(displayMonths, maxDate, props, dateLib) {
-	const firstMonth = displayMonths[0];
-	const lastMonth = displayMonths[displayMonths.length - 1];
-	const { ISOWeek, fixedWeeks, broadcastCalendar } = props ?? {};
-	const { addDays: addDays$1, differenceInCalendarDays: differenceInCalendarDays$1, differenceInCalendarMonths: differenceInCalendarMonths$1, endOfBroadcastWeek: endOfBroadcastWeek$1, endOfISOWeek: endOfISOWeek$1, endOfMonth: endOfMonth$1, endOfWeek: endOfWeek$1, isAfter: isAfter$1, startOfBroadcastWeek: startOfBroadcastWeek$1, startOfISOWeek: startOfISOWeek$1, startOfWeek: startOfWeek$1 } = dateLib;
-	const startWeekFirstDate = broadcastCalendar ? startOfBroadcastWeek$1(firstMonth, dateLib) : ISOWeek ? startOfISOWeek$1(firstMonth) : startOfWeek$1(firstMonth);
-	const displayMonthsWeekEnd = broadcastCalendar ? endOfBroadcastWeek$1(lastMonth) : ISOWeek ? endOfISOWeek$1(endOfMonth$1(lastMonth)) : endOfWeek$1(endOfMonth$1(lastMonth));
-	const constraintWeekEnd = maxDate && (broadcastCalendar ? endOfBroadcastWeek$1(maxDate) : ISOWeek ? endOfISOWeek$1(maxDate) : endOfWeek$1(maxDate));
-	const nOfDays = differenceInCalendarDays$1(constraintWeekEnd && isAfter$1(displayMonthsWeekEnd, constraintWeekEnd) ? constraintWeekEnd : displayMonthsWeekEnd, startWeekFirstDate);
-	const nOfMonths = differenceInCalendarMonths$1(lastMonth, firstMonth) + 1;
-	const dates = [];
-	for (let i$2 = 0; i$2 <= nOfDays; i$2++) {
-		const date$2 = addDays$1(startWeekFirstDate, i$2);
-		dates.push(date$2);
-	}
-	const extraDates = (broadcastCalendar ? 35 : 42) * nOfMonths;
-	if (fixedWeeks && dates.length < extraDates) {
-		const daysToAdd = extraDates - dates.length;
-		for (let i$2 = 0; i$2 < daysToAdd; i$2++) {
-			const date$2 = addDays$1(dates[dates.length - 1], 1);
-			dates.push(date$2);
-		}
-	}
-	return dates;
-}
-function getDays(calendarMonths) {
-	const initialDays = [];
-	return calendarMonths.reduce((days, month) => {
-		const weekDays = month.weeks.reduce((weekDays$1, week) => {
-			return weekDays$1.concat(week.days.slice());
-		}, initialDays.slice());
-		return days.concat(weekDays.slice());
-	}, initialDays.slice());
-}
-function getDisplayMonths(firstDisplayedMonth, calendarEndMonth, props, dateLib) {
-	const { numberOfMonths = 1 } = props;
-	const months = [];
-	for (let i$2 = 0; i$2 < numberOfMonths; i$2++) {
-		const month = dateLib.addMonths(firstDisplayedMonth, i$2);
-		if (calendarEndMonth && month > calendarEndMonth) break;
-		months.push(month);
-	}
-	return months;
-}
-function getInitialMonth(props, navStart, navEnd, dateLib) {
-	const { month, defaultMonth, today = dateLib.today(), numberOfMonths = 1 } = props;
-	let initialMonth = month || defaultMonth || today;
-	const { differenceInCalendarMonths: differenceInCalendarMonths$1, addMonths: addMonths$1, startOfMonth: startOfMonth$1 } = dateLib;
-	if (navEnd && differenceInCalendarMonths$1(navEnd, initialMonth) < numberOfMonths - 1) initialMonth = addMonths$1(navEnd, -1 * (numberOfMonths - 1));
-	if (navStart && differenceInCalendarMonths$1(initialMonth, navStart) < 0) initialMonth = navStart;
-	return startOfMonth$1(initialMonth);
-}
-function getMonths(displayMonths, dates, props, dateLib) {
-	const { addDays: addDays$1, endOfBroadcastWeek: endOfBroadcastWeek$1, endOfISOWeek: endOfISOWeek$1, endOfMonth: endOfMonth$1, endOfWeek: endOfWeek$1, getISOWeek: getISOWeek$1, getWeek: getWeek$1, startOfBroadcastWeek: startOfBroadcastWeek$1, startOfISOWeek: startOfISOWeek$1, startOfWeek: startOfWeek$1 } = dateLib;
-	const dayPickerMonths = displayMonths.reduce((months, month) => {
-		const firstDateOfFirstWeek = props.broadcastCalendar ? startOfBroadcastWeek$1(month, dateLib) : props.ISOWeek ? startOfISOWeek$1(month) : startOfWeek$1(month);
-		const lastDateOfLastWeek = props.broadcastCalendar ? endOfBroadcastWeek$1(month) : props.ISOWeek ? endOfISOWeek$1(endOfMonth$1(month)) : endOfWeek$1(endOfMonth$1(month));
-		const monthDates = dates.filter((date$2) => {
-			return date$2 >= firstDateOfFirstWeek && date$2 <= lastDateOfLastWeek;
-		});
-		const nrOfDaysWithFixedWeeks = props.broadcastCalendar ? 35 : 42;
-		if (props.fixedWeeks && monthDates.length < nrOfDaysWithFixedWeeks) {
-			const extraDates = dates.filter((date$2) => {
-				const daysToAdd = nrOfDaysWithFixedWeeks - monthDates.length;
-				return date$2 > lastDateOfLastWeek && date$2 <= addDays$1(lastDateOfLastWeek, daysToAdd);
-			});
-			monthDates.push(...extraDates);
-		}
-		const dayPickerMonth = new CalendarMonth(month, monthDates.reduce((weeks, date$2) => {
-			const weekNumber = props.ISOWeek ? getISOWeek$1(date$2) : getWeek$1(date$2);
-			const week = weeks.find((week$1) => week$1.weekNumber === weekNumber);
-			const day = new CalendarDay(date$2, month, dateLib);
-			if (!week) weeks.push(new CalendarWeek(weekNumber, [day]));
-			else week.days.push(day);
-			return weeks;
-		}, []));
-		months.push(dayPickerMonth);
-		return months;
-	}, []);
-	if (!props.reverseMonths) return dayPickerMonths;
-	else return dayPickerMonths.reverse();
-}
-function getNavMonths(props, dateLib) {
-	let { startMonth, endMonth } = props;
-	const { startOfYear: startOfYear$1, startOfDay: startOfDay$1, startOfMonth: startOfMonth$1, endOfMonth: endOfMonth$1, addYears: addYears$1, endOfYear: endOfYear$1, newDate, today } = dateLib;
-	const { fromYear, toYear, fromMonth, toMonth } = props;
-	if (!startMonth && fromMonth) startMonth = fromMonth;
-	if (!startMonth && fromYear) startMonth = dateLib.newDate(fromYear, 0, 1);
-	if (!endMonth && toMonth) endMonth = toMonth;
-	if (!endMonth && toYear) endMonth = newDate(toYear, 11, 31);
-	const hasYearDropdown = props.captionLayout === "dropdown" || props.captionLayout === "dropdown-years";
-	if (startMonth) startMonth = startOfMonth$1(startMonth);
-	else if (fromYear) startMonth = newDate(fromYear, 0, 1);
-	else if (!startMonth && hasYearDropdown) startMonth = startOfYear$1(addYears$1(props.today ?? today(), -100));
-	if (endMonth) endMonth = endOfMonth$1(endMonth);
-	else if (toYear) endMonth = newDate(toYear, 11, 31);
-	else if (!endMonth && hasYearDropdown) endMonth = endOfYear$1(props.today ?? today());
-	return [startMonth ? startOfDay$1(startMonth) : startMonth, endMonth ? startOfDay$1(endMonth) : endMonth];
-}
-function getNextMonth(firstDisplayedMonth, calendarEndMonth, options$1, dateLib) {
-	if (options$1.disableNavigation) return;
-	const { pagedNavigation, numberOfMonths = 1 } = options$1;
-	const { startOfMonth: startOfMonth$1, addMonths: addMonths$1, differenceInCalendarMonths: differenceInCalendarMonths$1 } = dateLib;
-	const offset$3 = pagedNavigation ? numberOfMonths : 1;
-	const month = startOfMonth$1(firstDisplayedMonth);
-	if (!calendarEndMonth) return addMonths$1(month, offset$3);
-	if (differenceInCalendarMonths$1(calendarEndMonth, firstDisplayedMonth) < numberOfMonths) return;
-	return addMonths$1(month, offset$3);
-}
-function getPreviousMonth(firstDisplayedMonth, calendarStartMonth, options$1, dateLib) {
-	if (options$1.disableNavigation) return;
-	const { pagedNavigation, numberOfMonths } = options$1;
-	const { startOfMonth: startOfMonth$1, addMonths: addMonths$1, differenceInCalendarMonths: differenceInCalendarMonths$1 } = dateLib;
-	const offset$3 = pagedNavigation ? numberOfMonths ?? 1 : 1;
-	const month = startOfMonth$1(firstDisplayedMonth);
-	if (!calendarStartMonth) return addMonths$1(month, -offset$3);
-	if (differenceInCalendarMonths$1(month, calendarStartMonth) <= 0) return;
-	return addMonths$1(month, -offset$3);
-}
-function getWeeks(months) {
-	return months.reduce((weeks, month) => {
-		return weeks.concat(month.weeks.slice());
-	}, [].slice());
-}
-function useControlledValue(defaultValue, controlledValue) {
-	const [uncontrolledValue, setValue] = (0, import_react.useState)(defaultValue);
-	return [controlledValue === void 0 ? uncontrolledValue : controlledValue, setValue];
-}
-function useCalendar(props, dateLib) {
-	const [navStart, navEnd] = getNavMonths(props, dateLib);
-	const { startOfMonth: startOfMonth$1, endOfMonth: endOfMonth$1 } = dateLib;
-	const initialMonth = getInitialMonth(props, navStart, navEnd, dateLib);
-	const [firstMonth, setFirstMonth] = useControlledValue(initialMonth, props.month ? initialMonth : void 0);
-	(0, import_react.useEffect)(() => {
-		setFirstMonth(getInitialMonth(props, navStart, navEnd, dateLib));
-	}, [props.timeZone]);
-	const { months, weeks, days, previousMonth, nextMonth } = (0, import_react.useMemo)(() => {
-		const displayMonths = getDisplayMonths(firstMonth, navEnd, { numberOfMonths: props.numberOfMonths }, dateLib);
-		const months$1 = getMonths(displayMonths, getDates(displayMonths, props.endMonth ? endOfMonth$1(props.endMonth) : void 0, {
-			ISOWeek: props.ISOWeek,
-			fixedWeeks: props.fixedWeeks,
-			broadcastCalendar: props.broadcastCalendar
-		}, dateLib), {
-			broadcastCalendar: props.broadcastCalendar,
-			fixedWeeks: props.fixedWeeks,
-			ISOWeek: props.ISOWeek,
-			reverseMonths: props.reverseMonths
-		}, dateLib);
-		return {
-			months: months$1,
-			weeks: getWeeks(months$1),
-			days: getDays(months$1),
-			previousMonth: getPreviousMonth(firstMonth, navStart, props, dateLib),
-			nextMonth: getNextMonth(firstMonth, navEnd, props, dateLib)
-		};
-	}, [
-		dateLib,
-		firstMonth.getTime(),
-		navEnd?.getTime(),
-		navStart?.getTime(),
-		props.disableNavigation,
-		props.broadcastCalendar,
-		props.endMonth?.getTime(),
-		props.fixedWeeks,
-		props.ISOWeek,
-		props.numberOfMonths,
-		props.pagedNavigation,
-		props.reverseMonths
-	]);
-	const { disableNavigation, onMonthChange } = props;
-	const isDayInCalendar = (day) => weeks.some((week) => week.days.some((d) => d.isEqualTo(day)));
-	const goToMonth = (date$2) => {
-		if (disableNavigation) return;
-		let newMonth = startOfMonth$1(date$2);
-		if (navStart && newMonth < startOfMonth$1(navStart)) newMonth = startOfMonth$1(navStart);
-		if (navEnd && newMonth > startOfMonth$1(navEnd)) newMonth = startOfMonth$1(navEnd);
-		setFirstMonth(newMonth);
-		onMonthChange?.(newMonth);
-	};
-	const goToDay = (day) => {
-		if (isDayInCalendar(day)) return;
-		goToMonth(day.date);
-	};
-	return {
-		months,
-		weeks,
-		days,
-		navStart,
-		navEnd,
-		previousMonth,
-		nextMonth,
-		goToMonth,
-		goToDay
-	};
-}
-var FocusTargetPriority;
-(function(FocusTargetPriority$1) {
-	FocusTargetPriority$1[FocusTargetPriority$1["Today"] = 0] = "Today";
-	FocusTargetPriority$1[FocusTargetPriority$1["Selected"] = 1] = "Selected";
-	FocusTargetPriority$1[FocusTargetPriority$1["LastFocused"] = 2] = "LastFocused";
-	FocusTargetPriority$1[FocusTargetPriority$1["FocusedModifier"] = 3] = "FocusedModifier";
-})(FocusTargetPriority || (FocusTargetPriority = {}));
-function isFocusableDay(modifiers) {
-	return !modifiers[DayFlag.disabled] && !modifiers[DayFlag.hidden] && !modifiers[DayFlag.outside];
-}
-function calculateFocusTarget(days, getModifiers, isSelected, lastFocused) {
-	let focusTarget;
-	let foundFocusTargetPriority = -1;
-	for (const day of days) {
-		const modifiers = getModifiers(day);
-		if (isFocusableDay(modifiers)) {
-			if (modifiers[DayFlag.focused] && foundFocusTargetPriority < FocusTargetPriority.FocusedModifier) {
-				focusTarget = day;
-				foundFocusTargetPriority = FocusTargetPriority.FocusedModifier;
-			} else if (lastFocused?.isEqualTo(day) && foundFocusTargetPriority < FocusTargetPriority.LastFocused) {
-				focusTarget = day;
-				foundFocusTargetPriority = FocusTargetPriority.LastFocused;
-			} else if (isSelected(day.date) && foundFocusTargetPriority < FocusTargetPriority.Selected) {
-				focusTarget = day;
-				foundFocusTargetPriority = FocusTargetPriority.Selected;
-			} else if (modifiers[DayFlag.today] && foundFocusTargetPriority < FocusTargetPriority.Today) {
-				focusTarget = day;
-				foundFocusTargetPriority = FocusTargetPriority.Today;
-			}
-		}
-	}
-	if (!focusTarget) focusTarget = days.find((day) => isFocusableDay(getModifiers(day)));
-	return focusTarget;
-}
-function getFocusableDate(moveBy, moveDir, refDate, navStart, navEnd, props, dateLib) {
-	const { ISOWeek, broadcastCalendar } = props;
-	const { addDays: addDays$1, addMonths: addMonths$1, addWeeks: addWeeks$1, addYears: addYears$1, endOfBroadcastWeek: endOfBroadcastWeek$1, endOfISOWeek: endOfISOWeek$1, endOfWeek: endOfWeek$1, max: max$2, min: min$2, startOfBroadcastWeek: startOfBroadcastWeek$1, startOfISOWeek: startOfISOWeek$1, startOfWeek: startOfWeek$1 } = dateLib;
-	let focusableDate = {
-		day: addDays$1,
-		week: addWeeks$1,
-		month: addMonths$1,
-		year: addYears$1,
-		startOfWeek: (date$2) => broadcastCalendar ? startOfBroadcastWeek$1(date$2, dateLib) : ISOWeek ? startOfISOWeek$1(date$2) : startOfWeek$1(date$2),
-		endOfWeek: (date$2) => broadcastCalendar ? endOfBroadcastWeek$1(date$2) : ISOWeek ? endOfISOWeek$1(date$2) : endOfWeek$1(date$2)
-	}[moveBy](refDate, moveDir === "after" ? 1 : -1);
-	if (moveDir === "before" && navStart) focusableDate = max$2([navStart, focusableDate]);
-	else if (moveDir === "after" && navEnd) focusableDate = min$2([navEnd, focusableDate]);
-	return focusableDate;
-}
-function getNextFocus(moveBy, moveDir, refDay, calendarStartMonth, calendarEndMonth, props, dateLib, attempt = 0) {
-	if (attempt > 365) return;
-	const focusableDate = getFocusableDate(moveBy, moveDir, refDay.date, calendarStartMonth, calendarEndMonth, props, dateLib);
-	const isDisabled = Boolean(props.disabled && dateMatchModifiers(focusableDate, props.disabled, dateLib));
-	const isHidden$1 = Boolean(props.hidden && dateMatchModifiers(focusableDate, props.hidden, dateLib));
-	const focusDay = new CalendarDay(focusableDate, focusableDate, dateLib);
-	if (!isDisabled && !isHidden$1) return focusDay;
-	return getNextFocus(moveBy, moveDir, focusDay, calendarStartMonth, calendarEndMonth, props, dateLib, attempt + 1);
-}
-function useFocus(props, calendar, getModifiers, isSelected, dateLib) {
-	const { autoFocus } = props;
-	const [lastFocused, setLastFocused] = (0, import_react.useState)();
-	const focusTarget = calculateFocusTarget(calendar.days, getModifiers, isSelected || (() => false), lastFocused);
-	const [focusedDay, setFocused] = (0, import_react.useState)(autoFocus ? focusTarget : void 0);
-	const blur = () => {
-		setLastFocused(focusedDay);
-		setFocused(void 0);
-	};
-	const moveFocus = (moveBy, moveDir) => {
-		if (!focusedDay) return;
-		const nextFocus = getNextFocus(moveBy, moveDir, focusedDay, calendar.navStart, calendar.navEnd, props, dateLib);
-		if (!nextFocus) return;
-		if (props.disableNavigation) {
-			if (!calendar.days.some((day) => day.isEqualTo(nextFocus))) return;
-		}
-		calendar.goToDay(nextFocus);
-		setFocused(nextFocus);
-	};
-	const isFocusTarget = (day) => {
-		return Boolean(focusTarget?.isEqualTo(day));
-	};
-	return {
-		isFocusTarget,
-		setFocused,
-		focused: focusedDay,
-		blur,
-		moveFocus
-	};
-}
-function useMulti(props, dateLib) {
-	const { selected: initiallySelected, required: required$1, onSelect } = props;
-	const [internallySelected, setSelected] = useControlledValue(initiallySelected, onSelect ? initiallySelected : void 0);
-	const selected = !onSelect ? internallySelected : initiallySelected;
-	const { isSameDay: isSameDay$1 } = dateLib;
-	const isSelected = (date$2) => {
-		return selected?.some((d) => isSameDay$1(d, date$2)) ?? false;
-	};
-	const { min: min$2, max: max$2 } = props;
-	const select = (triggerDate, modifiers, e) => {
-		let newDates = [...selected ?? []];
-		if (isSelected(triggerDate)) {
-			if (selected?.length === min$2) return;
-			if (required$1 && selected?.length === 1) return;
-			newDates = selected?.filter((d) => !isSameDay$1(d, triggerDate));
-		} else if (selected?.length === max$2) newDates = [triggerDate];
-		else newDates = [...newDates, triggerDate];
-		if (!onSelect) setSelected(newDates);
-		onSelect?.(newDates, triggerDate, modifiers, e);
-		return newDates;
-	};
-	return {
-		selected,
-		select,
-		isSelected
-	};
-}
-function addToRange(date$2, initialRange, min$2 = 0, max$2 = 0, required$1 = false, dateLib = defaultDateLib) {
-	const { from, to } = initialRange || {};
-	const { isSameDay: isSameDay$1, isAfter: isAfter$1, isBefore: isBefore$1 } = dateLib;
-	let range;
-	if (!from && !to) range = {
-		from: date$2,
-		to: min$2 > 0 ? void 0 : date$2
-	};
-	else if (from && !to) if (isSameDay$1(from, date$2)) if (min$2 === 0) range = {
-		from,
-		to: date$2
-	};
-	else if (required$1) range = {
-		from,
-		to: void 0
-	};
-	else range = void 0;
-	else if (isBefore$1(date$2, from)) range = {
-		from: date$2,
-		to: from
-	};
-	else range = {
-		from,
-		to: date$2
-	};
-	else if (from && to) if (isSameDay$1(from, date$2) && isSameDay$1(to, date$2)) if (required$1) range = {
-		from,
-		to
-	};
-	else range = void 0;
-	else if (isSameDay$1(from, date$2)) range = {
-		from,
-		to: min$2 > 0 ? void 0 : date$2
-	};
-	else if (isSameDay$1(to, date$2)) range = {
-		from: date$2,
-		to: min$2 > 0 ? void 0 : date$2
-	};
-	else if (isBefore$1(date$2, from)) range = {
-		from: date$2,
-		to
-	};
-	else if (isAfter$1(date$2, from)) range = {
-		from,
-		to: date$2
-	};
-	else if (isAfter$1(date$2, to)) range = {
-		from,
-		to: date$2
-	};
-	else throw new Error("Invalid range");
-	if (range?.from && range?.to) {
-		const diff = dateLib.differenceInCalendarDays(range.to, range.from);
-		if (max$2 > 0 && diff > max$2) range = {
-			from: date$2,
-			to: void 0
-		};
-		else if (min$2 > 1 && diff < min$2) range = {
-			from: date$2,
-			to: void 0
-		};
-	}
-	return range;
-}
-function rangeContainsDayOfWeek(range, dayOfWeek, dateLib = defaultDateLib) {
-	const dayOfWeekArr = !Array.isArray(dayOfWeek) ? [dayOfWeek] : dayOfWeek;
-	let date$2 = range.from;
-	const totalDays = dateLib.differenceInCalendarDays(range.to, range.from);
-	const totalDaysLimit = Math.min(totalDays, 6);
-	for (let i$2 = 0; i$2 <= totalDaysLimit; i$2++) {
-		if (dayOfWeekArr.includes(date$2.getDay())) return true;
-		date$2 = dateLib.addDays(date$2, 1);
-	}
-	return false;
-}
-function rangeOverlaps(rangeLeft, rangeRight, dateLib = defaultDateLib) {
-	return rangeIncludesDate(rangeLeft, rangeRight.from, false, dateLib) || rangeIncludesDate(rangeLeft, rangeRight.to, false, dateLib) || rangeIncludesDate(rangeRight, rangeLeft.from, false, dateLib) || rangeIncludesDate(rangeRight, rangeLeft.to, false, dateLib);
-}
-function rangeContainsModifiers(range, modifiers, dateLib = defaultDateLib) {
-	const matchers = Array.isArray(modifiers) ? modifiers : [modifiers];
-	if (matchers.filter((matcher) => typeof matcher !== "function").some((matcher) => {
-		if (typeof matcher === "boolean") return matcher;
-		if (dateLib.isDate(matcher)) return rangeIncludesDate(range, matcher, false, dateLib);
-		if (isDatesArray(matcher, dateLib)) return matcher.some((date$2) => rangeIncludesDate(range, date$2, false, dateLib));
-		if (isDateRange(matcher)) {
-			if (matcher.from && matcher.to) return rangeOverlaps(range, {
-				from: matcher.from,
-				to: matcher.to
-			}, dateLib);
-			return false;
-		}
-		if (isDayOfWeekType(matcher)) return rangeContainsDayOfWeek(range, matcher.dayOfWeek, dateLib);
-		if (isDateInterval(matcher)) {
-			if (dateLib.isAfter(matcher.before, matcher.after)) return rangeOverlaps(range, {
-				from: dateLib.addDays(matcher.after, 1),
-				to: dateLib.addDays(matcher.before, -1)
-			}, dateLib);
-			return dateMatchModifiers(range.from, matcher, dateLib) || dateMatchModifiers(range.to, matcher, dateLib);
-		}
-		if (isDateAfterType(matcher) || isDateBeforeType(matcher)) return dateMatchModifiers(range.from, matcher, dateLib) || dateMatchModifiers(range.to, matcher, dateLib);
-		return false;
-	})) return true;
-	const functionMatchers = matchers.filter((matcher) => typeof matcher === "function");
-	if (functionMatchers.length) {
-		let date$2 = range.from;
-		const totalDays = dateLib.differenceInCalendarDays(range.to, range.from);
-		for (let i$2 = 0; i$2 <= totalDays; i$2++) {
-			if (functionMatchers.some((matcher) => matcher(date$2))) return true;
-			date$2 = dateLib.addDays(date$2, 1);
-		}
-	}
-	return false;
-}
-function useRange(props, dateLib) {
-	const { disabled, excludeDisabled, selected: initiallySelected, required: required$1, onSelect } = props;
-	const [internallySelected, setSelected] = useControlledValue(initiallySelected, onSelect ? initiallySelected : void 0);
-	const selected = !onSelect ? internallySelected : initiallySelected;
-	const isSelected = (date$2) => selected && rangeIncludesDate(selected, date$2, false, dateLib);
-	const select = (triggerDate, modifiers, e) => {
-		const { min: min$2, max: max$2 } = props;
-		const newRange = triggerDate ? addToRange(triggerDate, selected, min$2, max$2, required$1, dateLib) : void 0;
-		if (excludeDisabled && disabled && newRange?.from && newRange.to) {
-			if (rangeContainsModifiers({
-				from: newRange.from,
-				to: newRange.to
-			}, disabled, dateLib)) {
-				newRange.from = triggerDate;
-				newRange.to = void 0;
-			}
-		}
-		if (!onSelect) setSelected(newRange);
-		onSelect?.(newRange, triggerDate, modifiers, e);
-		return newRange;
-	};
-	return {
-		selected,
-		select,
-		isSelected
-	};
-}
-function useSingle(props, dateLib) {
-	const { selected: initiallySelected, required: required$1, onSelect } = props;
-	const [internallySelected, setSelected] = useControlledValue(initiallySelected, onSelect ? initiallySelected : void 0);
-	const selected = !onSelect ? internallySelected : initiallySelected;
-	const { isSameDay: isSameDay$1 } = dateLib;
-	const isSelected = (compareDate) => {
-		return selected ? isSameDay$1(selected, compareDate) : false;
-	};
-	const select = (triggerDate, modifiers, e) => {
-		let newDate = triggerDate;
-		if (!required$1 && selected && selected && isSameDay$1(triggerDate, selected)) newDate = void 0;
-		if (!onSelect) setSelected(newDate);
-		if (required$1) onSelect?.(newDate, triggerDate, modifiers, e);
-		else onSelect?.(newDate, triggerDate, modifiers, e);
-		return newDate;
-	};
-	return {
-		selected,
-		select,
-		isSelected
-	};
-}
-function useSelection(props, dateLib) {
-	const single = useSingle(props, dateLib);
-	const multi = useMulti(props, dateLib);
-	const range = useRange(props, dateLib);
-	switch (props.mode) {
-		case "single": return single;
-		case "multiple": return multi;
-		case "range": return range;
-		default: return;
-	}
-}
-function toTimeZone(date$2, timeZone) {
-	if (date$2 instanceof TZDate && date$2.timeZone === timeZone) return date$2;
-	return new TZDate(date$2, timeZone);
-}
-function toZoneNoon(date$2, timeZone, noonSafe) {
-	if (!noonSafe) return toTimeZone(date$2, timeZone);
-	const zoned = toTimeZone(date$2, timeZone);
-	const noonZoned = new TZDate(zoned.getFullYear(), zoned.getMonth(), zoned.getDate(), 12, 0, 0, timeZone);
-	return new Date(noonZoned.getTime());
-}
-function convertMatcher(matcher, timeZone, noonSafe) {
-	if (typeof matcher === "boolean" || typeof matcher === "function") return matcher;
-	if (matcher instanceof Date) return toZoneNoon(matcher, timeZone, noonSafe);
-	if (Array.isArray(matcher)) return matcher.map((value) => value instanceof Date ? toZoneNoon(value, timeZone, noonSafe) : value);
-	if (isDateRange(matcher)) return {
-		...matcher,
-		from: matcher.from ? toTimeZone(matcher.from, timeZone) : matcher.from,
-		to: matcher.to ? toTimeZone(matcher.to, timeZone) : matcher.to
-	};
-	if (isDateInterval(matcher)) return {
-		before: toZoneNoon(matcher.before, timeZone, noonSafe),
-		after: toZoneNoon(matcher.after, timeZone, noonSafe)
-	};
-	if (isDateAfterType(matcher)) return { after: toZoneNoon(matcher.after, timeZone, noonSafe) };
-	if (isDateBeforeType(matcher)) return { before: toZoneNoon(matcher.before, timeZone, noonSafe) };
-	return matcher;
-}
-function convertMatchersToTimeZone(matchers, timeZone, noonSafe) {
-	if (!matchers) return matchers;
-	if (Array.isArray(matchers)) return matchers.map((matcher) => convertMatcher(matcher, timeZone, noonSafe));
-	return convertMatcher(matchers, timeZone, noonSafe);
-}
-function DayPicker(initialProps) {
-	let props = initialProps;
-	const timeZone = props.timeZone;
-	if (timeZone) {
-		props = {
-			...initialProps,
-			timeZone
-		};
-		if (props.today) props.today = toTimeZone(props.today, timeZone);
-		if (props.month) props.month = toTimeZone(props.month, timeZone);
-		if (props.defaultMonth) props.defaultMonth = toTimeZone(props.defaultMonth, timeZone);
-		if (props.startMonth) props.startMonth = toTimeZone(props.startMonth, timeZone);
-		if (props.endMonth) props.endMonth = toTimeZone(props.endMonth, timeZone);
-		if (props.mode === "single" && props.selected) props.selected = toTimeZone(props.selected, timeZone);
-		else if (props.mode === "multiple" && props.selected) props.selected = props.selected?.map((date$2) => toTimeZone(date$2, timeZone));
-		else if (props.mode === "range" && props.selected) props.selected = {
-			from: props.selected.from ? toTimeZone(props.selected.from, timeZone) : props.selected.from,
-			to: props.selected.to ? toTimeZone(props.selected.to, timeZone) : props.selected.to
-		};
-		if (props.disabled !== void 0) props.disabled = convertMatchersToTimeZone(props.disabled, timeZone);
-		if (props.hidden !== void 0) props.hidden = convertMatchersToTimeZone(props.hidden, timeZone);
-		if (props.modifiers) {
-			const nextModifiers = {};
-			Object.keys(props.modifiers).forEach((key) => {
-				nextModifiers[key] = convertMatchersToTimeZone(props.modifiers?.[key], timeZone);
-			});
-			props.modifiers = nextModifiers;
-		}
-	}
-	const { components, formatters: formatters$1, labels, dateLib, locale, classNames } = (0, import_react.useMemo)(() => {
-		const locale$1 = {
-			...enUS,
-			...props.locale
-		};
-		const weekStartsOn = props.broadcastCalendar ? 1 : props.weekStartsOn;
-		const noonOverrides = props.noonSafe && props.timeZone ? createNoonOverrides(props.timeZone, {
-			weekStartsOn,
-			locale: locale$1
-		}) : void 0;
-		const overrides = props.dateLib && noonOverrides ? {
-			...noonOverrides,
-			...props.dateLib
-		} : props.dateLib ?? noonOverrides;
-		const dateLib$1 = new DateLib({
-			locale: locale$1,
-			weekStartsOn,
-			firstWeekContainsDate: props.firstWeekContainsDate,
-			useAdditionalWeekYearTokens: props.useAdditionalWeekYearTokens,
-			useAdditionalDayOfYearTokens: props.useAdditionalDayOfYearTokens,
-			timeZone: props.timeZone,
-			numerals: props.numerals
-		}, overrides);
-		return {
-			dateLib: dateLib$1,
-			components: getComponents(props.components),
-			formatters: getFormatters(props.formatters),
-			labels: getLabels(props.labels, dateLib$1.options),
-			locale: locale$1,
-			classNames: {
-				...getDefaultClassNames(),
-				...props.classNames
-			}
-		};
-	}, [
-		props.locale,
-		props.broadcastCalendar,
-		props.weekStartsOn,
-		props.firstWeekContainsDate,
-		props.useAdditionalWeekYearTokens,
-		props.useAdditionalDayOfYearTokens,
-		props.timeZone,
-		props.numerals,
-		props.dateLib,
-		props.noonSafe,
-		props.components,
-		props.formatters,
-		props.labels,
-		props.classNames
-	]);
-	if (!props.today) props = {
-		...props,
-		today: dateLib.today()
-	};
-	const { captionLayout, mode, navLayout, numberOfMonths = 1, onDayBlur, onDayClick, onDayFocus, onDayKeyDown, onDayMouseEnter, onDayMouseLeave, onNextClick, onPrevClick, showWeekNumber, styles } = props;
-	const { formatCaption: formatCaption$1, formatDay: formatDay$1, formatMonthDropdown: formatMonthDropdown$1, formatWeekNumber: formatWeekNumber$1, formatWeekNumberHeader: formatWeekNumberHeader$1, formatWeekdayName: formatWeekdayName$1, formatYearDropdown: formatYearDropdown$1 } = formatters$1;
-	const calendar = useCalendar(props, dateLib);
-	const { days, months, navStart, navEnd, previousMonth, nextMonth, goToMonth } = calendar;
-	const getModifiers = createGetModifiers(days, props, navStart, navEnd, dateLib);
-	const { isSelected, select, selected: selectedValue } = useSelection(props, dateLib) ?? {};
-	const { blur, focused, isFocusTarget, moveFocus, setFocused } = useFocus(props, calendar, getModifiers, isSelected ?? (() => false), dateLib);
-	const { labelDayButton: labelDayButton$1, labelGridcell: labelGridcell$1, labelGrid: labelGrid$1, labelMonthDropdown: labelMonthDropdown$1, labelNav: labelNav$1, labelPrevious: labelPrevious$1, labelNext: labelNext$1, labelWeekday: labelWeekday$1, labelWeekNumber: labelWeekNumber$1, labelWeekNumberHeader: labelWeekNumberHeader$1, labelYearDropdown: labelYearDropdown$1 } = labels;
-	const weekdays = (0, import_react.useMemo)(() => getWeekdays(dateLib, props.ISOWeek, props.broadcastCalendar, props.today), [
-		dateLib,
-		props.ISOWeek,
-		props.broadcastCalendar,
-		props.today
-	]);
-	const isInteractive = mode !== void 0 || onDayClick !== void 0;
-	const handlePreviousClick = (0, import_react.useCallback)(() => {
-		if (!previousMonth) return;
-		goToMonth(previousMonth);
-		onPrevClick?.(previousMonth);
-	}, [
-		previousMonth,
-		goToMonth,
-		onPrevClick
-	]);
-	const handleNextClick = (0, import_react.useCallback)(() => {
-		if (!nextMonth) return;
-		goToMonth(nextMonth);
-		onNextClick?.(nextMonth);
-	}, [
-		goToMonth,
-		nextMonth,
-		onNextClick
-	]);
-	const handleDayClick = (0, import_react.useCallback)((day, m$1) => (e) => {
-		e.preventDefault();
-		e.stopPropagation();
-		setFocused(day);
-		if (m$1.disabled) return;
-		select?.(day.date, m$1, e);
-		onDayClick?.(day.date, m$1, e);
-	}, [
-		select,
-		onDayClick,
-		setFocused
-	]);
-	const handleDayFocus = (0, import_react.useCallback)((day, m$1) => (e) => {
-		setFocused(day);
-		onDayFocus?.(day.date, m$1, e);
-	}, [onDayFocus, setFocused]);
-	const handleDayBlur = (0, import_react.useCallback)((day, m$1) => (e) => {
-		blur();
-		onDayBlur?.(day.date, m$1, e);
-	}, [blur, onDayBlur]);
-	const handleDayKeyDown = (0, import_react.useCallback)((day, modifiers) => (e) => {
-		const keyMap = {
-			ArrowLeft: [e.shiftKey ? "month" : "day", props.dir === "rtl" ? "after" : "before"],
-			ArrowRight: [e.shiftKey ? "month" : "day", props.dir === "rtl" ? "before" : "after"],
-			ArrowDown: [e.shiftKey ? "year" : "week", "after"],
-			ArrowUp: [e.shiftKey ? "year" : "week", "before"],
-			PageUp: [e.shiftKey ? "year" : "month", "before"],
-			PageDown: [e.shiftKey ? "year" : "month", "after"],
-			Home: ["startOfWeek", "before"],
-			End: ["endOfWeek", "after"]
-		};
-		if (keyMap[e.key]) {
-			e.preventDefault();
-			e.stopPropagation();
-			const [moveBy, moveDir] = keyMap[e.key];
-			moveFocus(moveBy, moveDir);
-		}
-		onDayKeyDown?.(day.date, modifiers, e);
-	}, [
-		moveFocus,
-		onDayKeyDown,
-		props.dir
-	]);
-	const handleDayMouseEnter = (0, import_react.useCallback)((day, modifiers) => (e) => {
-		onDayMouseEnter?.(day.date, modifiers, e);
-	}, [onDayMouseEnter]);
-	const handleDayMouseLeave = (0, import_react.useCallback)((day, modifiers) => (e) => {
-		onDayMouseLeave?.(day.date, modifiers, e);
-	}, [onDayMouseLeave]);
-	const handleMonthChange = (0, import_react.useCallback)((date$2) => (e) => {
-		const selectedMonth = Number(e.target.value);
-		goToMonth(dateLib.setMonth(dateLib.startOfMonth(date$2), selectedMonth));
-	}, [dateLib, goToMonth]);
-	const handleYearChange = (0, import_react.useCallback)((date$2) => (e) => {
-		const selectedYear = Number(e.target.value);
-		goToMonth(dateLib.setYear(dateLib.startOfMonth(date$2), selectedYear));
-	}, [dateLib, goToMonth]);
-	const { className, style } = (0, import_react.useMemo)(() => ({
-		className: [classNames[UI.Root], props.className].filter(Boolean).join(" "),
-		style: {
-			...styles?.[UI.Root],
-			...props.style
-		}
-	}), [
-		classNames,
-		props.className,
-		props.style,
-		styles
-	]);
-	const dataAttributes = getDataAttributes(props);
-	const rootElRef = (0, import_react.useRef)(null);
-	useAnimation(rootElRef, Boolean(props.animate), {
-		classNames,
-		months,
-		focused,
-		dateLib
-	});
-	const contextValue = {
-		dayPickerProps: props,
-		selected: selectedValue,
-		select,
-		isSelected,
-		months,
-		nextMonth,
-		previousMonth,
-		goToMonth,
-		getModifiers,
-		components,
-		classNames,
-		styles,
-		labels,
-		formatters: formatters$1
-	};
-	return import_react.createElement(dayPickerContext.Provider, { value: contextValue }, import_react.createElement(components.Root, {
-		rootRef: props.animate ? rootElRef : void 0,
-		className,
-		style,
-		dir: props.dir,
-		id: props.id,
-		lang: props.lang,
-		nonce: props.nonce,
-		title: props.title,
-		role: props.role,
-		"aria-label": props["aria-label"],
-		"aria-labelledby": props["aria-labelledby"],
-		...dataAttributes
-	}, import_react.createElement(components.Months, {
-		className: classNames[UI.Months],
-		style: styles?.[UI.Months]
-	}, !props.hideNavigation && !navLayout && import_react.createElement(components.Nav, {
-		"data-animated-nav": props.animate ? "true" : void 0,
-		className: classNames[UI.Nav],
-		style: styles?.[UI.Nav],
-		"aria-label": labelNav$1(),
-		onPreviousClick: handlePreviousClick,
-		onNextClick: handleNextClick,
-		previousMonth,
-		nextMonth
-	}), months.map((calendarMonth, displayIndex) => {
-		return import_react.createElement(components.Month, {
-			"data-animated-month": props.animate ? "true" : void 0,
-			className: classNames[UI.Month],
-			style: styles?.[UI.Month],
-			key: displayIndex,
-			displayIndex,
-			calendarMonth
-		}, navLayout === "around" && !props.hideNavigation && displayIndex === 0 && import_react.createElement(components.PreviousMonthButton, {
-			type: "button",
-			className: classNames[UI.PreviousMonthButton],
-			tabIndex: previousMonth ? void 0 : -1,
-			"aria-disabled": previousMonth ? void 0 : true,
-			"aria-label": labelPrevious$1(previousMonth),
-			onClick: handlePreviousClick,
-			"data-animated-button": props.animate ? "true" : void 0
-		}, import_react.createElement(components.Chevron, {
-			disabled: previousMonth ? void 0 : true,
-			className: classNames[UI.Chevron],
-			orientation: props.dir === "rtl" ? "right" : "left"
-		})), import_react.createElement(components.MonthCaption, {
-			"data-animated-caption": props.animate ? "true" : void 0,
-			className: classNames[UI.MonthCaption],
-			style: styles?.[UI.MonthCaption],
-			calendarMonth,
-			displayIndex
-		}, captionLayout?.startsWith("dropdown") ? import_react.createElement(components.DropdownNav, {
-			className: classNames[UI.Dropdowns],
-			style: styles?.[UI.Dropdowns]
-		}, (() => {
-			const monthControl = captionLayout === "dropdown" || captionLayout === "dropdown-months" ? import_react.createElement(components.MonthsDropdown, {
-				key: "month",
-				className: classNames[UI.MonthsDropdown],
-				"aria-label": labelMonthDropdown$1(),
-				classNames,
-				components,
-				disabled: Boolean(props.disableNavigation),
-				onChange: handleMonthChange(calendarMonth.date),
-				options: getMonthOptions(calendarMonth.date, navStart, navEnd, formatters$1, dateLib),
-				style: styles?.[UI.Dropdown],
-				value: dateLib.getMonth(calendarMonth.date)
-			}) : import_react.createElement("span", { key: "month" }, formatMonthDropdown$1(calendarMonth.date, dateLib));
-			const yearControl = captionLayout === "dropdown" || captionLayout === "dropdown-years" ? import_react.createElement(components.YearsDropdown, {
-				key: "year",
-				className: classNames[UI.YearsDropdown],
-				"aria-label": labelYearDropdown$1(dateLib.options),
-				classNames,
-				components,
-				disabled: Boolean(props.disableNavigation),
-				onChange: handleYearChange(calendarMonth.date),
-				options: getYearOptions(navStart, navEnd, formatters$1, dateLib, Boolean(props.reverseYears)),
-				style: styles?.[UI.Dropdown],
-				value: dateLib.getYear(calendarMonth.date)
-			}) : import_react.createElement("span", { key: "year" }, formatYearDropdown$1(calendarMonth.date, dateLib));
-			return dateLib.getMonthYearOrder() === "year-first" ? [yearControl, monthControl] : [monthControl, yearControl];
-		})(), import_react.createElement("span", {
-			role: "status",
-			"aria-live": "polite",
-			style: {
-				border: 0,
-				clip: "rect(0 0 0 0)",
-				height: "1px",
-				margin: "-1px",
-				overflow: "hidden",
-				padding: 0,
-				position: "absolute",
-				width: "1px",
-				whiteSpace: "nowrap",
-				wordWrap: "normal"
-			}
-		}, formatCaption$1(calendarMonth.date, dateLib.options, dateLib))) : import_react.createElement(components.CaptionLabel, {
-			className: classNames[UI.CaptionLabel],
-			role: "status",
-			"aria-live": "polite"
-		}, formatCaption$1(calendarMonth.date, dateLib.options, dateLib))), navLayout === "around" && !props.hideNavigation && displayIndex === numberOfMonths - 1 && import_react.createElement(components.NextMonthButton, {
-			type: "button",
-			className: classNames[UI.NextMonthButton],
-			tabIndex: nextMonth ? void 0 : -1,
-			"aria-disabled": nextMonth ? void 0 : true,
-			"aria-label": labelNext$1(nextMonth),
-			onClick: handleNextClick,
-			"data-animated-button": props.animate ? "true" : void 0
-		}, import_react.createElement(components.Chevron, {
-			disabled: nextMonth ? void 0 : true,
-			className: classNames[UI.Chevron],
-			orientation: props.dir === "rtl" ? "left" : "right"
-		})), displayIndex === numberOfMonths - 1 && navLayout === "after" && !props.hideNavigation && import_react.createElement(components.Nav, {
-			"data-animated-nav": props.animate ? "true" : void 0,
-			className: classNames[UI.Nav],
-			style: styles?.[UI.Nav],
-			"aria-label": labelNav$1(),
-			onPreviousClick: handlePreviousClick,
-			onNextClick: handleNextClick,
-			previousMonth,
-			nextMonth
-		}), import_react.createElement(components.MonthGrid, {
-			role: "grid",
-			"aria-multiselectable": mode === "multiple" || mode === "range",
-			"aria-label": labelGrid$1(calendarMonth.date, dateLib.options, dateLib) || void 0,
-			className: classNames[UI.MonthGrid],
-			style: styles?.[UI.MonthGrid]
-		}, !props.hideWeekdays && import_react.createElement(components.Weekdays, {
-			"data-animated-weekdays": props.animate ? "true" : void 0,
-			className: classNames[UI.Weekdays],
-			style: styles?.[UI.Weekdays]
-		}, showWeekNumber && import_react.createElement(components.WeekNumberHeader, {
-			"aria-label": labelWeekNumberHeader$1(dateLib.options),
-			className: classNames[UI.WeekNumberHeader],
-			style: styles?.[UI.WeekNumberHeader],
-			scope: "col"
-		}, formatWeekNumberHeader$1()), weekdays.map((weekday) => import_react.createElement(components.Weekday, {
-			"aria-label": labelWeekday$1(weekday, dateLib.options, dateLib),
-			className: classNames[UI.Weekday],
-			key: String(weekday),
-			style: styles?.[UI.Weekday],
-			scope: "col"
-		}, formatWeekdayName$1(weekday, dateLib.options, dateLib)))), import_react.createElement(components.Weeks, {
-			"data-animated-weeks": props.animate ? "true" : void 0,
-			className: classNames[UI.Weeks],
-			style: styles?.[UI.Weeks]
-		}, calendarMonth.weeks.map((week) => {
-			return import_react.createElement(components.Week, {
-				className: classNames[UI.Week],
-				key: week.weekNumber,
-				style: styles?.[UI.Week],
-				week
-			}, showWeekNumber && import_react.createElement(components.WeekNumber, {
-				week,
-				style: styles?.[UI.WeekNumber],
-				"aria-label": labelWeekNumber$1(week.weekNumber, { locale }),
-				className: classNames[UI.WeekNumber],
-				scope: "row",
-				role: "rowheader"
-			}, formatWeekNumber$1(week.weekNumber, dateLib)), week.days.map((day) => {
-				const { date: date$2 } = day;
-				const modifiers = getModifiers(day);
-				modifiers[DayFlag.focused] = !modifiers.hidden && Boolean(focused?.isEqualTo(day));
-				modifiers[SelectionState.selected] = isSelected?.(date$2) || modifiers.selected;
-				if (isDateRange(selectedValue)) {
-					const { from, to } = selectedValue;
-					modifiers[SelectionState.range_start] = Boolean(from && to && dateLib.isSameDay(date$2, from));
-					modifiers[SelectionState.range_end] = Boolean(from && to && dateLib.isSameDay(date$2, to));
-					modifiers[SelectionState.range_middle] = rangeIncludesDate(selectedValue, date$2, true, dateLib);
-				}
-				const style$1 = getStyleForModifiers(modifiers, styles, props.modifiersStyles);
-				const className$1 = getClassNamesForModifiers(modifiers, classNames, props.modifiersClassNames);
-				const ariaLabel = !isInteractive && !modifiers.hidden ? labelGridcell$1(date$2, modifiers, dateLib.options, dateLib) : void 0;
-				return import_react.createElement(components.Day, {
-					key: `${day.isoDate}_${day.displayMonthId}`,
-					day,
-					modifiers,
-					className: className$1.join(" "),
-					style: style$1,
-					role: "gridcell",
-					"aria-selected": modifiers.selected || void 0,
-					"aria-label": ariaLabel,
-					"data-day": day.isoDate,
-					"data-month": day.outside ? day.dateMonthId : void 0,
-					"data-selected": modifiers.selected || void 0,
-					"data-disabled": modifiers.disabled || void 0,
-					"data-hidden": modifiers.hidden || void 0,
-					"data-outside": day.outside || void 0,
-					"data-focused": modifiers.focused || void 0,
-					"data-today": modifiers.today || void 0
-				}, !modifiers.hidden && isInteractive ? import_react.createElement(components.DayButton, {
-					className: classNames[UI.DayButton],
-					style: styles?.[UI.DayButton],
-					type: "button",
-					day,
-					modifiers,
-					disabled: !modifiers.focused && modifiers.disabled || void 0,
-					"aria-disabled": modifiers.focused && modifiers.disabled || void 0,
-					tabIndex: isFocusTarget(day) ? 0 : -1,
-					"aria-label": labelDayButton$1(date$2, modifiers, dateLib.options, dateLib),
-					onClick: handleDayClick(day, modifiers),
-					onBlur: handleDayBlur(day, modifiers),
-					onFocus: handleDayFocus(day, modifiers),
-					onKeyDown: handleDayKeyDown(day, modifiers),
-					onMouseEnter: handleDayMouseEnter(day, modifiers),
-					onMouseLeave: handleDayMouseLeave(day, modifiers)
-				}, formatDay$1(date$2, dateLib.options, dateLib)) : !modifiers.hidden && formatDay$1(day.date, dateLib.options, dateLib));
-			}));
-		}))));
-	})), props.footer && import_react.createElement(components.Footer, {
-		className: classNames[UI.Footer],
-		style: styles?.[UI.Footer],
-		role: "status",
-		"aria-live": "polite"
-	}, props.footer)));
-}
-function Calendar$1({ className, classNames, showOutsideDays = true, captionLayout = "label", buttonVariant = "ghost", formatters: formatters$1, components, ...props }) {
-	const defaultClassNames = getDefaultClassNames();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DayPicker, {
-		showOutsideDays,
-		className: cn("bg-background group/calendar p-3 [--cell-size:2rem] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent", String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`, String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`, className),
-		captionLayout,
-		formatters: {
-			formatMonthDropdown: (date$2) => date$2.toLocaleString("default", { month: "short" }),
-			...formatters$1
-		},
-		classNames: {
-			root: cn("w-fit", defaultClassNames.root),
-			months: cn("relative flex flex-col gap-4 md:flex-row", defaultClassNames.months),
-			month: cn("flex w-full flex-col gap-4", defaultClassNames.month),
-			nav: cn("absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1", defaultClassNames.nav),
-			button_previous: cn(buttonVariants({ variant: buttonVariant }), "h-[--cell-size] w-[--cell-size] select-none p-0 aria-disabled:opacity-50", defaultClassNames.button_previous),
-			button_next: cn(buttonVariants({ variant: buttonVariant }), "h-[--cell-size] w-[--cell-size] select-none p-0 aria-disabled:opacity-50", defaultClassNames.button_next),
-			month_caption: cn("flex h-[--cell-size] w-full items-center justify-center px-[--cell-size]", defaultClassNames.month_caption),
-			dropdowns: cn("flex h-[--cell-size] w-full items-center justify-center gap-1.5 text-sm font-medium", defaultClassNames.dropdowns),
-			dropdown_root: cn("has-focus:border-ring border-input shadow-xs has-focus:ring-ring/50 has-focus:ring-[3px] relative rounded-md border", defaultClassNames.dropdown_root),
-			dropdown: cn("absolute inset-0 opacity-0", defaultClassNames.dropdown),
-			caption_label: cn("select-none font-medium", captionLayout === "label" ? "text-sm" : "[&>svg]:text-muted-foreground flex h-8 items-center gap-1 rounded-md pl-2 pr-1 text-sm [&>svg]:size-3.5", defaultClassNames.caption_label),
-			table: "w-full border-collapse",
-			weekdays: cn("flex", defaultClassNames.weekdays),
-			weekday: cn("text-muted-foreground flex-1 select-none rounded-md text-[0.8rem] font-normal", defaultClassNames.weekday),
-			week: cn("mt-2 flex w-full", defaultClassNames.week),
-			week_number_header: cn("w-[--cell-size] select-none", defaultClassNames.week_number_header),
-			week_number: cn("text-muted-foreground select-none text-[0.8rem]", defaultClassNames.week_number),
-			day: cn("group/day relative aspect-square h-full w-full select-none p-0 text-center [&:first-child[data-selected=true]_button]:rounded-l-md [&:last-child[data-selected=true]_button]:rounded-r-md", defaultClassNames.day),
-			range_start: cn("bg-accent rounded-l-md", defaultClassNames.range_start),
-			range_middle: cn("rounded-none", defaultClassNames.range_middle),
-			range_end: cn("bg-accent rounded-r-md", defaultClassNames.range_end),
-			today: cn("bg-accent text-accent-foreground rounded-md data-[selected=true]:rounded-none", defaultClassNames.today),
-			outside: cn("text-muted-foreground aria-selected:text-muted-foreground", defaultClassNames.outside),
-			disabled: cn("text-muted-foreground opacity-50", defaultClassNames.disabled),
-			hidden: cn("invisible", defaultClassNames.hidden),
-			...classNames
-		},
-		components: {
-			Root: ({ className: className$1, rootRef, ...props$1 }) => {
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					"data-slot": "calendar",
-					ref: rootRef,
-					className: cn(className$1),
-					...props$1
-				});
-			},
-			Chevron: ({ className: className$1, orientation, ...props$1 }) => {
-				if (orientation === "left") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, {
-					className: cn("size-4", className$1),
-					...props$1
-				});
-				if (orientation === "right") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, {
-					className: cn("size-4", className$1),
-					...props$1
-				});
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, {
-					className: cn("size-4", className$1),
-					...props$1
-				});
-			},
-			DayButton: CalendarDayButton,
-			WeekNumber: ({ children, ...props$1 }) => {
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-					...props$1,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "flex size-[--cell-size] items-center justify-center text-center",
-						children
-					})
-				});
-			},
-			...components
-		},
-		...props
-	});
-}
-function CalendarDayButton({ className, day, modifiers, ...props }) {
-	const defaultClassNames = getDefaultClassNames();
-	const ref = import_react.useRef(null);
-	import_react.useEffect(() => {
-		if (modifiers.focused) ref.current?.focus();
-	}, [modifiers.focused]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-		ref,
-		variant: "ghost",
-		size: "icon",
-		"data-day": day.date.toLocaleDateString(),
-		"data-selected-single": modifiers.selected && !modifiers.range_start && !modifiers.range_end && !modifiers.range_middle,
-		"data-range-start": modifiers.range_start,
-		"data-range-end": modifiers.range_end,
-		"data-range-middle": modifiers.range_middle,
-		className: cn("data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 flex aspect-square h-auto w-full min-w-[--cell-size] flex-col gap-1 font-normal leading-none data-[range-end=true]:rounded-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70", defaultClassNames.day, className),
-		...props
 	});
 }
 function OrderReportStats({ totals }) {
@@ -47142,4 +47428,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-dOgi2dfD.js.map
+//# sourceMappingURL=index-CzR5PLeU.js.map

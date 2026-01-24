@@ -1011,11 +1011,17 @@ section[aria-label='Notifications alt+T'] {
 .w-\[120px\]{
   width: 120px;
 }
+.w-\[130px\]{
+  width: 130px;
+}
 .w-\[180px\]{
   width: 180px;
 }
 .w-\[1px\]{
   width: 1px;
+}
+.w-\[200px\]{
+  width: 200px;
 }
 .w-\[400px\]{
   width: 400px;
@@ -3268,6 +3274,18 @@ section[aria-label='Notifications alt+T'] {
   .md\:hidden{
     display: none;
   }
+  .md\:w-\[160px\]{
+    width: 160px;
+  }
+  .md\:w-\[180px\]{
+    width: 180px;
+  }
+  .md\:w-\[200px\]{
+    width: 200px;
+  }
+  .md\:w-\[260px\]{
+    width: 260px;
+  }
   .md\:w-\[var\(--radix-navigation-menu-viewport-width\)\]{
     width: var(--radix-navigation-menu-viewport-width);
   }
@@ -3289,6 +3307,9 @@ section[aria-label='Notifications alt+T'] {
   .md\:flex-row{
     flex-direction: row;
   }
+  .md\:flex-wrap{
+    flex-wrap: wrap;
+  }
   .md\:items-start{
     align-items: flex-start;
   }
@@ -3297,6 +3318,14 @@ section[aria-label='Notifications alt+T'] {
   }
   .md\:justify-between{
     justify-content: space-between;
+  }
+  .md\:gap-4{
+    gap: 1rem;
+  }
+  .md\:space-y-0 > :not([hidden]) ~ :not([hidden]){
+    --tw-space-y-reverse: 0;
+    margin-top: calc(0px * calc(1 - var(--tw-space-y-reverse)));
+    margin-bottom: calc(0px * var(--tw-space-y-reverse));
   }
   .md\:p-8{
     padding: 2rem;

@@ -134,6 +134,8 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
   }
 
   const refreshOrderStatus = (order: Order): Order => {
+    if (order.status === 'Cancelled') return order
+
     const totalReceived = order.customer_payments.reduce((acc, p) => {
       if (p.currency === order.currency) {
         return acc + p.amount

@@ -1,52 +1,112 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Plus, Filter, TrendingUp, Download } from 'lucide-react'
+import { Plus, TrendingUp, Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
 import useOrderStore from '@/stores/orderStore'
 import { useUserStore } from '@/stores/userStore'
 import { useCustomerStore } from '@/stores/customerStore'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { OrdersStats } from '@/components/orders/OrdersStats'
 import { OrdersTable } from '@/components/orders/OrdersTable'
+import { OrdersFilter, DateFilterType } from '@/components/orders/OrdersFilter'
 import { exportToExcel, prepareGlobalExportData } from '@/lib/export'
-import { format } from 'date-fns'
-
-type FilterStatus = 'all' | 'partial' | 'finished'
+import {
+  format,
+  startOfMonth,
+  endOfMonth,
+  isWithinInterval,
+  isSameMonth,
+  isSameYear,
+  parseISO,
+} from 'date-fns'
+import { DateRange } from 'react-day-picker'
 
 export default function OrdersList() {
   const { orders } = useOrderStore()
   const { customers } = useCustomerStore()
   const { currentUser } = useUserStore()
   const { t } = useLanguage()
-  const [statusFilter, setStatusFilter] = useState<FilterStatus>('all')
+
+  // Filter States
+  const [selectedCustomerId, setSelectedCustomerId] = useState<string>('all')
+  const [dateFilterType, setDateFilterType] = useState<DateFilterType>('all')
+  const [dateRange, setDateRange] = useState<DateRange | undefined>()
+  const [selectedMonth, setSelectedMonth] = useState<Date | undefined>(
+    new Date(),
+  )
+  const [statusFilter, setStatusFilter] = useState<string>('all')
 
   const canEdit =
     currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
 
   const filteredOrders = useMemo(() => {
-    if (statusFilter === 'all') return orders
-    if (statusFilter === 'partial') {
-      return orders.filter(
-        (o) => o.status === 'Paid Partial' || o.status === 'Partial',
-      )
-    }
-    if (statusFilter === 'finished') {
-      return orders.filter(
-        (o) => o.status === 'Paid Total' || o.status === 'Finished',
-      )
-    }
-    return orders
-  }, [orders, statusFilter])
+    return orders.filter((order) => {
+      // 1. Customer Filter
+      if (
+        selectedCustomerId !== 'all' &&
+        order.customer_id !== selectedCustomerId
+      ) {
+        return false
+      }
+
+      // 2. Status Filter
+      if (statusFilter !== 'all') {
+        const status = order.status
+        if (statusFilter === 'Finished') {
+          if (status !== 'Finished' && status !== 'Paid Total') return false
+        } else if (statusFilter === 'In Production') {
+          if (status !== 'In Production' && status !== 'Shipped') return false
+        } else if (status !== statusFilter) {
+          return false
+        }
+      }
+
+      // 3. Date Filter
+      if (dateFilterType !== 'all') {
+        const orderDate = parseISO(order.order_date)
+        if (dateFilterType === 'range' && dateRange?.from) {
+          const from = dateRange.from
+          const to = dateRange.to || dateRange.from
+          if (
+            !isWithinInterval(orderDate, {
+              start: from,
+              end: to,
+            })
+          ) {
+            return false
+          }
+        } else if (dateFilterType === 'month' && selectedMonth) {
+          if (
+            !isSameMonth(orderDate, selectedMonth) ||
+            !isSameYear(orderDate, selectedMonth)
+          ) {
+            return false
+          }
+        }
+      }
+
+      return true
+    })
+  }, [
+    orders,
+    selectedCustomerId,
+    statusFilter,
+    dateFilterType,
+    dateRange,
+    selectedMonth,
+  ])
+
+  const handleClearFilters = () => {
+    setSelectedCustomerId('all')
+    setStatusFilter('all')
+    setDateFilterType('all')
+    setDateRange(undefined)
+    setSelectedMonth(new Date())
+  }
 
   const financialSummary = useMemo(() => {
-    return orders.reduce(
+    return filteredOrders.reduce(
       (acc, order) => {
         const orderValueUSD =
           order.currency === 'USD' ? order.total_value : order.total_value / 7.2
@@ -96,7 +156,7 @@ export default function OrdersList() {
         committedPayableRMB: 0,
       },
     )
-  }, [orders])
+  }, [filteredOrders])
 
   const handleExport = () => {
     // Export filtered orders and all customers
@@ -134,14 +194,32 @@ export default function OrdersList() {
         </div>
       </div>
 
+      <OrdersFilter
+        customers={customers}
+        selectedCustomerId={selectedCustomerId}
+        onSelectCustomer={setSelectedCustomerId}
+        dateFilterType={dateFilterType}
+        onSelectDateFilterType={setDateFilterType}
+        dateRange={dateRange}
+        onSelectDateRange={setDateRange}
+        selectedMonth={selectedMonth}
+        onSelectMonth={setSelectedMonth}
+        statusFilter={statusFilter}
+        onSelectStatus={setStatusFilter}
+        onClearFilters={handleClearFilters}
+      />
+
       <OrdersStats
         financialSummary={financialSummary}
         activeOrdersCount={
-          orders.filter(
-            (o) => o.status !== 'Finished' && o.status !== 'Paid Total',
+          filteredOrders.filter(
+            (o) =>
+              o.status !== 'Finished' &&
+              o.status !== 'Paid Total' &&
+              o.status !== 'Cancelled',
           ).length
         }
-        totalOrdersCount={orders.length}
+        totalOrdersCount={filteredOrders.length}
       />
 
       {/* Orders List */}
@@ -153,29 +231,6 @@ export default function OrdersList() {
               {filteredOrders.length}
             </Badge>
           </h3>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="h-8 gap-1">
-                <Filter className="h-3.5 w-3.5" />
-                {statusFilter === 'all'
-                  ? t('common.all')
-                  : statusFilter === 'partial'
-                    ? t('status.partial')
-                    : t('status.finished')}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => setStatusFilter('all')}>
-                {t('common.all')}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setStatusFilter('partial')}>
-                {t('status.partial')}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setStatusFilter('finished')}>
-                {t('status.finished')}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
         <OrdersTable orders={filteredOrders} />
       </div>
