@@ -12,7 +12,6 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-  FormDescription,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import {
@@ -66,21 +65,6 @@ export default function OrderForm() {
   const isEdit = !!id
   const existingOrder = orders.find((o) => o.id === id)
 
-  // Security
-  if (currentUser?.role === 'Staff') {
-    return (
-      <div className="flex flex-col items-center justify-center h-[50vh] gap-4">
-        <h2 className="text-2xl font-bold">Access Denied</h2>
-        <p className="text-muted-foreground">
-          You do not have permission to edit orders.
-        </p>
-        <Button onClick={() => navigate('/orders-amount')}>
-          Back to Dashboard
-        </Button>
-      </div>
-    )
-  }
-
   const form = useForm<z.infer<typeof orderSchema>>({
     resolver: zodResolver(orderSchema),
     defaultValues: {
@@ -109,6 +93,21 @@ export default function OrderForm() {
       })
     }
   }, [isEdit, existingOrder, form])
+
+  // Security Check moved after all hooks
+  if (currentUser?.role === 'Staff') {
+    return (
+      <div className="flex flex-col items-center justify-center h-[50vh] gap-4">
+        <h2 className="text-2xl font-bold">Access Denied</h2>
+        <p className="text-muted-foreground">
+          You do not have permission to edit orders.
+        </p>
+        <Button onClick={() => navigate('/orders-amount')}>
+          Back to Dashboard
+        </Button>
+      </div>
+    )
+  }
 
   const onSubmit = (data: z.infer<typeof orderSchema>) => {
     if (isEdit && id) {

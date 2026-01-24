@@ -36403,23 +36403,6 @@ function OrderForm() {
 	const { currentUser } = useUserStore();
 	const isEdit = !!id;
 	const existingOrder = orders.find((o$1) => o$1.id === id);
-	if (currentUser?.role === "Staff") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "flex flex-col items-center justify-center h-[50vh] gap-4",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-				className: "text-2xl font-bold",
-				children: "Access Denied"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-muted-foreground",
-				children: "You do not have permission to edit orders."
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-				onClick: () => navigate("/orders-amount"),
-				children: "Back to Dashboard"
-			})
-		]
-	});
 	const form = useForm({
 		resolver: a(orderSchema),
 		defaultValues: {
@@ -36449,6 +36432,23 @@ function OrderForm() {
 		existingOrder,
 		form
 	]);
+	if (currentUser?.role === "Staff") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex flex-col items-center justify-center h-[50vh] gap-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+				className: "text-2xl font-bold",
+				children: "Access Denied"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-muted-foreground",
+				children: "You do not have permission to edit orders."
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				onClick: () => navigate("/orders-amount"),
+				children: "Back to Dashboard"
+			})
+		]
+	});
 	const onSubmit = (data) => {
 		if (isEdit && id) {
 			updateOrder(id, data);
@@ -61738,4 +61738,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-IhGF7dbm.js.map
+//# sourceMappingURL=index-4fd446ga.js.map
