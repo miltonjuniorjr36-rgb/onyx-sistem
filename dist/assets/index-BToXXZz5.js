@@ -18,7 +18,7 @@ var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i$2 = 0, n$1 = keys.length, key; i$2 < n$1; i$2++) {
 		key = keys[i$2];
 		if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-			get: ((k) => from[k]).bind(null, key),
+			get: ((k$2) => from[k$2]).bind(null, key),
 			enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
 		});
 	}
@@ -1109,7 +1109,7 @@ var require_react_dom_development = /* @__PURE__ */ __commonJSMin(((exports) => 
 			return dispatcher;
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var React$36 = require_react(), Internals = {
+		var React$37 = require_react(), Internals = {
 			d: {
 				f: noop,
 				r: function() {
@@ -1125,7 +1125,7 @@ var require_react_dom_development = /* @__PURE__ */ __commonJSMin(((exports) => 
 			},
 			p: 0,
 			findDOMNode: null
-		}, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React$36.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+		}, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React$37.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
 		"function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error("React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills");
 		exports.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = Internals;
 		exports.createPortal = function(children, container) {
@@ -2365,7 +2365,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			"number" === type && getActiveElement(node.ownerDocument) === node || node.defaultValue === "" + value || (node.defaultValue = "" + value);
 		}
 		function validateOptionProps(element, props) {
-			props.value ?? ("object" === typeof props.children && null !== props.children ? React$36.Children.forEach(props.children, function(child) {
+			props.value ?? ("object" === typeof props.children && null !== props.children ? React$37.Children.forEach(props.children, function(child) {
 				null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = !0, console.error("Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."));
 			}) : null == props.dangerouslySetInnerHTML || didWarnInvalidInnerHTML || (didWarnInvalidInnerHTML = !0, console.error("Pass a `value` prop if you set dangerouslyInnerHTML so React knows which value should be selected.")));
 			null == props.selected || didWarnSelectedSetOnOption || (console.error("Use the `defaultValue` or `value` props on <select> instead of setting `selected` on <option>."), didWarnSelectedSetOnOption = !0);
@@ -2476,7 +2476,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			return indentation(indent) + describeTextNode(clientText, maxLength) + "\n";
 		}
 		function objectName(object$1) {
-			return Object.prototype.toString.call(object$1).replace(/^\[object (.*)\]$/, function(m, p0) {
+			return Object.prototype.toString.call(object$1).replace(/^\[object (.*)\]$/, function(m$1, p0) {
 				return p0;
 			});
 		}
@@ -12656,10 +12656,10 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			container[internalContainerInstanceKey] && (container._reactRootContainer ? console.error("You are calling ReactDOMClient.createRoot() on a container that was previously passed to ReactDOM.render(). This is not supported.") : console.error("You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() before. Instead, call root.render() on the existing root instead if you want to update it."));
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var Scheduler = require_scheduler(), React$36 = require_react(), ReactDOM$2 = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy");
+		var Scheduler = require_scheduler(), React$37 = require_react(), ReactDOM$2 = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy");
 		var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
 		var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel");
-		var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React$36.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM$2.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+		var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React$37.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM$2.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
 			pending: !1,
 			data: null,
 			method: null,
@@ -15281,7 +15281,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			}
 		};
 		(function() {
-			var isomorphicReactPackageVersion = React$36.version;
+			var isomorphicReactPackageVersion = React$37.version;
 			if ("19.2.3" !== isomorphicReactPackageVersion) throw Error("Incompatible React versions: The \"react\" and \"react-dom\" packages must have the exact same version. Instead got:\n  - react:      " + (isomorphicReactPackageVersion + "\n  - react-dom:  19.2.3\nLearn more: https://react.dev/warnings/version-mismatch"));
 		})();
 		"function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error("React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://react.dev/link/react-polyfills");
@@ -15376,7 +15376,7 @@ const __vitePreload = function preload(baseModule, deps, importerUrl) {
 		const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
 		const cspNonce = cspNonceMeta?.nonce || cspNonceMeta?.getAttribute("nonce");
 		function allSettled(promises$2) {
-			return Promise.all(promises$2.map((p) => Promise.resolve(p).then((value$1) => ({
+			return Promise.all(promises$2.map((p$1) => Promise.resolve(p$1).then((value$1) => ({
 				status: "fulfilled",
 				value: value$1
 			}), (reason) => ({
@@ -15874,7 +15874,7 @@ function isRouteErrorResponse(error) {
 	return error != null && typeof error.status === "number" && typeof error.statusText === "string" && typeof error.internal === "boolean" && "data" in error;
 }
 function getRoutePattern(matches) {
-	return matches.map((m) => m.route.path).filter(Boolean).join("/").replace(/\/\/*/g, "/") || "/";
+	return matches.map((m$1) => m$1.route.path).filter(Boolean).join("/").replace(/\/\/*/g, "/") || "/";
 }
 var isBrowser = typeof window !== "undefined" && typeof window.document !== "undefined" && typeof window.document.createElement !== "undefined";
 function parseToInfo(_to, basename) {
@@ -16169,7 +16169,7 @@ function _renderMatches(matches, parentMatches = [], dataRouterState = null, onE
 	let renderedMatches = matches;
 	let errors = dataRouterState?.errors;
 	if (errors != null) {
-		let errorIndex = renderedMatches.findIndex((m) => m.route.id && errors?.[m.route.id] !== void 0);
+		let errorIndex = renderedMatches.findIndex((m$1) => m$1.route.id && errors?.[m$1.route.id] !== void 0);
 		invariant(errorIndex >= 0, `Could not find a matching route for errors on route IDs: ${Object.keys(errors).join(",")}`);
 		renderedMatches = renderedMatches.slice(0, Math.min(renderedMatches.length, errorIndex + 1));
 	}
@@ -16281,7 +16281,7 @@ function useNavigation() {
 }
 function useMatches() {
 	let { matches, loaderData } = useDataRouterState("useMatches");
-	return import_react.useMemo(() => matches.map((m) => convertRouteMatchToUiMatch(m, loaderData)), [matches, loaderData]);
+	return import_react.useMemo(() => matches.map((m$1) => convertRouteMatchToUiMatch(m$1, loaderData)), [matches, loaderData]);
 }
 function useRouteError() {
 	let error = import_react.useContext(RouteErrorContext);
@@ -16791,16 +16791,16 @@ function PrefetchPageLinksImpl({ page, matches: nextMatches, ...linkProps }) {
 		if (page === location.pathname + location.search + location.hash) return [];
 		let routesParams = /* @__PURE__ */ new Set();
 		let foundOptOutRoute = false;
-		nextMatches.forEach((m) => {
-			let manifestRoute = manifest.routes[m.route.id];
+		nextMatches.forEach((m$1) => {
+			let manifestRoute = manifest.routes[m$1.route.id];
 			if (!manifestRoute || !manifestRoute.hasLoader) return;
-			if (!newMatchesForData.some((m2) => m2.route.id === m.route.id) && m.route.id in loaderData && routeModules[m.route.id]?.shouldRevalidate) foundOptOutRoute = true;
+			if (!newMatchesForData.some((m2) => m2.route.id === m$1.route.id) && m$1.route.id in loaderData && routeModules[m$1.route.id]?.shouldRevalidate) foundOptOutRoute = true;
 			else if (manifestRoute.hasClientLoader) foundOptOutRoute = true;
-			else routesParams.add(m.route.id);
+			else routesParams.add(m$1.route.id);
 		});
 		if (routesParams.size === 0) return [];
 		let url = singleFetchUrl(page, basename, future.unstable_trailingSlashAwareDataRequests, "data");
-		if (foundOptOutRoute && routesParams.size > 0) url.searchParams.set("_routes", nextMatches.filter((m) => routesParams.has(m.route.id)).map((m) => m.route.id).join(","));
+		if (foundOptOutRoute && routesParams.size > 0) url.searchParams.set("_routes", nextMatches.filter((m$1) => routesParams.has(m$1.route.id)).map((m$1) => m$1.route.id).join(","));
 		return [url.pathname + url.search];
 	}, [
 		basename,
@@ -17550,8 +17550,8 @@ var require_react_jsx_runtime_development = /* @__PURE__ */ __commonJSMin(((expo
 			else validateChildKeys(children);
 			if (hasOwnProperty.call(config$1, "key")) {
 				children = getComponentNameFromType(type);
-				var keys = Object.keys(config$1).filter(function(k) {
-					return "key" !== k;
+				var keys = Object.keys(config$1).filter(function(k$2) {
+					return "key" !== k$2;
 				});
 				isStaticChildren = 0 < keys.length ? "{key: someKey, " + keys.join(": ..., ") + ": ...}" : "{key: someKey}";
 				didWarnAboutKeySpread[children + isStaticChildren] || (keys = 0 < keys.length ? "{" + keys.join(": ..., ") + ": ...}" : "{}", console.error("A props object containing a \"key\" prop is being spread into JSX:\n  let props = %s;\n  <%s {...props} />\nReact keys must be passed directly to JSX without using spread:\n  let props = %s;\n  <%s key={someKey} {...props} />", isStaticChildren, children, keys, children), didWarnAboutKeySpread[children + isStaticChildren] = !0);
@@ -17572,15 +17572,15 @@ var require_react_jsx_runtime_development = /* @__PURE__ */ __commonJSMin(((expo
 		function isValidElement(object$1) {
 			return "object" === typeof object$1 && null !== object$1 && object$1.$$typeof === REACT_ELEMENT_TYPE;
 		}
-		var React$36 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React$36.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
+		var React$37 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React$37.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
 			return null;
 		};
-		React$36 = { react_stack_bottom_frame: function(callStackForError) {
+		React$37 = { react_stack_bottom_frame: function(callStackForError) {
 			return callStackForError();
 		} };
 		var specialPropKeyWarningShown;
 		var didWarnAboutElementRef = {};
-		var unknownOwnerDebugStack = React$36.react_stack_bottom_frame.bind(React$36, UnknownOwner)();
+		var unknownOwnerDebugStack = React$37.react_stack_bottom_frame.bind(React$37, UnknownOwner)();
 		var unknownOwnerDebugTask = createTask(getTaskName(UnknownOwner));
 		var didWarnAboutKeySpread = {};
 		exports.Fragment = REACT_FRAGMENT_TYPE;
@@ -18954,6 +18954,67 @@ var Box = createLucideIcon("box", [
 		key: "d0xqtd"
 	}]
 ]);
+var Briefcase = createLucideIcon("briefcase", [["path", {
+	d: "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16",
+	key: "jecpp"
+}], ["rect", {
+	width: "20",
+	height: "14",
+	x: "2",
+	y: "6",
+	rx: "2",
+	key: "i6l2r4"
+}]]);
+var Building = createLucideIcon("building", [
+	["path", {
+		d: "M12 10h.01",
+		key: "1nrarc"
+	}],
+	["path", {
+		d: "M12 14h.01",
+		key: "1etili"
+	}],
+	["path", {
+		d: "M12 6h.01",
+		key: "1vi96p"
+	}],
+	["path", {
+		d: "M16 10h.01",
+		key: "1m94wz"
+	}],
+	["path", {
+		d: "M16 14h.01",
+		key: "1gbofw"
+	}],
+	["path", {
+		d: "M16 6h.01",
+		key: "1x0f13"
+	}],
+	["path", {
+		d: "M8 10h.01",
+		key: "19clt8"
+	}],
+	["path", {
+		d: "M8 14h.01",
+		key: "6423bh"
+	}],
+	["path", {
+		d: "M8 6h.01",
+		key: "1dz90k"
+	}],
+	["path", {
+		d: "M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3",
+		key: "cabbwy"
+	}],
+	["rect", {
+		x: "4",
+		y: "2",
+		width: "16",
+		height: "20",
+		rx: "2",
+		key: "1uxh74"
+	}]
+]);
 var Calendar = createLucideIcon("calendar", [
 	["path", {
 		d: "M8 2v4",
@@ -19013,6 +19074,13 @@ var ChevronRight = createLucideIcon("chevron-right", [["path", {
 var ChevronUp = createLucideIcon("chevron-up", [["path", {
 	d: "m18 15-6-6-6 6",
 	key: "153udz"
+}]]);
+var ChevronsUpDown = createLucideIcon("chevrons-up-down", [["path", {
+	d: "m7 15 5 5 5-5",
+	key: "1hf1tw"
+}], ["path", {
+	d: "m7 9 5-5 5 5",
+	key: "sgt6xg"
 }]]);
 var Circle = createLucideIcon("circle", [["circle", {
 	cx: "12",
@@ -19149,6 +19217,17 @@ var LogOut = createLucideIcon("log-out", [
 		key: "1uf3rs"
 	}]
 ]);
+var Mail = createLucideIcon("mail", [["path", {
+	d: "m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7",
+	key: "132q7q"
+}], ["rect", {
+	x: "2",
+	y: "4",
+	width: "20",
+	height: "16",
+	rx: "2",
+	key: "izxlao"
+}]]);
 var Package = createLucideIcon("package", [
 	["path", {
 		d: "M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z",
@@ -19185,6 +19264,10 @@ var Paperclip = createLucideIcon("paperclip", [["path", {
 var Pen = createLucideIcon("pen", [["path", {
 	d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
 	key: "1a8usu"
+}]]);
+var Phone = createLucideIcon("phone", [["path", {
+	d: "M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384",
+	key: "9njp5v"
 }]]);
 var Plus = createLucideIcon("plus", [["path", {
 	d: "M5 12h14",
@@ -19621,8 +19704,8 @@ var toValue = (mix) => {
 	if (typeof mix === "string") return mix;
 	let resolvedValue;
 	let string$2 = "";
-	for (let k = 0; k < mix.length; k++) if (mix[k]) {
-		if (resolvedValue = toValue(mix[k])) {
+	for (let k$2 = 0; k$2 < mix.length; k$2++) if (mix[k$2]) {
+		if (resolvedValue = toValue(mix[k$2])) {
 			string$2 && (string$2 += " ");
 			string$2 += resolvedValue;
 		}
@@ -20834,12 +20917,12 @@ function Toaster() {
 		}, id);
 	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToastViewport, {})] });
 }
-var M = (e, i$2, s$2, u, m, a$1, l, h) => {
+var M = (e, i$2, s$2, u$1, m$1, a$1, l, h) => {
 	let d = document.documentElement, w = ["light", "dark"];
-	function p(n$1) {
+	function p$1(n$1) {
 		(Array.isArray(e) ? e : [e]).forEach((y) => {
-			let k = y === "class", S = k && a$1 ? m.map((f) => a$1[f] || f) : m;
-			k ? (d.classList.remove(...S), d.classList.add(a$1 && a$1[n$1] ? a$1[n$1] : n$1)) : d.setAttribute(y, n$1);
+			let k$2 = y === "class", S = k$2 && a$1 ? m$1.map((f) => a$1[f] || f) : m$1;
+			k$2 ? (d.classList.remove(...S), d.classList.add(a$1 && a$1[n$1] ? a$1[n$1] : n$1)) : d.setAttribute(y, n$1);
 		}), R(n$1);
 	}
 	function R(n$1) {
@@ -20848,34 +20931,34 @@ var M = (e, i$2, s$2, u, m, a$1, l, h) => {
 	function c() {
 		return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 	}
-	if (u) p(u);
+	if (u$1) p$1(u$1);
 	else try {
 		let n$1 = localStorage.getItem(i$2) || s$2;
-		p(l && n$1 === "system" ? c() : n$1);
+		p$1(l && n$1 === "system" ? c() : n$1);
 	} catch (n$1) {}
-}, x = import_react.createContext(void 0), U = {
+}, x = import_react.createContext(void 0), U$1 = {
 	setTheme: (e) => {},
 	themes: []
 }, z = () => {
 	var e;
-	return (e = import_react.useContext(x)) != null ? e : U;
+	return (e = import_react.useContext(x)) != null ? e : U$1;
 };
-import_react.memo(({ forcedTheme: e, storageKey: i$2, attribute: s$2, enableSystem: u, enableColorScheme: m, defaultTheme: a$1, value: l, themes: h, nonce: d, scriptProps: w }) => {
-	let p = JSON.stringify([
+import_react.memo(({ forcedTheme: e, storageKey: i$2, attribute: s$2, enableSystem: u$1, enableColorScheme: m$1, defaultTheme: a$1, value: l, themes: h, nonce: d, scriptProps: w }) => {
+	let p$1 = JSON.stringify([
 		s$2,
 		i$2,
 		a$1,
 		e,
 		h,
 		l,
-		u,
-		m
+		u$1,
+		m$1
 	]).slice(1, -1);
 	return import_react.createElement("script", {
 		...w,
 		suppressHydrationWarning: !0,
 		nonce: typeof window == "undefined" ? d : "",
-		dangerouslySetInnerHTML: { __html: `(${M.toString()})(${p})` }
+		dangerouslySetInnerHTML: { __html: `(${M.toString()})(${p$1})` }
 	});
 });
 var import_react_dom$3 = /* @__PURE__ */ __toESM(require_react_dom(), 1);
@@ -21100,10 +21183,10 @@ var Observer = class {
 				message: data.loading,
 				description: typeof data.description !== "function" ? data.description : void 0
 			});
-			const p = Promise.resolve(promise instanceof Function ? promise() : promise);
+			const p$1 = Promise.resolve(promise instanceof Function ? promise() : promise);
 			let shouldDismiss = id !== void 0;
 			let result;
-			const originalPromise = p.then(async (response) => {
+			const originalPromise = p$1.then(async (response) => {
 				result = ["resolve", response];
 				if (import_react.isValidElement(response)) {
 					shouldDismiss = false;
@@ -22489,7 +22572,7 @@ function isTopLayer(element) {
 	return topLayerSelectors.some((selector) => {
 		try {
 			return element.matches(selector);
-		} catch (_e) {
+		} catch (_e$1) {
 			return false;
 		}
 	});
@@ -22606,9 +22689,9 @@ function getScale(element) {
 	const domElement = unwrapElement(element);
 	if (!isHTMLElement$1(domElement)) return createCoords(1);
 	const rect = domElement.getBoundingClientRect();
-	const { width, height, $ } = getCssDimensions(domElement);
-	let x$1 = ($ ? round(rect.width) : rect.width) / width;
-	let y = ($ ? round(rect.height) : rect.height) / height;
+	const { width, height, $: $$1 } = getCssDimensions(domElement);
+	let x$1 = ($$1 ? round(rect.width) : rect.width) / width;
+	let y = ($$1 ? round(rect.height) : rect.height) / height;
 	if (!x$1 || !Number.isFinite(x$1)) x$1 = 1;
 	if (!y || !Number.isFinite(y)) y = 1;
 	return {
@@ -22977,7 +23060,7 @@ function observeMove(element, onMove) {
 				...options$1,
 				root: root.ownerDocument
 			});
-		} catch (_e) {
+		} catch (_e$1) {
 			io = new IntersectionObserver(handleObserve, options$1);
 		}
 		io.observe(element);
@@ -24035,26 +24118,26 @@ function getHullPresorted(points) {
 	if (points.length <= 1) return points.slice();
 	const upperHull = [];
 	for (let i$2 = 0; i$2 < points.length; i$2++) {
-		const p = points[i$2];
+		const p$1 = points[i$2];
 		while (upperHull.length >= 2) {
 			const q = upperHull[upperHull.length - 1];
 			const r$2 = upperHull[upperHull.length - 2];
-			if ((q.x - r$2.x) * (p.y - r$2.y) >= (q.y - r$2.y) * (p.x - r$2.x)) upperHull.pop();
+			if ((q.x - r$2.x) * (p$1.y - r$2.y) >= (q.y - r$2.y) * (p$1.x - r$2.x)) upperHull.pop();
 			else break;
 		}
-		upperHull.push(p);
+		upperHull.push(p$1);
 	}
 	upperHull.pop();
 	const lowerHull = [];
 	for (let i$2 = points.length - 1; i$2 >= 0; i$2--) {
-		const p = points[i$2];
+		const p$1 = points[i$2];
 		while (lowerHull.length >= 2) {
 			const q = lowerHull[lowerHull.length - 1];
 			const r$2 = lowerHull[lowerHull.length - 2];
-			if ((q.x - r$2.x) * (p.y - r$2.y) >= (q.y - r$2.y) * (p.x - r$2.x)) lowerHull.pop();
+			if ((q.x - r$2.x) * (p$1.y - r$2.y) >= (q.y - r$2.y) * (p$1.x - r$2.x)) lowerHull.pop();
 			else break;
 		}
-		lowerHull.push(p);
+		lowerHull.push(p$1);
 	}
 	lowerHull.pop();
 	if (upperHull.length === 1 && lowerHull.length === 1 && upperHull[0].x === lowerHull[0].x && upperHull[0].y === lowerHull[0].y) return upperHull;
@@ -24532,7 +24615,7 @@ var __assign = function() {
 	__assign = Object.assign || function __assign$1(t$1) {
 		for (var s$2, i$2 = 1, n$1 = arguments.length; i$2 < n$1; i$2++) {
 			s$2 = arguments[i$2];
-			for (var p in s$2) if (Object.prototype.hasOwnProperty.call(s$2, p)) t$1[p] = s$2[p];
+			for (var p$1 in s$2) if (Object.prototype.hasOwnProperty.call(s$2, p$1)) t$1[p$1] = s$2[p$1];
 		}
 		return t$1;
 	};
@@ -24540,9 +24623,9 @@ var __assign = function() {
 };
 function __rest(s$2, e) {
 	var t$1 = {};
-	for (var p in s$2) if (Object.prototype.hasOwnProperty.call(s$2, p) && e.indexOf(p) < 0) t$1[p] = s$2[p];
+	for (var p$1 in s$2) if (Object.prototype.hasOwnProperty.call(s$2, p$1) && e.indexOf(p$1) < 0) t$1[p$1] = s$2[p$1];
 	if (s$2 != null && typeof Object.getOwnPropertySymbols === "function") {
-		for (var i$2 = 0, p = Object.getOwnPropertySymbols(s$2); i$2 < p.length; i$2++) if (e.indexOf(p[i$2]) < 0 && Object.prototype.propertyIsEnumerable.call(s$2, p[i$2])) t$1[p[i$2]] = s$2[p[i$2]];
+		for (var i$2 = 0, p$1 = Object.getOwnPropertySymbols(s$2); i$2 < p$1.length; i$2++) if (e.indexOf(p$1[i$2]) < 0 && Object.prototype.propertyIsEnumerable.call(s$2, p$1[i$2])) t$1[p$1[i$2]] = s$2[p$1[i$2]];
 	}
 	return t$1;
 }
@@ -25999,23 +26082,23 @@ const UserProvider = ({ children }) => {
 		setUsers((prev) => [...prev, newUser]);
 	};
 	const updateUser = (id, data) => {
-		setUsers((prev) => prev.map((u) => u.id === id ? {
-			...u,
+		setUsers((prev) => prev.map((u$1) => u$1.id === id ? {
+			...u$1,
 			...data
-		} : u));
+		} : u$1));
 		if (currentUser?.id === id) setCurrentUser((prev) => prev ? {
 			...prev,
 			...data
 		} : null);
 	};
 	const toggleUserStatus = (id) => {
-		setUsers((prev) => prev.map((u) => u.id === id ? {
-			...u,
-			active: !u.active
-		} : u));
+		setUsers((prev) => prev.map((u$1) => u$1.id === id ? {
+			...u$1,
+			active: !u$1.active
+		} : u$1));
 	};
 	const switchUser = (id) => {
-		const user = users.find((u) => u.id === id);
+		const user = users.find((u$1) => u$1.id === id);
 		if (user && user.active) setCurrentUser(user);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserContext.Provider, {
@@ -26039,6 +26122,7 @@ const useUserStore = () => {
 var MOCK_ORDERS = [{
 	id: "1",
 	internal_id: "ORD-001",
+	customer_id: "c1",
 	customer_name: "TechGiant Solutions",
 	invoice_no: "INV-2024-001",
 	order_date: "2024-01-15",
@@ -26080,6 +26164,7 @@ var MOCK_ORDERS = [{
 }, {
 	id: "2",
 	internal_id: "ORD-002",
+	customer_id: "c2",
 	customer_name: "Global Trade Ltd",
 	invoice_no: "INV-2024-002",
 	order_date: "2024-02-10",
@@ -26108,12 +26193,12 @@ const OrderProvider = ({ children }) => {
 		if (currentUser) addLog(currentUser.name, currentUser.id, action, target);
 	};
 	const refreshOrderStatus = (order) => {
-		const totalReceived = order.customer_payments.reduce((acc, p) => {
-			if (p.currency === order.currency) return acc + p.amount;
-			const rate = p.exchange_rate || 7.2;
-			if (order.currency === "USD" && p.currency === "RMB") return acc + p.amount / rate;
-			if (order.currency === "RMB" && p.currency === "USD") return acc + p.amount * rate;
-			return acc + p.amount;
+		const totalReceived = order.customer_payments.reduce((acc, p$1) => {
+			if (p$1.currency === order.currency) return acc + p$1.amount;
+			const rate = p$1.exchange_rate || 7.2;
+			if (order.currency === "USD" && p$1.currency === "RMB") return acc + p$1.amount / rate;
+			if (order.currency === "RMB" && p$1.currency === "USD") return acc + p$1.amount * rate;
+			return acc + p$1.amount;
 		}, 0);
 		let newStatus = order.status;
 		if (totalReceived >= order.total_value - .01 && order.total_value > 0) newStatus = "Paid Total";
@@ -26165,7 +26250,7 @@ const OrderProvider = ({ children }) => {
 			if (order.id !== orderId) return order;
 			const updatedOrder = {
 				...order,
-				customer_payments: order.customer_payments.filter((p) => p.id !== paymentId)
+				customer_payments: order.customer_payments.filter((p$1) => p$1.id !== paymentId)
 			};
 			logAction("Payment Deleted", `Order ${order.internal_id}`);
 			return refreshOrderStatus(updatedOrder);
@@ -26221,7 +26306,7 @@ const OrderProvider = ({ children }) => {
 					...s$2,
 					payments: [...s$2.payments, newPayment]
 				};
-				const totalPaid = updatedSupplier.payments.reduce((acc, p) => acc + p.amount, 0);
+				const totalPaid = updatedSupplier.payments.reduce((acc, p$1) => acc + p$1.amount, 0);
 				let status = "Unpaid";
 				if (totalPaid >= s$2.total_payable && s$2.total_payable > 0) status = "Paid";
 				else if (totalPaid > 0) status = "Partial";
@@ -26244,9 +26329,9 @@ const OrderProvider = ({ children }) => {
 				if (s$2.id !== supplierId) return s$2;
 				const updatedSupplier = {
 					...s$2,
-					payments: s$2.payments.filter((p) => p.id !== paymentId)
+					payments: s$2.payments.filter((p$1) => p$1.id !== paymentId)
 				};
-				const totalPaid = updatedSupplier.payments.reduce((acc, p) => acc + p.amount, 0);
+				const totalPaid = updatedSupplier.payments.reduce((acc, p$1) => acc + p$1.amount, 0);
 				let status = "Unpaid";
 				if (totalPaid >= s$2.total_payable && s$2.total_payable > 0) status = "Paid";
 				else if (totalPaid > 0) status = "Partial";
@@ -27812,6 +27897,7 @@ const translations = {
 			reports: "Reports",
 			products: "Products",
 			users: "User Management",
+			customers: "Customers",
 			logs: "Activity Logs",
 			main_menu: "Main Menu",
 			admin: "Administration",
@@ -27846,7 +27932,9 @@ const translations = {
 			cost: "Cost",
 			yes: "Yes",
 			no: "No",
-			warning: "Warning"
+			warning: "Warning",
+			loading: "Loading",
+			select: "Select"
 		},
 		status: {
 			awaiting_payment: "Awaiting Payment",
@@ -27881,6 +27969,29 @@ const translations = {
 			total_value: "Total Value",
 			progress: "Progress"
 		},
+		customers: {
+			title: "Customers",
+			subtitle: "Manage customer database and financials.",
+			new_customer: "New Customer",
+			edit_customer: "Edit Customer",
+			name: "Customer Name",
+			contact_name: "Contact Name",
+			phone: "Phone/WhatsApp",
+			email: "Email",
+			company: "Company Name",
+			notes: "Notes",
+			created_at: "Member Since",
+			financial_overview: "Financial Overview",
+			total_orders: "Total Orders",
+			total_value: "Total Value",
+			total_received: "Total Received",
+			outstanding_balance: "Outstanding Balance",
+			order_history: "Order History",
+			no_customers: "No customers found.",
+			select_customer: "Select Customer",
+			reports_title: "Customer Performance Reports",
+			reports_subtitle: "Aggregated financial data per customer."
+		},
 		order_form: {
 			title_new: "New Order",
 			title_edit: "Edit Order",
@@ -27897,7 +28008,8 @@ const translations = {
 			success_create: "Order created successfully!",
 			success_update: "Order updated successfully!",
 			access_denied: "Access Denied",
-			access_denied_msg: "You do not have permission to edit orders."
+			access_denied_msg: "You do not have permission to edit orders.",
+			select_customer_required: "Please select a customer."
 		},
 		order_detail: {
 			not_found: "Order Not Found",
@@ -28028,6 +28140,7 @@ const translations = {
 			reports: "Relatórios",
 			products: "Produtos",
 			users: "Gestão de Usuários",
+			customers: "Clientes",
 			logs: "Logs de Atividade",
 			main_menu: "Menu Principal",
 			admin: "Administração",
@@ -28062,7 +28175,9 @@ const translations = {
 			cost: "Custo",
 			yes: "Sim",
 			no: "Não",
-			warning: "Aviso"
+			warning: "Aviso",
+			loading: "Carregando",
+			select: "Selecionar"
 		},
 		status: {
 			awaiting_payment: "Aguardando Pagto",
@@ -28097,6 +28212,29 @@ const translations = {
 			total_value: "Valor Total",
 			progress: "Progresso"
 		},
+		customers: {
+			title: "Clientes",
+			subtitle: "Gerencie base de clientes e financeiro.",
+			new_customer: "Novo Cliente",
+			edit_customer: "Editar Cliente",
+			name: "Nome do Cliente",
+			contact_name: "Nome de Contato",
+			phone: "Telefone/WhatsApp",
+			email: "Email",
+			company: "Empresa",
+			notes: "Notas",
+			created_at: "Membro Desde",
+			financial_overview: "Resumo Financeiro",
+			total_orders: "Total de Pedidos",
+			total_value: "Valor Total",
+			total_received: "Total Recebido",
+			outstanding_balance: "Saldo Devedor",
+			order_history: "Histórico de Pedidos",
+			no_customers: "Nenhum cliente encontrado.",
+			select_customer: "Selecionar Cliente",
+			reports_title: "Relatórios de Desempenho do Cliente",
+			reports_subtitle: "Dados financeiros agregados por cliente."
+		},
 		order_form: {
 			title_new: "Novo Pedido",
 			title_edit: "Editar Pedido",
@@ -28113,7 +28251,8 @@ const translations = {
 			success_create: "Pedido criado com sucesso!",
 			success_update: "Pedido atualizado com sucesso!",
 			access_denied: "Acesso Negado",
-			access_denied_msg: "Você não tem permissão para editar pedidos."
+			access_denied_msg: "Você não tem permissão para editar pedidos.",
+			select_customer_required: "Por favor, selecione um cliente."
 		},
 		order_detail: {
 			not_found: "Pedido Não Encontrado",
@@ -28244,6 +28383,7 @@ const translations = {
 			reports: "报告",
 			products: "产品",
 			users: "用户管理",
+			customers: "客户",
 			logs: "活动日志",
 			main_menu: "主菜单",
 			admin: "管理",
@@ -28278,7 +28418,9 @@ const translations = {
 			cost: "费用",
 			yes: "是",
 			no: "否",
-			warning: "警告"
+			warning: "警告",
+			loading: "加载中",
+			select: "选择"
 		},
 		status: {
 			awaiting_payment: "等待付款",
@@ -28313,6 +28455,29 @@ const translations = {
 			total_value: "总价值",
 			progress: "进度"
 		},
+		customers: {
+			title: "客户",
+			subtitle: "管理客户数据库和财务。",
+			new_customer: "新客户",
+			edit_customer: "编辑客户",
+			name: "客户名称",
+			contact_name: "联系人姓名",
+			phone: "电话/WhatsApp",
+			email: "电子邮件",
+			company: "公司名称",
+			notes: "备注",
+			created_at: "加入时间",
+			financial_overview: "财务概览",
+			total_orders: "订单总数",
+			total_value: "总价值",
+			total_received: "已收总额",
+			outstanding_balance: "未付余额",
+			order_history: "订单历史",
+			no_customers: "未找到客户。",
+			select_customer: "选择客户",
+			reports_title: "客户绩效报告",
+			reports_subtitle: "按客户汇总的财务数据。"
+		},
 		order_form: {
 			title_new: "新订单",
 			title_edit: "编辑订单",
@@ -28329,7 +28494,8 @@ const translations = {
 			success_create: "订单创建成功！",
 			success_update: "订单更新成功！",
 			access_denied: "访问被拒绝",
-			access_denied_msg: "您没有权限编辑订单。"
+			access_denied_msg: "您没有权限编辑订单。",
+			select_customer_required: "请选择一个客户。"
 		},
 		order_detail: {
 			not_found: "未找到订单",
@@ -28465,9 +28631,9 @@ const LanguageProvider = ({ children }) => {
 	const t$1 = (key) => {
 		const keys = key.split(".");
 		let value = translations[language];
-		for (const k of keys) {
+		for (const k$2 of keys) {
 			if (value === void 0 || value === null) break;
-			value = value[k];
+			value = value[k$2];
 		}
 		if (value === void 0) {
 			console.warn(`Translation missing for key: ${key} in ${language}`);
@@ -28508,6 +28674,11 @@ function AppSidebar() {
 			label: t$1("nav.dashboard"),
 			icon: House,
 			path: "/orders-amount"
+		},
+		{
+			label: t$1("nav.customers"),
+			icon: Briefcase,
+			path: "/customers"
 		},
 		{
 			label: t$1("nav.reports"),
@@ -29960,15 +30131,15 @@ function Header$1() {
 								className: "font-normal text-xs text-muted-foreground",
 								children: t$1("app.switch_user")
 							}),
-							users.map((u) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
-								onClick: () => switchUser(u.id),
-								className: currentUser?.id === u.id ? "bg-muted" : "",
+							users.map((u$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
+								onClick: () => switchUser(u$1.id),
+								className: currentUser?.id === u$1.id ? "bg-muted" : "",
 								children: [
-									u.name,
+									u$1.name,
 									" - ",
-									u.role
+									u$1.role
 								]
-							}, u.id)),
+							}, u$1.id)),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
 								className: "text-destructive",
@@ -30095,6 +30266,76 @@ const useProductStore = () => {
 	if (!context) throw new Error("useProductStore must be used within a ProductProvider");
 	return context;
 };
+var MOCK_CUSTOMERS = [
+	{
+		id: "c1",
+		name: "TechGiant Solutions",
+		contact_name: "John Doe",
+		email: "john@techgiant.com",
+		created_at: "2023-11-15",
+		company_name: "TechGiant Inc.",
+		notes: "Key account for electronics."
+	},
+	{
+		id: "c2",
+		name: "Global Trade Ltd",
+		contact_name: "Jane Smith",
+		email: "jane@globaltrade.com",
+		created_at: "2024-01-10",
+		company_name: "Global Trade Limited",
+		notes: "Focus on home appliances."
+	},
+	{
+		id: "c3",
+		name: "Client A",
+		contact_name: "Alice",
+		created_at: "2024-02-01"
+	}
+];
+var CustomerContext = (0, import_react.createContext)(void 0);
+const CustomerProvider = ({ children }) => {
+	const [customers, setCustomers] = (0, import_react.useState)(MOCK_CUSTOMERS);
+	const { addLog } = useLogStore();
+	const { currentUser } = useUserStore();
+	const logAction = (action, target) => {
+		if (currentUser) addLog(currentUser.name, currentUser.id, action, target);
+	};
+	const addCustomer = (data) => {
+		const newCustomer = {
+			...data,
+			id: Math.random().toString(36).substring(7),
+			created_at: (/* @__PURE__ */ new Date()).toISOString().split("T")[0]
+		};
+		setCustomers((prev) => [newCustomer, ...prev]);
+		logAction("Customer Created", newCustomer.name);
+	};
+	const updateCustomer = (id, data) => {
+		setCustomers((prev) => prev.map((c) => c.id === id ? {
+			...c,
+			...data
+		} : c));
+		logAction("Customer Updated", data.name || id);
+	};
+	const deleteCustomer = (id) => {
+		const customer = customers.find((c) => c.id === id);
+		setCustomers((prev) => prev.filter((c) => c.id !== id));
+		logAction("Customer Deleted", customer?.name || id);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerContext.Provider, {
+		value: {
+			customers,
+			addCustomer,
+			updateCustomer,
+			deleteCustomer
+		},
+		children
+	});
+};
+const useCustomerStore = () => {
+	const context = (0, import_react.useContext)(CustomerContext);
+	if (!context) throw new Error("useCustomerStore must be used within a CustomerProvider");
+	return context;
+};
 function AccessControl() {
 	const { currentUser } = useUserStore();
 	const location = useLocation();
@@ -30112,14 +30353,14 @@ function AccessControl() {
 	return null;
 }
 function Layout() {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarProvider, { children: [
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarProvider, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppSidebar, {}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarInset, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$1, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 			className: "flex-1 overflow-auto bg-[#FAFAFA] dark:bg-zinc-950 p-4 md:p-8",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccessControl, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})]
 		})] }),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster$1, {})
-	] }) }) }) }) });
+	] }) }) }) }) }) });
 }
 var badgeVariants = cva("inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2", {
 	variants: { variant: {
@@ -30232,18 +30473,18 @@ function OrdersList() {
 	const financialSummary = (0, import_react.useMemo)(() => {
 		return orders.reduce((acc, order) => {
 			const orderValueUSD = order.currency === "USD" ? order.total_value : order.total_value / 7.2;
-			const receivedUSD = order.customer_payments.reduce((sum, p) => {
-				if (p.currency === "USD") return sum + p.amount;
-				const rate = p.exchange_rate || 7.2;
-				return sum + p.amount / rate;
+			const receivedUSD = order.customer_payments.reduce((sum, p$1) => {
+				if (p$1.currency === "USD") return sum + p$1.amount;
+				const rate = p$1.exchange_rate || 7.2;
+				return sum + p$1.amount / rate;
 			}, 0);
 			const balanceUSD = Math.max(0, orderValueUSD - receivedUSD);
 			const committedPayableRMB = order.suppliers.reduce((sum, s$2) => {
 				return sum + (s$2.currency === "RMB" ? s$2.total_payable : s$2.total_payable * 7.2);
 			}, 0);
 			const paidSupplierRMB = order.suppliers.reduce((sum, s$2) => {
-				return sum + s$2.payments.reduce((pSum, p) => {
-					return pSum + (p.currency === "RMB" ? p.amount : p.amount * (p.exchange_rate || 7.2));
+				return sum + s$2.payments.reduce((pSum, p$1) => {
+					return pSum + (p$1.currency === "RMB" ? p$1.amount : p$1.amount * (p$1.exchange_rate || 7.2));
 				}, 0);
 			}, 0);
 			const extraCostsRMB = order.suppliers.reduce((sum, s$2) => {
@@ -30451,12 +30692,12 @@ function OrdersList() {
 						className: "text-center h-24 text-muted-foreground",
 						children: t$1("dashboard.no_orders")
 					}) }) : orders.map((order) => {
-						const totalReceived = order.customer_payments.reduce((acc, p) => {
-							if (p.currency === order.currency) return acc + p.amount;
-							const rate = p.exchange_rate || 7.2;
-							if (order.currency === "USD" && p.currency === "RMB") return acc + p.amount / rate;
-							if (order.currency === "RMB" && p.currency === "USD") return acc + p.amount * rate;
-							return acc + p.amount;
+						const totalReceived = order.customer_payments.reduce((acc, p$1) => {
+							if (p$1.currency === order.currency) return acc + p$1.amount;
+							const rate = p$1.exchange_rate || 7.2;
+							if (order.currency === "USD" && p$1.currency === "RMB") return acc + p$1.amount / rate;
+							if (order.currency === "RMB" && p$1.currency === "USD") return acc + p$1.amount * rate;
+							return acc + p$1.amount;
 						}, 0);
 						const percent = order.total_value > 0 ? Math.min(totalReceived / order.total_value * 100, 100) : 0;
 						const currencySymbol = order.currency === "USD" ? "$" : "¥";
@@ -30473,7 +30714,14 @@ function OrdersList() {
 								})] }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 									className: "font-medium",
-									children: order.customer_name
+									children: order.customer_id ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "hover:underline text-primary",
+										onClick: (e) => {
+											e.stopPropagation();
+											navigate(`/customers/${order.customer_id}`);
+										},
+										children: order.customer_name
+									}) : order.customer_name
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 									className: "text-muted-foreground text-sm",
@@ -30529,16 +30777,16 @@ function OrdersList() {
 }
 function ProfitSummary({ order }) {
 	const { t: t$1 } = useLanguage();
-	const customerReceivedRMB = order.customer_payments.reduce((acc, p) => {
-		if (p.currency === "RMB") return acc + p.amount;
-		const rate = p.exchange_rate || 7.2;
-		return acc + p.amount * rate;
+	const customerReceivedRMB = order.customer_payments.reduce((acc, p$1) => {
+		if (p$1.currency === "RMB") return acc + p$1.amount;
+		const rate = p$1.exchange_rate || 7.2;
+		return acc + p$1.amount * rate;
 	}, 0);
 	const suppliersPaidRMB = order.suppliers.reduce((acc, s$2) => {
-		return acc + s$2.payments.reduce((pAcc, p) => {
-			if (p.currency === "RMB") return pAcc + p.amount;
-			const rate = p.exchange_rate || 7.2;
-			return pAcc + p.amount * rate;
+		return acc + s$2.payments.reduce((pAcc, p$1) => {
+			if (p$1.currency === "RMB") return pAcc + p$1.amount;
+			const rate = p$1.exchange_rate || 7.2;
+			return pAcc + p$1.amount * rate;
 		}, 0);
 	}, 0);
 	const extraCostsRMB = order.suppliers.reduce((acc, s$2) => {
@@ -31805,17 +32053,17 @@ function CustomerPaymentSection({ order }) {
 		});
 	};
 	const currencySymbol = order.currency === "USD" ? "$" : "¥";
-	const totalReceivedInOrderCurrency = order.customer_payments.reduce((acc, p) => {
-		if (p.currency === order.currency) return acc + p.amount;
-		const rate = p.exchange_rate || 7.2;
-		if (order.currency === "USD" && p.currency === "RMB") return acc + p.amount / rate;
-		if (order.currency === "RMB" && p.currency === "USD") return acc + p.amount * rate;
-		return acc + p.amount;
+	const totalReceivedInOrderCurrency = order.customer_payments.reduce((acc, p$1) => {
+		if (p$1.currency === order.currency) return acc + p$1.amount;
+		const rate = p$1.exchange_rate || 7.2;
+		if (order.currency === "USD" && p$1.currency === "RMB") return acc + p$1.amount / rate;
+		if (order.currency === "RMB" && p$1.currency === "USD") return acc + p$1.amount * rate;
+		return acc + p$1.amount;
 	}, 0);
-	const totalReceivedRMB = order.customer_payments.reduce((acc, p) => {
-		if (p.currency === "RMB") return acc + p.amount;
-		const rate = p.exchange_rate || 7.2;
-		return acc + p.amount * rate;
+	const totalReceivedRMB = order.customer_payments.reduce((acc, p$1) => {
+		if (p$1.currency === "RMB") return acc + p$1.amount;
+		const rate = p$1.exchange_rate || 7.2;
+		return acc + p$1.amount * rate;
 	}, 0);
 	const balance = order.total_value - totalReceivedInOrderCurrency;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
@@ -32665,7 +32913,7 @@ function SupplierSection({ order }) {
 				collapsible: true,
 				className: "w-full space-y-3",
 				children: order.suppliers.map((supplier) => {
-					const totalPaid = supplier.payments.reduce((acc, p) => acc + p.amount, 0);
+					const totalPaid = supplier.payments.reduce((acc, p$1) => acc + p$1.amount, 0);
 					const totalExtra = supplier.extra_costs.reduce((acc, c) => acc + c.amount, 0);
 					const remaining = supplier.total_payable - totalPaid;
 					const isPaid = remaining <= 0 && supplier.total_payable > 0;
@@ -32772,19 +33020,19 @@ function SupplierSection({ order }) {
 											colSpan: canEdit ? 3 : 2,
 											className: "text-center text-xs text-muted-foreground py-4",
 											children: "No payments"
-										}) }), supplier.payments.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
+										}) }), supplier.payments.map((p$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
 											className: "h-9",
 											children: [
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 													className: "py-1 text-xs",
-													children: p.date
+													children: p$1.date
 												}),
 												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 													className: "py-1 text-xs text-right font-mono",
 													children: [
-														p.currency === "USD" ? "$" : "¥",
+														p$1.currency === "USD" ? "$" : "¥",
 														" ",
-														p.amount.toLocaleString()
+														p$1.amount.toLocaleString()
 													]
 												}),
 												canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
@@ -32793,12 +33041,12 @@ function SupplierSection({ order }) {
 														variant: "ghost",
 														size: "icon",
 														className: "h-6 w-6",
-														onClick: () => deleteSupplierPayment(order.id, supplier.id, p.id),
+														onClick: () => deleteSupplierPayment(order.id, supplier.id, p$1.id),
 														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-3 w-3 text-muted-foreground hover:text-destructive" })
 													})
 												})
 											]
-										}, p.id))] })] })
+										}, p$1.id))] })] })
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "space-y-3",
@@ -33159,12 +33407,12 @@ function OrderDetail() {
 		return t$1(`status.${status.toLowerCase().replace(/ /g, "_")}`);
 	};
 	const currencySymbol = order.currency === "USD" ? "$" : "¥";
-	const totalReceived = order.customer_payments.reduce((acc, p) => {
-		if (p.currency === order.currency) return acc + p.amount;
-		const rate = p.exchange_rate || 7.2;
-		if (order.currency === "USD" && p.currency === "RMB") return acc + p.amount / rate;
-		if (order.currency === "RMB" && p.currency === "USD") return acc + p.amount * rate;
-		return acc + p.amount;
+	const totalReceived = order.customer_payments.reduce((acc, p$1) => {
+		if (p$1.currency === order.currency) return acc + p$1.amount;
+		const rate = p$1.exchange_rate || 7.2;
+		if (order.currency === "USD" && p$1.currency === "RMB") return acc + p$1.amount / rate;
+		if (order.currency === "RMB" && p$1.currency === "USD") return acc + p$1.amount * rate;
+		return acc + p$1.amount;
 	}, 0);
 	const remainingBalance = order.total_value - totalReceived;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -33184,9 +33432,17 @@ function OrderDetail() {
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-3 mb-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-							className: "text-3xl font-bold tracking-tight text-foreground",
-							children: order.customer_name
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
+							className: "text-3xl font-bold tracking-tight text-foreground flex items-center gap-2",
+							children: [order.customer_name, order.customer_id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+								to: `/customers/${order.customer_id}`,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									variant: "ghost",
+									size: "icon",
+									className: "h-6 w-6",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, { className: "h-4 w-4 text-muted-foreground" })
+								})
+							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 							variant: "outline",
 							className: "text-base font-normal px-2 py-0.5",
@@ -33288,7 +33544,11 @@ function OrderDetail() {
 										children: t$1("dashboard.customer")
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-medium",
-										children: order.customer_name
+										children: order.customer_id ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+											to: `/customers/${order.customer_id}`,
+											className: "text-primary hover:underline",
+											children: order.customer_name
+										}) : order.customer_name
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -35074,8 +35334,8 @@ function $constructor(name, initializer$2, params) {
 		const proto = _$1.prototype;
 		const keys = Object.keys(proto);
 		for (let i$2 = 0; i$2 < keys.length; i$2++) {
-			const k = keys[i$2];
-			if (!(k in inst)) inst[k] = proto[k].bind(inst);
+			const k$2 = keys[i$2];
+			if (!(k$2 in inst)) inst[k$2] = proto[k$2].bind(inst);
 		}
 	}
 	const Parent = params?.Parent ?? Object;
@@ -35115,7 +35375,7 @@ function config(newConfig) {
 }
 function getEnumValues(entries) {
 	const numericValues = Object.values(entries).filter((v) => typeof v === "number");
-	return Object.entries(entries).filter(([k, _$1]) => numericValues.indexOf(+k) === -1).map(([_$1, v]) => v);
+	return Object.entries(entries).filter(([k$2, _$1]) => numericValues.indexOf(+k$2) === -1).map(([_$1, v]) => v);
 }
 function jsonStringifyReplacer(_$1, value) {
 	if (typeof value === "bigint") return value.toString();
@@ -35247,8 +35507,8 @@ function normalizeParams(_params) {
 	return params;
 }
 function optionalKeys(shape) {
-	return Object.keys(shape).filter((k) => {
-		return shape[k]._zod.optin === "optional" && shape[k]._zod.optout === "optional";
+	return Object.keys(shape).filter((k$2) => {
+		return shape[k$2]._zod.optin === "optional" && shape[k$2]._zod.optout === "optional";
 	});
 }
 const NUMBER_FORMAT_RANGES = {
@@ -36448,7 +36708,7 @@ function handlePropertyResult(result, final, key, input, isOptionalOut) {
 }
 function normalizeDef(def) {
 	const keys = Object.keys(def.shape);
-	for (const k of keys) if (!def.shape?.[k]?._zod?.traits?.has("$ZodType")) throw new Error(`Invalid element at key "${k}": expected a Zod schema`);
+	for (const k$2 of keys) if (!def.shape?.[k$2]?._zod?.traits?.has("$ZodType")) throw new Error(`Invalid element at key "${k$2}": expected a Zod schema`);
 	const okeys = optionalKeys(def.shape);
 	return {
 		...def,
@@ -36555,8 +36815,8 @@ const $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) 
 		]);
 		const normalized = _normalized.value;
 		const parseStr = (key) => {
-			const k = esc(key);
-			return `shape[${k}]._zod.run({ value: input[${k}], issues: [] }, ctx)`;
+			const k$2 = esc(key);
+			return `shape[${k$2}]._zod.run({ value: input[${k$2}], issues: [] }, ctx)`;
 		};
 		doc.write(`const input = payload.value;`);
 		const ids = Object.create(null);
@@ -36565,25 +36825,25 @@ const $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) 
 		doc.write(`const newResult = {};`);
 		for (const key of normalized.keys) {
 			const id = ids[key];
-			const k = esc(key);
+			const k$2 = esc(key);
 			const isOptionalOut = shape[key]?._zod?.optout === "optional";
 			doc.write(`const ${id} = ${parseStr(key)};`);
 			if (isOptionalOut) doc.write(`
         if (${id}.issues.length) {
-          if (${k} in input) {
+          if (${k$2} in input) {
             payload.issues = payload.issues.concat(${id}.issues.map(iss => ({
               ...iss,
-              path: iss.path ? [${k}, ...iss.path] : [${k}]
+              path: iss.path ? [${k$2}, ...iss.path] : [${k$2}]
             })));
           }
         }
         
         if (${id}.value === undefined) {
-          if (${k} in input) {
-            newResult[${k}] = undefined;
+          if (${k$2} in input) {
+            newResult[${k$2}] = undefined;
           }
         } else {
-          newResult[${k}] = ${id}.value;
+          newResult[${k$2}] = ${id}.value;
         }
         
       `);
@@ -36591,16 +36851,16 @@ const $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) 
         if (${id}.issues.length) {
           payload.issues = payload.issues.concat(${id}.issues.map(iss => ({
             ...iss,
-            path: iss.path ? [${k}, ...iss.path] : [${k}]
+            path: iss.path ? [${k$2}, ...iss.path] : [${k$2}]
           })));
         }
         
         if (${id}.value === undefined) {
-          if (${k} in input) {
-            newResult[${k}] = undefined;
+          if (${k$2} in input) {
+            newResult[${k$2}] = undefined;
           }
         } else {
-          newResult[${k}] = ${id}.value;
+          newResult[${k$2}] = ${id}.value;
         }
         
       `);
@@ -36665,7 +36925,7 @@ const $ZodUnion = /* @__PURE__ */ $constructor("$ZodUnion", (inst, def) => {
 	defineLazy(inst._zod, "pattern", () => {
 		if (def.options.every((o$1) => o$1._zod.pattern)) {
 			const patterns$1 = def.options.map((o$1) => o$1._zod.pattern);
-			return /* @__PURE__ */ new RegExp(`^(${patterns$1.map((p) => cleanRegex(p.source)).join("|")})$`);
+			return /* @__PURE__ */ new RegExp(`^(${patterns$1.map((p$1) => cleanRegex(p$1.source)).join("|")})$`);
 		}
 	});
 	const single = def.options.length === 1;
@@ -36771,17 +37031,17 @@ function handleIntersectionResults(result, left, right) {
 	let unrecIssue;
 	for (const iss of left.issues) if (iss.code === "unrecognized_keys") {
 		unrecIssue ?? (unrecIssue = iss);
-		for (const k of iss.keys) {
-			if (!unrecKeys.has(k)) unrecKeys.set(k, {});
-			unrecKeys.get(k).l = true;
+		for (const k$2 of iss.keys) {
+			if (!unrecKeys.has(k$2)) unrecKeys.set(k$2, {});
+			unrecKeys.get(k$2).l = true;
 		}
 	} else result.issues.push(iss);
-	for (const iss of right.issues) if (iss.code === "unrecognized_keys") for (const k of iss.keys) {
-		if (!unrecKeys.has(k)) unrecKeys.set(k, {});
-		unrecKeys.get(k).r = true;
+	for (const iss of right.issues) if (iss.code === "unrecognized_keys") for (const k$2 of iss.keys) {
+		if (!unrecKeys.has(k$2)) unrecKeys.set(k$2, {});
+		unrecKeys.get(k$2).r = true;
 	}
 	else result.issues.push(iss);
-	const bothKeys = [...unrecKeys].filter(([, f]) => f.l && f.r).map(([k]) => k);
+	const bothKeys = [...unrecKeys].filter(([, f]) => f.l && f.r).map(([k$2]) => k$2);
 	if (bothKeys.length && unrecIssue) result.issues.push({
 		...unrecIssue,
 		keys: bothKeys
@@ -36797,13 +37057,31 @@ const $ZodEnum = /* @__PURE__ */ $constructor("$ZodEnum", (inst, def) => {
 	const values = getEnumValues(def.entries);
 	const valuesSet = new Set(values);
 	inst._zod.values = valuesSet;
-	inst._zod.pattern = /* @__PURE__ */ new RegExp(`^(${values.filter((k) => propertyKeyTypes.has(typeof k)).map((o$1) => typeof o$1 === "string" ? escapeRegex(o$1) : o$1.toString()).join("|")})$`);
+	inst._zod.pattern = /* @__PURE__ */ new RegExp(`^(${values.filter((k$2) => propertyKeyTypes.has(typeof k$2)).map((o$1) => typeof o$1 === "string" ? escapeRegex(o$1) : o$1.toString()).join("|")})$`);
 	inst._zod.parse = (payload, _ctx) => {
 		const input = payload.value;
 		if (valuesSet.has(input)) return payload;
 		payload.issues.push({
 			code: "invalid_value",
 			values,
+			input,
+			inst
+		});
+		return payload;
+	};
+});
+const $ZodLiteral = /* @__PURE__ */ $constructor("$ZodLiteral", (inst, def) => {
+	$ZodType.init(inst, def);
+	if (def.values.length === 0) throw new Error("Cannot create literal schema with no valid values");
+	const values = new Set(def.values);
+	inst._zod.values = values;
+	inst._zod.pattern = /* @__PURE__ */ new RegExp(`^(${def.values.map((o$1) => typeof o$1 === "string" ? escapeRegex(o$1) : o$1 ? escapeRegex(o$1.toString()) : String(o$1)).join("|")})$`);
+	inst._zod.parse = (payload, _ctx) => {
+		const input = payload.value;
+		if (values.has(input)) return payload;
+		payload.issues.push({
+			code: "invalid_value",
+			values: def.values,
 			input,
 			inst
 		});
@@ -37052,9 +37330,9 @@ var $ZodRegistry = class {
 		return this;
 	}
 	get(schema) {
-		const p = schema._zod.parent;
-		if (p) {
-			const pm = { ...this.get(p) ?? {} };
+		const p$1 = schema._zod.parent;
+		if (p$1) {
+			const pm = { ...this.get(p$1) ?? {} };
 			delete pm.id;
 			const f = {
 				...pm,
@@ -37913,6 +38191,27 @@ const enumProcessor = (schema, _ctx, json, _params) => {
 	if (values.every((v) => typeof v === "string")) json.type = "string";
 	json.enum = values;
 };
+const literalProcessor = (schema, ctx, json, _params) => {
+	const def = schema._zod.def;
+	const vals = [];
+	for (const val of def.values) if (val === void 0) {
+		if (ctx.unrepresentable === "throw") throw new Error("Literal `undefined` cannot be represented in JSON Schema");
+	} else if (typeof val === "bigint") if (ctx.unrepresentable === "throw") throw new Error("BigInt literals cannot be represented in JSON Schema");
+	else vals.push(Number(val));
+	else vals.push(val);
+	if (vals.length === 0) {} else if (vals.length === 1) {
+		const val = vals[0];
+		json.type = val === null ? "null" : typeof val;
+		if (ctx.target === "draft-04" || ctx.target === "openapi-3.0") json.enum = [val];
+		else json.const = val;
+	} else {
+		if (vals.every((v) => typeof v === "number")) json.type = "number";
+		if (vals.every((v) => typeof v === "string")) json.type = "string";
+		if (vals.every((v) => typeof v === "boolean")) json.type = "boolean";
+		if (vals.every((v) => v === null)) json.type = "null";
+		json.enum = vals;
+	}
+};
 const customProcessor = (_schema, ctx, _json, _params) => {
 	if (ctx.unrepresentable === "throw") throw new Error("Custom types cannot be represented in JSON Schema");
 };
@@ -38069,10 +38368,10 @@ function s$1(r$2, e) {
 	for (var n$1 = {}; r$2.length;) {
 		var t$1 = r$2[0], s$2 = t$1.code, i$2 = t$1.message, a$1 = t$1.path.join(".");
 		if (!n$1[a$1]) if ("unionErrors" in t$1) {
-			var u = t$1.unionErrors[0].errors[0];
+			var u$1 = t$1.unionErrors[0].errors[0];
 			n$1[a$1] = {
-				message: u.message,
-				type: u.code
+				message: u$1.message,
+				type: u$1.code
 			};
 		} else n$1[a$1] = {
 			message: i$2,
@@ -38094,10 +38393,10 @@ function i(r$2, e) {
 	for (var n$1 = {}; r$2.length;) {
 		var t$1 = r$2[0], s$2 = t$1.code, i$2 = t$1.message, a$1 = t$1.path.join(".");
 		if (!n$1[a$1]) if ("invalid_union" === t$1.code && t$1.errors.length > 0) {
-			var u = t$1.errors[0][0];
+			var u$1 = t$1.errors[0][0];
 			n$1[a$1] = {
-				message: u.message,
-				type: u.code
+				message: u$1.message,
+				type: u$1.code
 			};
 		} else n$1[a$1] = {
 			message: i$2,
@@ -38115,16 +38414,16 @@ function i(r$2, e) {
 	}
 	return n$1;
 }
-function a(o$1, a$1, u) {
-	if (void 0 === u && (u = {}), function(r$2) {
+function a(o$1, a$1, u$1) {
+	if (void 0 === u$1 && (u$1 = {}), function(r$2) {
 		return "_def" in r$2 && "object" == typeof r$2._def && "typeName" in r$2._def;
 	}(o$1)) return function(n$1, i$2, c) {
 		try {
 			return Promise.resolve(t(function() {
-				return Promise.resolve(o$1["sync" === u.mode ? "parse" : "parseAsync"](n$1, a$1)).then(function(e) {
+				return Promise.resolve(o$1["sync" === u$1.mode ? "parse" : "parseAsync"](n$1, a$1)).then(function(e) {
 					return c.shouldUseNativeValidation && o({}, c), {
 						errors: {},
-						values: u.raw ? Object.assign({}, n$1) : e
+						values: u$1.raw ? Object.assign({}, n$1) : e
 					};
 				});
 			}, function(r$2) {
@@ -38145,10 +38444,10 @@ function a(o$1, a$1, u) {
 	}(o$1)) return function(s$2, c, f) {
 		try {
 			return Promise.resolve(t(function() {
-				return Promise.resolve(("sync" === u.mode ? parse$1 : parseAsync$1)(o$1, s$2, a$1)).then(function(e) {
+				return Promise.resolve(("sync" === u$1.mode ? parse$1 : parseAsync$1)(o$1, s$2, a$1)).then(function(e) {
 					return f.shouldUseNativeValidation && o({}, f), {
 						errors: {},
-						values: u.raw ? Object.assign({}, s$2) : e
+						values: u$1.raw ? Object.assign({}, s$2) : e
 					};
 				});
 			}, function(r$2) {
@@ -38621,6 +38920,23 @@ function _enum(values, params) {
 		...normalizeParams(params)
 	});
 }
+const ZodLiteral = /* @__PURE__ */ $constructor("ZodLiteral", (inst, def) => {
+	$ZodLiteral.init(inst, def);
+	ZodType.init(inst, def);
+	inst._zod.processJSONSchema = (ctx, json, params) => literalProcessor(inst, ctx, json, params);
+	inst.values = new Set(def.values);
+	Object.defineProperty(inst, "value", { get() {
+		if (def.values.length > 1) throw new Error("This schema contains multiple valid literal values. Use `.values` instead.");
+		return def.values[0];
+	} });
+});
+function literal(value, params) {
+	return new ZodLiteral({
+		type: "literal",
+		values: Array.isArray(value) ? value : [value],
+		...normalizeParams(params)
+	});
+}
 const ZodTransform = /* @__PURE__ */ $constructor("ZodTransform", (inst, def) => {
 	$ZodTransform.init(inst, def);
 	ZodType.init(inst, def);
@@ -38868,305 +39184,521 @@ var FormMessage = import_react.forwardRef(({ className, children, ...props }, re
 	});
 });
 FormMessage.displayName = "FormMessage";
-function OrderForm() {
-	const navigate = useNavigate();
-	const { id } = useParams();
-	const { addOrder, updateOrder, orders } = orderStore_default();
-	const { currentUser } = useUserStore();
-	const { t: t$1 } = useLanguage();
-	const isEdit = !!id;
-	const existingOrder = orders.find((o$1) => o$1.id === id);
-	const form = useForm({
-		resolver: a((0, import_react.useMemo)(() => object({
-			internal_id: string().min(1, t$1("validation.required")),
-			customer_name: string().min(1, t$1("validation.required")),
-			invoice_no: string().min(1, t$1("validation.required")),
-			order_date: string().min(1, t$1("validation.required")),
-			total_value: number().min(0, t$1("validation.positive")),
-			currency: _enum(["USD", "RMB"]),
-			status: _enum([
-				"Awaiting Payment",
-				"In Production",
-				"Shipped",
-				"Finished",
-				"Paid Total",
-				"Paid Partial"
-			]),
-			invoice_attachment: object({
-				name: string(),
-				url: string(),
-				type: string()
-			}).optional()
-		}), [t$1])),
-		defaultValues: {
-			internal_id: "",
-			customer_name: "",
-			invoice_no: "",
-			order_date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
-			total_value: 0,
-			currency: "USD",
-			status: "Awaiting Payment",
-			invoice_attachment: void 0
-		}
-	});
-	(0, import_react.useEffect)(() => {
-		if (isEdit && existingOrder) form.reset({
-			internal_id: existingOrder.internal_id,
-			customer_name: existingOrder.customer_name,
-			invoice_no: existingOrder.invoice_no,
-			order_date: existingOrder.order_date,
-			total_value: existingOrder.total_value,
-			currency: existingOrder.currency,
-			status: existingOrder.status,
-			invoice_attachment: existingOrder.invoice_attachment
-		});
-	}, [
-		isEdit,
-		existingOrder,
-		form
-	]);
-	if (currentUser?.role === "Staff") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "flex flex-col items-center justify-center h-[50vh] gap-4",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-				className: "text-2xl font-bold",
-				children: t$1("order_form.access_denied")
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-muted-foreground",
-				children: t$1("order_form.access_denied_msg")
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-				onClick: () => navigate("/orders-amount"),
-				children: t$1("common.back")
-			})
-		]
-	});
-	const onSubmit = (data) => {
-		if (isEdit && id) {
-			updateOrder(id, data);
-			toast.success(t$1("order_form.success_update"));
-		} else {
-			addOrder({
-				...data,
-				customer_payments: [],
-				suppliers: []
-			});
-			toast.success(t$1("order_form.success_create"));
-		}
-		navigate("/orders-amount");
-	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "max-w-2xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "flex items-center gap-4",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-				variant: "ghost",
-				size: "icon",
-				onClick: () => navigate(-1),
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-5 w-5" })
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-				className: "text-2xl font-bold",
-				children: isEdit ? t$1("order_form.title_edit") : t$1("order_form.title_new")
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-muted-foreground",
-				children: t$1("order_form.subtitle")
-			})] })]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
-			...form,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-				onSubmit: form.handleSubmit(onSubmit),
-				className: "space-y-6",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: t$1("order_form.general_data") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: t$1("order_form.identification") })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-					className: "grid gap-6",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-2 gap-4",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
-								control: form.control,
-								name: "internal_id",
-								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.internal_id") }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										placeholder: "ORD-000",
-										...field
-									}) }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
-								] })
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
-								control: form.control,
-								name: "order_date",
-								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.order_date") }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										type: "date",
-										...field
-									}) }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
-								] })
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
-							control: form.control,
-							name: "customer_name",
-							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.customer_name") }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-									placeholder: "Ex: Client A",
-									...field
-								}) }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
-							] })
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-2 gap-4",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
-								control: form.control,
-								name: "invoice_no",
-								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.invoice_no") }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										placeholder: "INV-2024-...",
-										...field
-									}) }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
-								] })
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
-								control: form.control,
-								name: "invoice_attachment",
-								render: ({ field: { value, onChange, ...fieldProps } }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.invoice_attachment") }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "space-y-2",
-										children: !value ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-											...fieldProps,
-											type: "file",
-											accept: ".pdf,.png,.jpg,.jpeg",
-											className: "cursor-pointer file:text-foreground",
-											onChange: (e) => {
-												const file = e.target.files?.[0];
-												if (file) {
-													const reader = new FileReader();
-													reader.onloadend = () => {
-														onChange({
-															name: file.name,
-															url: reader.result,
-															type: file.type
-														});
-													};
-													reader.readAsDataURL(file);
-												}
-											}
-										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex items-center gap-2 p-2 bg-muted/50 rounded-md border border-dashed border-primary/20",
-											children: [
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Paperclip, { className: "h-4 w-4 text-primary" }),
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													className: "flex-1 truncate text-sm font-medium",
-													children: value.name
-												}),
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-													type: "button",
-													variant: "ghost",
-													size: "icon",
-													className: "h-8 w-8 text-muted-foreground hover:text-destructive",
-													onClick: () => onChange(void 0),
-													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
-												})
-											]
-										})
-									}) }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
-								] })
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-2 gap-4 items-end",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
-								control: form.control,
-								name: "total_value",
-								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.order_value") }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "relative",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-											type: "number",
-											step: "0.01",
-											...field
-										})
-									}) }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
-								] })
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
-								control: form.control,
-								name: "currency",
-								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("common.currency") }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
-										onValueChange: field.onChange,
-										defaultValue: field.value,
-										value: field.value,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Select" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-											value: "USD",
-											children: "USD ($)"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-											value: "RMB",
-											children: "RMB (¥)"
-										})] })]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
-								] })
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
-							control: form.control,
-							name: "status",
-							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.initial_status") }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
-									onValueChange: field.onChange,
-									defaultValue: field.value,
-									value: field.value,
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Select" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-											value: "Awaiting Payment",
-											children: t$1("status.awaiting_payment")
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-											value: "In Production",
-											children: t$1("status.in_production")
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-											value: "Shipped",
-											children: t$1("status.shipped")
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-											value: "Finished",
-											children: t$1("status.finished")
-										})
-									] })]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
-							] })
-						})
-					]
-				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex justify-end gap-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-						type: "button",
-						variant: "outline",
-						onClick: () => navigate(-1),
-						children: t$1("common.cancel")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-						type: "submit",
-						className: "min-w-[150px]",
-						children: t$1("common.save")
-					})]
-				})]
-			})
-		})]
-	});
+var U = 1, Y$1 = .9, H = .8, J = .17, p = .1, u = .999, $ = .9999;
+var k$1 = .99, m = /[\\\/_+.#"@\[\(\{&]/, B$1 = /[\\\/_+.#"@\[\(\{&]/g, K$1 = /[\s-]/, X$1 = /[\s-]/g;
+function G(_$1, C, h, P$1, A, f, O$1) {
+	if (f === C.length) return A === _$1.length ? U : k$1;
+	var T$1 = `${A},${f}`;
+	if (O$1[T$1] !== void 0) return O$1[T$1];
+	for (var L$1 = P$1.charAt(f), c = h.indexOf(L$1, A), S = 0, E$1, N$2, R, M$1; c >= 0;) E$1 = G(_$1, C, h, P$1, c + 1, f + 1, O$1), E$1 > S && (c === A ? E$1 *= U : m.test(_$1.charAt(c - 1)) ? (E$1 *= H, R = _$1.slice(A, c - 1).match(B$1), R && A > 0 && (E$1 *= Math.pow(u, R.length))) : K$1.test(_$1.charAt(c - 1)) ? (E$1 *= Y$1, M$1 = _$1.slice(A, c - 1).match(X$1), M$1 && A > 0 && (E$1 *= Math.pow(u, M$1.length))) : (E$1 *= J, A > 0 && (E$1 *= Math.pow(u, c - A))), _$1.charAt(c) !== C.charAt(f) && (E$1 *= $)), (E$1 < p && h.charAt(c - 1) === P$1.charAt(f + 1) || P$1.charAt(f + 1) === P$1.charAt(f) && h.charAt(c - 1) !== P$1.charAt(f)) && (N$2 = G(_$1, C, h, P$1, c + 1, f + 2, O$1), N$2 * p > E$1 && (E$1 = N$2 * p)), E$1 > S && (S = E$1), c = h.indexOf(L$1, c + 1);
+	return O$1[T$1] = S, S;
 }
+function D(_$1) {
+	return _$1.toLowerCase().replace(X$1, " ");
+}
+function W(_$1, C, h) {
+	return _$1 = h && h.length > 0 ? `${_$1 + " " + h.join(" ")}` : _$1, G(_$1, C, D(_$1), D(C), 0, 0, {});
+}
+var N = "[cmdk-group=\"\"]", Y = "[cmdk-group-items=\"\"]", be = "[cmdk-group-heading=\"\"]", le = "[cmdk-item=\"\"]", ce = `${le}:not([aria-disabled="true"])`, Z = "cmdk-item-select", T = "data-value", Re = (r$2, o$1, n$1) => W(r$2, o$1, n$1), ue = import_react.createContext(void 0), K = () => import_react.useContext(ue), de = import_react.createContext(void 0), ee = () => import_react.useContext(de), fe = import_react.createContext(void 0), me = import_react.forwardRef((r$2, o$1) => {
+	let n$1 = L(() => {
+		var e, a$1;
+		return {
+			search: "",
+			value: (a$1 = (e = r$2.value) != null ? e : r$2.defaultValue) != null ? a$1 : "",
+			selectedItemId: void 0,
+			filtered: {
+				count: 0,
+				items: /* @__PURE__ */ new Map(),
+				groups: /* @__PURE__ */ new Set()
+			}
+		};
+	}), u$1 = L(() => /* @__PURE__ */ new Set()), c = L(() => /* @__PURE__ */ new Map()), d = L(() => /* @__PURE__ */ new Map()), f = L(() => /* @__PURE__ */ new Set()), p$1 = pe(r$2), { label: b$1, children: m$1, value: R, onValueChange: x$1, filter: C, shouldFilter: S, loop: A, disablePointerSelection: ge = !1, vimBindings: j = !0, ...O$1 } = r$2, $$1 = useId(), q = useId(), _$1 = useId(), I$1 = import_react.useRef(null), v = ke();
+	k(() => {
+		if (R !== void 0) {
+			let e = R.trim();
+			n$1.current.value = e, E$1.emit();
+		}
+	}, [R]), k(() => {
+		v(6, ne);
+	}, []);
+	let E$1 = import_react.useMemo(() => ({
+		subscribe: (e) => (f.current.add(e), () => f.current.delete(e)),
+		snapshot: () => n$1.current,
+		setState: (e, a$1, s$2) => {
+			var i$2, l, g, y;
+			if (!Object.is(n$1.current[e], a$1)) {
+				if (n$1.current[e] = a$1, e === "search") J$2(), z$1(), v(1, W$2);
+				else if (e === "value") {
+					if (document.activeElement.hasAttribute("cmdk-input") || document.activeElement.hasAttribute("cmdk-root")) {
+						let h = document.getElementById(_$1);
+						h ? h.focus() : (i$2 = document.getElementById($$1)) == null || i$2.focus();
+					}
+					if (v(7, () => {
+						var h;
+						n$1.current.selectedItemId = (h = M$1()) == null ? void 0 : h.id, E$1.emit();
+					}), s$2 || v(5, ne), ((l = p$1.current) == null ? void 0 : l.value) !== void 0) {
+						let h = a$1 != null ? a$1 : "";
+						(y = (g = p$1.current).onValueChange) == null || y.call(g, h);
+						return;
+					}
+				}
+				E$1.emit();
+			}
+		},
+		emit: () => {
+			f.current.forEach((e) => e());
+		}
+	}), []), U$2 = import_react.useMemo(() => ({
+		value: (e, a$1, s$2) => {
+			var i$2;
+			a$1 !== ((i$2 = d.current.get(e)) == null ? void 0 : i$2.value) && (d.current.set(e, {
+				value: a$1,
+				keywords: s$2
+			}), n$1.current.filtered.items.set(e, te(a$1, s$2)), v(2, () => {
+				z$1(), E$1.emit();
+			}));
+		},
+		item: (e, a$1) => (u$1.current.add(e), a$1 && (c.current.has(a$1) ? c.current.get(a$1).add(e) : c.current.set(a$1, new Set([e]))), v(3, () => {
+			J$2(), z$1(), n$1.current.value || W$2(), E$1.emit();
+		}), () => {
+			d.current.delete(e), u$1.current.delete(e), n$1.current.filtered.items.delete(e);
+			let s$2 = M$1();
+			v(4, () => {
+				J$2(), (s$2 == null ? void 0 : s$2.getAttribute("id")) === e && W$2(), E$1.emit();
+			});
+		}),
+		group: (e) => (c.current.has(e) || c.current.set(e, /* @__PURE__ */ new Set()), () => {
+			d.current.delete(e), c.current.delete(e);
+		}),
+		filter: () => p$1.current.shouldFilter,
+		label: b$1 || r$2["aria-label"],
+		getDisablePointerSelection: () => p$1.current.disablePointerSelection,
+		listId: $$1,
+		inputId: _$1,
+		labelId: q,
+		listInnerRef: I$1
+	}), []);
+	function te(e, a$1) {
+		var i$2, l;
+		let s$2 = (l = (i$2 = p$1.current) == null ? void 0 : i$2.filter) != null ? l : Re;
+		return e ? s$2(e, n$1.current.search, a$1) : 0;
+	}
+	function z$1() {
+		if (!n$1.current.search || p$1.current.shouldFilter === !1) return;
+		let e = n$1.current.filtered.items, a$1 = [];
+		n$1.current.filtered.groups.forEach((i$2) => {
+			let l = c.current.get(i$2), g = 0;
+			l.forEach((y) => {
+				let h = e.get(y);
+				g = Math.max(h, g);
+			}), a$1.push([i$2, g]);
+		});
+		let s$2 = I$1.current;
+		V$1().sort((i$2, l) => {
+			var h, F;
+			let g = i$2.getAttribute("id"), y = l.getAttribute("id");
+			return ((h = e.get(y)) != null ? h : 0) - ((F = e.get(g)) != null ? F : 0);
+		}).forEach((i$2) => {
+			let l = i$2.closest(Y);
+			l ? l.appendChild(i$2.parentElement === l ? i$2 : i$2.closest(`${Y} > *`)) : s$2.appendChild(i$2.parentElement === s$2 ? i$2 : i$2.closest(`${Y} > *`));
+		}), a$1.sort((i$2, l) => l[1] - i$2[1]).forEach((i$2) => {
+			var g;
+			let l = (g = I$1.current) == null ? void 0 : g.querySelector(`${N}[${T}="${encodeURIComponent(i$2[0])}"]`);
+			l?.parentElement.appendChild(l);
+		});
+	}
+	function W$2() {
+		let e = V$1().find((s$2) => s$2.getAttribute("aria-disabled") !== "true"), a$1 = e == null ? void 0 : e.getAttribute(T);
+		E$1.setState("value", a$1 || void 0);
+	}
+	function J$2() {
+		var a$1, s$2, i$2, l;
+		if (!n$1.current.search || p$1.current.shouldFilter === !1) {
+			n$1.current.filtered.count = u$1.current.size;
+			return;
+		}
+		n$1.current.filtered.groups = /* @__PURE__ */ new Set();
+		let e = 0;
+		for (let g of u$1.current) {
+			let F = te((s$2 = (a$1 = d.current.get(g)) == null ? void 0 : a$1.value) != null ? s$2 : "", (l = (i$2 = d.current.get(g)) == null ? void 0 : i$2.keywords) != null ? l : []);
+			n$1.current.filtered.items.set(g, F), F > 0 && e++;
+		}
+		for (let [g, y] of c.current) for (let h of y) if (n$1.current.filtered.items.get(h) > 0) {
+			n$1.current.filtered.groups.add(g);
+			break;
+		}
+		n$1.current.filtered.count = e;
+	}
+	function ne() {
+		var a$1, s$2, i$2;
+		let e = M$1();
+		e && (((a$1 = e.parentElement) == null ? void 0 : a$1.firstChild) === e && ((i$2 = (s$2 = e.closest(N)) == null ? void 0 : s$2.querySelector(be)) == null || i$2.scrollIntoView({ block: "nearest" })), e.scrollIntoView({ block: "nearest" }));
+	}
+	function M$1() {
+		var e;
+		return (e = I$1.current) == null ? void 0 : e.querySelector(`${le}[aria-selected="true"]`);
+	}
+	function V$1() {
+		var e;
+		return Array.from(((e = I$1.current) == null ? void 0 : e.querySelectorAll(ce)) || []);
+	}
+	function X$2(e) {
+		let s$2 = V$1()[e];
+		s$2 && E$1.setState("value", s$2.getAttribute(T));
+	}
+	function Q(e) {
+		var g;
+		let a$1 = M$1(), s$2 = V$1(), i$2 = s$2.findIndex((y) => y === a$1), l = s$2[i$2 + e];
+		(g = p$1.current) != null && g.loop && (l = i$2 + e < 0 ? s$2[s$2.length - 1] : i$2 + e === s$2.length ? s$2[0] : s$2[i$2 + e]), l && E$1.setState("value", l.getAttribute(T));
+	}
+	function re$1(e) {
+		let a$1 = M$1(), s$2 = a$1 == null ? void 0 : a$1.closest(N), i$2;
+		for (; s$2 && !i$2;) s$2 = e > 0 ? we(s$2, N) : De(s$2, N), i$2 = s$2 == null ? void 0 : s$2.querySelector(ce);
+		i$2 ? E$1.setState("value", i$2.getAttribute(T)) : Q(e);
+	}
+	let oe = () => X$2(V$1().length - 1), ie = (e) => {
+		e.preventDefault(), e.metaKey ? oe() : e.altKey ? re$1(1) : Q(1);
+	}, se = (e) => {
+		e.preventDefault(), e.metaKey ? X$2(0) : e.altKey ? re$1(-1) : Q(-1);
+	};
+	return import_react.createElement(Primitive$1.div, {
+		ref: o$1,
+		tabIndex: -1,
+		...O$1,
+		"cmdk-root": "",
+		onKeyDown: (e) => {
+			var s$2;
+			(s$2 = O$1.onKeyDown) == null || s$2.call(O$1, e);
+			let a$1 = e.nativeEvent.isComposing || e.keyCode === 229;
+			if (!(e.defaultPrevented || a$1)) switch (e.key) {
+				case "n":
+				case "j":
+					j && e.ctrlKey && ie(e);
+					break;
+				case "ArrowDown":
+					ie(e);
+					break;
+				case "p":
+				case "k":
+					j && e.ctrlKey && se(e);
+					break;
+				case "ArrowUp":
+					se(e);
+					break;
+				case "Home":
+					e.preventDefault(), X$2(0);
+					break;
+				case "End":
+					e.preventDefault(), oe();
+					break;
+				case "Enter": {
+					e.preventDefault();
+					let i$2 = M$1();
+					if (i$2) {
+						let l = new Event(Z);
+						i$2.dispatchEvent(l);
+					}
+				}
+			}
+		}
+	}, import_react.createElement("label", {
+		"cmdk-label": "",
+		htmlFor: U$2.inputId,
+		id: U$2.labelId,
+		style: Te
+	}, b$1), B(r$2, (e) => import_react.createElement(de.Provider, { value: E$1 }, import_react.createElement(ue.Provider, { value: U$2 }, e))));
+}), he = import_react.forwardRef((r$2, o$1) => {
+	var _$1, I$1;
+	let n$1 = useId(), u$1 = import_react.useRef(null), c = import_react.useContext(fe), d = K(), f = pe(r$2), p$1 = (I$1 = (_$1 = f.current) == null ? void 0 : _$1.forceMount) != null ? I$1 : c == null ? void 0 : c.forceMount;
+	k(() => {
+		if (!p$1) return d.item(n$1, c == null ? void 0 : c.id);
+	}, [p$1]);
+	let b$1 = ve(n$1, u$1, [
+		r$2.value,
+		r$2.children,
+		u$1
+	], r$2.keywords), m$1 = ee(), R = P((v) => v.value && v.value === b$1.current), x$1 = P((v) => p$1 || d.filter() === !1 ? !0 : v.search ? v.filtered.items.get(n$1) > 0 : !0);
+	import_react.useEffect(() => {
+		let v = u$1.current;
+		if (!(!v || r$2.disabled)) return v.addEventListener(Z, C), () => v.removeEventListener(Z, C);
+	}, [
+		x$1,
+		r$2.onSelect,
+		r$2.disabled
+	]);
+	function C() {
+		var v, E$1;
+		S(), (E$1 = (v = f.current).onSelect) == null || E$1.call(v, b$1.current);
+	}
+	function S() {
+		m$1.setState("value", b$1.current, !0);
+	}
+	if (!x$1) return null;
+	let { disabled: A, value: ge, onSelect: j, forceMount: O$1, keywords: $$1, ...q } = r$2;
+	return import_react.createElement(Primitive$1.div, {
+		ref: composeRefs(u$1, o$1),
+		...q,
+		id: n$1,
+		"cmdk-item": "",
+		role: "option",
+		"aria-disabled": !!A,
+		"aria-selected": !!R,
+		"data-disabled": !!A,
+		"data-selected": !!R,
+		onPointerMove: A || d.getDisablePointerSelection() ? void 0 : S,
+		onClick: A ? void 0 : C
+	}, r$2.children);
+}), Ee = import_react.forwardRef((r$2, o$1) => {
+	let { heading: n$1, children: u$1, forceMount: c, ...d } = r$2, f = useId(), p$1 = import_react.useRef(null), b$1 = import_react.useRef(null), m$1 = useId(), R = K(), x$1 = P((S) => c || R.filter() === !1 ? !0 : S.search ? S.filtered.groups.has(f) : !0);
+	k(() => R.group(f), []), ve(f, p$1, [
+		r$2.value,
+		r$2.heading,
+		b$1
+	]);
+	let C = import_react.useMemo(() => ({
+		id: f,
+		forceMount: c
+	}), [c]);
+	return import_react.createElement(Primitive$1.div, {
+		ref: composeRefs(p$1, o$1),
+		...d,
+		"cmdk-group": "",
+		role: "presentation",
+		hidden: x$1 ? void 0 : !0
+	}, n$1 && import_react.createElement("div", {
+		ref: b$1,
+		"cmdk-group-heading": "",
+		"aria-hidden": !0,
+		id: m$1
+	}, n$1), B(r$2, (S) => import_react.createElement("div", {
+		"cmdk-group-items": "",
+		role: "group",
+		"aria-labelledby": n$1 ? m$1 : void 0
+	}, import_react.createElement(fe.Provider, { value: C }, S))));
+}), ye = import_react.forwardRef((r$2, o$1) => {
+	let { alwaysRender: n$1, ...u$1 } = r$2, c = import_react.useRef(null), d = P((f) => !f.search);
+	return !n$1 && !d ? null : import_react.createElement(Primitive$1.div, {
+		ref: composeRefs(c, o$1),
+		...u$1,
+		"cmdk-separator": "",
+		role: "separator"
+	});
+}), Se = import_react.forwardRef((r$2, o$1) => {
+	let { onValueChange: n$1, ...u$1 } = r$2, c = r$2.value != null, d = ee(), f = P((m$1) => m$1.search), p$1 = P((m$1) => m$1.selectedItemId), b$1 = K();
+	return import_react.useEffect(() => {
+		r$2.value != null && d.setState("search", r$2.value);
+	}, [r$2.value]), import_react.createElement(Primitive$1.input, {
+		ref: o$1,
+		...u$1,
+		"cmdk-input": "",
+		autoComplete: "off",
+		autoCorrect: "off",
+		spellCheck: !1,
+		"aria-autocomplete": "list",
+		role: "combobox",
+		"aria-expanded": !0,
+		"aria-controls": b$1.listId,
+		"aria-labelledby": b$1.labelId,
+		"aria-activedescendant": p$1,
+		id: b$1.inputId,
+		type: "text",
+		value: c ? r$2.value : f,
+		onChange: (m$1) => {
+			c || d.setState("search", m$1.target.value), n$1?.(m$1.target.value);
+		}
+	});
+}), Ce = import_react.forwardRef((r$2, o$1) => {
+	let { children: n$1, label: u$1 = "Suggestions", ...c } = r$2, d = import_react.useRef(null), f = import_react.useRef(null), p$1 = P((m$1) => m$1.selectedItemId), b$1 = K();
+	return import_react.useEffect(() => {
+		if (f.current && d.current) {
+			let m$1 = f.current, R = d.current, x$1, C = new ResizeObserver(() => {
+				x$1 = requestAnimationFrame(() => {
+					let S = m$1.offsetHeight;
+					R.style.setProperty("--cmdk-list-height", S.toFixed(1) + "px");
+				});
+			});
+			return C.observe(m$1), () => {
+				cancelAnimationFrame(x$1), C.unobserve(m$1);
+			};
+		}
+	}, []), import_react.createElement(Primitive$1.div, {
+		ref: composeRefs(d, o$1),
+		...c,
+		"cmdk-list": "",
+		role: "listbox",
+		tabIndex: -1,
+		"aria-activedescendant": p$1,
+		"aria-label": u$1,
+		id: b$1.listId
+	}, B(r$2, (m$1) => import_react.createElement("div", {
+		ref: composeRefs(f, b$1.listInnerRef),
+		"cmdk-list-sizer": ""
+	}, m$1)));
+}), xe = import_react.forwardRef((r$2, o$1) => {
+	let { open: n$1, onOpenChange: u$1, overlayClassName: c, contentClassName: d, container: f, ...p$1 } = r$2;
+	return import_react.createElement(Root$4, {
+		open: n$1,
+		onOpenChange: u$1
+	}, import_react.createElement(Portal$4, { container: f }, import_react.createElement(Overlay, {
+		"cmdk-overlay": "",
+		className: c
+	}), import_react.createElement(Content$1, {
+		"aria-label": r$2.label,
+		"cmdk-dialog": "",
+		className: d
+	}, import_react.createElement(me, {
+		ref: o$1,
+		...p$1
+	}))));
+}), Ie = import_react.forwardRef((r$2, o$1) => P((u$1) => u$1.filtered.count === 0) ? import_react.createElement(Primitive$1.div, {
+	ref: o$1,
+	...r$2,
+	"cmdk-empty": "",
+	role: "presentation"
+}) : null), Pe = import_react.forwardRef((r$2, o$1) => {
+	let { progress: n$1, children: u$1, label: c = "Loading...", ...d } = r$2;
+	return import_react.createElement(Primitive$1.div, {
+		ref: o$1,
+		...d,
+		"cmdk-loading": "",
+		role: "progressbar",
+		"aria-valuenow": n$1,
+		"aria-valuemin": 0,
+		"aria-valuemax": 100,
+		"aria-label": c
+	}, B(r$2, (f) => import_react.createElement("div", { "aria-hidden": !0 }, f)));
+}), _e = Object.assign(me, {
+	List: Ce,
+	Item: he,
+	Input: Se,
+	Group: Ee,
+	Separator: ye,
+	Dialog: xe,
+	Empty: Ie,
+	Loading: Pe
+});
+function we(r$2, o$1) {
+	let n$1 = r$2.nextElementSibling;
+	for (; n$1;) {
+		if (n$1.matches(o$1)) return n$1;
+		n$1 = n$1.nextElementSibling;
+	}
+}
+function De(r$2, o$1) {
+	let n$1 = r$2.previousElementSibling;
+	for (; n$1;) {
+		if (n$1.matches(o$1)) return n$1;
+		n$1 = n$1.previousElementSibling;
+	}
+}
+function pe(r$2) {
+	let o$1 = import_react.useRef(r$2);
+	return k(() => {
+		o$1.current = r$2;
+	}), o$1;
+}
+var k = typeof window == "undefined" ? import_react.useEffect : import_react.useLayoutEffect;
+function L(r$2) {
+	let o$1 = import_react.useRef();
+	return o$1.current === void 0 && (o$1.current = r$2()), o$1;
+}
+function P(r$2) {
+	let o$1 = ee(), n$1 = () => r$2(o$1.snapshot());
+	return import_react.useSyncExternalStore(o$1.subscribe, n$1, n$1);
+}
+function ve(r$2, o$1, n$1, u$1 = []) {
+	let c = import_react.useRef(), d = K();
+	return k(() => {
+		var b$1;
+		let f = (() => {
+			var m$1;
+			for (let R of n$1) {
+				if (typeof R == "string") return R.trim();
+				if (typeof R == "object" && "current" in R) return R.current ? (m$1 = R.current.textContent) == null ? void 0 : m$1.trim() : c.current;
+			}
+		})(), p$1 = u$1.map((m$1) => m$1.trim());
+		d.value(r$2, f, p$1), (b$1 = o$1.current) == null || b$1.setAttribute(T, f), c.current = f;
+	}), c;
+}
+var ke = () => {
+	let [r$2, o$1] = import_react.useState(), n$1 = L(() => /* @__PURE__ */ new Map());
+	return k(() => {
+		n$1.current.forEach((u$1) => u$1()), n$1.current = /* @__PURE__ */ new Map();
+	}, [r$2]), (u$1, c) => {
+		n$1.current.set(u$1, c), o$1({});
+	};
+};
+function Me(r$2) {
+	let o$1 = r$2.type;
+	return typeof o$1 == "function" ? o$1(r$2.props) : "render" in o$1 ? o$1.render(r$2.props) : r$2;
+}
+function B({ asChild: r$2, children: o$1 }, n$1) {
+	return r$2 && import_react.isValidElement(o$1) ? import_react.cloneElement(Me(o$1), { ref: o$1.ref }, n$1(o$1.props.children)) : n$1(o$1);
+}
+var Te = {
+	position: "absolute",
+	width: "1px",
+	height: "1px",
+	padding: "0",
+	margin: "-1px",
+	overflow: "hidden",
+	clip: "rect(0, 0, 0, 0)",
+	whiteSpace: "nowrap",
+	borderWidth: "0"
+};
+var Command = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e, {
+	ref,
+	className: cn("flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground", className),
+	...props
+}));
+Command.displayName = _e.displayName;
+var CommandInput = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	className: "flex items-center border-b px-3",
+	"cmdk-input-wrapper": "",
+	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "mr-2 h-4 w-4 shrink-0 opacity-50" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Input, {
+		ref,
+		className: cn("flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50", className),
+		...props
+	})]
+}));
+CommandInput.displayName = _e.Input.displayName;
+var CommandList = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.List, {
+	ref,
+	className: cn("max-h-[300px] overflow-y-auto overflow-x-hidden", className),
+	...props
+}));
+CommandList.displayName = _e.List.displayName;
+var CommandEmpty = import_react.forwardRef((props, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Empty, {
+	ref,
+	className: "py-6 text-center text-sm",
+	...props
+}));
+CommandEmpty.displayName = _e.Empty.displayName;
+var CommandGroup = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Group, {
+	ref,
+	className: cn("overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground", className),
+	...props
+}));
+CommandGroup.displayName = _e.Group.displayName;
+var CommandSeparator = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Separator, {
+	ref,
+	className: cn("-mx-1 h-px bg-border", className),
+	...props
+}));
+CommandSeparator.displayName = _e.Separator.displayName;
+var CommandItem = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(_e.Item, {
+	ref,
+	className: cn("relative flex cursor-default gap-2 select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none data-[disabled=true]:pointer-events-none data-[selected='true']:bg-accent data-[selected=true]:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0", className),
+	...props
+}));
+CommandItem.displayName = _e.Item.displayName;
+var CommandShortcut = ({ className, ...props }) => {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		className: cn("ml-auto text-xs tracking-widest text-muted-foreground", className),
+		...props
+	});
+};
+CommandShortcut.displayName = "CommandShortcut";
 var POPOVER_NAME = "Popover";
 var [createPopoverContext, createPopoverScope] = createContextScope(POPOVER_NAME, [createPopperScope]);
 var usePopperScope = createPopperScope();
@@ -39415,6 +39947,329 @@ var PopoverContent = import_react.forwardRef(({ className, align = "center", sid
 	...props
 }) }));
 PopoverContent.displayName = Content2$1.displayName;
+function OrderForm() {
+	const navigate = useNavigate();
+	const { id } = useParams();
+	const { addOrder, updateOrder, orders } = orderStore_default();
+	const { customers } = useCustomerStore();
+	const { currentUser } = useUserStore();
+	const { t: t$1 } = useLanguage();
+	const isEdit = !!id;
+	const existingOrder = orders.find((o$1) => o$1.id === id);
+	const form = useForm({
+		resolver: a((0, import_react.useMemo)(() => object({
+			internal_id: string().min(1, t$1("validation.required")),
+			customer_id: string().min(1, t$1("order_form.select_customer_required")),
+			invoice_no: string().min(1, t$1("validation.required")),
+			order_date: string().min(1, t$1("validation.required")),
+			total_value: number().min(0, t$1("validation.positive")),
+			currency: _enum(["USD", "RMB"]),
+			status: _enum([
+				"Awaiting Payment",
+				"In Production",
+				"Shipped",
+				"Finished",
+				"Paid Total",
+				"Paid Partial"
+			]),
+			invoice_attachment: object({
+				name: string(),
+				url: string(),
+				type: string()
+			}).optional()
+		}), [t$1])),
+		defaultValues: {
+			internal_id: "",
+			customer_id: "",
+			invoice_no: "",
+			order_date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
+			total_value: 0,
+			currency: "USD",
+			status: "Awaiting Payment",
+			invoice_attachment: void 0
+		}
+	});
+	(0, import_react.useEffect)(() => {
+		if (isEdit && existingOrder) form.reset({
+			internal_id: existingOrder.internal_id,
+			customer_id: existingOrder.customer_id || "",
+			invoice_no: existingOrder.invoice_no,
+			order_date: existingOrder.order_date,
+			total_value: existingOrder.total_value,
+			currency: existingOrder.currency,
+			status: existingOrder.status,
+			invoice_attachment: existingOrder.invoice_attachment
+		});
+	}, [
+		isEdit,
+		existingOrder,
+		form
+	]);
+	if (currentUser?.role === "Staff") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex flex-col items-center justify-center h-[50vh] gap-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+				className: "text-2xl font-bold",
+				children: t$1("order_form.access_denied")
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-muted-foreground",
+				children: t$1("order_form.access_denied_msg")
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				onClick: () => navigate("/orders-amount"),
+				children: t$1("common.back")
+			})
+		]
+	});
+	const onSubmit = (data) => {
+		const customer = customers.find((c) => c.id === data.customer_id);
+		const customerName = customer ? customer.name : "Unknown";
+		if (isEdit && id) {
+			updateOrder(id, {
+				...data,
+				customer_name: customerName
+			});
+			toast.success(t$1("order_form.success_update"));
+		} else {
+			addOrder({
+				...data,
+				customer_name: customerName,
+				customer_payments: [],
+				suppliers: []
+			});
+			toast.success(t$1("order_form.success_create"));
+		}
+		navigate("/orders-amount");
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "max-w-2xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex items-center gap-4",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				variant: "ghost",
+				size: "icon",
+				onClick: () => navigate(-1),
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-5 w-5" })
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+				className: "text-2xl font-bold",
+				children: isEdit ? t$1("order_form.title_edit") : t$1("order_form.title_new")
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-muted-foreground",
+				children: t$1("order_form.subtitle")
+			})] })]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
+			...form,
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+				onSubmit: form.handleSubmit(onSubmit),
+				className: "space-y-6",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: t$1("order_form.general_data") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: t$1("order_form.identification") })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+					className: "grid gap-6",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "internal_id",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.internal_id") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										placeholder: "ORD-000",
+										...field
+									}) }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "order_date",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.order_date") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										type: "date",
+										...field
+									}) }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+							control: form.control,
+							name: "customer_id",
+							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, {
+								className: "flex flex-col",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.customer_name") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popover, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverTrigger, {
+										asChild: true,
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+											variant: "outline",
+											role: "combobox",
+											className: cn("w-full justify-between", !field.value && "text-muted-foreground"),
+											children: [field.value ? customers.find((customer) => customer.id === field.value)?.name : t$1("customers.select_customer"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronsUpDown, { className: "ml-2 h-4 w-4 shrink-0 opacity-50" })]
+										}) })
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContent, {
+										className: "w-[400px] p-0",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Command, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CommandInput, { placeholder: t$1("common.search") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CommandList, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CommandEmpty, { children: t$1("customers.no_customers") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CommandGroup, { children: customers.map((customer) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CommandItem, {
+											value: customer.name,
+											onSelect: () => {
+												form.setValue("customer_id", customer.id);
+											},
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: cn("mr-2 h-4 w-4", customer.id === field.value ? "opacity-100" : "opacity-0") }), customer.name]
+										}, customer.id)) })] })] })
+									})] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								]
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "invoice_no",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.invoice_no") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										placeholder: "INV-2024-...",
+										...field
+									}) }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "invoice_attachment",
+								render: ({ field: { value, onChange, ...fieldProps } }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.invoice_attachment") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "space-y-2",
+										children: !value ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+											...fieldProps,
+											type: "file",
+											accept: ".pdf,.png,.jpg,.jpeg",
+											className: "cursor-pointer file:text-foreground",
+											onChange: (e) => {
+												const file = e.target.files?.[0];
+												if (file) {
+													const reader = new FileReader();
+													reader.onloadend = () => {
+														onChange({
+															name: file.name,
+															url: reader.result,
+															type: file.type
+														});
+													};
+													reader.readAsDataURL(file);
+												}
+											}
+										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 p-2 bg-muted/50 rounded-md border border-dashed border-primary/20",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Paperclip, { className: "h-4 w-4 text-primary" }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "flex-1 truncate text-sm font-medium",
+													children: value.name
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+													type: "button",
+													variant: "ghost",
+													size: "icon",
+													className: "h-8 w-8 text-muted-foreground hover:text-destructive",
+													onClick: () => onChange(void 0),
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
+												})
+											]
+										})
+									}) }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-4 items-end",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "total_value",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.order_value") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "relative",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+											type: "number",
+											step: "0.01",
+											...field
+										})
+									}) }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "currency",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("common.currency") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+										onValueChange: field.onChange,
+										defaultValue: field.value,
+										value: field.value,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Select" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "USD",
+											children: "USD ($)"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "RMB",
+											children: "RMB (¥)"
+										})] })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+							control: form.control,
+							name: "status",
+							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.initial_status") }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+									onValueChange: field.onChange,
+									defaultValue: field.value,
+									value: field.value,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Select" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Awaiting Payment",
+											children: t$1("status.awaiting_payment")
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "In Production",
+											children: t$1("status.in_production")
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Shipped",
+											children: t$1("status.shipped")
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Finished",
+											children: t$1("status.finished")
+										})
+									] })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+							] })
+						})
+					]
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex justify-end gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						type: "button",
+						variant: "outline",
+						onClick: () => navigate(-1),
+						children: t$1("common.cancel")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						type: "submit",
+						className: "min-w-[150px]",
+						children: t$1("common.save")
+					})]
+				})]
+			})
+		})]
+	});
+}
 function tzName(timeZone, date$2, format$1 = "long") {
 	return new Intl.DateTimeFormat("en-US", {
 		hour: "numeric",
@@ -42330,25 +43185,25 @@ function DayPicker(initialProps) {
 		nextMonth,
 		onNextClick
 	]);
-	const handleDayClick = (0, import_react.useCallback)((day, m) => (e) => {
+	const handleDayClick = (0, import_react.useCallback)((day, m$1) => (e) => {
 		e.preventDefault();
 		e.stopPropagation();
 		setFocused(day);
-		if (m.disabled) return;
-		select?.(day.date, m, e);
-		onDayClick?.(day.date, m, e);
+		if (m$1.disabled) return;
+		select?.(day.date, m$1, e);
+		onDayClick?.(day.date, m$1, e);
 	}, [
 		select,
 		onDayClick,
 		setFocused
 	]);
-	const handleDayFocus = (0, import_react.useCallback)((day, m) => (e) => {
+	const handleDayFocus = (0, import_react.useCallback)((day, m$1) => (e) => {
 		setFocused(day);
-		onDayFocus?.(day.date, m, e);
+		onDayFocus?.(day.date, m$1, e);
 	}, [onDayFocus, setFocused]);
-	const handleDayBlur = (0, import_react.useCallback)((day, m) => (e) => {
+	const handleDayBlur = (0, import_react.useCallback)((day, m$1) => (e) => {
 		blur();
-		onDayBlur?.(day.date, m, e);
+		onDayBlur?.(day.date, m$1, e);
 	}, [blur, onDayBlur]);
 	const handleDayKeyDown = (0, import_react.useCallback)((day, modifiers) => (e) => {
 		const keyMap = {
@@ -42748,7 +43603,7 @@ function OrderReports() {
 		years.add((/* @__PURE__ */ new Date()).getFullYear().toString());
 		orders.forEach((o$1) => {
 			if (o$1.order_date) years.add(o$1.order_date.split("-")[0]);
-			o$1.customer_payments.forEach((p) => p.date && years.add(p.date.split("-")[0]));
+			o$1.customer_payments.forEach((p$1) => p$1.date && years.add(p$1.date.split("-")[0]));
 		});
 		return Array.from(years).sort().reverse();
 	}, [orders]);
@@ -42851,13 +43706,13 @@ function OrderReports() {
 				}
 			}
 			order.suppliers.forEach((supplier) => {
-				supplier.payments.forEach((p) => {
-					if (!p.date) return;
-					const date$2 = parseISO(p.date);
+				supplier.payments.forEach((p$1) => {
+					if (!p$1.date) return;
+					const date$2 = parseISO(p$1.date);
 					if (isValid(date$2)) {
 						const entry = getEntry(date$2);
 						if (entry) {
-							const amountRMB = p.currency === "RMB" ? p.amount : p.amount * (p.exchange_rate || 7.2);
+							const amountRMB = p$1.currency === "RMB" ? p$1.amount : p$1.amount * (p$1.exchange_rate || 7.2);
 							entry.expensesRMB += amountRMB;
 						}
 					}
@@ -42964,10 +43819,10 @@ function OrderReports() {
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 								value: selectedMonth,
 								onValueChange: setSelectedMonth,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: monthNames.map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-									value: m.value,
-									children: m.label
-								}, m.value)) })]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: monthNames.map((m$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+									value: m$1.value,
+									children: m$1.label
+								}, m$1.value)) })]
 							})]
 						}),
 						filterType === "range" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -42978,10 +43833,10 @@ function OrderReports() {
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 								value: rangeStartMonth,
 								onValueChange: setRangeStartMonth,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: monthNames.map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-									value: m.value,
-									children: m.label
-								}, m.value)) })]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: monthNames.map((m$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+									value: m$1.value,
+									children: m$1.label
+								}, m$1.value)) })]
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-2 min-w-[120px]",
@@ -42991,10 +43846,10 @@ function OrderReports() {
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 								value: rangeEndMonth,
 								onValueChange: setRangeEndMonth,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: monthNames.map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-									value: m.value,
-									children: m.label
-								}, m.value)) })]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: monthNames.map((m$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+									value: m$1.value,
+									children: m$1.label
+								}, m$1.value)) })]
 							})]
 						})] }),
 						filterType === "custom" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -43746,15 +44601,15 @@ function CategoryDetail() {
 	const formatFileSize = (bytes) => {
 		if (!bytes) return "-";
 		if (bytes === 0) return "0 Bytes";
-		const k = 1024;
+		const k$2 = 1024;
 		const sizes = [
 			"Bytes",
 			"KB",
 			"MB",
 			"GB"
 		];
-		const i$2 = Math.floor(Math.log(bytes) / Math.log(k));
-		return parseFloat((bytes / Math.pow(k, i$2)).toFixed(2)) + " " + sizes[i$2];
+		const i$2 = Math.floor(Math.log(bytes) / Math.log(k$2));
+		return parseFloat((bytes / Math.pow(k$2, i$2)).toFixed(2)) + " " + sizes[i$2];
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-6 animate-in fade-in duration-500",
@@ -44069,7 +44924,7 @@ function UserManagement() {
 	});
 	const handleOpen = (userId) => {
 		if (userId) {
-			const user = users.find((u) => u.id === userId);
+			const user = users.find((u$1) => u$1.id === userId);
 			if (user) {
 				setEditingUser(userId);
 				setFormData({
@@ -44352,6 +45207,882 @@ function ActivityLogs() {
 		})]
 	});
 }
+function CustomerList() {
+	const { customers } = useCustomerStore();
+	const { orders } = useOrderStore();
+	const { t: t$1 } = useLanguage();
+	const navigate = useNavigate();
+	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
+	const filteredCustomers = customers.filter((c) => c.name.toLowerCase().includes(searchQuery.toLowerCase()) || c.company_name?.toLowerCase().includes(searchQuery.toLowerCase()) || c.contact_name?.toLowerCase().includes(searchQuery.toLowerCase()));
+	const getCustomerStats = (customerId) => {
+		const customerOrders = orders.filter((o$1) => o$1.customer_id === customerId);
+		const totalOrders = customerOrders.length;
+		const totalValueUSD = customerOrders.reduce((sum, o$1) => sum + (o$1.currency === "USD" ? o$1.total_value : o$1.total_value / 7.2), 0);
+		const totalReceivedUSD = customerOrders.reduce((sum, o$1) => {
+			return sum + o$1.customer_payments.reduce((pSum, p$1) => {
+				if (p$1.currency === "USD") return pSum + p$1.amount;
+				return pSum + p$1.amount / (p$1.exchange_rate || 7.2);
+			}, 0);
+		}, 0);
+		return {
+			totalOrders,
+			totalValueUSD,
+			outstandingBalanceUSD: Math.max(0, totalValueUSD - totalReceivedUSD)
+		};
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-6 animate-in fade-in duration-500",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col gap-4 md:flex-row md:items-center md:justify-between",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+					className: "text-3xl font-bold tracking-tight",
+					children: t$1("customers.title")
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-muted-foreground mt-1",
+					children: t$1("customers.subtitle")
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						to: "/customers/reports",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							variant: "outline",
+							children: t$1("customers.reports_title")
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						to: "/customers/new",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+							className: "gap-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
+								" ",
+								t$1("customers.new_customer")
+							]
+						})
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "flex items-center gap-2",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "relative flex-1 max-w-sm",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+						placeholder: t$1("common.search"),
+						className: "pl-9",
+						value: searchQuery,
+						onChange: (e) => setSearchQuery(e.target.value)
+					})]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "border rounded-lg bg-card shadow-sm overflow-hidden",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("customers.name") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("customers.company") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("customers.contact_name") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-center",
+						children: t$1("customers.total_orders")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
+						className: "text-right",
+						children: [t$1("customers.outstanding_balance"), " (USD)"]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-right",
+						children: t$1("common.actions")
+					})
+				] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: filteredCustomers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+					colSpan: 6,
+					className: "text-center py-8 text-muted-foreground",
+					children: t$1("customers.no_customers")
+				}) }) : filteredCustomers.map((customer) => {
+					const stats = getCustomerStats(customer.id);
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
+						className: "cursor-pointer hover:bg-muted/50",
+						onClick: () => navigate(`/customers/${customer.id}`),
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+								className: "font-semibold",
+								children: customer.name
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: customer.company_name || "-" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: customer.contact_name || "-" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+								className: "text-center",
+								children: stats.totalOrders
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+								className: `text-right font-mono ${stats.outstandingBalanceUSD > 0 ? "text-red-600" : "text-muted-foreground"}`,
+								children: [
+									"$",
+									" ",
+									stats.outstandingBalanceUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+								className: "text-right",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex justify-end gap-2",
+									onClick: (e) => e.stopPropagation(),
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+										variant: "ghost",
+										size: "icon",
+										onClick: () => navigate(`/customers/${customer.id}`),
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "h-4 w-4" })
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+										variant: "ghost",
+										size: "icon",
+										onClick: () => navigate(`/customers/${customer.id}/edit`),
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4" })
+									})]
+								})
+							})
+						]
+					}, customer.id);
+				}) })] })
+			})
+		]
+	});
+}
+function CustomerForm() {
+	const navigate = useNavigate();
+	const { id } = useParams();
+	const { addCustomer, updateCustomer, customers } = useCustomerStore();
+	const { t: t$1 } = useLanguage();
+	const isEdit = !!id;
+	const existingCustomer = customers.find((c) => c.id === id);
+	const form = useForm({
+		resolver: a(object({
+			name: string().min(1, t$1("validation.required")),
+			contact_name: string().optional(),
+			phone: string().optional(),
+			email: string().email().optional().or(literal("")),
+			company_name: string().optional(),
+			notes: string().optional()
+		})),
+		defaultValues: {
+			name: "",
+			contact_name: "",
+			phone: "",
+			email: "",
+			company_name: "",
+			notes: ""
+		}
+	});
+	(0, import_react.useEffect)(() => {
+		if (isEdit && existingCustomer) form.reset({
+			name: existingCustomer.name,
+			contact_name: existingCustomer.contact_name || "",
+			phone: existingCustomer.phone || "",
+			email: existingCustomer.email || "",
+			company_name: existingCustomer.company_name || "",
+			notes: existingCustomer.notes || ""
+		});
+	}, [
+		isEdit,
+		existingCustomer,
+		form
+	]);
+	const onSubmit = (data) => {
+		if (isEdit && id) {
+			updateCustomer(id, data);
+			toast.success(t$1("common.save"));
+		} else {
+			addCustomer(data);
+			toast.success(t$1("common.save"));
+		}
+		navigate("/customers");
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "max-w-2xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex items-center gap-4",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				variant: "ghost",
+				size: "icon",
+				onClick: () => navigate(-1),
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-5 w-5" })
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+				className: "text-2xl font-bold",
+				children: isEdit ? t$1("customers.edit_customer") : t$1("customers.new_customer")
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-muted-foreground",
+				children: t$1("customers.subtitle")
+			})] })]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
+			...form,
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+				onSubmit: form.handleSubmit(onSubmit),
+				className: "space-y-6",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: t$1("customers.new_customer") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: t$1("order_form.general_data") })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+					className: "grid gap-6",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+							control: form.control,
+							name: "name",
+							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("customers.name") }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									placeholder: "Ex: TechGiant",
+									...field
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+							] })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "contact_name",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("customers.contact_name") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										placeholder: "John Doe",
+										...field
+									}) }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "company_name",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("customers.company") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										placeholder: "TechGiant Inc.",
+										...field
+									}) }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "email",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("customers.email") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										type: "email",
+										placeholder: "john@example.com",
+										...field
+									}) }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "phone",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("customers.phone") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										placeholder: "+1 234 567 890",
+										...field
+									}) }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+							control: form.control,
+							name: "notes",
+							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("customers.notes") }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Textarea, {
+									placeholder: "...",
+									...field
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+							] })
+						})
+					]
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex justify-end gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						type: "button",
+						variant: "outline",
+						onClick: () => navigate(-1),
+						children: t$1("common.cancel")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						type: "submit",
+						className: "min-w-[150px]",
+						children: t$1("common.save")
+					})]
+				})]
+			})
+		})]
+	});
+}
+function CustomerDetail() {
+	const { id } = useParams();
+	const { customers, deleteCustomer } = useCustomerStore();
+	const { orders } = useOrderStore();
+	const { t: t$1 } = useLanguage();
+	const navigate = useNavigate();
+	const customer = customers.find((c) => c.id === id);
+	if (!customer) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex flex-col items-center justify-center h-[60vh] text-center",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+			className: "text-2xl font-bold mb-2",
+			children: t$1("customers.no_customers")
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			onClick: () => navigate("/customers"),
+			children: t$1("common.back")
+		})]
+	});
+	const handleDelete = () => {
+		if (confirm(t$1("common.warning"))) {
+			deleteCustomer(customer.id);
+			toast.success(t$1("common.delete"));
+			navigate("/customers");
+		}
+	};
+	const customerOrders = (0, import_react.useMemo)(() => orders.filter((o$1) => o$1.customer_id === customer.id), [orders, customer.id]);
+	const financialSummary = (0, import_react.useMemo)(() => {
+		let totalValueUSD = 0;
+		let totalReceivedUSD = 0;
+		let totalValueRMB = 0;
+		let totalReceivedRMB = 0;
+		customerOrders.forEach((order) => {
+			if (order.currency === "USD") {
+				totalValueUSD += order.total_value;
+				totalValueRMB += order.total_value * 7.2;
+			} else {
+				totalValueUSD += order.total_value / 7.2;
+				totalValueRMB += order.total_value;
+			}
+			const orderReceivedRMB = order.customer_payments.reduce((sum, p$1) => {
+				if (p$1.currency === "RMB") return sum + p$1.amount;
+				return sum + p$1.amount * (p$1.exchange_rate || 7.2);
+			}, 0);
+			const orderReceivedUSD = order.customer_payments.reduce((sum, p$1) => {
+				if (p$1.currency === "USD") return sum + p$1.amount;
+				return sum + p$1.amount / (p$1.exchange_rate || 7.2);
+			}, 0);
+			totalReceivedRMB += orderReceivedRMB;
+			totalReceivedUSD += orderReceivedUSD;
+		});
+		return {
+			totalValueUSD,
+			totalReceivedUSD,
+			balanceUSD: Math.max(0, totalValueUSD - totalReceivedUSD),
+			totalValueRMB,
+			totalReceivedRMB,
+			balanceRMB: Math.max(0, totalValueRMB - totalReceivedRMB)
+		};
+	}, [customerOrders]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-8 animate-in fade-in duration-500 pb-10",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col md:flex-row md:items-start justify-between gap-4 border-b pb-6",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-start gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						to: "/customers",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							variant: "ghost",
+							size: "icon",
+							className: "mt-1",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-5 w-5" })
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-3 mb-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+								className: "text-3xl font-bold tracking-tight",
+								children: customer.name
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Badge, {
+								variant: "outline",
+								className: "text-sm",
+								children: [
+									t$1("customers.created_at"),
+									": ",
+									customer.created_at
+								]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap gap-4 text-sm text-muted-foreground mt-2",
+							children: [
+								customer.company_name && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Building, { className: "h-3.5 w-3.5" }), customer.company_name]
+								}),
+								customer.email && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-3.5 w-3.5" }), customer.email]
+								}),
+								customer.phone && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, { className: "h-3.5 w-3.5" }), customer.phone]
+								})
+							]
+						}),
+						customer.notes && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-2 text-sm text-muted-foreground max-w-2xl",
+							children: customer.notes
+						})
+					] })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						to: `/customers/${customer.id}/edit`,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+							variant: "outline",
+							size: "sm",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4 mr-2" }),
+								" ",
+								t$1("common.edit")
+							]
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						variant: "destructive",
+						size: "sm",
+						onClick: handleDelete,
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4 mr-2" }),
+							" ",
+							t$1("common.delete")
+						]
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+				className: "text-xl font-semibold mb-4",
+				children: t$1("customers.financial_overview")
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid gap-4 md:grid-cols-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+						className: "bg-blue-50/50 border-blue-100",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+							className: "pb-2",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+								className: "text-sm font-medium uppercase text-blue-800",
+								children: t$1("customers.total_value")
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-2xl font-bold text-blue-900",
+							children: [
+								"$",
+								" ",
+								financialSummary.totalValueUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-xs text-muted-foreground mt-1",
+							children: [
+								"¥",
+								" ",
+								financialSummary.totalValueRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+							]
+						})] })]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+						className: "bg-green-50/50 border-green-100",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+							className: "pb-2",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+								className: "text-sm font-medium uppercase text-green-800",
+								children: t$1("customers.total_received")
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-2xl font-bold text-green-900",
+							children: [
+								"$",
+								" ",
+								financialSummary.totalReceivedUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-xs text-muted-foreground mt-1",
+							children: [
+								"¥",
+								" ",
+								financialSummary.totalReceivedRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+							]
+						})] })]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+						className: "bg-red-50/50 border-red-100",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+							className: "pb-2",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+								className: "text-sm font-medium uppercase text-red-800",
+								children: t$1("customers.outstanding_balance")
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-2xl font-bold text-red-900",
+							children: [
+								"$",
+								" ",
+								financialSummary.balanceUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-xs text-muted-foreground mt-1",
+							children: [
+								"¥",
+								" ",
+								financialSummary.balanceRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+							]
+						})] })]
+					})
+				]
+			})] }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center justify-between mb-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					className: "text-xl font-semibold",
+					children: t$1("customers.order_history")
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Badge, {
+					variant: "secondary",
+					children: [
+						customerOrders.length,
+						" ",
+						t$1("common.all")
+					]
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "rounded-md border bg-card",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("order_form.internal_id") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("order_form.order_date") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("order_form.invoice_no") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-right",
+						children: t$1("dashboard.total_value")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-right",
+						children: t$1("order_detail.amount_received")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-right",
+						children: t$1("order_detail.balance_due")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.status") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-right",
+						children: t$1("common.actions")
+					})
+				] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: customerOrders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+					colSpan: 8,
+					className: "text-center py-8 text-muted-foreground",
+					children: "No orders linked to this customer."
+				}) }) : customerOrders.map((order) => {
+					const currencySymbol = order.currency === "USD" ? "$" : "¥";
+					const totalReceived = order.customer_payments.reduce((acc, p$1) => {
+						if (p$1.currency === order.currency) return acc + p$1.amount;
+						const rate = p$1.exchange_rate || 7.2;
+						if (order.currency === "USD") return acc + p$1.amount / rate;
+						return acc + p$1.amount * rate;
+					}, 0);
+					const balance = Math.max(0, order.total_value - totalReceived);
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
+						className: "hover:bg-muted/50",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+								className: "font-medium",
+								children: order.internal_id
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: order.order_date }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: order.invoice_no }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+								className: "text-right font-mono",
+								children: [
+									currencySymbol,
+									" ",
+									order.total_value.toLocaleString()
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+								className: "text-right font-mono text-green-600",
+								children: [
+									currencySymbol,
+									" ",
+									totalReceived.toLocaleString(void 0, { maximumFractionDigits: 2 })
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+								className: "text-right font-mono text-red-600",
+								children: [
+									currencySymbol,
+									" ",
+									balance.toLocaleString(void 0, { maximumFractionDigits: 2 })
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+								variant: "outline",
+								children: t$1(`status.${order.status.toLowerCase().replace(/ /g, "_")}`)
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+								className: "text-right",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									variant: "ghost",
+									size: "sm",
+									asChild: true,
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+										to: `/orders-amount/${order.id}`,
+										children: t$1("common.details")
+									})
+								})
+							})
+						]
+					}, order.id);
+				}) })] })
+			})] })
+		]
+	});
+}
+function CustomerReports() {
+	const { customers } = useCustomerStore();
+	const { orders } = useOrderStore();
+	const { t: t$1 } = useLanguage();
+	const [selectedYear, setSelectedYear] = (0, import_react.useState)((/* @__PURE__ */ new Date()).getFullYear().toString());
+	const availableYears = (0, import_react.useMemo)(() => {
+		const years = /* @__PURE__ */ new Set();
+		years.add((/* @__PURE__ */ new Date()).getFullYear().toString());
+		orders.forEach((o$1) => {
+			if (o$1.order_date) years.add(o$1.order_date.split("-")[0]);
+		});
+		return Array.from(years).sort().reverse();
+	}, [orders]);
+	const reportData = (0, import_react.useMemo)(() => {
+		const interval = {
+			start: startOfYear(new Date(parseInt(selectedYear), 0, 1)),
+			end: endOfYear(new Date(parseInt(selectedYear), 0, 1))
+		};
+		return customers.map((customer) => {
+			const customerOrders = orders.filter((o$1) => {
+				if (o$1.customer_id !== customer.id) return false;
+				return isWithinInterval(parseISO(o$1.order_date), interval);
+			});
+			const totalOrders = customerOrders.length;
+			let totalValueUSD = 0;
+			let totalReceivedUSD = 0;
+			customerOrders.forEach((order) => {
+				const orderValueUSD = order.currency === "USD" ? order.total_value : order.total_value / 7.2;
+				const receivedUSD = order.customer_payments.reduce((sum, p$1) => {
+					if (p$1.currency === "USD") return sum + p$1.amount;
+					return sum + p$1.amount / (p$1.exchange_rate || 7.2);
+				}, 0);
+				totalValueUSD += orderValueUSD;
+				totalReceivedUSD += receivedUSD;
+			});
+			const outstandingUSD = Math.max(0, totalValueUSD - totalReceivedUSD);
+			return {
+				customer,
+				totalOrders,
+				totalValueUSD,
+				totalReceivedUSD,
+				outstandingUSD
+			};
+		}).sort((a$1, b$1) => b$1.totalValueUSD - a$1.totalValueUSD);
+	}, [
+		customers,
+		orders,
+		selectedYear
+	]);
+	const totals = reportData.reduce((acc, curr) => ({
+		orders: acc.orders + curr.totalOrders,
+		value: acc.value + curr.totalValueUSD,
+		received: acc.received + curr.totalReceivedUSD,
+		outstanding: acc.outstanding + curr.outstandingUSD
+	}), {
+		orders: 0,
+		value: 0,
+		received: 0,
+		outstanding: 0
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-6 animate-in fade-in duration-500 pb-10",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col gap-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						to: "/customers",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							variant: "ghost",
+							size: "icon",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-5 w-5" })
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+						className: "text-3xl font-bold tracking-tight",
+						children: t$1("customers.reports_title")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-muted-foreground",
+						children: t$1("customers.reports_subtitle")
+					})] })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-4 bg-card border p-4 rounded-lg",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "h-4 w-4 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "text-sm font-medium",
+							children: [t$1("reports.select_year"), ":"]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+						value: selectedYear,
+						onValueChange: setSelectedYear,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
+							className: "w-[120px]",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: availableYears.map((year) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+							value: year,
+							children: year
+						}, year)) })]
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid gap-4 md:grid-cols-4",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+						className: "bg-slate-50 border-slate-200",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+							className: "pb-2 p-4",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+								className: "text-xs uppercase text-slate-600",
+								children: t$1("reports.total_orders")
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+							className: "p-4 pt-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-2xl font-bold text-slate-900",
+								children: totals.orders
+							})
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+						className: "bg-blue-50 border-blue-200",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+							className: "pb-2 p-4",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardTitle, {
+								className: "text-xs uppercase text-blue-600",
+								children: [t$1("customers.total_value"), " (USD)"]
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+							className: "p-4 pt-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-2xl font-bold text-blue-900",
+								children: [
+									"$",
+									" ",
+									totals.value.toLocaleString(void 0, { maximumFractionDigits: 0 })
+								]
+							})
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+						className: "bg-green-50 border-green-200",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+							className: "pb-2 p-4",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardTitle, {
+								className: "text-xs uppercase text-green-600",
+								children: [t$1("customers.total_received"), " (USD)"]
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+							className: "p-4 pt-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-2xl font-bold text-green-900",
+								children: [
+									"$",
+									" ",
+									totals.received.toLocaleString(void 0, { maximumFractionDigits: 0 })
+								]
+							})
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+						className: "bg-red-50 border-red-200",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+							className: "pb-2 p-4",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardTitle, {
+								className: "text-xs uppercase text-red-600",
+								children: [t$1("customers.outstanding_balance"), " (USD)"]
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+							className: "p-4 pt-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-2xl font-bold text-red-900",
+								children: [
+									"$",
+									" ",
+									totals.outstanding.toLocaleString(void 0, { maximumFractionDigits: 0 })
+								]
+							})
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "border rounded-lg bg-card shadow-sm",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("customers.name") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-center",
+						children: t$1("customers.total_orders")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
+						className: "text-right",
+						children: [t$1("customers.total_value"), " (USD)"]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
+						className: "text-right",
+						children: [t$1("customers.total_received"), " (USD)"]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
+						className: "text-right",
+						children: [t$1("customers.outstanding_balance"), " (USD)"]
+					})
+				] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableBody, { children: [reportData.map((row) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+						className: "font-medium",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							to: `/customers/${row.customer.id}`,
+							className: "hover:underline hover:text-primary",
+							children: row.customer.name
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+						className: "text-center",
+						children: row.totalOrders
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+						className: "text-right font-mono",
+						children: [
+							"$",
+							" ",
+							row.totalValueUSD.toLocaleString(void 0, { maximumFractionDigits: 2 })
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+						className: "text-right font-mono text-green-600",
+						children: [
+							"$",
+							" ",
+							row.totalReceivedUSD.toLocaleString(void 0, { maximumFractionDigits: 2 })
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+						className: `text-right font-mono ${row.outstandingUSD > 0 ? "text-red-600 font-bold" : "text-muted-foreground"}`,
+						children: [
+							"$",
+							" ",
+							row.outstandingUSD.toLocaleString(void 0, { maximumFractionDigits: 2 })
+						]
+					})
+				] }, row.customer.id)), reportData.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+					colSpan: 5,
+					className: "text-center py-8 text-muted-foreground",
+					children: "No data for selected year."
+				}) })] })] })
+			})
+		]
+	});
+}
 var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 	future: {
 		v7_startTransition: false,
@@ -44391,6 +46122,26 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderForm, {})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+					path: "/customers",
+					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerList, {})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+					path: "/customers/new",
+					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerForm, {})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+					path: "/customers/reports",
+					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerReports, {})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+					path: "/customers/:id",
+					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerDetail, {})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+					path: "/customers/:id/edit",
+					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerForm, {})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 					path: "/products",
 					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductCategories, {})
 				}),
@@ -44416,4 +46167,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-Cemt1MEB.js.map
+//# sourceMappingURL=index-BToXXZz5.js.map

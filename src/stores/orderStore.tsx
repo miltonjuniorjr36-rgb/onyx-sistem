@@ -8,6 +8,7 @@ const MOCK_ORDERS: Order[] = [
   {
     id: '1',
     internal_id: 'ORD-001',
+    customer_id: 'c1', // Linked to TechGiant Solutions
     customer_name: 'TechGiant Solutions',
     invoice_no: 'INV-2024-001',
     order_date: '2024-01-15',
@@ -58,6 +59,7 @@ const MOCK_ORDERS: Order[] = [
   {
     id: '2',
     internal_id: 'ORD-002',
+    customer_id: 'c2', // Linked to Global Trade Ltd
     customer_name: 'Global Trade Ltd',
     invoice_no: 'INV-2024-002',
     order_date: '2024-02-10',

@@ -13,6 +13,10 @@ import ProductCategories from './pages/products/ProductCategories'
 import CategoryDetail from './pages/products/CategoryDetail'
 import UserManagement from './pages/users/UserManagement'
 import ActivityLogs from './pages/admin/ActivityLogs'
+import CustomerList from './pages/customers/CustomerList'
+import CustomerForm from './pages/customers/CustomerForm'
+import CustomerDetail from './pages/customers/CustomerDetail'
+import CustomerReports from './pages/customers/CustomerReports'
 import { LanguageProvider } from '@/contexts/LanguageContext'
 
 const App = () => (
@@ -39,6 +43,13 @@ const App = () => (
               element={<OrderDetail />}
             />
             <Route path="/orders-amount/:id/edit" element={<OrderForm />} />
+
+            {/* Customers Routes */}
+            <Route path="/customers" element={<CustomerList />} />
+            <Route path="/customers/new" element={<CustomerForm />} />
+            <Route path="/customers/reports" element={<CustomerReports />} />
+            <Route path="/customers/:id" element={<CustomerDetail />} />
+            <Route path="/customers/:id/edit" element={<CustomerForm />} />
 
             {/* Product Routes */}
             <Route path="/products" element={<ProductCategories />} />

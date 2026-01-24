@@ -303,7 +303,19 @@ export default function OrdersList() {
                         </div>
                       </TableCell>
                       <TableCell className="font-medium">
-                        {order.customer_name}
+                        {order.customer_id ? (
+                          <span
+                            className="hover:underline text-primary"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              navigate(`/customers/${order.customer_id}`)
+                            }}
+                          >
+                            {order.customer_name}
+                          </span>
+                        ) : (
+                          order.customer_name
+                        )}
                       </TableCell>
                       <TableCell className="text-muted-foreground text-sm">
                         {order.invoice_no}

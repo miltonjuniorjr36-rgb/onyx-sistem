@@ -47,7 +47,8 @@ export interface InvoiceAttachment {
 export interface Order {
   id: string
   internal_id: string
-  customer_name: string
+  customer_id?: string // Linked customer ID
+  customer_name: string // Snapshot of customer name (or fallback)
   invoice_no: string
   order_date: string
   total_value: number
@@ -58,6 +59,17 @@ export interface Order {
   invoice_attachment?: InvoiceAttachment
   fob_cost?: number
   fob_currency?: Currency
+}
+
+export interface Customer {
+  id: string
+  name: string // Non-translatable
+  contact_name?: string
+  phone?: string
+  email?: string
+  company_name?: string
+  notes?: string
+  created_at: string
 }
 
 export interface ProductCategory {

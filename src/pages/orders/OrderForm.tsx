@@ -1,9 +1,10 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
 import { useNavigate, useParams } from 'react-router-dom'
 import useOrderStore from '@/stores/orderStore'
+import { useCustomerStore } from '@/stores/customerStore'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -28,15 +29,30 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from '@/components/ui/command'
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover'
 import { toast } from 'sonner'
-import { ArrowLeft, Paperclip, X } from 'lucide-react'
+import { ArrowLeft, Paperclip, X, Check, ChevronsUpDown } from 'lucide-react'
 import { useUserStore } from '@/stores/userStore'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { cn } from '@/lib/utils'
 
 export default function OrderForm() {
   const navigate = useNavigate()
   const { id } = useParams()
   const { addOrder, updateOrder, orders } = useOrderStore()
+  const { customers } = useCustomerStore()
   const { currentUser } = useUserStore()
   const { t } = useLanguage()
 
@@ -48,7 +64,9 @@ export default function OrderForm() {
     () =>
       z.object({
         internal_id: z.string().min(1, t('validation.required')),
-        customer_name: z.string().min(1, t('validation.required')),
+        customer_id: z
+          .string()
+          .min(1, t('order_form.select_customer_required')),
         invoice_no: z.string().min(1, t('validation.required')),
         order_date: z.string().min(1, t('validation.required')),
         total_value: z.coerce.number().min(0, t('validation.positive')),
@@ -76,7 +94,7 @@ export default function OrderForm() {
     resolver: zodResolver(orderSchema),
     defaultValues: {
       internal_id: '',
-      customer_name: '',
+      customer_id: '',
       invoice_no: '',
       order_date: new Date().toISOString().split('T')[0],
       total_value: 0,
@@ -90,7 +108,7 @@ export default function OrderForm() {
     if (isEdit && existingOrder) {
       form.reset({
         internal_id: existingOrder.internal_id,
-        customer_name: existingOrder.customer_name,
+        customer_id: existingOrder.customer_id || '', // Fallback if no ID yet (should migrate)
         invoice_no: existingOrder.invoice_no,
         order_date: existingOrder.order_date,
         total_value: existingOrder.total_value,
@@ -117,12 +135,20 @@ export default function OrderForm() {
   }
 
   const onSubmit = (data: z.infer<typeof orderSchema>) => {
+    // Find customer name for caching
+    const customer = customers.find((c) => c.id === data.customer_id)
+    const customerName = customer ? customer.name : 'Unknown'
+
     if (isEdit && id) {
-      updateOrder(id, data)
+      updateOrder(id, {
+        ...data,
+        customer_name: customerName,
+      })
       toast.success(t('order_form.success_update'))
     } else {
       addOrder({
         ...data,
+        customer_name: customerName,
         customer_payments: [],
         suppliers: [],
       })
@@ -186,13 +212,62 @@ export default function OrderForm() {
 
               <FormField
                 control={form.control}
-                name="customer_name"
+                name="customer_id"
                 render={({ field }) => (
-                  <FormItem>
+                  <FormItem className="flex flex-col">
                     <FormLabel>{t('order_form.customer_name')}</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Ex: Client A" {...field} />
-                    </FormControl>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <FormControl>
+                          <Button
+                            variant="outline"
+                            role="combobox"
+                            className={cn(
+                              'w-full justify-between',
+                              !field.value && 'text-muted-foreground',
+                            )}
+                          >
+                            {field.value
+                              ? customers.find(
+                                  (customer) => customer.id === field.value,
+                                )?.name
+                              : t('customers.select_customer')}
+                            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                          </Button>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-[400px] p-0">
+                        <Command>
+                          <CommandInput placeholder={t('common.search')} />
+                          <CommandList>
+                            <CommandEmpty>
+                              {t('customers.no_customers')}
+                            </CommandEmpty>
+                            <CommandGroup>
+                              {customers.map((customer) => (
+                                <CommandItem
+                                  value={customer.name}
+                                  key={customer.id}
+                                  onSelect={() => {
+                                    form.setValue('customer_id', customer.id)
+                                  }}
+                                >
+                                  <Check
+                                    className={cn(
+                                      'mr-2 h-4 w-4',
+                                      customer.id === field.value
+                                        ? 'opacity-100'
+                                        : 'opacity-0',
+                                    )}
+                                  />
+                                  {customer.name}
+                                </CommandItem>
+                              ))}
+                            </CommandGroup>
+                          </CommandList>
+                        </Command>
+                      </PopoverContent>
+                    </Popover>
                     <FormMessage />
                   </FormItem>
                 )}

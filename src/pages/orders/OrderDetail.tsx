@@ -3,7 +3,14 @@ import useOrderStore from '@/stores/orderStore'
 import { useUserStore } from '@/stores/userStore'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { ArrowLeft, Trash2, Edit, Paperclip, Download } from 'lucide-react'
+import {
+  ArrowLeft,
+  Trash2,
+  Edit,
+  Paperclip,
+  Download,
+  User,
+} from 'lucide-react'
 import { ProfitSummary } from '@/components/orders/ProfitSummary'
 import { CustomerPaymentSection } from '@/components/orders/CustomerPaymentSection'
 import { SupplierSection } from '@/components/orders/SupplierSection'
@@ -80,8 +87,15 @@ export default function OrderDetail() {
           </Link>
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <h1 className="text-3xl font-bold tracking-tight text-foreground">
+              <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
                 {order.customer_name}
+                {order.customer_id && (
+                  <Link to={`/customers/${order.customer_id}`}>
+                    <Button variant="ghost" size="icon" className="h-6 w-6">
+                      <User className="h-4 w-4 text-muted-foreground" />
+                    </Button>
+                  </Link>
+                )}
               </h1>
               <Badge
                 variant="outline"
@@ -166,7 +180,18 @@ export default function OrderDetail() {
                 <span className="text-muted-foreground">
                   {t('dashboard.customer')}
                 </span>
-                <span className="font-medium">{order.customer_name}</span>
+                <span className="font-medium">
+                  {order.customer_id ? (
+                    <Link
+                      to={`/customers/${order.customer_id}`}
+                      className="text-primary hover:underline"
+                    >
+                      {order.customer_name}
+                    </Link>
+                  ) : (
+                    order.customer_name
+                  )}
+                </span>
               </div>
               <div className="flex justify-between py-2 border-b">
                 <span className="text-muted-foreground">
