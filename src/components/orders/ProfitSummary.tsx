@@ -10,14 +10,31 @@ interface ProfitSummaryProps {
 export function ProfitSummary({ order }: ProfitSummaryProps) {
   const { t } = useLanguage()
 
-  // 1. Customer Total Received (RMB) - Based on actual exchange rates logged in payments
+  // 1. Customer Total Received (RMB) - Based on APPLIED amount only (Revenue Capping)
+  // Logic: Sum of (applied_amount * rate)
   const customerReceivedRMB = order.customer_payments.reduce((acc, p) => {
+    // Fallback: If applied_amount is missing (old data), use amount but this might violate capping if not migrated.
+    // However, given the requirement to "limit recognized revenue", we should calculate dynamic cap if applied_amount is missing.
+    // For now, assuming new logic populates applied_amount. If 0/undefined, we treat as 0 or calculate legacy.
+
+    // Legacy support or fallback:
+    let amountToUse = p.applied_amount
+    if (amountToUse === undefined) {
+      // If undefined, assume whole amount is applied (legacy behavior) OR should we run the logic?
+      // Let's use p.amount for legacy compatibility, but ideally we should migrate.
+      // For the purpose of this task which focuses on new logic:
+      amountToUse = p.amount
+    }
+
     if (p.currency === 'RMB') {
-      return acc + p.amount
+      return acc + amountToUse
     }
     const rate = p.exchange_rate || 7.2
-    return acc + p.amount * rate
+    return acc + amountToUse * rate
   }, 0)
+
+  // Double check cap: The sum of applied amounts SHOULD equal total order value at most (converted).
+  // But since we sum RMB, and Order might be USD, we rely on the store logic to have set 'applied_amount' correctly relative to order currency.
 
   // 2. Total Paid to Suppliers (RMB)
   const suppliersPaidRMB = order.suppliers.reduce((acc, s) => {

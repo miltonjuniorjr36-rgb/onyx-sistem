@@ -18,6 +18,9 @@ export interface Payment {
   currency: Currency
   exchange_rate?: number
   note?: string
+  applied_amount?: number
+  excess_amount?: number
+  credit_id?: string
 }
 
 export interface ExtraCost {

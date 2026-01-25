@@ -15,6 +15,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_logs: {
+        Row: {
+          action: string | null
+          changes: Json | null
+          id: string
+          module: string | null
+          summary: string | null
+          target_id: string | null
+          target_name: string | null
+          timestamp: string
+          user_id: string | null
+          user_name: string | null
+          user_role: string | null
+        }
+        Insert: {
+          action?: string | null
+          changes?: Json | null
+          id?: string
+          module?: string | null
+          summary?: string | null
+          target_id?: string | null
+          target_name?: string | null
+          timestamp?: string
+          user_id?: string | null
+          user_name?: string | null
+          user_role?: string | null
+        }
+        Update: {
+          action?: string | null
+          changes?: Json | null
+          id?: string
+          module?: string | null
+          summary?: string | null
+          target_id?: string | null
+          target_name?: string | null
+          timestamp?: string
+          user_id?: string | null
+          user_name?: string | null
+          user_role?: string | null
+        }
+        Relationships: []
+      }
       customer_credits: {
         Row: {
           amount: number
@@ -59,6 +101,107 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      customers: {
+        Row: {
+          company_name: string | null
+          contact_name: string | null
+          created_at: string
+          email: string | null
+          id: string
+          name: string
+          notes: string | null
+          phone: string | null
+          updated_at: string
+        }
+        Insert: {
+          company_name?: string | null
+          contact_name?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          company_name?: string | null
+          contact_name?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      orders: {
+        Row: {
+          created_at: string
+          currency: string | null
+          customer_id: string | null
+          customer_name: string | null
+          customer_payments: Json | null
+          fob_cost: number | null
+          fob_currency: string | null
+          id: string
+          internal_id: string
+          invoice_attachment: Json | null
+          invoice_no: string
+          order_date: string | null
+          status: string | null
+          suppliers: Json | null
+          total_value: number | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          currency?: string | null
+          customer_id?: string | null
+          customer_name?: string | null
+          customer_payments?: Json | null
+          fob_cost?: number | null
+          fob_currency?: string | null
+          id?: string
+          internal_id: string
+          invoice_attachment?: Json | null
+          invoice_no: string
+          order_date?: string | null
+          status?: string | null
+          suppliers?: Json | null
+          total_value?: number | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string | null
+          customer_id?: string | null
+          customer_name?: string | null
+          customer_payments?: Json | null
+          fob_cost?: number | null
+          fob_currency?: string | null
+          id?: string
+          internal_id?: string
+          invoice_attachment?: Json | null
+          invoice_no?: string
+          order_date?: string | null
+          status?: string | null
+          suppliers?: Json | null
+          total_value?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'orders_customer_id_fkey'
+            columns: ['customer_id']
+            isOneToOne: false
+            referencedRelation: 'customers'
+            referencedColumns: ['id']
+          },
+        ]
       }
     }
     Views: {

@@ -34221,6 +34221,46 @@ const orderService = {
 		if (error) throw error;
 	}
 };
+const customerService = {
+	async fetchCustomers() {
+		const { data, error } = await supabase.from("customers").select("*").order("created_at", { ascending: false });
+		if (error) throw error;
+		return data;
+	},
+	async createCustomer(customer) {
+		const { data, error } = await supabase.from("customers").insert(customer).select().single();
+		if (error) throw error;
+		return data;
+	},
+	async updateCustomer(id, updates) {
+		const { data, error } = await supabase.from("customers").update(updates).eq("id", id).select().single();
+		if (error) throw error;
+		return data;
+	},
+	async deleteCustomer(id) {
+		const { error } = await supabase.from("customers").delete().eq("id", id);
+		if (error) throw error;
+	},
+	async fetchCredits() {
+		const { data, error } = await supabase.from("customer_credits").select("*").order("date", { ascending: false });
+		if (error) throw error;
+		return data;
+	},
+	async createCredit(credit) {
+		const { data, error } = await supabase.from("customer_credits").insert(credit).select().single();
+		if (error) throw error;
+		return data;
+	},
+	async updateCredit(id, updates) {
+		const { data, error } = await supabase.from("customer_credits").update(updates).eq("id", id).select().single();
+		if (error) throw error;
+		return data;
+	},
+	async deleteCredit(id) {
+		const { error } = await supabase.from("customer_credits").delete().eq("id", id);
+		if (error) throw error;
+	}
+};
 var OrderContext = (0, import_react.createContext)(void 0);
 const OrderProvider = ({ children }) => {
 	const [orders, setOrders] = (0, import_react.useState)([]);
@@ -34253,14 +34293,69 @@ const OrderProvider = ({ children }) => {
 			changes
 		});
 	};
+	const convertToOrderCurrency = (amount, paymentCurrency, orderCurrency, rate) => {
+		if (paymentCurrency === orderCurrency) return amount;
+		if (orderCurrency === "USD" && paymentCurrency === "RMB") return amount / (rate || 7.2);
+		if (orderCurrency === "RMB" && paymentCurrency === "USD") return amount * (rate || 7.2);
+		return amount;
+	};
+	const reconcilePayments = async (order, payments) => {
+		const sortedPayments = [...payments].sort((a$1, b$1) => a$1.date.localeCompare(b$1.date));
+		let runningAppliedTotalOrderCurrency = 0;
+		const reconciledPayments = [];
+		for (const p$1 of sortedPayments) {
+			const amountInOrderCurrency = convertToOrderCurrency(p$1.amount, p$1.currency, order.currency, p$1.exchange_rate || 7.2);
+			const spaceRemaining = Math.max(0, order.total_value - runningAppliedTotalOrderCurrency);
+			const appliedInOrderCurrency = Math.min(amountInOrderCurrency, spaceRemaining);
+			const ratio = amountInOrderCurrency > 0 ? appliedInOrderCurrency / amountInOrderCurrency : 0;
+			const applied = Number((p$1.amount * ratio).toFixed(2));
+			const excess = Number((p$1.amount - applied).toFixed(2));
+			runningAppliedTotalOrderCurrency += appliedInOrderCurrency;
+			const newPayment = {
+				...p$1,
+				applied_amount: applied,
+				excess_amount: excess
+			};
+			if (excess > 0) {
+				if (p$1.credit_id) try {
+					await customerService.updateCredit(p$1.credit_id, {
+						amount: excess,
+						currency: p$1.currency,
+						date: p$1.date,
+						notes: `Excess from order ${order.internal_id} (Invoice: ${order.invoice_no})`
+					});
+				} catch (e) {
+					console.error("Failed to update credit", e);
+				}
+				else if (order.customer_id) try {
+					const credit = await customerService.createCredit({
+						customer_id: order.customer_id,
+						amount: excess,
+						currency: p$1.currency,
+						date: p$1.date,
+						payment_method: "Order Overpayment",
+						notes: `Excess from order ${order.internal_id} (Invoice: ${order.invoice_no})`
+					});
+					newPayment.credit_id = credit.id;
+					logActivity("Create", "Credits", order.internal_id, credit.id, `Created credit of ${excess} ${p$1.currency} from order overpayment`);
+				} catch (e) {
+					console.error("Failed to create credit", e);
+				}
+			} else if (p$1.credit_id) try {
+				await customerService.deleteCredit(p$1.credit_id);
+				newPayment.credit_id = void 0;
+				logActivity("Delete", "Credits", order.internal_id, p$1.credit_id, `Removed credit from order ${order.internal_id} due to payment adjustment`);
+			} catch (e) {
+				console.error("Failed to delete credit", e);
+			}
+			reconciledPayments.push(newPayment);
+		}
+		return reconciledPayments;
+	};
 	const refreshOrderStatus = (order) => {
 		if (order.status === "Cancelled") return order;
 		const totalReceived = order.customer_payments.reduce((acc, p$1) => {
-			if (p$1.currency === order.currency) return acc + p$1.amount;
-			const rate = p$1.exchange_rate || 7.2;
-			if (order.currency === "USD" && p$1.currency === "RMB") return acc + p$1.amount / rate;
-			if (order.currency === "RMB" && p$1.currency === "USD") return acc + p$1.amount * rate;
-			return acc + p$1.amount;
+			return acc + convertToOrderCurrency(p$1.amount, p$1.currency, order.currency, p$1.exchange_rate || 7.2);
 		}, 0);
 		let newStatus = order.status;
 		if (totalReceived >= order.total_value - .01 && order.total_value > 0) newStatus = "Paid Total";
@@ -34299,6 +34394,7 @@ const OrderProvider = ({ children }) => {
 			...oldOrder,
 			...updatedOrder
 		};
+		if (updatedOrder.total_value !== void 0 && updatedOrder.total_value !== oldOrder.total_value) fullUpdatedOrder.customer_payments = await reconcilePayments(fullUpdatedOrder, fullUpdatedOrder.customer_payments);
 		const changes = calculateDiff(oldOrder, fullUpdatedOrder);
 		await persistOrderUpdate(fullUpdatedOrder, {
 			action: "Edit",
@@ -34312,6 +34408,9 @@ const OrderProvider = ({ children }) => {
 	const deleteOrder = async (id) => {
 		const order = orders.find((o$1) => o$1.id === id);
 		try {
+			if (order?.customer_payments) {
+				for (const p$1 of order.customer_payments) if (p$1.credit_id) await customerService.deleteCredit(p$1.credit_id);
+			}
 			await orderService.deleteOrder(id);
 			setOrders((prev) => prev.filter((o$1) => o$1.id !== id));
 			if (order) logActivity("Delete", "Orders", order.internal_id, id, `Deleted order ${order.internal_id}`);
@@ -34327,27 +34426,31 @@ const OrderProvider = ({ children }) => {
 			...payment,
 			id: Math.random().toString(36).substring(7)
 		};
-		await persistOrderUpdate(refreshOrderStatus({
+		const reconciledPayments = await reconcilePayments(order, [...order.customer_payments, newPayment]);
+		const updatedOrder = refreshOrderStatus({
 			...order,
-			customer_payments: [...order.customer_payments, newPayment]
-		}), {
+			customer_payments: reconciledPayments
+		});
+		const finalPayment = updatedOrder.customer_payments.find((p$1) => p$1.id === newPayment.id);
+		await persistOrderUpdate(updatedOrder, {
 			action: "Create",
 			module: "Payments",
 			targetName: `${order.internal_id} - Payment`,
 			targetId: newPayment.id,
-			summary: `Added payment of ${payment.amount} ${payment.currency} to ${order.internal_id}`
+			summary: `Added payment of ${payment.amount} ${payment.currency}` + (finalPayment?.excess_amount ? ` (${finalPayment.excess_amount} excess credited)` : "")
 		});
 	};
 	const updateCustomerPayment = async (orderId, paymentId, data) => {
 		const order = orders.find((o$1) => o$1.id === orderId);
 		if (!order) return;
 		const oldPayment = order.customer_payments.find((p$1) => p$1.id === paymentId);
+		const reconciledPayments = await reconcilePayments(order, order.customer_payments.map((p$1) => p$1.id === paymentId ? {
+			...p$1,
+			...data
+		} : p$1));
 		const updatedOrder = refreshOrderStatus({
 			...order,
-			customer_payments: order.customer_payments.map((p$1) => p$1.id === paymentId ? {
-				...p$1,
-				...data
-			} : p$1)
+			customer_payments: reconciledPayments
 		});
 		const newPayment = updatedOrder.customer_payments.find((p$1) => p$1.id === paymentId);
 		const changes = oldPayment && newPayment ? calculateDiff(oldPayment, newPayment) : void 0;
@@ -34364,9 +34467,11 @@ const OrderProvider = ({ children }) => {
 		const order = orders.find((o$1) => o$1.id === orderId);
 		if (!order) return;
 		const payment = order.customer_payments.find((p$1) => p$1.id === paymentId);
+		if (payment?.credit_id) await customerService.deleteCredit(payment.credit_id);
+		const reconciledPayments = await reconcilePayments(order, order.customer_payments.filter((p$1) => p$1.id !== paymentId));
 		await persistOrderUpdate(refreshOrderStatus({
 			...order,
-			customer_payments: order.customer_payments.filter((p$1) => p$1.id !== paymentId)
+			customer_payments: reconciledPayments
 		}), {
 			action: "Delete",
 			module: "Payments",
@@ -38580,46 +38685,6 @@ const useProductStore = () => {
 	const context = (0, import_react.useContext)(ProductContext);
 	if (!context) throw new Error("useProductStore must be used within a ProductProvider");
 	return context;
-};
-const customerService = {
-	async fetchCustomers() {
-		const { data, error } = await supabase.from("customers").select("*").order("created_at", { ascending: false });
-		if (error) throw error;
-		return data;
-	},
-	async createCustomer(customer) {
-		const { data, error } = await supabase.from("customers").insert(customer).select().single();
-		if (error) throw error;
-		return data;
-	},
-	async updateCustomer(id, updates) {
-		const { data, error } = await supabase.from("customers").update(updates).eq("id", id).select().single();
-		if (error) throw error;
-		return data;
-	},
-	async deleteCustomer(id) {
-		const { error } = await supabase.from("customers").delete().eq("id", id);
-		if (error) throw error;
-	},
-	async fetchCredits() {
-		const { data, error } = await supabase.from("customer_credits").select("*").order("date", { ascending: false });
-		if (error) throw error;
-		return data;
-	},
-	async createCredit(credit) {
-		const { data, error } = await supabase.from("customer_credits").insert(credit).select().single();
-		if (error) throw error;
-		return data;
-	},
-	async updateCredit(id, updates) {
-		const { data, error } = await supabase.from("customer_credits").update(updates).eq("id", id).select().single();
-		if (error) throw error;
-		return data;
-	},
-	async deleteCredit(id) {
-		const { error } = await supabase.from("customer_credits").delete().eq("id", id);
-		if (error) throw error;
-	}
 };
 var CustomerContext = (0, import_react.createContext)(void 0);
 const CustomerProvider = ({ children }) => {
@@ -44917,9 +44982,11 @@ function OrdersList() {
 function ProfitSummary({ order }) {
 	const { t: t$1 } = useLanguage();
 	const customerReceivedRMB = order.customer_payments.reduce((acc, p$1) => {
-		if (p$1.currency === "RMB") return acc + p$1.amount;
+		let amountToUse = p$1.applied_amount;
+		if (amountToUse === void 0) amountToUse = p$1.amount;
+		if (p$1.currency === "RMB") return acc + amountToUse;
 		const rate = p$1.exchange_rate || 7.2;
-		return acc + p$1.amount * rate;
+		return acc + amountToUse * rate;
 	}, 0);
 	const suppliersPaidRMB = order.suppliers.reduce((acc, s$2) => {
 		return acc + s$2.payments.reduce((pAcc, p$1) => {
@@ -45087,36 +45154,54 @@ var Label = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE
 }));
 Label.displayName = Root$1.displayName;
 function CustomerPaymentSection({ order }) {
-	const { addCustomerPayment, deleteCustomerPayment } = orderStore_default();
+	const { addCustomerPayment, deleteCustomerPayment, updateCustomerPayment } = orderStore_default();
 	const { currentUser } = useUserStore();
 	const { t: t$1 } = useLanguage();
 	const [isOpen, setIsOpen] = (0, import_react.useState)(false);
+	const [editingId, setEditingId] = (0, import_react.useState)(null);
 	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
-	const [newPayment, setNewPayment] = (0, import_react.useState)({
+	const [paymentForm, setPaymentForm] = (0, import_react.useState)({
 		date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
 		amount: "",
 		currency: "USD",
 		exchange_rate: "",
 		note: ""
 	});
-	const previewRMB = (parseFloat(newPayment.amount || "0") * parseFloat(newPayment.exchange_rate || "0")).toFixed(2);
-	const handleAdd = () => {
-		if (!newPayment.amount || !newPayment.exchange_rate) return;
-		addCustomerPayment(order.id, {
-			date: newPayment.date,
-			amount: parseFloat(newPayment.amount),
-			currency: newPayment.currency,
-			exchange_rate: parseFloat(newPayment.exchange_rate),
-			note: newPayment.note
-		});
-		setIsOpen(false);
-		setNewPayment({
+	const previewRMB = (parseFloat(paymentForm.amount || "0") * parseFloat(paymentForm.exchange_rate || "0")).toFixed(2);
+	const openAdd = () => {
+		setEditingId(null);
+		setPaymentForm({
 			date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
 			amount: "",
 			currency: "USD",
-			exchange_rate: newPayment.exchange_rate,
+			exchange_rate: "",
 			note: ""
 		});
+		setIsOpen(true);
+	};
+	const openEdit = (payment) => {
+		setEditingId(payment.id);
+		setPaymentForm({
+			date: payment.date,
+			amount: payment.amount.toString(),
+			currency: payment.currency,
+			exchange_rate: payment.exchange_rate?.toString() || "",
+			note: payment.note || ""
+		});
+		setIsOpen(true);
+	};
+	const handleSubmit = () => {
+		if (!paymentForm.amount || !paymentForm.exchange_rate) return;
+		const data = {
+			date: paymentForm.date,
+			amount: parseFloat(paymentForm.amount),
+			currency: paymentForm.currency,
+			exchange_rate: parseFloat(paymentForm.exchange_rate),
+			note: paymentForm.note
+		};
+		if (editingId) updateCustomerPayment(order.id, editingId, data);
+		else addCustomerPayment(order.id, data);
+		setIsOpen(false);
 	};
 	const currencySymbol = order.currency === "USD" ? "$" : "¥";
 	const totalReceivedInOrderCurrency = order.customer_payments.reduce((acc, p$1) => {
@@ -45126,10 +45211,15 @@ function CustomerPaymentSection({ order }) {
 		if (order.currency === "RMB" && p$1.currency === "USD") return acc + p$1.amount * rate;
 		return acc + p$1.amount;
 	}, 0);
-	const totalReceivedRMB = order.customer_payments.reduce((acc, p$1) => {
+	order.customer_payments.reduce((acc, p$1) => {
 		if (p$1.currency === "RMB") return acc + p$1.amount;
 		const rate = p$1.exchange_rate || 7.2;
 		return acc + p$1.amount * rate;
+	}, 0);
+	const totalAppliedRMB = order.customer_payments.reduce((acc, p$1) => {
+		const applied = p$1.applied_amount ?? p$1.amount;
+		if (p$1.currency === "RMB") return acc + applied;
+		return acc + applied * (p$1.exchange_rate || 7.2);
 	}, 0);
 	const balance = order.total_value - totalReceivedInOrderCurrency;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
@@ -45148,6 +45238,7 @@ function CustomerPaymentSection({ order }) {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							size: "sm",
 							className: "gap-1 shadow-sm",
+							onClick: openAdd,
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
 								" ",
@@ -45156,7 +45247,7 @@ function CustomerPaymentSection({ order }) {
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogTitle, { children: [
-							t$1("common.add"),
+							editingId ? t$1("common.edit") : t$1("common.add"),
 							" ",
 							t$1("common.amount")
 						] }) }),
@@ -45169,18 +45260,18 @@ function CustomerPaymentSection({ order }) {
 										className: "space-y-2",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.date") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											type: "date",
-											value: newPayment.date,
-											onChange: (e) => setNewPayment({
-												...newPayment,
+											value: paymentForm.date,
+											onChange: (e) => setPaymentForm({
+												...paymentForm,
 												date: e.target.value
 											})
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.currency") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
-											value: newPayment.currency,
-											onValueChange: (v) => setNewPayment({
-												...newPayment,
+											value: paymentForm.currency,
+											onValueChange: (v) => setPaymentForm({
+												...paymentForm,
 												currency: v
 											}),
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
@@ -45201,14 +45292,14 @@ function CustomerPaymentSection({ order }) {
 											className: "relative",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 												className: "absolute left-3 top-2.5 text-muted-foreground text-sm",
-												children: newPayment.currency === "USD" ? "$" : "¥"
+												children: paymentForm.currency === "USD" ? "$" : "¥"
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 												type: "number",
 												placeholder: "0.00",
 												className: "pl-6",
-												value: newPayment.amount,
-												onChange: (e) => setNewPayment({
-													...newPayment,
+												value: paymentForm.amount,
+												onChange: (e) => setPaymentForm({
+													...paymentForm,
 													amount: e.target.value
 												})
 											})]
@@ -45218,15 +45309,15 @@ function CustomerPaymentSection({ order }) {
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Rate (USD → RMB)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 											type: "number",
 											placeholder: "Ex: 7.20",
-											value: newPayment.exchange_rate,
-											onChange: (e) => setNewPayment({
-												...newPayment,
+											value: paymentForm.exchange_rate,
+											onChange: (e) => setPaymentForm({
+												...paymentForm,
 												exchange_rate: e.target.value
 											})
 										})]
 									})]
 								}),
-								newPayment.amount && newPayment.exchange_rate && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								paymentForm.amount && paymentForm.exchange_rate && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "bg-muted p-3 rounded-md text-sm text-center",
 									children: [
 										"Auto Conversion:",
@@ -45241,9 +45332,9 @@ function CustomerPaymentSection({ order }) {
 									className: "space-y-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.note") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 										placeholder: "Ex: Deposit 30%",
-										value: newPayment.note,
-										onChange: (e) => setNewPayment({
-											...newPayment,
+										value: paymentForm.note,
+										onChange: (e) => setPaymentForm({
+											...paymentForm,
 											note: e.target.value
 										})
 									})]
@@ -45251,8 +45342,8 @@ function CustomerPaymentSection({ order }) {
 							]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooter, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							onClick: handleAdd,
-							disabled: !newPayment.amount || !newPayment.exchange_rate,
+							onClick: handleSubmit,
+							disabled: !paymentForm.amount || !paymentForm.exchange_rate,
 							children: t$1("common.confirm")
 						}) })
 					] })]
@@ -45301,15 +45392,15 @@ function CustomerPaymentSection({ order }) {
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "p-4 text-center bg-blue-50/30",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "block text-xs text-muted-foreground uppercase tracking-wider",
-							children: [t$1("profit.received_client"), " (RMB)"]
+							children: "Applied Revenue (RMB)"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "font-bold text-lg text-blue-600",
 							children: [
 								"¥",
 								" ",
-								totalReceivedRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
+								totalAppliedRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
 							]
 						})]
 					}),
@@ -45340,17 +45431,24 @@ function CustomerPaymentSection({ order }) {
 					className: "bg-muted/5",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-							className: "w-[120px]",
+							className: "w-[100px]",
 							children: t$1("common.date")
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.amount") }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Amount Paid" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+							className: "text-blue-600",
+							children: "Applied"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+							className: "text-orange-600",
+							children: "Excess (Credit)"
+						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Rate" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Value (RMB)" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.note") }),
-						canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "w-[50px]" })
+						canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "w-[80px]" })
 					]
 				}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: order.customer_payments.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-					colSpan: canEdit ? 6 : 5,
+					colSpan: canEdit ? 7 : 6,
 					className: "text-center text-muted-foreground py-8 h-32",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-col items-center gap-2",
@@ -45358,45 +45456,71 @@ function CustomerPaymentSection({ order }) {
 					})
 				}) }) : order.customer_payments.map((payment) => {
 					const rate = payment.exchange_rate || 0;
-					const rmbValue = payment.currency === "RMB" ? payment.amount : payment.amount * rate;
+					const symbol = payment.currency === "USD" ? "$" : "¥";
+					const applied = payment.applied_amount ?? payment.amount;
+					const excess = payment.excess_amount ?? 0;
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
 						className: "hover:bg-muted/10",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-								className: "font-medium text-muted-foreground",
+								className: "font-medium text-muted-foreground text-xs",
 								children: payment.date
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 								className: "font-mono font-semibold",
 								children: [
-									payment.currency === "USD" ? "$" : "¥",
+									symbol,
 									" ",
 									payment.amount.toLocaleString()
 								]
 							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+								className: "font-mono text-blue-600",
+								children: [
+									symbol,
+									" ",
+									applied.toLocaleString()
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+								className: "font-mono",
+								children: excess > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Badge, {
+									variant: "outline",
+									className: "text-orange-600 border-orange-200 bg-orange-50",
+									children: [
+										symbol,
+										" ",
+										excess.toLocaleString()
+									]
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-muted-foreground opacity-30",
+									children: "-"
+								})
+							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 								className: "text-muted-foreground text-xs",
-								children: payment.currency === "USD" ? `x ${rate.toFixed(4)}` : "-"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-								className: "font-mono text-blue-600 font-medium",
-								children: [
-									"¥",
-									" ",
-									rmbValue.toLocaleString(void 0, { maximumFractionDigits: 0 })
-								]
+								children: rate.toFixed(4)
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 								className: "text-muted-foreground text-sm max-w-[200px] truncate",
 								title: payment.note,
 								children: payment.note || "-"
 							}),
-							canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-								variant: "ghost",
-								size: "icon",
-								className: "h-8 w-8 text-muted-foreground hover:text-destructive transition-colors",
-								onClick: () => deleteCustomerPayment(order.id, payment.id),
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+							canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									variant: "ghost",
+									size: "icon",
+									className: "h-7 w-7 text-muted-foreground hover:text-primary",
+									onClick: () => openEdit(payment),
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-3.5 w-3.5" })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									variant: "ghost",
+									size: "icon",
+									className: "h-7 w-7 text-muted-foreground hover:text-destructive",
+									onClick: () => deleteCustomerPayment(order.id, payment.id),
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-3.5 w-3.5" })
+								})]
 							}) })
 						]
 					}, payment.id);
@@ -46480,6 +46604,15 @@ function OrderDetail() {
 		if (order.currency === "RMB" && p$1.currency === "USD") return acc + p$1.amount * rate;
 		return acc + p$1.amount;
 	}, 0);
+	const totalExcess = order.customer_payments.reduce((acc, p$1) => {
+		const excess = p$1.excess_amount || 0;
+		if (excess === 0) return acc;
+		if (p$1.currency === order.currency) return acc + excess;
+		const rate = p$1.exchange_rate || 7.2;
+		if (order.currency === "USD" && p$1.currency === "RMB") return acc + excess / rate;
+		if (order.currency === "RMB" && p$1.currency === "USD") return acc + excess * rate;
+		return acc + excess;
+	}, 0);
 	const remainingBalance = order.total_value - totalReceived;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8 pb-10 max-w-7xl mx-auto animate-in fade-in duration-500",
@@ -46656,6 +46789,20 @@ function OrderDetail() {
 											currencySymbol,
 											" ",
 											remainingBalance.toLocaleString(void 0, { maximumFractionDigits: 2 })
+										]
+									})]
+								}),
+								totalExcess > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex justify-between py-2 border-b bg-orange-50/50 -mx-2 px-2 rounded-sm",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-orange-700 font-medium",
+										children: "Customer Credit from this Order"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "font-bold text-orange-700",
+										children: [
+											currencySymbol,
+											" ",
+											totalExcess.toLocaleString(void 0, { maximumFractionDigits: 2 })
 										]
 									})]
 								}),
@@ -56529,4 +56676,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-CItfV3fT.js.map
+//# sourceMappingURL=index-DBv4-qll.js.map

@@ -719,6 +719,10 @@ section[aria-label='Notifications alt+T'] {
   margin-left: -0.25rem;
   margin-right: -0.25rem;
 }
+.-mx-2{
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+}
 .mx-2{
   margin-left: 0.5rem;
   margin-right: 0.5rem;
@@ -1552,6 +1556,10 @@ section[aria-label='Notifications alt+T'] {
   --tw-border-opacity: 1;
   border-color: rgb(255 237 213 / var(--tw-border-opacity, 1));
 }
+.border-orange-200{
+  --tw-border-opacity: 1;
+  border-color: rgb(254 215 170 / var(--tw-border-opacity, 1));
+}
 .border-primary{
   border-color: hsl(var(--primary));
 }
@@ -2215,6 +2223,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .opacity-20{
   opacity: 0.2;
+}
+.opacity-30{
+  opacity: 0.3;
 }
 .opacity-50{
   opacity: 0.5;

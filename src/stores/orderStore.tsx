@@ -1,9 +1,10 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
-import { Order, Supplier, Payment, ExtraCost } from '@/types'
+import { Order, Supplier, Payment, ExtraCost, Currency } from '@/types'
 import { useLogStore } from './logStore'
 import { useUserStore } from './userStore'
 import { calculateDiff } from '@/lib/utils'
 import { orderService } from '@/services/orderService'
+import { customerService } from '@/services/customerService'
 import { toast } from 'sonner'
 
 interface OrderContextType {
@@ -111,19 +112,143 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }
 
+  const convertToOrderCurrency = (
+    amount: number,
+    paymentCurrency: Currency,
+    orderCurrency: Currency,
+    rate: number,
+  ) => {
+    if (paymentCurrency === orderCurrency) return amount
+    if (orderCurrency === 'USD' && paymentCurrency === 'RMB')
+      return amount / (rate || 7.2)
+    if (orderCurrency === 'RMB' && paymentCurrency === 'USD')
+      return amount * (rate || 7.2)
+    return amount
+  }
+
+  const reconcilePayments = async (order: Order, payments: Payment[]) => {
+    // Sort payments by date to ensure consistent application
+    const sortedPayments = [...payments].sort((a, b) =>
+      a.date.localeCompare(b.date),
+    )
+
+    let runningAppliedTotalOrderCurrency = 0
+    const reconciledPayments: Payment[] = []
+
+    for (const p of sortedPayments) {
+      const amountInOrderCurrency = convertToOrderCurrency(
+        p.amount,
+        p.currency,
+        order.currency,
+        p.exchange_rate || 7.2,
+      )
+
+      const spaceRemaining = Math.max(
+        0,
+        order.total_value - runningAppliedTotalOrderCurrency,
+      )
+
+      // Calculate split in Order Currency
+      const appliedInOrderCurrency = Math.min(
+        amountInOrderCurrency,
+        spaceRemaining,
+      )
+
+      // Calculate ratio to apply back to original currency
+      const ratio =
+        amountInOrderCurrency > 0
+          ? appliedInOrderCurrency / amountInOrderCurrency
+          : 0
+
+      const applied = Number((p.amount * ratio).toFixed(2))
+      const excess = Number((p.amount - applied).toFixed(2))
+
+      runningAppliedTotalOrderCurrency += appliedInOrderCurrency
+
+      const newPayment = {
+        ...p,
+        applied_amount: applied,
+        excess_amount: excess,
+      }
+
+      // Handle Customer Credit Side Effects
+      if (excess > 0) {
+        if (p.credit_id) {
+          // Update existing credit
+          try {
+            await customerService.updateCredit(p.credit_id, {
+              amount: excess,
+              currency: p.currency,
+              date: p.date,
+              notes: `Excess from order ${order.internal_id} (Invoice: ${order.invoice_no})`,
+            })
+          } catch (e) {
+            console.error('Failed to update credit', e)
+          }
+        } else if (order.customer_id) {
+          // Create new credit
+          try {
+            const credit = await customerService.createCredit({
+              customer_id: order.customer_id,
+              amount: excess,
+              currency: p.currency,
+              date: p.date,
+              payment_method: 'Order Overpayment',
+              notes: `Excess from order ${order.internal_id} (Invoice: ${order.invoice_no})`,
+            })
+            newPayment.credit_id = credit.id
+
+            logActivity(
+              'Create',
+              'Credits',
+              order.internal_id,
+              credit.id,
+              `Created credit of ${excess} ${p.currency} from order overpayment`,
+            )
+          } catch (e) {
+            console.error('Failed to create credit', e)
+          }
+        }
+      } else {
+        // No excess
+        if (p.credit_id) {
+          // Delete existing credit if it exists
+          try {
+            await customerService.deleteCredit(p.credit_id)
+            newPayment.credit_id = undefined
+
+            logActivity(
+              'Delete',
+              'Credits',
+              order.internal_id,
+              p.credit_id,
+              `Removed credit from order ${order.internal_id} due to payment adjustment`,
+            )
+          } catch (e) {
+            console.error('Failed to delete credit', e)
+          }
+        }
+      }
+
+      reconciledPayments.push(newPayment)
+    }
+
+    return reconciledPayments
+  }
+
   const refreshOrderStatus = (order: Order): Order => {
     if (order.status === 'Cancelled') return order
 
     const totalReceived = order.customer_payments.reduce((acc, p) => {
-      if (p.currency === order.currency) {
-        return acc + p.amount
-      }
-      const rate = p.exchange_rate || 7.2
-      if (order.currency === 'USD' && p.currency === 'RMB')
-        return acc + p.amount / rate
-      if (order.currency === 'RMB' && p.currency === 'USD')
-        return acc + p.amount * rate
-      return acc + p.amount
+      // Use raw amount for total received tracking, ignoring caps for status?
+      // Usually "Paid Total" means they paid enough.
+      const amountInOrderCurrency = convertToOrderCurrency(
+        p.amount,
+        p.currency,
+        order.currency,
+        p.exchange_rate || 7.2,
+      )
+      return acc + amountInOrderCurrency
     }, 0)
 
     let newStatus = order.status
@@ -139,7 +264,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     return { ...order, status: newStatus }
   }
 
-  // Generic update wrapper for complex Order objects
   const persistOrderUpdate = async (updatedOrder: Order, actionInfo?: any) => {
     try {
       const persistedOrder = await orderService.updateOrder(
@@ -163,7 +287,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     } catch (error) {
       console.error(error)
       toast.error('Failed to update order')
-      // Revert optimistic update if implemented, but here we update after success for simplicity
     }
   }
 
@@ -190,6 +313,18 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     if (!oldOrder) return
 
     const fullUpdatedOrder = { ...oldOrder, ...updatedOrder }
+
+    // If total_value changed, we might need to reconcile payments
+    if (
+      updatedOrder.total_value !== undefined &&
+      updatedOrder.total_value !== oldOrder.total_value
+    ) {
+      fullUpdatedOrder.customer_payments = await reconcilePayments(
+        fullUpdatedOrder,
+        fullUpdatedOrder.customer_payments,
+      )
+    }
+
     const changes = calculateDiff(oldOrder, fullUpdatedOrder)
 
     await persistOrderUpdate(fullUpdatedOrder, {
@@ -205,6 +340,15 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
   const deleteOrder = async (id: string) => {
     const order = orders.find((o) => o.id === id)
     try {
+      // Cleanup credits linked to this order's payments
+      if (order?.customer_payments) {
+        for (const p of order.customer_payments) {
+          if (p.credit_id) {
+            await customerService.deleteCredit(p.credit_id)
+          }
+        }
+      }
+
       await orderService.deleteOrder(id)
       setOrders((prev) => prev.filter((o) => o.id !== id))
       if (order) {
@@ -235,17 +379,29 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
       ...payment,
       id: Math.random().toString(36).substring(7),
     }
+
+    const mergedPayments = [...order.customer_payments, newPayment]
+    const reconciledPayments = await reconcilePayments(order, mergedPayments)
+
     const updatedOrder = refreshOrderStatus({
       ...order,
-      customer_payments: [...order.customer_payments, newPayment],
+      customer_payments: reconciledPayments,
     })
+
+    const finalPayment = updatedOrder.customer_payments.find(
+      (p) => p.id === newPayment.id,
+    )
 
     await persistOrderUpdate(updatedOrder, {
       action: 'Create',
       module: 'Payments',
       targetName: `${order.internal_id} - Payment`,
       targetId: newPayment.id,
-      summary: `Added payment of ${payment.amount} ${payment.currency} to ${order.internal_id}`,
+      summary:
+        `Added payment of ${payment.amount} ${payment.currency}` +
+        (finalPayment?.excess_amount
+          ? ` (${finalPayment.excess_amount} excess credited)`
+          : ''),
     })
   }
 
@@ -258,11 +414,15 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     if (!order) return
 
     const oldPayment = order.customer_payments.find((p) => p.id === paymentId)
+    const mergedPayments = order.customer_payments.map((p) =>
+      p.id === paymentId ? { ...p, ...data } : p,
+    )
+
+    const reconciledPayments = await reconcilePayments(order, mergedPayments)
+
     const updatedOrder = refreshOrderStatus({
       ...order,
-      customer_payments: order.customer_payments.map((p) =>
-        p.id === paymentId ? { ...p, ...data } : p,
-      ),
+      customer_payments: reconciledPayments,
     })
 
     const newPayment = updatedOrder.customer_payments.find(
@@ -288,11 +448,22 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     if (!order) return
 
     const payment = order.customer_payments.find((p) => p.id === paymentId)
+
+    // If the payment to delete has a credit linked, we must delete the credit first
+    if (payment?.credit_id) {
+      await customerService.deleteCredit(payment.credit_id)
+    }
+
+    const remainingPayments = order.customer_payments.filter(
+      (p) => p.id !== paymentId,
+    )
+
+    // We still run reconcile to ensure later payments can now fill the gap
+    const reconciledPayments = await reconcilePayments(order, remainingPayments)
+
     const updatedOrder = refreshOrderStatus({
       ...order,
-      customer_payments: order.customer_payments.filter(
-        (p) => p.id !== paymentId,
-      ),
+      customer_payments: reconciledPayments,
     })
 
     await persistOrderUpdate(updatedOrder, {

@@ -33,27 +33,30 @@ import {
   DialogTrigger,
   DialogFooter,
 } from '@/components/ui/dialog'
-import { Plus, Trash2, Calendar } from 'lucide-react'
+import { Plus, Trash2, Calendar, Edit } from 'lucide-react'
 import useOrderStore from '@/stores/orderStore'
 import { useUserStore } from '@/stores/userStore'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { Badge } from '@/components/ui/badge'
 
 interface CustomerPaymentSectionProps {
   order: Order
 }
 
 export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
-  const { addCustomerPayment, deleteCustomerPayment } = useOrderStore()
+  const { addCustomerPayment, deleteCustomerPayment, updateCustomerPayment } =
+    useOrderStore()
   const { currentUser } = useUserStore()
   const { t } = useLanguage()
   const [isOpen, setIsOpen] = useState(false)
+  const [editingId, setEditingId] = useState<string | null>(null)
 
   const canEdit =
     currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
 
-  // State for new payment
-  const [newPayment, setNewPayment] = useState({
+  // State for payment form
+  const [paymentForm, setPaymentForm] = useState({
     date: new Date().toISOString().split('T')[0],
     amount: '',
     currency: 'USD' as Currency,
@@ -63,28 +66,52 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
 
   // Calculate live RMB preview
   const previewRMB = (
-    parseFloat(newPayment.amount || '0') *
-    parseFloat(newPayment.exchange_rate || '0')
+    parseFloat(paymentForm.amount || '0') *
+    parseFloat(paymentForm.exchange_rate || '0')
   ).toFixed(2)
 
-  const handleAdd = () => {
-    if (!newPayment.amount || !newPayment.exchange_rate) return
-
-    addCustomerPayment(order.id, {
-      date: newPayment.date,
-      amount: parseFloat(newPayment.amount),
-      currency: newPayment.currency,
-      exchange_rate: parseFloat(newPayment.exchange_rate),
-      note: newPayment.note,
-    })
-    setIsOpen(false)
-    setNewPayment({
+  const openAdd = () => {
+    setEditingId(null)
+    setPaymentForm({
       date: new Date().toISOString().split('T')[0],
       amount: '',
       currency: 'USD',
-      exchange_rate: newPayment.exchange_rate, // Keep last used rate for convenience
+      exchange_rate: '',
       note: '',
     })
+    setIsOpen(true)
+  }
+
+  const openEdit = (payment: any) => {
+    setEditingId(payment.id)
+    setPaymentForm({
+      date: payment.date,
+      amount: payment.amount.toString(),
+      currency: payment.currency,
+      exchange_rate: payment.exchange_rate?.toString() || '',
+      note: payment.note || '',
+    })
+    setIsOpen(true)
+  }
+
+  const handleSubmit = () => {
+    if (!paymentForm.amount || !paymentForm.exchange_rate) return
+
+    const data = {
+      date: paymentForm.date,
+      amount: parseFloat(paymentForm.amount),
+      currency: paymentForm.currency,
+      exchange_rate: parseFloat(paymentForm.exchange_rate),
+      note: paymentForm.note,
+    }
+
+    if (editingId) {
+      updateCustomerPayment(order.id, editingId, data)
+    } else {
+      addCustomerPayment(order.id, data)
+    }
+
+    setIsOpen(false)
   }
 
   const currencySymbol = order.currency === 'USD' ? '$' : '¥'
@@ -92,6 +119,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
   // Calculate total received in Order Currency
   const totalReceivedInOrderCurrency = order.customer_payments.reduce(
     (acc, p) => {
+      // Use full paid amount for total received stat
       if (p.currency === order.currency) return acc + p.amount
       const rate = p.exchange_rate || 7.2
       if (order.currency === 'USD' && p.currency === 'RMB')
@@ -110,6 +138,13 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
     return acc + p.amount * rate
   }, 0)
 
+  const totalAppliedRMB = order.customer_payments.reduce((acc, p) => {
+    const applied = p.applied_amount ?? p.amount // Fallback
+    if (p.currency === 'RMB') return acc + applied
+    const rate = p.exchange_rate || 7.2
+    return acc + applied * rate
+  }, 0)
+
   const balance = order.total_value - totalReceivedInOrderCurrency
 
   return (
@@ -124,14 +159,15 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
         {canEdit && (
           <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>
-              <Button size="sm" className="gap-1 shadow-sm">
+              <Button size="sm" className="gap-1 shadow-sm" onClick={openAdd}>
                 <Plus className="h-4 w-4" /> {t('common.add')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>
-                  {t('common.add')} {t('common.amount')}
+                  {editingId ? t('common.edit') : t('common.add')}{' '}
+                  {t('common.amount')}
                 </DialogTitle>
               </DialogHeader>
               <div className="grid gap-4 py-4">
@@ -140,19 +176,19 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                     <Label>{t('common.date')}</Label>
                     <Input
                       type="date"
-                      value={newPayment.date}
+                      value={paymentForm.date}
                       onChange={(e) =>
-                        setNewPayment({ ...newPayment, date: e.target.value })
+                        setPaymentForm({ ...paymentForm, date: e.target.value })
                       }
                     />
                   </div>
                   <div className="space-y-2">
                     <Label>{t('common.currency')}</Label>
                     <Select
-                      value={newPayment.currency}
+                      value={paymentForm.currency}
                       onValueChange={(v) =>
-                        setNewPayment({
-                          ...newPayment,
+                        setPaymentForm({
+                          ...paymentForm,
                           currency: v as Currency,
                         })
                       }
@@ -172,16 +208,16 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                     <Label>{t('common.amount')}</Label>
                     <div className="relative">
                       <span className="absolute left-3 top-2.5 text-muted-foreground text-sm">
-                        {newPayment.currency === 'USD' ? '$' : '¥'}
+                        {paymentForm.currency === 'USD' ? '$' : '¥'}
                       </span>
                       <Input
                         type="number"
                         placeholder="0.00"
                         className="pl-6"
-                        value={newPayment.amount}
+                        value={paymentForm.amount}
                         onChange={(e) =>
-                          setNewPayment({
-                            ...newPayment,
+                          setPaymentForm({
+                            ...paymentForm,
                             amount: e.target.value,
                           })
                         }
@@ -193,17 +229,17 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                     <Input
                       type="number"
                       placeholder="Ex: 7.20"
-                      value={newPayment.exchange_rate}
+                      value={paymentForm.exchange_rate}
                       onChange={(e) =>
-                        setNewPayment({
-                          ...newPayment,
+                        setPaymentForm({
+                          ...paymentForm,
                           exchange_rate: e.target.value,
                         })
                       }
                     />
                   </div>
                 </div>
-                {newPayment.amount && newPayment.exchange_rate && (
+                {paymentForm.amount && paymentForm.exchange_rate && (
                   <div className="bg-muted p-3 rounded-md text-sm text-center">
                     Auto Conversion:{' '}
                     <span className="font-bold text-blue-600">
@@ -215,17 +251,17 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                   <Label>{t('common.note')}</Label>
                   <Input
                     placeholder="Ex: Deposit 30%"
-                    value={newPayment.note}
+                    value={paymentForm.note}
                     onChange={(e) =>
-                      setNewPayment({ ...newPayment, note: e.target.value })
+                      setPaymentForm({ ...paymentForm, note: e.target.value })
                     }
                   />
                 </div>
               </div>
               <DialogFooter>
                 <Button
-                  onClick={handleAdd}
-                  disabled={!newPayment.amount || !newPayment.exchange_rate}
+                  onClick={handleSubmit}
+                  disabled={!paymentForm.amount || !paymentForm.exchange_rate}
                 >
                   {t('common.confirm')}
                 </Button>
@@ -258,11 +294,11 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
         </div>
         <div className="p-4 text-center bg-blue-50/30">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
-            {t('profit.received_client')} (RMB)
+            Applied Revenue (RMB)
           </span>
           <span className="font-bold text-lg text-blue-600">
             ¥{' '}
-            {totalReceivedRMB.toLocaleString(undefined, {
+            {totalAppliedRMB.toLocaleString(undefined, {
               maximumFractionDigits: 0,
             })}
           </span>
@@ -287,19 +323,20 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
         <Table>
           <TableHeader>
             <TableRow className="bg-muted/5">
-              <TableHead className="w-[120px]">{t('common.date')}</TableHead>
-              <TableHead>{t('common.amount')}</TableHead>
+              <TableHead className="w-[100px]">{t('common.date')}</TableHead>
+              <TableHead>Amount Paid</TableHead>
+              <TableHead className="text-blue-600">Applied</TableHead>
+              <TableHead className="text-orange-600">Excess (Credit)</TableHead>
               <TableHead>Rate</TableHead>
-              <TableHead>Value (RMB)</TableHead>
               <TableHead>{t('common.note')}</TableHead>
-              {canEdit && <TableHead className="w-[50px]"></TableHead>}
+              {canEdit && <TableHead className="w-[80px]"></TableHead>}
             </TableRow>
           </TableHeader>
           <TableBody>
             {order.customer_payments.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={canEdit ? 6 : 5}
+                  colSpan={canEdit ? 7 : 6}
                   className="text-center text-muted-foreground py-8 h-32"
                 >
                   <div className="flex flex-col items-center gap-2">
@@ -311,29 +348,37 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
             ) : (
               order.customer_payments.map((payment) => {
                 const rate = payment.exchange_rate || 0
-                const rmbValue =
-                  payment.currency === 'RMB'
-                    ? payment.amount
-                    : payment.amount * rate
+                const symbol = payment.currency === 'USD' ? '$' : '¥'
+                const applied = payment.applied_amount ?? payment.amount
+                const excess = payment.excess_amount ?? 0
+
                 return (
                   <TableRow key={payment.id} className="hover:bg-muted/10">
-                    <TableCell className="font-medium text-muted-foreground">
+                    <TableCell className="font-medium text-muted-foreground text-xs">
                       {payment.date}
                     </TableCell>
                     <TableCell className="font-mono font-semibold">
-                      {payment.currency === 'USD' ? '$' : '¥'}{' '}
-                      {payment.amount.toLocaleString()}
+                      {symbol} {payment.amount.toLocaleString()}
+                    </TableCell>
+                    <TableCell className="font-mono text-blue-600">
+                      {symbol} {applied.toLocaleString()}
+                    </TableCell>
+                    <TableCell className="font-mono">
+                      {excess > 0 ? (
+                        <Badge
+                          variant="outline"
+                          className="text-orange-600 border-orange-200 bg-orange-50"
+                        >
+                          {symbol} {excess.toLocaleString()}
+                        </Badge>
+                      ) : (
+                        <span className="text-muted-foreground opacity-30">
+                          -
+                        </span>
+                      )}
                     </TableCell>
                     <TableCell className="text-muted-foreground text-xs">
-                      {payment.currency === 'USD'
-                        ? `x ${rate.toFixed(4)}`
-                        : '-'}
-                    </TableCell>
-                    <TableCell className="font-mono text-blue-600 font-medium">
-                      ¥{' '}
-                      {rmbValue.toLocaleString(undefined, {
-                        maximumFractionDigits: 0,
-                      })}
+                      {rate.toFixed(4)}
                     </TableCell>
                     <TableCell
                       className="text-muted-foreground text-sm max-w-[200px] truncate"
@@ -343,16 +388,26 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
                     </TableCell>
                     {canEdit && (
                       <TableCell>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-8 w-8 text-muted-foreground hover:text-destructive transition-colors"
-                          onClick={() =>
-                            deleteCustomerPayment(order.id, payment.id)
-                          }
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                        <div className="flex items-center gap-1">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-7 w-7 text-muted-foreground hover:text-primary"
+                            onClick={() => openEdit(payment)}
+                          >
+                            <Edit className="h-3.5 w-3.5" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-7 w-7 text-muted-foreground hover:text-destructive"
+                            onClick={() =>
+                              deleteCustomerPayment(order.id, payment.id)
+                            }
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </Button>
+                        </div>
                       </TableCell>
                     )}
                   </TableRow>
