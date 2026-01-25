@@ -33,29 +33,25 @@ import {
   DialogTrigger,
   DialogFooter,
 } from '@/components/ui/dialog'
-import { Plus, Trash2, Box, Truck, User } from 'lucide-react'
+import { Plus, Trash2, Box, Truck, User, Wallet } from 'lucide-react'
 import useOrderStore from '@/stores/orderStore'
 import { useUserStore } from '@/stores/userStore'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { OrderPaymentModal } from './OrderPaymentModal'
 
 interface SupplierSectionProps {
   order: Order
 }
 
 export function SupplierSection({ order }: SupplierSectionProps) {
-  const {
-    addSupplier,
-    deleteSupplier,
-    addSupplierPayment,
-    deleteSupplierPayment,
-    addExtraCost,
-    deleteExtraCost,
-  } = useOrderStore()
+  const { addSupplier, deleteSupplier, addExtraCost, deleteExtraCost } =
+    useOrderStore()
   const { currentUser } = useUserStore()
   const { t } = useLanguage()
   const [isAddOpen, setIsAddOpen] = useState(false)
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false)
 
   const canEdit =
     currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
@@ -68,16 +64,10 @@ export function SupplierSection({ order }: SupplierSectionProps) {
     currency: 'RMB' as Currency,
   })
 
-  // Payment/Cost States
+  // Cost States
   const [activeSupplierId, setActiveSupplierId] = useState<string | null>(null)
-  const [isPayOpen, setIsPayOpen] = useState(false)
   const [isCostOpen, setIsCostOpen] = useState(false)
 
-  const [tempPayment, setTempPayment] = useState({
-    date: new Date().toISOString().split('T')[0],
-    amount: '',
-    note: '',
-  })
   const [tempCost, setTempCost] = useState({
     label: '',
     date: new Date().toISOString().split('T')[0],
@@ -101,25 +91,6 @@ export function SupplierSection({ order }: SupplierSectionProps) {
       invoice_no: '',
       total_payable: '',
       currency: 'RMB',
-    })
-  }
-
-  const handleAddPayment = () => {
-    if (!activeSupplierId || !tempPayment.amount) return
-    const supplier = order.suppliers.find((s) => s.id === activeSupplierId)
-    if (!supplier) return
-
-    addSupplierPayment(order.id, activeSupplierId, {
-      date: tempPayment.date,
-      amount: parseFloat(tempPayment.amount),
-      currency: supplier.currency,
-      note: tempPayment.note,
-    })
-    setIsPayOpen(false)
-    setTempPayment({
-      date: new Date().toISOString().split('T')[0],
-      amount: '',
-      note: '',
     })
   }
 
@@ -158,89 +129,100 @@ export function SupplierSection({ order }: SupplierSectionProps) {
             {t('order_detail.supplier_subtitle')}
           </p>
         </div>
-        {canEdit && (
-          <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
-            <DialogTrigger asChild>
-              <Button className="shadow-sm">
-                <Plus className="mr-2 h-4 w-4" /> {t('common.add')}
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>{t('common.new')}</DialogTitle>
-              </DialogHeader>
-              <div className="grid gap-4 py-4">
-                <div className="space-y-2">
-                  <Label>Name</Label>
-                  <Input
-                    placeholder="Ex: Factory X, DHL, Agent Y"
-                    value={newSupplier.name}
-                    onChange={(e) =>
-                      setNewSupplier({ ...newSupplier, name: e.target.value })
-                    }
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label>{t('dashboard.invoice')} (Ref)</Label>
-                  <Input
-                    placeholder="Invoice No"
-                    value={newSupplier.invoice_no}
-                    onChange={(e) =>
-                      setNewSupplier({
-                        ...newSupplier,
-                        invoice_no: e.target.value,
-                      })
-                    }
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
+        <div className="flex gap-2">
+          {canEdit && order.suppliers.length > 0 && (
+            <Button
+              variant="outline"
+              className="shadow-sm"
+              onClick={() => setIsPaymentModalOpen(true)}
+            >
+              <Wallet className="mr-2 h-4 w-4" /> Manage Payments
+            </Button>
+          )}
+          {canEdit && (
+            <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
+              <DialogTrigger asChild>
+                <Button className="shadow-sm">
+                  <Plus className="mr-2 h-4 w-4" /> {t('common.add')}
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>{t('common.new')}</DialogTitle>
+                </DialogHeader>
+                <div className="grid gap-4 py-4">
                   <div className="space-y-2">
-                    <Label>{t('common.amount')}</Label>
+                    <Label>Name</Label>
                     <Input
-                      type="number"
-                      placeholder="0.00"
-                      value={newSupplier.total_payable}
+                      placeholder="Ex: Factory X, DHL, Agent Y"
+                      value={newSupplier.name}
                       onChange={(e) =>
-                        setNewSupplier({
-                          ...newSupplier,
-                          total_payable: e.target.value,
-                        })
+                        setNewSupplier({ ...newSupplier, name: e.target.value })
                       }
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>{t('common.currency')}</Label>
-                    <Select
-                      value={newSupplier.currency}
-                      onValueChange={(v) =>
+                    <Label>{t('dashboard.invoice')} (Ref)</Label>
+                    <Input
+                      placeholder="Invoice No"
+                      value={newSupplier.invoice_no}
+                      onChange={(e) =>
                         setNewSupplier({
                           ...newSupplier,
-                          currency: v as Currency,
+                          invoice_no: e.target.value,
                         })
                       }
-                    >
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="RMB">RMB (¥)</SelectItem>
-                        <SelectItem value="USD">USD ($)</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label>{t('common.amount')}</Label>
+                      <Input
+                        type="number"
+                        placeholder="0.00"
+                        value={newSupplier.total_payable}
+                        onChange={(e) =>
+                          setNewSupplier({
+                            ...newSupplier,
+                            total_payable: e.target.value,
+                          })
+                        }
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>{t('common.currency')}</Label>
+                      <Select
+                        value={newSupplier.currency}
+                        onValueChange={(v) =>
+                          setNewSupplier({
+                            ...newSupplier,
+                            currency: v as Currency,
+                          })
+                        }
+                      >
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="RMB">RMB (¥)</SelectItem>
+                          <SelectItem value="USD">USD ($)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <DialogFooter>
-                <Button
-                  onClick={handleAddSupplier}
-                  disabled={!newSupplier.name || !newSupplier.total_payable}
-                >
-                  {t('common.save')}
-                </Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-        )}
+                <DialogFooter>
+                  <Button
+                    onClick={handleAddSupplier}
+                    disabled={!newSupplier.name || !newSupplier.total_payable}
+                  >
+                    {t('common.save')}
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          )}
+        </div>
       </div>
 
       {order.suppliers.length === 0 ? (
@@ -339,19 +321,6 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                           <Truck className="h-4 w-4" />{' '}
                           {t('profit.paid_suppliers')}
                         </h4>
-                        {canEdit && (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-7 text-xs gap-1"
-                            onClick={() => {
-                              setActiveSupplierId(supplier.id)
-                              setIsPayOpen(true)
-                            }}
-                          >
-                            <Plus className="h-3 w-3" /> {t('common.pay')}
-                          </Button>
-                        )}
                       </div>
                       <div className="rounded-md border bg-muted/10 overflow-hidden">
                         <Table>
@@ -363,16 +332,13 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                               <TableHead className="h-8 text-xs font-medium text-right">
                                 {t('common.amount')}
                               </TableHead>
-                              {canEdit && (
-                                <TableHead className="h-8 w-[40px]"></TableHead>
-                              )}
                             </TableRow>
                           </TableHeader>
                           <TableBody>
                             {supplier.payments.length === 0 && (
                               <TableRow>
                                 <TableCell
-                                  colSpan={canEdit ? 3 : 2}
+                                  colSpan={2}
                                   className="text-center text-xs text-muted-foreground py-4"
                                 >
                                   No payments
@@ -388,24 +354,6 @@ export function SupplierSection({ order }: SupplierSectionProps) {
                                   {p.currency === 'USD' ? '$' : '¥'}{' '}
                                   {p.amount.toLocaleString()}
                                 </TableCell>
-                                {canEdit && (
-                                  <TableCell className="py-1 text-xs text-right">
-                                    <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      className="h-6 w-6"
-                                      onClick={() =>
-                                        deleteSupplierPayment(
-                                          order.id,
-                                          supplier.id,
-                                          p.id,
-                                        )
-                                      }
-                                    >
-                                      <Trash2 className="h-3 w-3 text-muted-foreground hover:text-destructive" />
-                                    </Button>
-                                  </TableCell>
-                                )}
                               </TableRow>
                             ))}
                           </TableBody>
@@ -522,53 +470,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
         </Accordion>
       )}
 
-      {/* Dialogs reused for all items */}
-      <Dialog open={isPayOpen} onOpenChange={setIsPayOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t('common.pay')}</DialogTitle>
-          </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="space-y-2">
-              <Label>{t('common.date')}</Label>
-              <Input
-                type="date"
-                value={tempPayment.date}
-                onChange={(e) =>
-                  setTempPayment({ ...tempPayment, date: e.target.value })
-                }
-              />
-            </div>
-            <div className="space-y-2">
-              <Label>{t('common.amount')}</Label>
-              <Input
-                type="number"
-                placeholder="0.00"
-                value={tempPayment.amount}
-                onChange={(e) =>
-                  setTempPayment({ ...tempPayment, amount: e.target.value })
-                }
-              />
-            </div>
-            <div className="space-y-2">
-              <Label>{t('common.note')}</Label>
-              <Input
-                placeholder="Optional"
-                value={tempPayment.note}
-                onChange={(e) =>
-                  setTempPayment({ ...tempPayment, note: e.target.value })
-                }
-              />
-            </div>
-          </div>
-          <DialogFooter>
-            <Button onClick={handleAddPayment} disabled={!tempPayment.amount}>
-              {t('common.confirm')}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
+      {/* Dialogs reused for items */}
       <Dialog open={isCostOpen} onOpenChange={setIsCostOpen}>
         <DialogContent>
           <DialogHeader>
@@ -619,6 +521,13 @@ export function SupplierSection({ order }: SupplierSectionProps) {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <OrderPaymentModal
+        order={order}
+        isOpen={isPaymentModalOpen}
+        onClose={() => setIsPaymentModalOpen(false)}
+        defaultTab="supplier"
+      />
     </div>
   )
 }

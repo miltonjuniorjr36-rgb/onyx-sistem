@@ -640,9 +640,6 @@ section[aria-label='Notifications alt+T'] {
 .left-2\.5{
   left: 0.625rem;
 }
-.left-3{
-  left: 0.75rem;
-}
 .left-\[50\%\]{
   left: 50%;
 }
@@ -711,6 +708,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .z-\[1\]{
   z-index: 1;
+}
+.col-span-2{
+  grid-column: span 2 / span 2;
 }
 .col-span-full{
   grid-column: 1 / -1;
@@ -937,6 +937,9 @@ section[aria-label='Notifications alt+T'] {
 .max-h-\[85vh\]{
   max-height: 85vh;
 }
+.max-h-\[90vh\]{
+  max-height: 90vh;
+}
 .max-h-\[var\(--radix-dropdown-menu-content-available-height\)\]{
   max-height: var(--radix-dropdown-menu-content-available-height);
 }
@@ -960,6 +963,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .w-1{
   width: 0.25rem;
+}
+.w-1\/2{
+  width: 50%;
 }
 .w-10{
   width: 2.5rem;
@@ -1106,6 +1112,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .max-w-3xl{
   max-width: 48rem;
+}
+.max-w-4xl{
+  max-width: 56rem;
 }
 .max-w-7xl{
   max-width: 80rem;
@@ -1919,9 +1928,6 @@ section[aria-label='Notifications alt+T'] {
 .pl-4{
   padding-left: 1rem;
 }
-.pl-6{
-  padding-left: 1.5rem;
-}
 .pl-8{
   padding-left: 2rem;
 }
@@ -2595,10 +2601,6 @@ section[aria-label='Notifications alt+T'] {
   --tw-bg-opacity: 1;
   background-color: rgb(191 219 254 / var(--tw-bg-opacity, 1));
 }
-.hover\:bg-blue-600:hover{
-  --tw-bg-opacity: 1;
-  background-color: rgb(37 99 235 / var(--tw-bg-opacity, 1));
-}
 .hover\:bg-destructive\/10:hover{
   background-color: hsl(var(--destructive) / 0.1);
 }
@@ -2607,10 +2609,6 @@ section[aria-label='Notifications alt+T'] {
 }
 .hover\:bg-destructive\/90:hover{
   background-color: hsl(var(--destructive) / 0.9);
-}
-.hover\:bg-gray-600:hover{
-  --tw-bg-opacity: 1;
-  background-color: rgb(75 85 99 / var(--tw-bg-opacity, 1));
 }
 .hover\:bg-green-200:hover{
   --tw-bg-opacity: 1;
@@ -3450,6 +3448,9 @@ section[aria-label='Notifications alt+T'] {
   .md\:absolute{
     position: absolute;
   }
+  .md\:col-span-3{
+    grid-column: span 3 / span 3;
+  }
   .md\:block{
     display: block;
   }
@@ -3500,6 +3501,9 @@ section[aria-label='Notifications alt+T'] {
   }
   .md\:grid-cols-4{
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .md\:grid-cols-5{
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .md\:flex-row{
     flex-direction: row;

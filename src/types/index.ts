@@ -25,6 +25,7 @@ export interface Payment {
   applied_amount?: number
   excess_amount?: number
   credit_id?: string
+  payment_method?: string
 }
 
 export interface ExtraCost {
