@@ -34295,37 +34295,40 @@ const AuthProvider = ({ children }) => {
 	};
 	(0, import_react.useEffect)(() => {
 		let mounted = true;
-		const initAuth = async () => {
-			try {
-				const { data: { session: session$1 } } = await supabase.auth.getSession();
-				if (mounted) {
-					setSession(session$1);
-					setUser(session$1?.user ?? null);
-					if (session$1?.user) await fetchProfileAndPermissions(session$1.user);
+		const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session$1) => {
+			if (mounted) {
+				setSession(session$1);
+				setUser(session$1?.user ?? null);
+				if (!session$1) {
+					setProfile(null);
+					setPermissions([]);
+					setIsLoading(false);
 				}
-			} catch (error) {
-				console.error("Auth init error", error);
-			} finally {
-				if (mounted) setIsLoading(false);
 			}
-		};
-		initAuth();
-		const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session$1) => {
-			if (!mounted) return;
-			setSession(session$1);
-			setUser(session$1?.user ?? null);
-			if (session$1?.user) await fetchProfileAndPermissions(session$1.user);
-			else {
-				setProfile(null);
-				setPermissions([]);
+		});
+		supabase.auth.getSession().then(({ data: { session: session$1 } }) => {
+			if (mounted) {
+				setSession(session$1);
+				setUser(session$1?.user ?? null);
+				if (!session$1) setIsLoading(false);
 			}
-			setIsLoading(false);
 		});
 		return () => {
 			mounted = false;
 			subscription.unsubscribe();
 		};
 	}, []);
+	(0, import_react.useEffect)(() => {
+		let mounted = true;
+		async function loadProfile() {
+			if (user) await fetchProfileAndPermissions(user);
+			if (mounted) setIsLoading(false);
+		}
+		loadProfile();
+		return () => {
+			mounted = false;
+		};
+	}, [user]);
 	const can = (permission) => {
 		if (profile?.role === "Admin") return true;
 		return permissions.includes(permission);
@@ -34336,6 +34339,7 @@ const AuthProvider = ({ children }) => {
 		setPermissions([]);
 		setUser(null);
 		setSession(null);
+		setIsLoading(false);
 	};
 	const refreshProfile = async () => {
 		if (user) await fetchProfileAndPermissions(user);
@@ -58550,7 +58554,7 @@ function Login() {
 	});
 	const checkUserExists = async (email$1) => {
 		try {
-			const { data } = await supabase.from("profiles").select("id").eq("email", email$1).single();
+			const { data } = await supabase.from("profiles").select("id").eq("email", email$1).maybeSingle();
 			return !!data;
 		} catch {
 			return false;
@@ -58570,8 +58574,9 @@ function Login() {
 				let detailedError = error.message;
 				if (error.message === "Invalid login credentials") {
 					errorMessage = "Invalid email or password";
-					detailedError = await checkUserExists(normalizedEmail) ? "User profile exists, but credentials failed (Wrong Password)" : "User profile not found (User does not exist)";
+					detailedError = await checkUserExists(normalizedEmail) ? "User profile exists, but credentials failed (Wrong Password)" : "User profile not found or not accessible (User might not exist)";
 				} else if (error.message.includes("Email not confirmed")) errorMessage = "Please confirm your email address before signing in.";
+				else if (error.message.includes("Too many requests")) errorMessage = "Too many failed attempts. Please try again later.";
 				toast.error(errorMessage);
 				await logService.logAuthEvent("Login Failed", `Failed login attempt: ${detailedError}`, normalizedEmail);
 				return;
@@ -58592,7 +58597,7 @@ function Login() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "min-h-screen flex items-center justify-center bg-gray-50 dark:bg-zinc-900 p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-			className: "w-full max-w-md animate-in fade-in zoom-in-95 duration-300",
+			className: "w-full max-w-md animate-in fade-in zoom-in-95 duration-300 shadow-lg",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 				className: "text-2xl text-center",
 				children: "Welcome Back"
@@ -59027,4 +59032,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { chil
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-C25kvAGQ.js.map
+//# sourceMappingURL=index-BPWb5EYN.js.map

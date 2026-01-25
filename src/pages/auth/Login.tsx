@@ -62,7 +62,7 @@ export default function Login() {
         .from('profiles')
         .select('id')
         .eq('email', email)
-        .single()
+        .maybeSingle() // Use maybeSingle to avoid error on 0 rows
       return !!data
     } catch {
       return false
@@ -92,12 +92,15 @@ export default function Login() {
           errorMessage = 'Invalid email or password'
 
           // Optional: Add advanced debug info to logs only, not to user
+          // This check might fail if RLS prevents reading profiles, but valuable if it works
           const userExists = await checkUserExists(normalizedEmail)
           detailedError = userExists
             ? 'User profile exists, but credentials failed (Wrong Password)'
-            : 'User profile not found (User does not exist)'
+            : 'User profile not found or not accessible (User might not exist)'
         } else if (error.message.includes('Email not confirmed')) {
           errorMessage = 'Please confirm your email address before signing in.'
+        } else if (error.message.includes('Too many requests')) {
+          errorMessage = 'Too many failed attempts. Please try again later.'
         }
 
         toast.error(errorMessage)
@@ -138,7 +141,7 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-zinc-900 p-4">
-      <Card className="w-full max-w-md animate-in fade-in zoom-in-95 duration-300">
+      <Card className="w-full max-w-md animate-in fade-in zoom-in-95 duration-300 shadow-lg">
         <CardHeader>
           <CardTitle className="text-2xl text-center">Welcome Back</CardTitle>
           <CardDescription className="text-center">

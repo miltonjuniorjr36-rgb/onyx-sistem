@@ -411,7 +411,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      log_auth_event: {
+        Args: {
+          p_action: string
+          p_summary: string
+          p_target_id?: string
+          p_target_name?: string
+          p_user_email?: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

@@ -67,48 +67,32 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     let mounted = true
 
-    const initAuth = async () => {
-      try {
-        const {
-          data: { session },
-        } = await supabase.auth.getSession()
-
-        if (mounted) {
-          setSession(session)
-          setUser(session?.user ?? null)
-
-          if (session?.user) {
-            await fetchProfileAndPermissions(session.user)
-          }
-        }
-      } catch (error) {
-        console.error('Auth init error', error)
-      } finally {
-        if (mounted) setIsLoading(false)
-      }
-    }
-
-    initAuth()
-
+    // 1. Setup Listener for Auth Changes
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (event, session) => {
-      if (!mounted) return
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (mounted) {
+        setSession(session)
+        setUser(session?.user ?? null)
 
-      // Handle immediate session updates
-      setSession(session)
-      setUser(session?.user ?? null)
-
-      if (session?.user) {
-        // If we have a user, ensure we have their profile data
-        await fetchProfileAndPermissions(session.user)
-      } else {
-        // Cleanup on logout
-        setProfile(null)
-        setPermissions([])
+        // If no session, we can stop loading immediately
+        if (!session) {
+          setProfile(null)
+          setPermissions([])
+          setIsLoading(false)
+        }
       }
+    })
 
-      setIsLoading(false)
+    // 2. Check Initial Session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (mounted) {
+        setSession(session)
+        setUser(session?.user ?? null)
+        if (!session) {
+          setIsLoading(false)
+        }
+      }
     })
 
     return () => {
@@ -116,6 +100,24 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       subscription.unsubscribe()
     }
   }, [])
+
+  // 3. Effect to fetch profile when user changes
+  useEffect(() => {
+    let mounted = true
+
+    async function loadProfile() {
+      if (user) {
+        await fetchProfileAndPermissions(user)
+      }
+      if (mounted) setIsLoading(false)
+    }
+
+    loadProfile()
+
+    return () => {
+      mounted = false
+    }
+  }, [user])
 
   const can = (permission: string) => {
     if (profile?.role === 'Admin') return true
@@ -128,6 +130,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setPermissions([])
     setUser(null)
     setSession(null)
+    setIsLoading(false)
   }
 
   const refreshProfile = async () => {
