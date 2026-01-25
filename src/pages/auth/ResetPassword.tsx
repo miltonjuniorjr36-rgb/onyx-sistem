@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
 import { supabase } from '@/lib/supabase/client'
+import { logService } from '@/services/logService'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -55,9 +56,17 @@ export default function ResetPassword() {
 
       if (error) {
         toast.error(error.message)
+        await logService.logAuthEvent(
+          'Password Update Failed',
+          `Error: ${error.message}`,
+        )
         return
       }
 
+      await logService.logAuthEvent(
+        'Password Reset Completed',
+        'User successfully updated password via recovery flow',
+      )
       toast.success('Password updated successfully')
       navigate('/login')
     } catch (error) {

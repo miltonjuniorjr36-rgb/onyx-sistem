@@ -11,7 +11,6 @@ export const logService = {
 
     if (error) throw error
 
-    // Map DB columns to LogEntry type if needed (snake_case to camelCase mapping might be automatic or manual)
     return data.map((log: any) => ({
       id: log.id,
       userId: log.user_id,
@@ -42,5 +41,23 @@ export const logService = {
     })
 
     if (error) console.error('Failed to log activity:', error)
+  },
+
+  async logAuthEvent(
+    action: string,
+    summary: string,
+    email?: string,
+    targetId?: string,
+    targetName?: string,
+  ) {
+    const { error } = await supabase.rpc('log_auth_event', {
+      p_action: action,
+      p_summary: summary,
+      p_target_id: targetId,
+      p_target_name: targetName,
+      p_user_email: email,
+    })
+
+    if (error) console.error('Failed to log auth event:', error)
   },
 }

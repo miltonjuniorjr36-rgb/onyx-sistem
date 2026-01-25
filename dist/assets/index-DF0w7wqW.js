@@ -34159,6 +34159,16 @@ const logService = {
 			timestamp: entry.timestamp
 		});
 		if (error) console.error("Failed to log activity:", error);
+	},
+	async logAuthEvent(action, summary, email$1, targetId, targetName) {
+		const { error } = await supabase.rpc("log_auth_event", {
+			p_action: action,
+			p_summary: summary,
+			p_target_id: targetId,
+			p_target_name: targetName,
+			p_user_email: email$1
+		});
+		if (error) console.error("Failed to log auth event:", error);
 	}
 };
 var LogContext = (0, import_react.createContext)(void 0);
@@ -58507,23 +58517,42 @@ function Login() {
 			password: ""
 		}
 	});
+	const checkUserExists = async (email$1) => {
+		try {
+			const { data } = await supabase.from("profiles").select("id").eq("email", email$1).single();
+			return !!data;
+		} catch {
+			return false;
+		}
+	};
 	const onSubmit = async (values) => {
 		setIsLoading(true);
+		const normalizedEmail = values.email.toLowerCase().trim();
 		try {
 			const { data, error } = await supabase.auth.signInWithPassword({
-				email: values.email,
+				email: normalizedEmail,
 				password: values.password
 			});
 			if (error) {
 				console.error("Auth error:", error);
-				if (error.message === "Invalid login credentials") toast.error("Invalid email or password. Please try again.");
-				else toast.error(error.message || "Failed to sign in");
+				let errorMessage = "Failed to sign in";
+				let detailedError = error.message;
+				if (error.message === "Invalid login credentials") if (await checkUserExists(normalizedEmail)) {
+					errorMessage = "Incorrect password";
+					detailedError = "User exists, password mismatch";
+				} else {
+					errorMessage = "User not found";
+					detailedError = "No profile found for this email";
+				}
+				toast.error(errorMessage);
+				await logService.logAuthEvent("Login Failed", `Failed login attempt: ${detailedError}`, normalizedEmail);
 				return;
 			}
 			if (!data.session) {
 				toast.error("Unable to establish session. Please try again.");
 				return;
 			}
+			await logService.logAuthEvent("Login Success", "User successfully logged in", normalizedEmail);
 			navigate(from, { replace: true });
 		} catch (error) {
 			console.error("Unexpected login error:", error);
@@ -58610,14 +58639,17 @@ function ForgotPassword() {
 	});
 	const onSubmit = async (values) => {
 		setIsLoading(true);
+		const normalizedEmail = values.email.toLowerCase().trim();
 		try {
-			const { error } = await supabase.auth.resetPasswordForEmail(values.email, { redirectTo: `${window.location.origin}/reset-password` });
+			const { error } = await supabase.auth.resetPasswordForEmail(normalizedEmail, { redirectTo: `${window.location.origin}/reset-password` });
 			if (error) {
 				toast.error(error.message);
+				await logService.logAuthEvent("Password Reset Failed", `Error: ${error.message}`, normalizedEmail);
 				return;
 			}
 			setSent(true);
 			toast.success("Password reset email sent");
+			await logService.logAuthEvent("Password Reset Requested", "User requested password reset link", normalizedEmail);
 		} catch (error) {
 			toast.error("An unexpected error occurred");
 		} finally {
@@ -58705,8 +58737,10 @@ function ResetPassword() {
 			const { error } = await supabase.auth.updateUser({ password: values.password });
 			if (error) {
 				toast.error(error.message);
+				await logService.logAuthEvent("Password Update Failed", `Error: ${error.message}`);
 				return;
 			}
+			await logService.logAuthEvent("Password Reset Completed", "User successfully updated password via recovery flow");
 			toast.success("Password updated successfully");
 			navigate("/login");
 		} catch (error) {
@@ -58964,4 +58998,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { chil
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-Du4fX56I.js.map
+//# sourceMappingURL=index-DF0w7wqW.js.map

@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
 import { supabase } from '@/lib/supabase/client'
+import { logService } from '@/services/logService'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -42,9 +43,11 @@ export default function ForgotPassword() {
 
   const onSubmit = async (values: z.infer<typeof schema>) => {
     setIsLoading(true)
+    const normalizedEmail = values.email.toLowerCase().trim()
+
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(
-        values.email,
+        normalizedEmail,
         {
           redirectTo: `${window.location.origin}/reset-password`,
         },
@@ -52,11 +55,21 @@ export default function ForgotPassword() {
 
       if (error) {
         toast.error(error.message)
+        await logService.logAuthEvent(
+          'Password Reset Failed',
+          `Error: ${error.message}`,
+          normalizedEmail,
+        )
         return
       }
 
       setSent(true)
       toast.success('Password reset email sent')
+      await logService.logAuthEvent(
+        'Password Reset Requested',
+        'User requested password reset link',
+        normalizedEmail,
+      )
     } catch (error) {
       toast.error('An unexpected error occurred')
     } finally {

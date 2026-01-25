@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
 import { supabase } from '@/lib/supabase/client'
+import { logService } from '@/services/logService'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -43,21 +44,55 @@ export default function Login() {
     },
   })
 
+  const checkUserExists = async (email: string) => {
+    try {
+      // Check public profiles to hint if user exists (admin troubleshooting)
+      const { data } = await supabase
+        .from('profiles')
+        .select('id')
+        .eq('email', email)
+        .single()
+      return !!data
+    } catch {
+      return false
+    }
+  }
+
   const onSubmit = async (values: z.infer<typeof loginSchema>) => {
     setIsLoading(true)
+    const normalizedEmail = values.email.toLowerCase().trim()
+
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
-        email: values.email,
+        email: normalizedEmail,
         password: values.password,
       })
 
       if (error) {
         console.error('Auth error:', error)
+
+        let errorMessage = 'Failed to sign in'
+        let detailedError = error.message
+
         if (error.message === 'Invalid login credentials') {
-          toast.error('Invalid email or password. Please try again.')
-        } else {
-          toast.error(error.message || 'Failed to sign in')
+          // Advanced troubleshooting logic
+          const userExists = await checkUserExists(normalizedEmail)
+          if (userExists) {
+            errorMessage = 'Incorrect password'
+            detailedError = 'User exists, password mismatch'
+          } else {
+            errorMessage = 'User not found'
+            detailedError = 'No profile found for this email'
+          }
         }
+
+        toast.error(errorMessage)
+
+        await logService.logAuthEvent(
+          'Login Failed',
+          `Failed login attempt: ${detailedError}`,
+          normalizedEmail,
+        )
         return
       }
 
@@ -65,6 +100,12 @@ export default function Login() {
         toast.error('Unable to establish session. Please try again.')
         return
       }
+
+      await logService.logAuthEvent(
+        'Login Success',
+        'User successfully logged in',
+        normalizedEmail,
+      )
 
       navigate(from, { replace: true })
     } catch (error) {
