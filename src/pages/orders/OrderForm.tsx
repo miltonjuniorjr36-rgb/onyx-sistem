@@ -79,6 +79,7 @@ export default function OrderForm() {
         order_date: z.string().min(1, t('validation.required')),
         total_value: z.coerce.number().min(0, t('validation.positive')),
         currency: z.enum(['USD', 'RMB']),
+        // Updated to include all statuses to prevent validation blocks on edit
         status: z.enum([
           'Awaiting Payment',
           'In Production',
@@ -86,14 +87,17 @@ export default function OrderForm() {
           'Finished',
           'Paid Total',
           'Paid Partial',
+          'Cancelled',
         ] as const),
+        // Made optional to relax validation, especially on Edit
         invoice_attachment: z
           .object({
             name: z.string(),
             url: z.string(),
             type: z.string(),
           })
-          .optional(),
+          .optional()
+          .nullable(),
       }),
     [t],
   )
@@ -198,16 +202,19 @@ export default function OrderForm() {
     const customer = customers.find((c) => c.id === data.customer_id)
     const customerName = customer ? customer.name : 'Unknown'
 
+    // Prepare data, ensuring optional fields are handled correctly (null to clear)
+    const submissionData = {
+      ...data,
+      customer_name: customerName,
+      invoice_attachment: data.invoice_attachment ?? null,
+    }
+
     if (isEdit && id) {
-      updateOrder(id, {
-        ...data,
-        customer_name: customerName,
-      })
+      updateOrder(id, submissionData)
       toast.success(t('order_form.success_update'))
     } else {
       addOrder({
-        ...data,
-        customer_name: customerName,
+        ...submissionData,
         customer_payments: [],
         suppliers: [],
       })
@@ -376,6 +383,9 @@ export default function OrderForm() {
                     <FormItem>
                       <FormLabel>
                         {t('order_form.invoice_attachment')}
+                        <span className="text-xs font-normal text-muted-foreground ml-2">
+                          ({t('common.optional')})
+                        </span>
                       </FormLabel>
                       <FormControl>
                         <div className="space-y-2">
@@ -474,7 +484,11 @@ export default function OrderForm() {
                 name="status"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('order_form.initial_status')}</FormLabel>
+                    <FormLabel>
+                      {isEdit
+                        ? t('common.status')
+                        : t('order_form.initial_status')}
+                    </FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
@@ -497,6 +511,16 @@ export default function OrderForm() {
                         </SelectItem>
                         <SelectItem value="Finished">
                           {t('status.finished')}
+                        </SelectItem>
+                        {/* Include system statuses to ensure they can be displayed/preserved on edit */}
+                        <SelectItem value="Paid Total">
+                          {t('status.paid_total') || 'Paid Total'}
+                        </SelectItem>
+                        <SelectItem value="Paid Partial">
+                          {t('status.paid_partial') || 'Paid Partial'}
+                        </SelectItem>
+                        <SelectItem value="Cancelled">
+                          {t('status.cancelled') || 'Cancelled'}
                         </SelectItem>
                       </SelectContent>
                     </Select>

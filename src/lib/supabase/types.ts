@@ -70,6 +70,7 @@ export type Database = {
           id: string
           notes: string | null
           payment_method: string | null
+          source_order_id: string | null
           updated_at: string
         }
         Insert: {
@@ -84,6 +85,7 @@ export type Database = {
           id?: string
           notes?: string | null
           payment_method?: string | null
+          source_order_id?: string | null
           updated_at?: string
         }
         Update: {
@@ -98,9 +100,18 @@ export type Database = {
           id?: string
           notes?: string | null
           payment_method?: string | null
+          source_order_id?: string | null
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: 'customer_credits_source_order_id_fkey'
+            columns: ['source_order_id']
+            isOneToOne: false
+            referencedRelation: 'orders'
+            referencedColumns: ['id']
+          },
+        ]
       }
       customer_ledger: {
         Row: {

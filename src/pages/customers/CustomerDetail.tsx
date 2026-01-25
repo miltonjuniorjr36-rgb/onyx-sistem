@@ -104,9 +104,7 @@ export default function CustomerDetail() {
   if (!customer) {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] text-center">
-        <h2 className="text-2xl font-bold mb-2">
-          {t('customers.no_customers')}
-        </h2>
+        <h2 className="text-2xl font-bold">{t('customers.no_customers')}</h2>
         <Button onClick={() => navigate('/customers')}>
           {t('common.back')}
         </Button>
@@ -314,11 +312,18 @@ export default function CustomerDetail() {
                           </Badge>
                         </TableCell>
                         <TableCell className="text-right">
-                          <Button variant="ghost" size="sm" asChild>
-                            <Link to={`/orders-amount/${order.id}`}>
-                              {t('common.details')}
-                            </Link>
-                          </Button>
+                          <div className="flex justify-end gap-2">
+                            <Button variant="ghost" size="sm" asChild>
+                              <Link to={`/orders-amount/${order.id}/edit`}>
+                                <Edit className="h-4 w-4" />
+                              </Link>
+                            </Button>
+                            <Button variant="ghost" size="sm" asChild>
+                              <Link to={`/orders-amount/${order.id}`}>
+                                {t('common.details')}
+                              </Link>
+                            </Button>
+                          </div>
                         </TableCell>
                       </TableRow>
                     )

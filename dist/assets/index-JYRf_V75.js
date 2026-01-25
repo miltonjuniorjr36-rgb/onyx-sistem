@@ -52603,13 +52603,14 @@ function OrderForm() {
 				"Shipped",
 				"Finished",
 				"Paid Total",
-				"Paid Partial"
+				"Paid Partial",
+				"Cancelled"
 			]),
 			invoice_attachment: object({
 				name: string(),
 				url: string(),
 				type: string()
-			}).optional()
+			}).optional().nullable()
 		}), [t$1])),
 		defaultValues: {
 			internal_id: "",
@@ -52688,16 +52689,17 @@ function OrderForm() {
 	const onSubmit = (data) => {
 		const customer = customers.find((c) => c.id === data.customer_id);
 		const customerName = customer ? customer.name : "Unknown";
+		const submissionData = {
+			...data,
+			customer_name: customerName,
+			invoice_attachment: data.invoice_attachment ?? null
+		};
 		if (isEdit && id) {
-			updateOrder(id, {
-				...data,
-				customer_name: customerName
-			});
+			updateOrder(id, submissionData);
 			toast.success(t$1("order_form.success_update"));
 		} else {
 			addOrder({
-				...data,
-				customer_name: customerName,
+				...submissionData,
 				customer_payments: [],
 				suppliers: []
 			});
@@ -52828,7 +52830,14 @@ function OrderForm() {
 								control: form.control,
 								name: "invoice_attachment",
 								render: ({ field: { value, onChange, ...fieldProps } }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.invoice_attachment") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormLabel, { children: [t$1("order_form.invoice_attachment"), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-xs font-normal text-muted-foreground ml-2",
+										children: [
+											"(",
+											t$1("common.optional"),
+											")"
+										]
+									})] }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "space-y-2",
 										children: !value ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
@@ -52915,7 +52924,7 @@ function OrderForm() {
 							control: form.control,
 							name: "status",
 							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("order_form.initial_status") }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: isEdit ? t$1("common.status") : t$1("order_form.initial_status") }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 									onValueChange: field.onChange,
 									defaultValue: field.value,
@@ -52936,6 +52945,18 @@ function OrderForm() {
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Finished",
 											children: t$1("status.finished")
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Paid Total",
+											children: t$1("status.paid_total") || "Paid Total"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Paid Partial",
+											children: t$1("status.paid_partial") || "Paid Partial"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Cancelled",
+											children: t$1("status.cancelled") || "Cancelled"
 										})
 									] })]
 								}),
@@ -56502,7 +56523,7 @@ function CustomerDetail() {
 	if (!customer) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex flex-col items-center justify-center h-[60vh] text-center",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-			className: "text-2xl font-bold mb-2",
+			className: "text-2xl font-bold",
 			children: t$1("customers.no_customers")
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 			onClick: () => navigate("/customers"),
@@ -56728,14 +56749,25 @@ function CustomerDetail() {
 										}) }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 											className: "text-right",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-												variant: "ghost",
-												size: "sm",
-												asChild: true,
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-													to: `/orders-amount/${order.id}`,
-													children: t$1("common.details")
-												})
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex justify-end gap-2",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+													variant: "ghost",
+													size: "sm",
+													asChild: true,
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+														to: `/orders-amount/${order.id}/edit`,
+														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4" })
+													})
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+													variant: "ghost",
+													size: "sm",
+													asChild: true,
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+														to: `/orders-amount/${order.id}`,
+														children: t$1("common.details")
+													})
+												})]
 											})
 										})
 									]
@@ -57103,4 +57135,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-BN61ghG5.js.map
+//# sourceMappingURL=index-JYRf_V75.js.map
