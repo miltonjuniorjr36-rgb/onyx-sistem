@@ -1109,7 +1109,7 @@ var require_react_dom_development = /* @__PURE__ */ __commonJSMin(((exports) => 
 			return dispatcher;
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var React$38 = require_react(), Internals = {
+		var React$39 = require_react(), Internals = {
 			d: {
 				f: noop$2,
 				r: function() {
@@ -1125,7 +1125,7 @@ var require_react_dom_development = /* @__PURE__ */ __commonJSMin(((exports) => 
 			},
 			p: 0,
 			findDOMNode: null
-		}, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React$38.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+		}, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React$39.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
 		"function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error("React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills");
 		exports.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = Internals;
 		exports.createPortal = function(children, container) {
@@ -2365,7 +2365,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			"number" === type && getActiveElement(node.ownerDocument) === node || node.defaultValue === "" + value || (node.defaultValue = "" + value);
 		}
 		function validateOptionProps(element, props) {
-			props.value ?? ("object" === typeof props.children && null !== props.children ? React$38.Children.forEach(props.children, function(child) {
+			props.value ?? ("object" === typeof props.children && null !== props.children ? React$39.Children.forEach(props.children, function(child) {
 				null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = !0, console.error("Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."));
 			}) : null == props.dangerouslySetInnerHTML || didWarnInvalidInnerHTML || (didWarnInvalidInnerHTML = !0, console.error("Pass a `value` prop if you set dangerouslyInnerHTML so React knows which value should be selected.")));
 			null == props.selected || didWarnSelectedSetOnOption || (console.error("Use the `defaultValue` or `value` props on <select> instead of setting `selected` on <option>."), didWarnSelectedSetOnOption = !0);
@@ -12656,10 +12656,10 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			container[internalContainerInstanceKey] && (container._reactRootContainer ? console.error("You are calling ReactDOMClient.createRoot() on a container that was previously passed to ReactDOM.render(). This is not supported.") : console.error("You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() before. Instead, call root.render() on the existing root instead if you want to update it."));
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var Scheduler = require_scheduler(), React$38 = require_react(), ReactDOM$2 = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy");
+		var Scheduler = require_scheduler(), React$39 = require_react(), ReactDOM$2 = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy");
 		var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
 		var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel");
-		var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React$38.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM$2.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+		var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React$39.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM$2.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
 			pending: !1,
 			data: null,
 			method: null,
@@ -15281,7 +15281,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			}
 		};
 		(function() {
-			var isomorphicReactPackageVersion = React$38.version;
+			var isomorphicReactPackageVersion = React$39.version;
 			if ("19.2.3" !== isomorphicReactPackageVersion) throw Error("Incompatible React versions: The \"react\" and \"react-dom\" packages must have the exact same version. Instead got:\n  - react:      " + (isomorphicReactPackageVersion + "\n  - react-dom:  19.2.3\nLearn more: https://react.dev/warnings/version-mismatch"));
 		})();
 		"function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error("React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://react.dev/link/react-polyfills");
@@ -17572,15 +17572,15 @@ var require_react_jsx_runtime_development = /* @__PURE__ */ __commonJSMin(((expo
 		function isValidElement(object$1) {
 			return "object" === typeof object$1 && null !== object$1 && object$1.$$typeof === REACT_ELEMENT_TYPE;
 		}
-		var React$38 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React$38.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
+		var React$39 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE$1 = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React$39.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
 			return null;
 		};
-		React$38 = { react_stack_bottom_frame: function(callStackForError) {
+		React$39 = { react_stack_bottom_frame: function(callStackForError) {
 			return callStackForError();
 		} };
 		var specialPropKeyWarningShown;
 		var didWarnAboutElementRef = {};
-		var unknownOwnerDebugStack = React$38.react_stack_bottom_frame.bind(React$38, UnknownOwner)();
+		var unknownOwnerDebugStack = React$39.react_stack_bottom_frame.bind(React$39, UnknownOwner)();
 		var unknownOwnerDebugTask = createTask(getTaskName(UnknownOwner));
 		var didWarnAboutKeySpread = {};
 		exports.Fragment = REACT_FRAGMENT_TYPE;
@@ -18993,6 +18993,28 @@ var Briefcase = createLucideIcon("briefcase", [["path", {
 	rx: "2",
 	key: "i6l2r4"
 }]]);
+var Building2 = createLucideIcon("building-2", [
+	["path", {
+		d: "M10 12h4",
+		key: "a56b0p"
+	}],
+	["path", {
+		d: "M10 8h4",
+		key: "1sr2af"
+	}],
+	["path", {
+		d: "M14 21v-3a2 2 0 0 0-4 0v3",
+		key: "1rgiei"
+	}],
+	["path", {
+		d: "M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2",
+		key: "secmi2"
+	}],
+	["path", {
+		d: "M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16",
+		key: "16ra0t"
+	}]
+]);
 var Building = createLucideIcon("building", [
 	["path", {
 		d: "M12 10h.01",
@@ -19395,6 +19417,42 @@ var Power = createLucideIcon("power", [["path", {
 	d: "M18.4 6.6a9 9 0 1 1-12.77.04",
 	key: "obofu9"
 }]]);
+var Receipt = createLucideIcon("receipt", [
+	["path", {
+		d: "M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z",
+		key: "q3az6g"
+	}],
+	["path", {
+		d: "M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8",
+		key: "1h4pet"
+	}],
+	["path", {
+		d: "M12 17.5v-11",
+		key: "1jc1ny"
+	}]
+]);
+var Scale = createLucideIcon("scale", [
+	["path", {
+		d: "M12 3v18",
+		key: "108xh3"
+	}],
+	["path", {
+		d: "m19 8 3 8a5 5 0 0 1-6 0zV7",
+		key: "zcdpyk"
+	}],
+	["path", {
+		d: "M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1",
+		key: "1yorad"
+	}],
+	["path", {
+		d: "m5 8 3 8a5 5 0 0 1-6 0zV7",
+		key: "eua70x"
+	}],
+	["path", {
+		d: "M7 21h10",
+		key: "1b0cd5"
+	}]
+]);
 var Search = createLucideIcon("search", [["path", {
 	d: "m21 21-4.34-4.34",
 	key: "14j7rj"
@@ -36302,7 +36360,8 @@ const translations = {
 			logs: "Activity Logs",
 			main_menu: "Main Menu",
 			admin: "Administration",
-			quick_access: "Quick Access"
+			quick_access: "Quick Access",
+			expenses: "Expenses"
 		},
 		common: {
 			add: "Add",
@@ -36336,7 +36395,9 @@ const translations = {
 			warning: "Warning",
 			loading: "Loading",
 			select: "Select",
-			clear_filters: "Clear Filters"
+			clear_filters: "Clear Filters",
+			category: "Category",
+			exchange_rate: "Exchange Rate"
 		},
 		status: {
 			awaiting_payment: "Awaiting Payment",
@@ -36406,6 +36467,28 @@ const translations = {
 			select_customer: "Select Customer",
 			reports_title: "Customer Performance Reports",
 			reports_subtitle: "Aggregated financial data per customer."
+		},
+		expenses: {
+			title: "Company Expenses",
+			subtitle: "Track general overhead and operational costs.",
+			new_expense: "New Expense",
+			edit_expense: "Edit Expense",
+			category: "Category",
+			amount_currency: "Amount & Currency",
+			attachment: "Receipt/Invoice",
+			no_expenses: "No expenses recorded.",
+			categories: {
+				rent: "Rent",
+				salary: "Salary",
+				marketing: "Marketing",
+				transport: "Transport",
+				taxes: "Taxes",
+				utilities: "Utilities",
+				other: "Other"
+			},
+			delete_confirm: "Are you sure you want to delete this expense?",
+			company_expenses: "Company Expenses (RMB)",
+			net_result: "Net Company Result (RMB)"
 		},
 		order_form: {
 			title_new: "New Order",
@@ -36574,7 +36657,8 @@ const translations = {
 			logs: "Logs de Atividade",
 			main_menu: "Menu Principal",
 			admin: "Administração",
-			quick_access: "Acesso Rápido"
+			quick_access: "Acesso Rápido",
+			expenses: "Despesas"
 		},
 		common: {
 			add: "Adicionar",
@@ -36608,7 +36692,9 @@ const translations = {
 			warning: "Aviso",
 			loading: "Carregando",
 			select: "Selecionar",
-			clear_filters: "Limpar Filtros"
+			clear_filters: "Limpar Filtros",
+			category: "Categoria",
+			exchange_rate: "Taxa de Câmbio"
 		},
 		status: {
 			awaiting_payment: "Aguardando Pagto",
@@ -36678,6 +36764,28 @@ const translations = {
 			select_customer: "Selecionar Cliente",
 			reports_title: "Relatórios de Desempenho do Cliente",
 			reports_subtitle: "Dados financeiros agregados por cliente."
+		},
+		expenses: {
+			title: "Despesas da Empresa",
+			subtitle: "Acompanhe custos gerais e operacionais.",
+			new_expense: "Nova Despesa",
+			edit_expense: "Editar Despesa",
+			category: "Categoria",
+			amount_currency: "Valor e Moeda",
+			attachment: "Recibo/Nota",
+			no_expenses: "Nenhuma despesa registrada.",
+			categories: {
+				rent: "Aluguel",
+				salary: "Salário",
+				marketing: "Marketing",
+				transport: "Transporte",
+				taxes: "Impostos",
+				utilities: "Contas (Luz/Água)",
+				other: "Outros"
+			},
+			delete_confirm: "Tem certeza que deseja excluir esta despesa?",
+			company_expenses: "Despesas da Empresa (RMB)",
+			net_result: "Resultado Líquido da Empresa (RMB)"
 		},
 		order_form: {
 			title_new: "Novo Pedido",
@@ -36846,7 +36954,8 @@ const translations = {
 			logs: "活动日志",
 			main_menu: "主菜单",
 			admin: "管理",
-			quick_access: "快速访问"
+			quick_access: "快速访问",
+			expenses: "费用"
 		},
 		common: {
 			add: "添加",
@@ -36880,7 +36989,9 @@ const translations = {
 			warning: "警告",
 			loading: "加载中",
 			select: "选择",
-			clear_filters: "清除筛选"
+			clear_filters: "清除筛选",
+			category: "类别",
+			exchange_rate: "汇率"
 		},
 		status: {
 			awaiting_payment: "等待付款",
@@ -36950,6 +37061,28 @@ const translations = {
 			select_customer: "选择客户",
 			reports_title: "客户绩效报告",
 			reports_subtitle: "按客户汇总的财务数据。"
+		},
+		expenses: {
+			title: "公司费用",
+			subtitle: "跟踪一般管理费用和运营成本。",
+			new_expense: "新费用",
+			edit_expense: "编辑费用",
+			category: "类别",
+			amount_currency: "金额与货币",
+			attachment: "收据/发票",
+			no_expenses: "无费用记录。",
+			categories: {
+				rent: "租金",
+				salary: "工资",
+				marketing: "营销",
+				transport: "交通",
+				taxes: "税费",
+				utilities: "水电费",
+				other: "其他"
+			},
+			delete_confirm: "您确定要删除此费用吗？",
+			company_expenses: "公司费用 (RMB)",
+			net_result: "公司净结果 (RMB)"
 		},
 		order_form: {
 			title_new: "新订单",
@@ -37167,6 +37300,11 @@ function AppSidebar() {
 			label: t$1("nav.customers"),
 			icon: Briefcase,
 			path: "/customers"
+		},
+		{
+			label: t$1("nav.expenses"),
+			icon: Receipt,
+			path: "/expenses"
 		},
 		{
 			label: t$1("nav.reports"),
@@ -39070,6 +39208,112 @@ const useQuotationStore = () => {
 	if (!context) throw new Error("useQuotationStore must be used within a QuotationProvider");
 	return context;
 };
+const expenseService = {
+	async fetchExpenses() {
+		const { data, error } = await supabase.from("company_expenses").select("*").order("date", { ascending: false });
+		if (error) throw error;
+		return data;
+	},
+	async createExpense(expense) {
+		const { data, error } = await supabase.from("company_expenses").insert(expense).select().single();
+		if (error) throw error;
+		return data;
+	},
+	async updateExpense(id, updates) {
+		const { data, error } = await supabase.from("company_expenses").update(updates).eq("id", id).select().single();
+		if (error) throw error;
+		return data;
+	},
+	async deleteExpense(id) {
+		const { error } = await supabase.from("company_expenses").delete().eq("id", id);
+		if (error) throw error;
+	}
+};
+var ExpenseContext = (0, import_react.createContext)(void 0);
+const ExpenseProvider = ({ children }) => {
+	const [expenses, setExpenses] = (0, import_react.useState)([]);
+	const [isLoading, setIsLoading] = (0, import_react.useState)(true);
+	const { addLog } = useLogStore();
+	const { currentUser } = useUserStore();
+	(0, import_react.useEffect)(() => {
+		const fetchExpenses = async () => {
+			setIsLoading(true);
+			try {
+				setExpenses(await expenseService.fetchExpenses());
+			} catch (error) {
+				console.error("Failed to load expenses", error);
+				toast.error("Failed to load expenses");
+			} finally {
+				setIsLoading(false);
+			}
+		};
+		fetchExpenses();
+	}, []);
+	const logActivity = (action, targetName, targetId, summary, changes) => {
+		if (currentUser) addLog({
+			user: currentUser,
+			action,
+			module: "Expenses",
+			targetId,
+			targetName,
+			summary,
+			changes
+		});
+	};
+	const addExpense = async (data) => {
+		try {
+			const newExpense = await expenseService.createExpense(data);
+			setExpenses((prev) => [newExpense, ...prev]);
+			logActivity("Create", newExpense.category, newExpense.id, `Created expense: ${newExpense.description || newExpense.category} (${newExpense.amount} ${newExpense.currency})`);
+			toast.success("Expense created successfully");
+		} catch (error) {
+			console.error(error);
+			toast.error("Failed to create expense");
+		}
+	};
+	const updateExpense = async (id, data) => {
+		const oldExpense = expenses.find((e) => e.id === id);
+		try {
+			const updatedExpense = await expenseService.updateExpense(id, data);
+			setExpenses((prev) => prev.map((e) => e.id === id ? updatedExpense : e));
+			if (oldExpense) {
+				const changes = calculateDiff(oldExpense, updatedExpense);
+				logActivity("Edit", oldExpense.category, id, `Updated expense: ${oldExpense.description || oldExpense.category}`, changes);
+			}
+			toast.success("Expense updated successfully");
+		} catch (error) {
+			console.error(error);
+			toast.error("Failed to update expense");
+		}
+	};
+	const deleteExpense = async (id) => {
+		const expense = expenses.find((e) => e.id === id);
+		try {
+			await expenseService.deleteExpense(id);
+			setExpenses((prev) => prev.filter((e) => e.id !== id));
+			if (expense) logActivity("Delete", expense.category, id, `Deleted expense: ${expense.description || expense.category}`);
+			toast.success("Expense deleted successfully");
+		} catch (error) {
+			console.error(error);
+			toast.error("Failed to delete expense");
+		}
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseContext.Provider, {
+		value: {
+			expenses,
+			isLoading,
+			addExpense,
+			updateExpense,
+			deleteExpense
+		},
+		children
+	});
+};
+const useExpenseStore = () => {
+	const context = (0, import_react.useContext)(ExpenseContext);
+	if (!context) throw new Error("useExpenseStore must be used within an ExpenseProvider");
+	return context;
+};
 function AccessControl() {
 	const { currentUser } = useUserStore();
 	const location = useLocation();
@@ -39087,14 +39331,14 @@ function AccessControl() {
 	return null;
 }
 function Layout() {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuotationProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarProvider, { children: [
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuotationProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarProvider, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppSidebar, {}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarInset, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$1, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 			className: "flex-1 overflow-auto bg-[#FAFAFA] dark:bg-zinc-950 p-4 md:p-8",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccessControl, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})]
 		})] }),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster$1, {})
-	] }) }) }) }) }) }) });
+	] }) }) }) }) }) }) }) });
 }
 var badgeVariants = cva("inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2", {
 	variants: { variant: {
@@ -53035,30 +53279,31 @@ function OrderForm() {
 		})]
 	});
 }
-function OrderReportStats({ count: count$3, moneyIn, costs, profit }) {
+function OrderReportStats({ count: count$3, moneyIn, costs, profit, expenses, netResult }) {
+	const { t: t$1 } = useLanguage();
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "grid gap-4 md:grid-cols-2 lg:grid-cols-4",
+		className: "grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
 				className: "bg-white border-slate-200 shadow-sm relative overflow-hidden",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "absolute top-0 right-0 p-4 opacity-10",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShoppingCart, { className: "w-16 h-16" })
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShoppingCart, { className: "w-12 h-12" })
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
 						className: "flex flex-row items-center justify-between space-y-0 pb-2",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-							className: "text-sm font-medium text-slate-600 uppercase tracking-wider",
+							className: "text-[10px] font-bold text-slate-500 uppercase tracking-wider",
 							children: "Total Orders"
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "text-3xl font-bold text-slate-900",
+						className: "text-2xl font-bold text-slate-900",
 						children: count$3
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs text-muted-foreground mt-1",
-						children: "Orders created in period"
+						className: "text-[10px] text-muted-foreground mt-1",
+						children: "In Period"
 					})] })
 				]
 			}),
@@ -53067,21 +53312,21 @@ function OrderReportStats({ count: count$3, moneyIn, costs, profit }) {
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "absolute top-0 right-0 p-4 opacity-10",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowDownToLine, { className: "w-16 h-16 text-blue-600" })
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowDownToLine, { className: "w-12 h-12 text-blue-600" })
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
 						className: "flex flex-row items-center justify-between space-y-0 pb-2",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-							className: "text-sm font-medium text-slate-600 uppercase tracking-wider",
+							className: "text-[10px] font-bold text-slate-500 uppercase tracking-wider",
 							children: "Total Received (RMB)"
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "text-3xl font-bold text-blue-600",
-						children: ["¥ ", moneyIn.toLocaleString(void 0, { maximumFractionDigits: 2 })]
+						className: "text-2xl font-bold text-blue-600",
+						children: ["¥ ", moneyIn.toLocaleString(void 0, { maximumFractionDigits: 0 })]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs text-muted-foreground mt-1",
-						children: "Actual payments applied"
+						className: "text-[10px] text-muted-foreground mt-1",
+						children: "From Customers"
 					})] })
 				]
 			}),
@@ -53090,21 +53335,21 @@ function OrderReportStats({ count: count$3, moneyIn, costs, profit }) {
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "absolute top-0 right-0 p-4 opacity-10",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpFromLine, { className: "w-16 h-16 text-orange-600" })
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpFromLine, { className: "w-12 h-12 text-orange-600" })
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
 						className: "flex flex-row items-center justify-between space-y-0 pb-2",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-							className: "text-sm font-medium text-slate-600 uppercase tracking-wider",
+							className: "text-[10px] font-bold text-slate-500 uppercase tracking-wider",
 							children: "Total Costs (RMB)"
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "text-3xl font-bold text-orange-600",
-						children: ["¥ ", costs.toLocaleString(void 0, { maximumFractionDigits: 2 })]
+						className: "text-2xl font-bold text-orange-600",
+						children: ["¥ ", costs.toLocaleString(void 0, { maximumFractionDigits: 0 })]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs text-muted-foreground mt-1",
-						children: "Suppliers + FOB + Extra"
+						className: "text-[10px] text-muted-foreground mt-1",
+						children: "Suppliers + Extra"
 					})] })
 				]
 			}),
@@ -53113,21 +53358,71 @@ function OrderReportStats({ count: count$3, moneyIn, costs, profit }) {
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "absolute top-0 right-0 p-4 opacity-10",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wallet, { className: cn("w-16 h-16", profit >= 0 ? "text-green-600" : "text-red-600") })
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wallet, { className: cn("w-12 h-12", profit >= 0 ? "text-green-600" : "text-red-600") })
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
 						className: "flex flex-row items-center justify-between space-y-0 pb-2",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-							className: "text-sm font-medium text-slate-600 uppercase tracking-wider",
-							children: "Total Real Profit (RMB)"
+							className: "text-[10px] font-bold text-slate-500 uppercase tracking-wider",
+							children: "Real Profit (Orders)"
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: cn("text-3xl font-bold", profit >= 0 ? "text-green-600" : "text-red-600"),
-						children: ["¥ ", profit.toLocaleString(void 0, { maximumFractionDigits: 2 })]
+						className: cn("text-2xl font-bold", profit >= 0 ? "text-green-600" : "text-red-600"),
+						children: ["¥ ", profit.toLocaleString(void 0, { maximumFractionDigits: 0 })]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs text-muted-foreground mt-1",
+						className: "text-[10px] text-muted-foreground mt-1",
 						children: "Received - Costs"
+					})] })
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "bg-purple-50 border-purple-100 shadow-sm relative overflow-hidden",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "absolute top-0 right-0 p-4 opacity-10",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Building2, { className: "w-12 h-12 text-purple-600" })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+						className: "flex flex-row items-center justify-between space-y-0 pb-2",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+							className: "text-[10px] font-bold text-purple-700 uppercase tracking-wider",
+							children: t$1("expenses.company_expenses")
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-2xl font-bold text-purple-700",
+						children: ["¥ ", expenses.toLocaleString(void 0, { maximumFractionDigits: 0 })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-[10px] text-purple-600/70 mt-1",
+						children: "General Overhead"
+					})] })
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				className: "bg-slate-900 border-slate-800 shadow-sm relative overflow-hidden text-white",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "absolute top-0 right-0 p-4 opacity-20",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Scale, { className: "w-12 h-12 text-white" })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+						className: "flex flex-row items-center justify-between space-y-0 pb-2",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+							className: "text-[10px] font-bold text-slate-300 uppercase tracking-wider",
+							children: t$1("expenses.net_result")
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: cn("text-2xl font-bold", netResult >= 0 ? "text-emerald-400" : "text-rose-400"),
+						children: [
+							"¥",
+							" ",
+							netResult.toLocaleString(void 0, { maximumFractionDigits: 0 })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-[10px] text-slate-400 mt-1",
+						children: "Profit - Expenses"
 					})] })
 				]
 			})
@@ -53281,6 +53576,7 @@ function OrderReportTable({ data }) {
 }
 function OrderReports() {
 	const { orders } = orderStore_default();
+	const { expenses } = useExpenseStore();
 	const { t: t$1, locale } = useLanguage();
 	const [mode, setMode] = (0, import_react.useState)("month");
 	const [dateRange, setDateRange] = (0, import_react.useState)({
@@ -53319,7 +53615,9 @@ function OrderReports() {
 					count: 0,
 					moneyIn: 0,
 					costs: 0,
-					profit: 0
+					profit: 0,
+					expenses: 0,
+					netResult: 0
 				},
 				items: []
 			};
@@ -53377,17 +53675,26 @@ function OrderReports() {
 			totalMoneyIn += moneyInRMB;
 			totalCosts += costsRMB;
 		});
+		let totalExpensesRMB = 0;
+		expenses.forEach((e) => {
+			if (isWithinInterval(new Date(e.date), interval)) totalExpensesRMB += convertToRMB(e.amount, e.currency, e.exchange_rate);
+		});
+		const totalOrderProfit = totalMoneyIn - totalCosts;
+		const netResult = totalOrderProfit - totalExpensesRMB;
 		return {
 			stats: {
 				count: count$3,
 				moneyIn: totalMoneyIn,
 				costs: totalCosts,
-				profit: totalMoneyIn - totalCosts
+				profit: totalOrderProfit,
+				expenses: totalExpensesRMB,
+				netResult
 			},
 			items: items.sort((a$1, b$1) => (b$1.orderDate || "").localeCompare(a$1.orderDate || ""))
 		};
 	}, [
 		orders,
+		expenses,
 		mode,
 		dateRange,
 		selectedMonth,
@@ -53539,7 +53846,7 @@ function OrderReports() {
 							className: "hidden md:flex flex-1 justify-end items-center",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-2 text-sm text-slate-500",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Filtering by ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Order Date" })] })]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Filtering by ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Date" })] })]
 							})
 						})
 					]
@@ -53549,7 +53856,9 @@ function OrderReports() {
 				count: processedData.stats.count,
 				moneyIn: processedData.stats.moneyIn,
 				costs: processedData.stats.costs,
-				profit: processedData.stats.profit
+				profit: processedData.stats.profit,
+				expenses: processedData.stats.expenses,
+				netResult: processedData.stats.netResult
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderReportTable, { data: processedData.items })
 		]
@@ -56965,6 +57274,403 @@ function CustomerReports() {
 		]
 	});
 }
+function ExpensesList() {
+	const { expenses, deleteExpense } = useExpenseStore();
+	const { t: t$1 } = useLanguage();
+	const navigate = useNavigate();
+	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
+	const filteredExpenses = (0, import_react.useMemo)(() => {
+		return expenses.filter((e) => e.description?.toLowerCase().includes(searchQuery.toLowerCase()) || e.category.toLowerCase().includes(searchQuery.toLowerCase()));
+	}, [expenses, searchQuery]);
+	const handleDelete = (id) => {
+		if (confirm(t$1("expenses.delete_confirm"))) deleteExpense(id);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-6 animate-in fade-in duration-500",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col gap-4 md:flex-row md:items-center md:justify-between",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+					className: "text-3xl font-bold tracking-tight",
+					children: t$1("expenses.title")
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-muted-foreground mt-1",
+					children: t$1("expenses.subtitle")
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "flex items-center gap-3",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						to: "/expenses/new",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+							className: "gap-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }),
+								" ",
+								t$1("expenses.new_expense")
+							]
+						})
+					})
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "flex items-center gap-2",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "relative flex-1 max-w-sm",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+						placeholder: t$1("common.search"),
+						className: "pl-9",
+						value: searchQuery,
+						onChange: (e) => setSearchQuery(e.target.value)
+					})]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "border rounded-lg bg-card shadow-sm overflow-hidden",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.date") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("expenses.category") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.description") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.amount") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.currency") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.exchange_rate") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-right",
+						children: t$1("common.actions")
+					})
+				] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: filteredExpenses.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+					colSpan: 7,
+					className: "text-center py-8 text-muted-foreground",
+					children: t$1("expenses.no_expenses")
+				}) }) : filteredExpenses.map((expense) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
+					className: "hover:bg-muted/50",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: format(new Date(expense.date), "yyyy-MM-dd") }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+							variant: "outline",
+							children: expense.category
+						}) }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+							className: "max-w-[250px] truncate",
+							title: expense.description,
+							children: expense.description || "-"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+							className: "font-mono font-medium",
+							children: expense.amount.toLocaleString(void 0, { minimumFractionDigits: 2 })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+							variant: expense.currency === "USD" ? "default" : "secondary",
+							children: expense.currency
+						}) }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+							className: "text-muted-foreground text-sm",
+							children: expense.currency === "USD" && expense.exchange_rate ? expense.exchange_rate : "-"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+							className: "text-right",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex justify-end gap-2",
+								children: [
+									expense.attachment_url && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+										href: expense.attachment_url,
+										target: "_blank",
+										rel: "noreferrer",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+											variant: "ghost",
+											size: "icon",
+											title: "Attachment",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Paperclip, { className: "h-4 w-4" })
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+										variant: "ghost",
+										size: "icon",
+										onClick: () => navigate(`/expenses/${expense.id}/edit`),
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4" })
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+										variant: "ghost",
+										size: "icon",
+										className: "text-destructive hover:text-destructive",
+										onClick: () => handleDelete(expense.id),
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+									})
+								]
+							})
+						})
+					]
+				}, expense.id)) })] })
+			})
+		]
+	});
+}
+function ExpenseForm() {
+	const navigate = useNavigate();
+	const { id } = useParams();
+	const { addExpense, updateExpense, expenses } = useExpenseStore();
+	const { t: t$1 } = useLanguage();
+	const [uploading, setUploading] = (0, import_react.useState)(false);
+	const isEdit = !!id;
+	const existingExpense = expenses.find((e) => e.id === id);
+	const form = useForm({
+		resolver: a(object({
+			date: string().min(1, t$1("validation.required")),
+			category: string().min(1, t$1("validation.required")),
+			description: string().optional(),
+			amount: number().min(0, t$1("validation.positive")),
+			currency: _enum(["USD", "RMB"]),
+			exchange_rate: number().optional(),
+			attachment: any().optional()
+		})),
+		defaultValues: {
+			date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
+			category: "",
+			description: "",
+			amount: 0,
+			currency: "RMB",
+			exchange_rate: 7.2,
+			attachment: void 0
+		}
+	});
+	(0, import_react.useEffect)(() => {
+		if (isEdit && existingExpense) form.reset({
+			date: formatDateTime(existingExpense.date),
+			category: existingExpense.category,
+			description: existingExpense.description || "",
+			amount: existingExpense.amount,
+			currency: existingExpense.currency,
+			exchange_rate: existingExpense.exchange_rate || 7.2,
+			attachment: existingExpense.attachment_url ? {
+				name: existingExpense.attachment_name,
+				url: existingExpense.attachment_url
+			} : void 0
+		});
+	}, [
+		isEdit,
+		existingExpense,
+		form
+	]);
+	const formatDateTime = (dateStr) => {
+		try {
+			return new Date(dateStr).toISOString().split("T")[0];
+		} catch (e) {
+			return dateStr;
+		}
+	};
+	const onSubmit = async (data) => {
+		let attachmentData = data.attachment;
+		if (data.attachment instanceof File) {
+			setUploading(true);
+			try {
+				attachmentData = await uploadAttachment(data.attachment);
+			} catch (error) {
+				toast.error("Failed to upload file");
+				setUploading(false);
+				return;
+			}
+			setUploading(false);
+		}
+		const payload = {
+			date: new Date(data.date).toISOString(),
+			category: data.category,
+			description: data.description,
+			amount: data.amount,
+			currency: data.currency,
+			exchange_rate: data.currency === "USD" ? data.exchange_rate : void 0,
+			attachment_url: attachmentData?.url,
+			attachment_name: attachmentData?.name
+		};
+		if (isEdit && id) await updateExpense(id, payload);
+		else await addExpense(payload);
+		navigate("/expenses");
+	};
+	const categories = [
+		"Rent",
+		"Salary",
+		"Marketing",
+		"Transport",
+		"Taxes",
+		"Utilities",
+		"Other"
+	];
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "max-w-2xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex items-center gap-4",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				variant: "ghost",
+				size: "icon",
+				onClick: () => navigate(-1),
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-5 w-5" })
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+				className: "text-2xl font-bold",
+				children: isEdit ? t$1("expenses.edit_expense") : t$1("expenses.new_expense")
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-muted-foreground",
+				children: t$1("expenses.subtitle")
+			})] })]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
+			...form,
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+				onSubmit: form.handleSubmit(onSubmit),
+				className: "space-y-6",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: t$1("order_form.general_data") }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+					className: "grid gap-6",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "date",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("common.date") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										type: "date",
+										...field
+									}) }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "category",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("expenses.category") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+										onValueChange: field.onChange,
+										defaultValue: field.value,
+										value: field.value,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Select" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: categories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: c,
+											children: t$1(`expenses.categories.${c.toLowerCase()}`) || c
+										}, c)) })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-4 items-start",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "amount",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("common.amount") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										type: "number",
+										step: "0.01",
+										...field
+									}) }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+								control: form.control,
+								name: "currency",
+								render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("common.currency") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+										onValueChange: field.onChange,
+										defaultValue: field.value,
+										value: field.value,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Select" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "RMB",
+											children: "RMB (¥)"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "USD",
+											children: "USD ($)"
+										})] })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+								] })
+							})]
+						}),
+						form.watch("currency") === "USD" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+							control: form.control,
+							name: "exchange_rate",
+							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("common.exchange_rate") }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									type: "number",
+									step: "0.01",
+									...field
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs text-muted-foreground",
+									children: "Used to convert to RMB for reporting"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+							] })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+							control: form.control,
+							name: "description",
+							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("common.description") }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Textarea, {
+									placeholder: "...",
+									...field
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+							] })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+							control: form.control,
+							name: "attachment",
+							render: ({ field: { value, onChange, ...fieldProps } }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("expenses.attachment") }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "space-y-2",
+									children: !value || value instanceof File ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "flex items-center gap-2",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+											...fieldProps,
+											type: "file",
+											className: "cursor-pointer file:text-primary",
+											onChange: (e) => {
+												const file = e.target.files?.[0];
+												onChange(file);
+											}
+										})
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2 p-2 bg-muted/50 rounded-md border border-dashed border-primary/20",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Paperclip, { className: "h-4 w-4 text-primary" }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "flex-1 truncate text-sm font-medium",
+												children: value.name
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+												type: "button",
+												variant: "ghost",
+												size: "icon",
+												className: "h-8 w-8 text-muted-foreground hover:text-destructive",
+												onClick: () => onChange(void 0),
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
+											})
+										]
+									})
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+							] })
+						})
+					]
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex justify-end gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						type: "button",
+						variant: "outline",
+						onClick: () => navigate(-1),
+						disabled: uploading,
+						children: t$1("common.cancel")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						type: "submit",
+						className: "min-w-[150px]",
+						disabled: uploading,
+						children: [uploading && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "mr-2 h-4 w-4 animate-spin" }), t$1("common.save")]
+					})]
+				})]
+			})
+		})]
+	});
+}
 var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 	future: {
 		v7_startTransition: false,
@@ -57024,6 +57730,18 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerForm, {})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+					path: "/expenses",
+					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpensesList, {})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+					path: "/expenses/new",
+					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseForm, {})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+					path: "/expenses/:id/edit",
+					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseForm, {})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 					path: "/products",
 					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductCategories, {})
 				}),
@@ -57049,4 +57767,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-CZih_ZH7.js.map
+//# sourceMappingURL=index-1vGa3Btv.js.map

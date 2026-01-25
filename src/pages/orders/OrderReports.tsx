@@ -32,6 +32,7 @@ import {
   OrderReportItem,
 } from '@/components/orders/OrderReportTable'
 import useOrderStore from '@/stores/orderStore'
+import { useExpenseStore } from '@/stores/expenseStore'
 import { DateRange } from 'react-day-picker'
 import { Separator } from '@/components/ui/separator'
 
@@ -39,6 +40,7 @@ type ReportMode = 'month' | 'range'
 
 export default function OrderReports() {
   const { orders } = useOrderStore()
+  const { expenses } = useExpenseStore()
   const { t, locale } = useLanguage()
 
   // State
@@ -89,7 +91,14 @@ export default function OrderReports() {
     } else {
       if (!dateRange?.from)
         return {
-          stats: { count: 0, moneyIn: 0, costs: 0, profit: 0 },
+          stats: {
+            count: 0,
+            moneyIn: 0,
+            costs: 0,
+            profit: 0,
+            expenses: 0,
+            netResult: 0,
+          },
           items: [],
         }
       rangeStart = startOfDay(dateRange.from)
@@ -171,18 +180,32 @@ export default function OrderReports() {
       totalCosts += costsRMB
     })
 
+    // Calculate Company Expenses for the period
+    let totalExpensesRMB = 0
+    expenses.forEach((e) => {
+      const expenseDate = new Date(e.date)
+      if (isWithinInterval(expenseDate, interval)) {
+        totalExpensesRMB += convertToRMB(e.amount, e.currency, e.exchange_rate)
+      }
+    })
+
+    const totalOrderProfit = totalMoneyIn - totalCosts
+    const netResult = totalOrderProfit - totalExpensesRMB
+
     return {
       stats: {
         count,
         moneyIn: totalMoneyIn,
         costs: totalCosts,
-        profit: totalMoneyIn - totalCosts,
+        profit: totalOrderProfit,
+        expenses: totalExpensesRMB,
+        netResult,
       },
       items: items.sort((a, b) =>
         (b.orderDate || '').localeCompare(a.orderDate || ''),
       ),
     }
-  }, [orders, mode, dateRange, selectedMonth, selectedYear])
+  }, [orders, expenses, mode, dateRange, selectedMonth, selectedYear])
 
   const handleExport = () => {
     if (processedData.items.length === 0) return
@@ -361,7 +384,7 @@ export default function OrderReports() {
             <div className="flex items-center gap-2 text-sm text-slate-500">
               <Filter className="w-4 h-4" />
               <span>
-                Filtering by <strong>Order Date</strong>
+                Filtering by <strong>Date</strong>
               </span>
             </div>
           </div>
@@ -373,6 +396,8 @@ export default function OrderReports() {
         moneyIn={processedData.stats.moneyIn}
         costs={processedData.stats.costs}
         profit={processedData.stats.profit}
+        expenses={processedData.stats.expenses}
+        netResult={processedData.stats.netResult}
       />
 
       <OrderReportTable data={processedData.items} />

@@ -17,6 +17,8 @@ import CustomerList from './pages/customers/CustomerList'
 import CustomerForm from './pages/customers/CustomerForm'
 import CustomerDetail from './pages/customers/CustomerDetail'
 import CustomerReports from './pages/customers/CustomerReports'
+import ExpensesList from './pages/expenses/ExpensesList'
+import ExpenseForm from './pages/expenses/ExpenseForm'
 import { LanguageProvider } from '@/contexts/LanguageContext'
 
 const App = () => (
@@ -50,6 +52,11 @@ const App = () => (
             <Route path="/customers/reports" element={<CustomerReports />} />
             <Route path="/customers/:id" element={<CustomerDetail />} />
             <Route path="/customers/:id/edit" element={<CustomerForm />} />
+
+            {/* Expenses Routes */}
+            <Route path="/expenses" element={<ExpensesList />} />
+            <Route path="/expenses/new" element={<ExpenseForm />} />
+            <Route path="/expenses/:id/edit" element={<ExpenseForm />} />
 
             {/* Product Routes */}
             <Route path="/products" element={<ProductCategories />} />

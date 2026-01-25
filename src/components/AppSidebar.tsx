@@ -20,6 +20,7 @@ import {
   Users,
   ShieldAlert,
   Briefcase,
+  Receipt,
 } from 'lucide-react'
 import useOrderStore from '@/stores/orderStore'
 import { useUserStore } from '@/stores/userStore'
@@ -42,6 +43,7 @@ export function AppSidebar() {
     : [
         { label: t('nav.dashboard'), icon: Home, path: '/orders-amount' },
         { label: t('nav.customers'), icon: Briefcase, path: '/customers' },
+        { label: t('nav.expenses'), icon: Receipt, path: '/expenses' },
         {
           label: t('nav.reports'),
           icon: BarChart3,

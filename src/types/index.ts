@@ -170,3 +170,17 @@ export interface LogEntry {
   summary: string
   changes?: LogChange[]
 }
+
+export interface CompanyExpense {
+  id: string
+  date: string
+  category: string
+  description?: string
+  amount: number
+  currency: Currency
+  exchange_rate?: number
+  attachment_url?: string
+  attachment_name?: string
+  created_at: string
+  updated_at: string
+}
