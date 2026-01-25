@@ -34,11 +34,20 @@ import {
   DialogTrigger,
   DialogFooter,
 } from '@/components/ui/dialog'
-import { Plus, Trash2, Calendar, Edit, Paperclip, X } from 'lucide-react'
+import {
+  Plus,
+  Trash2,
+  Calendar,
+  Edit,
+  Paperclip,
+  X,
+  Loader2,
+} from 'lucide-react'
 import { useCustomerStore } from '@/stores/customerStore'
 import { useUserStore } from '@/stores/userStore'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { toast } from 'sonner'
+import { uploadAttachment } from '@/services/storageService'
 
 interface CustomerCreditsSectionProps {
   customer: Customer
@@ -57,6 +66,7 @@ export function CustomerCreditsSection({
   const [selectedCredit, setSelectedCredit] = useState<CustomerCredit | null>(
     null,
   )
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const canManage =
     currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
@@ -69,7 +79,7 @@ export function CustomerCreditsSection({
     payment_method: '',
     notes: '',
     attachment: undefined as
-      | { name: string; url: string; type: string }
+      | { name: string; url: string; type: string; file?: File }
       | undefined,
   })
 
@@ -83,6 +93,7 @@ export function CustomerCreditsSection({
       attachment: undefined,
     })
     setSelectedCredit(null)
+    setIsSubmitting(false)
   }
 
   const handleEditClick = (credit: CustomerCredit) => {
@@ -91,7 +102,7 @@ export function CustomerCreditsSection({
       date: credit.date,
       amount: credit.amount.toString(),
       currency: credit.currency,
-      payment_method: credit.payment_method,
+      payment_method: credit.payment_method || '',
       notes: credit.notes || '',
       attachment: credit.attachment_url
         ? {
@@ -104,34 +115,61 @@ export function CustomerCreditsSection({
     setIsEditOpen(true)
   }
 
-  const handleSave = (isEdit: boolean) => {
+  const handleSave = async (isEdit: boolean) => {
     if (!formData.amount || !formData.date || !formData.payment_method) {
       toast.error(t('validation.required'))
       return
     }
 
-    const creditData = {
-      customer_id: customer.id,
-      date: formData.date,
-      amount: parseFloat(formData.amount),
-      currency: formData.currency,
-      payment_method: formData.payment_method,
-      notes: formData.notes,
-      attachment_name: formData.attachment?.name,
-      attachment_url: formData.attachment?.url,
-      attachment_type: formData.attachment?.type,
-    }
+    setIsSubmitting(true)
+    try {
+      let attachmentData = {
+        attachment_name: formData.attachment?.name,
+        attachment_url: formData.attachment?.url,
+        attachment_type: formData.attachment?.type,
+      }
 
-    if (isEdit && selectedCredit) {
-      updateCredit(selectedCredit.id, creditData)
-      toast.success(t('common.save'))
-      setIsEditOpen(false)
-    } else {
-      addCredit(creditData)
-      toast.success(t('common.save'))
-      setIsAddOpen(false)
+      // Handle file upload if a new file is present
+      if (formData.attachment?.file) {
+        try {
+          const uploaded = await uploadAttachment(formData.attachment.file)
+          attachmentData = {
+            attachment_name: uploaded.name,
+            attachment_url: uploaded.url,
+            attachment_type: uploaded.type,
+          }
+        } catch (error) {
+          toast.error('Failed to upload attachment')
+          setIsSubmitting(false)
+          return
+        }
+      }
+
+      const creditData = {
+        customer_id: customer.id,
+        date: formData.date,
+        amount: parseFloat(formData.amount),
+        currency: formData.currency,
+        payment_method: formData.payment_method,
+        notes: formData.notes,
+        ...attachmentData,
+      }
+
+      if (isEdit && selectedCredit) {
+        await updateCredit(selectedCredit.id, creditData)
+        toast.success(t('common.save'))
+        setIsEditOpen(false)
+      } else {
+        await addCredit(creditData)
+        toast.success(t('common.save'))
+        setIsAddOpen(false)
+      }
+      resetForm()
+    } catch (error) {
+      // Error handled in store
+    } finally {
+      setIsSubmitting(false)
     }
-    resetForm()
   }
 
   const handleDelete = (id: string) => {
@@ -157,6 +195,7 @@ export function CustomerCreditsSection({
             type="date"
             value={formData.date}
             onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+            disabled={isSubmitting}
           />
         </div>
         <div className="space-y-2">
@@ -166,6 +205,7 @@ export function CustomerCreditsSection({
             onValueChange={(v) =>
               setFormData({ ...formData, currency: v as Currency })
             }
+            disabled={isSubmitting}
           >
             <SelectTrigger>
               <SelectValue />
@@ -188,6 +228,7 @@ export function CustomerCreditsSection({
             onChange={(e) =>
               setFormData({ ...formData, amount: e.target.value })
             }
+            disabled={isSubmitting}
           />
         </div>
         <div className="space-y-2">
@@ -198,6 +239,7 @@ export function CustomerCreditsSection({
             onChange={(e) =>
               setFormData({ ...formData, payment_method: e.target.value })
             }
+            disabled={isSubmitting}
           />
         </div>
       </div>
@@ -207,6 +249,7 @@ export function CustomerCreditsSection({
           placeholder="Optional notes or reference number..."
           value={formData.notes}
           onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+          disabled={isSubmitting}
         />
       </div>
       <div className="space-y-2">
@@ -214,21 +257,20 @@ export function CustomerCreditsSection({
         {!formData.attachment ? (
           <Input
             type="file"
+            disabled={isSubmitting}
             onChange={(e) => {
               const file = e.target.files?.[0]
               if (file) {
-                const reader = new FileReader()
-                reader.onloadend = () => {
-                  setFormData({
-                    ...formData,
-                    attachment: {
-                      name: file.name,
-                      url: reader.result as string,
-                      type: file.type,
-                    },
-                  })
-                }
-                reader.readAsDataURL(file)
+                // Just set file object for now, upload on save
+                setFormData({
+                  ...formData,
+                  attachment: {
+                    name: file.name,
+                    url: '',
+                    type: file.type,
+                    file: file,
+                  },
+                })
               }
             }}
           />
@@ -246,6 +288,7 @@ export function CustomerCreditsSection({
               onClick={() =>
                 setFormData({ ...formData, attachment: undefined })
               }
+              disabled={isSubmitting}
             >
               <X className="h-4 w-4" />
             </Button>
@@ -253,7 +296,10 @@ export function CustomerCreditsSection({
         )}
       </div>
       <DialogFooter>
-        <Button onClick={() => handleSave(isEdit)}>{t('common.save')}</Button>
+        <Button onClick={() => handleSave(isEdit)} disabled={isSubmitting}>
+          {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          {t('common.save')}
+        </Button>
       </DialogFooter>
     </div>
   )
@@ -348,9 +394,14 @@ export function CustomerCreditsSection({
                   <TableCell className="max-w-[200px] truncate text-muted-foreground text-xs">
                     {credit.notes}
                     {credit.attachment_url && (
-                      <span className="ml-2 inline-flex items-center text-blue-600">
+                      <a
+                        href={credit.attachment_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ml-2 inline-flex items-center text-blue-600 hover:underline"
+                      >
                         <Paperclip className="h-3 w-3 mr-1" /> Att.
-                      </span>
+                      </a>
                     )}
                   </TableCell>
                   <TableCell className="text-right">

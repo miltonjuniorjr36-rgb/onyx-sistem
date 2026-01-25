@@ -15,7 +15,51 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      customer_credits: {
+        Row: {
+          amount: number
+          attachment_name: string | null
+          attachment_type: string | null
+          attachment_url: string | null
+          created_at: string
+          currency: string
+          customer_id: string
+          date: string
+          id: string
+          notes: string | null
+          payment_method: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          attachment_name?: string | null
+          attachment_type?: string | null
+          attachment_url?: string | null
+          created_at?: string
+          currency: string
+          customer_id: string
+          date?: string
+          id?: string
+          notes?: string | null
+          payment_method?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          attachment_name?: string | null
+          attachment_type?: string | null
+          attachment_url?: string | null
+          created_at?: string
+          currency?: string
+          customer_id?: string
+          date?: string
+          id?: string
+          notes?: string | null
+          payment_method?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

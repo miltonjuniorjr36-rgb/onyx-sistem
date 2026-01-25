@@ -1,129 +1,64 @@
-import React, { createContext, useContext, useState } from 'react'
+import React, { createContext, useContext, useState, useEffect } from 'react'
 import { Order, Supplier, Payment, ExtraCost } from '@/types'
 import { useLogStore } from './logStore'
 import { useUserStore } from './userStore'
 import { calculateDiff } from '@/lib/utils'
-
-const MOCK_ORDERS: Order[] = [
-  {
-    id: '1',
-    internal_id: 'ORD-001',
-    customer_id: 'c1',
-    customer_name: 'TechGiant Solutions',
-    invoice_no: 'INV-2024-001',
-    order_date: '2024-01-15',
-    total_value: 50000,
-    currency: 'USD',
-    status: 'Paid Partial',
-    fob_cost: 32000,
-    fob_currency: 'RMB',
-    customer_payments: [
-      {
-        id: 'p1',
-        date: '2024-01-16',
-        amount: 20000,
-        currency: 'USD',
-        exchange_rate: 7.22,
-        note: 'Deposit 40%',
-      },
-    ],
-    suppliers: [
-      {
-        id: 's1',
-        name: 'Shenzhen Tech Factory',
-        invoice_no: 'SUP-992',
-        total_payable: 200000,
-        currency: 'RMB',
-        status: 'Partial',
-        payments: [
-          {
-            id: 'sp1',
-            date: '2024-01-20',
-            amount: 100000,
-            currency: 'RMB',
-            note: 'Material cost',
-          },
-        ],
-        extra_costs: [
-          {
-            id: 'ec1',
-            label: 'Packaging',
-            date: '2024-01-20',
-            amount: 500,
-            currency: 'RMB',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: '2',
-    internal_id: 'ORD-002',
-    customer_id: 'c2',
-    customer_name: 'Global Trade Ltd',
-    invoice_no: 'INV-2024-002',
-    order_date: '2024-02-10',
-    total_value: 12000,
-    currency: 'USD',
-    status: 'Awaiting Payment',
-    customer_payments: [],
-    suppliers: [
-      {
-        id: 's2',
-        name: 'Beijing Parts Co',
-        invoice_no: 'BP-101',
-        total_payable: 60000,
-        currency: 'RMB',
-        status: 'Unpaid',
-        payments: [],
-        extra_costs: [],
-      },
-    ],
-  },
-]
+import { orderService } from '@/services/orderService'
+import { toast } from 'sonner'
 
 interface OrderContextType {
   orders: Order[]
   recentOrders: Order[]
-  addOrder: (order: Omit<Order, 'id'>) => void
-  updateOrder: (id: string, order: Partial<Order>) => void
-  deleteOrder: (id: string) => void
-  addCustomerPayment: (orderId: string, payment: Omit<Payment, 'id'>) => void
+  isLoading: boolean
+  addOrder: (order: Omit<Order, 'id'>) => Promise<void>
+  updateOrder: (id: string, order: Partial<Order>) => Promise<void>
+  deleteOrder: (id: string) => Promise<void>
+  addCustomerPayment: (
+    orderId: string,
+    payment: Omit<Payment, 'id'>,
+  ) => Promise<void>
   updateCustomerPayment: (
     orderId: string,
     paymentId: string,
     data: Partial<Payment>,
-  ) => void
-  deleteCustomerPayment: (orderId: string, paymentId: string) => void
-  addSupplier: (orderId: string, supplier: Omit<Supplier, 'id'>) => void
+  ) => Promise<void>
+  deleteCustomerPayment: (orderId: string, paymentId: string) => Promise<void>
+  addSupplier: (
+    orderId: string,
+    supplier: Omit<Supplier, 'id'>,
+  ) => Promise<void>
   updateSupplier: (
     orderId: string,
     supplierId: string,
     data: Partial<Supplier>,
-  ) => void
-  deleteSupplier: (orderId: string, supplierId: string) => void
+  ) => Promise<void>
+  deleteSupplier: (orderId: string, supplierId: string) => Promise<void>
   addSupplierPayment: (
     orderId: string,
     supplierId: string,
     payment: Omit<Payment, 'id'>,
-  ) => void
+  ) => Promise<void>
   updateSupplierPayment: (
     orderId: string,
     supplierId: string,
     paymentId: string,
     data: Partial<Payment>,
-  ) => void
+  ) => Promise<void>
   deleteSupplierPayment: (
     orderId: string,
     supplierId: string,
     paymentId: string,
-  ) => void
+  ) => Promise<void>
   addExtraCost: (
     orderId: string,
     supplierId: string,
     cost: Omit<ExtraCost, 'id'>,
-  ) => void
-  deleteExtraCost: (orderId: string, supplierId: string, costId: string) => void
+  ) => Promise<void>
+  deleteExtraCost: (
+    orderId: string,
+    supplierId: string,
+    costId: string,
+  ) => Promise<void>
   addToRecent: (id: string) => void
 }
 
@@ -132,11 +67,28 @@ const OrderContext = createContext<OrderContextType | undefined>(undefined)
 export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [orders, setOrders] = useState<Order[]>(MOCK_ORDERS)
+  const [orders, setOrders] = useState<Order[]>([])
   const [recentIds, setRecentIds] = useState<string[]>([])
+  const [isLoading, setIsLoading] = useState(true)
 
   const { addLog } = useLogStore()
   const { currentUser } = useUserStore()
+
+  useEffect(() => {
+    const fetchOrders = async () => {
+      setIsLoading(true)
+      try {
+        const data = await orderService.fetchOrders()
+        setOrders(data)
+      } catch (error) {
+        console.error('Failed to load orders', error)
+        toast.error('Failed to load orders')
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    fetchOrders()
+  }, [])
 
   const logActivity = (
     action: string,
@@ -187,417 +139,426 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     return { ...order, status: newStatus }
   }
 
-  const addOrder = (order: Omit<Order, 'id'>) => {
-    const newOrder = { ...order, id: Math.random().toString(36).substring(7) }
-    setOrders((prev) => [newOrder, ...prev])
-    addToRecent(newOrder.id)
-    logActivity(
-      'Create',
-      'Orders',
-      newOrder.internal_id,
-      newOrder.id,
-      `Created order ${newOrder.internal_id}`,
-    )
-  }
-
-  const updateOrder = (id: string, updatedOrder: Partial<Order>) => {
-    const oldOrder = orders.find((o) => o.id === id)
-    setOrders((prev) =>
-      prev.map((o) => (o.id === id ? { ...o, ...updatedOrder } : o)),
-    )
-    if (oldOrder) {
-      const changes = calculateDiff(oldOrder, { ...oldOrder, ...updatedOrder })
-      logActivity(
-        'Edit',
-        'Orders',
-        oldOrder.internal_id,
-        id,
-        `Updated order ${oldOrder.internal_id}`,
-        changes,
+  // Generic update wrapper for complex Order objects
+  const persistOrderUpdate = async (updatedOrder: Order, actionInfo?: any) => {
+    try {
+      const persistedOrder = await orderService.updateOrder(
+        updatedOrder.id,
+        updatedOrder,
       )
+      setOrders((prev) =>
+        prev.map((o) => (o.id === updatedOrder.id ? persistedOrder : o)),
+      )
+
+      if (actionInfo) {
+        logActivity(
+          actionInfo.action,
+          actionInfo.module,
+          actionInfo.targetName,
+          actionInfo.targetId,
+          actionInfo.summary,
+          actionInfo.changes,
+        )
+      }
+    } catch (error) {
+      console.error(error)
+      toast.error('Failed to update order')
+      // Revert optimistic update if implemented, but here we update after success for simplicity
     }
   }
 
-  const deleteOrder = (id: string) => {
-    const order = orders.find((o) => o.id === id)
-    setOrders((prev) => prev.filter((o) => o.id !== id))
-    if (order) {
+  const addOrder = async (order: Omit<Order, 'id'>) => {
+    try {
+      const newOrder = await orderService.createOrder(order)
+      setOrders((prev) => [newOrder, ...prev])
+      addToRecent(newOrder.id)
       logActivity(
-        'Delete',
+        'Create',
         'Orders',
-        order.internal_id,
-        id,
-        `Deleted order ${order.internal_id}`,
+        newOrder.internal_id,
+        newOrder.id,
+        `Created order ${newOrder.internal_id}`,
       )
+    } catch (error) {
+      console.error(error)
+      toast.error('Failed to create order')
+    }
+  }
+
+  const updateOrder = async (id: string, updatedOrder: Partial<Order>) => {
+    const oldOrder = orders.find((o) => o.id === id)
+    if (!oldOrder) return
+
+    const fullUpdatedOrder = { ...oldOrder, ...updatedOrder }
+    const changes = calculateDiff(oldOrder, fullUpdatedOrder)
+
+    await persistOrderUpdate(fullUpdatedOrder, {
+      action: 'Edit',
+      module: 'Orders',
+      targetName: oldOrder.internal_id,
+      targetId: id,
+      summary: `Updated order ${oldOrder.internal_id}`,
+      changes,
+    })
+  }
+
+  const deleteOrder = async (id: string) => {
+    const order = orders.find((o) => o.id === id)
+    try {
+      await orderService.deleteOrder(id)
+      setOrders((prev) => prev.filter((o) => o.id !== id))
+      if (order) {
+        logActivity(
+          'Delete',
+          'Orders',
+          order.internal_id,
+          id,
+          `Deleted order ${order.internal_id}`,
+        )
+      }
+    } catch (error) {
+      console.error(error)
+      toast.error('Failed to delete order')
     }
   }
 
   // --- Customer Payments ---
 
-  const addCustomerPayment = (
+  const addCustomerPayment = async (
     orderId: string,
     payment: Omit<Payment, 'id'>,
   ) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order
-        const newPayment = {
-          ...payment,
-          id: Math.random().toString(36).substring(7),
-        }
-        const updatedOrder = {
-          ...order,
-          customer_payments: [...order.customer_payments, newPayment],
-        }
-        logActivity(
-          'Create',
-          'Payments',
-          `${order.internal_id} - Payment`,
-          newPayment.id,
-          `Added payment of ${payment.amount} ${payment.currency} to ${order.internal_id}`,
-        )
-        return refreshOrderStatus(updatedOrder)
-      }),
-    )
+    const order = orders.find((o) => o.id === orderId)
+    if (!order) return
+
+    const newPayment = {
+      ...payment,
+      id: Math.random().toString(36).substring(7),
+    }
+    const updatedOrder = refreshOrderStatus({
+      ...order,
+      customer_payments: [...order.customer_payments, newPayment],
+    })
+
+    await persistOrderUpdate(updatedOrder, {
+      action: 'Create',
+      module: 'Payments',
+      targetName: `${order.internal_id} - Payment`,
+      targetId: newPayment.id,
+      summary: `Added payment of ${payment.amount} ${payment.currency} to ${order.internal_id}`,
+    })
   }
 
-  const updateCustomerPayment = (
+  const updateCustomerPayment = async (
     orderId: string,
     paymentId: string,
     data: Partial<Payment>,
   ) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order
+    const order = orders.find((o) => o.id === orderId)
+    if (!order) return
 
-        const oldPayment = order.customer_payments.find(
-          (p) => p.id === paymentId,
-        )
-        if (oldPayment) {
-          const changes = calculateDiff(oldPayment, { ...oldPayment, ...data })
-          logActivity(
-            'Edit',
-            'Payments',
-            `${order.internal_id} - Payment`,
-            paymentId,
-            `Updated payment for order ${order.internal_id}`,
-            changes,
-          )
-        }
+    const oldPayment = order.customer_payments.find((p) => p.id === paymentId)
+    const updatedOrder = refreshOrderStatus({
+      ...order,
+      customer_payments: order.customer_payments.map((p) =>
+        p.id === paymentId ? { ...p, ...data } : p,
+      ),
+    })
 
-        const updatedOrder = {
-          ...order,
-          customer_payments: order.customer_payments.map((p) =>
-            p.id === paymentId ? { ...p, ...data } : p,
-          ),
-        }
-        return refreshOrderStatus(updatedOrder)
-      }),
+    const newPayment = updatedOrder.customer_payments.find(
+      (p) => p.id === paymentId,
     )
+    const changes =
+      oldPayment && newPayment
+        ? calculateDiff(oldPayment, newPayment)
+        : undefined
+
+    await persistOrderUpdate(updatedOrder, {
+      action: 'Edit',
+      module: 'Payments',
+      targetName: `${order.internal_id} - Payment`,
+      targetId: paymentId,
+      summary: `Updated payment for order ${order.internal_id}`,
+      changes,
+    })
   }
 
-  const deleteCustomerPayment = (orderId: string, paymentId: string) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order
-        const payment = order.customer_payments.find((p) => p.id === paymentId)
-        if (payment) {
-          logActivity(
-            'Delete',
-            'Payments',
-            `${order.internal_id} - Payment`,
-            paymentId,
-            `Deleted payment of ${payment.amount} ${payment.currency}`,
-          )
-        }
-        const updatedOrder = {
-          ...order,
-          customer_payments: order.customer_payments.filter(
-            (p) => p.id !== paymentId,
-          ),
-        }
-        return refreshOrderStatus(updatedOrder)
-      }),
-    )
+  const deleteCustomerPayment = async (orderId: string, paymentId: string) => {
+    const order = orders.find((o) => o.id === orderId)
+    if (!order) return
+
+    const payment = order.customer_payments.find((p) => p.id === paymentId)
+    const updatedOrder = refreshOrderStatus({
+      ...order,
+      customer_payments: order.customer_payments.filter(
+        (p) => p.id !== paymentId,
+      ),
+    })
+
+    await persistOrderUpdate(updatedOrder, {
+      action: 'Delete',
+      module: 'Payments',
+      targetName: `${order.internal_id} - Payment`,
+      targetId: paymentId,
+      summary: payment
+        ? `Deleted payment of ${payment.amount} ${payment.currency}`
+        : 'Deleted Payment',
+    })
   }
 
   // --- Suppliers ---
 
-  const addSupplier = (orderId: string, supplier: Omit<Supplier, 'id'>) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order
-        const newSupplier = {
-          ...supplier,
-          id: Math.random().toString(36).substring(7),
-        }
-        logActivity(
-          'Create',
-          'Suppliers',
-          `${supplier.name}`,
-          newSupplier.id,
-          `Added supplier ${supplier.name} to order ${order.internal_id}`,
-        )
-        return { ...order, suppliers: [...order.suppliers, newSupplier] }
-      }),
-    )
+  const addSupplier = async (
+    orderId: string,
+    supplier: Omit<Supplier, 'id'>,
+  ) => {
+    const order = orders.find((o) => o.id === orderId)
+    if (!order) return
+
+    const newSupplier = {
+      ...supplier,
+      id: Math.random().toString(36).substring(7),
+    }
+    const updatedOrder = {
+      ...order,
+      suppliers: [...order.suppliers, newSupplier],
+    }
+
+    await persistOrderUpdate(updatedOrder, {
+      action: 'Create',
+      module: 'Suppliers',
+      targetName: supplier.name,
+      targetId: newSupplier.id,
+      summary: `Added supplier ${supplier.name} to order ${order.internal_id}`,
+    })
   }
 
-  const updateSupplier = (
+  const updateSupplier = async (
     orderId: string,
     supplierId: string,
     data: Partial<Supplier>,
   ) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order
+    const order = orders.find((o) => o.id === orderId)
+    if (!order) return
 
-        const oldSupplier = order.suppliers.find((s) => s.id === supplierId)
-        if (oldSupplier) {
-          const changes = calculateDiff(oldSupplier, {
-            ...oldSupplier,
-            ...data,
-          })
-          logActivity(
-            'Edit',
-            'Suppliers',
-            oldSupplier.name,
-            supplierId,
-            `Updated supplier ${oldSupplier.name}`,
-            changes,
-          )
-        }
+    const oldSupplier = order.suppliers.find((s) => s.id === supplierId)
+    const updatedOrder = {
+      ...order,
+      suppliers: order.suppliers.map((s) =>
+        s.id === supplierId ? { ...s, ...data } : s,
+      ),
+    }
+    const newSupplier = updatedOrder.suppliers.find((s) => s.id === supplierId)
+    const changes =
+      oldSupplier && newSupplier
+        ? calculateDiff(oldSupplier, newSupplier)
+        : undefined
 
-        return {
-          ...order,
-          suppliers: order.suppliers.map((s) =>
-            s.id === supplierId ? { ...s, ...data } : s,
-          ),
-        }
-      }),
-    )
+    await persistOrderUpdate(updatedOrder, {
+      action: 'Edit',
+      module: 'Suppliers',
+      targetName: oldSupplier?.name || 'Supplier',
+      targetId: supplierId,
+      summary: `Updated supplier ${oldSupplier?.name}`,
+      changes,
+    })
   }
 
-  const deleteSupplier = (orderId: string, supplierId: string) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order
-        const supplier = order.suppliers.find((s) => s.id === supplierId)
-        if (supplier) {
-          logActivity(
-            'Delete',
-            'Suppliers',
-            supplier.name,
-            supplierId,
-            `Removed supplier ${supplier.name} from order`,
-          )
-        }
-        return {
-          ...order,
-          suppliers: order.suppliers.filter((s) => s.id !== supplierId),
-        }
-      }),
-    )
+  const deleteSupplier = async (orderId: string, supplierId: string) => {
+    const order = orders.find((o) => o.id === orderId)
+    if (!order) return
+
+    const supplier = order.suppliers.find((s) => s.id === supplierId)
+    const updatedOrder = {
+      ...order,
+      suppliers: order.suppliers.filter((s) => s.id !== supplierId),
+    }
+
+    await persistOrderUpdate(updatedOrder, {
+      action: 'Delete',
+      module: 'Suppliers',
+      targetName: supplier?.name || 'Supplier',
+      targetId: supplierId,
+      summary: `Removed supplier ${supplier?.name} from order`,
+    })
   }
 
-  const addSupplierPayment = (
+  const addSupplierPayment = async (
     orderId: string,
     supplierId: string,
     payment: Omit<Payment, 'id'>,
   ) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order
-        const newPayment = {
-          ...payment,
-          id: Math.random().toString(36).substring(7),
-        }
+    const order = orders.find((o) => o.id === orderId)
+    if (!order) return
 
-        const supplier = order.suppliers.find((s) => s.id === supplierId)
-        if (supplier) {
-          logActivity(
-            'Create',
-            'Supplier Payments',
-            `${supplier.name}`,
-            newPayment.id,
-            `Added payment of ${payment.amount} ${payment.currency} to ${supplier.name}`,
-          )
-        }
+    const newPayment = {
+      ...payment,
+      id: Math.random().toString(36).substring(7),
+    }
+    const updatedSuppliers = order.suppliers.map((s) => {
+      if (s.id !== supplierId) return s
+      const updatedSupplier = {
+        ...s,
+        payments: [...s.payments, newPayment],
+      }
+      const totalPaid = updatedSupplier.payments.reduce(
+        (acc, p) => acc + p.amount,
+        0,
+      )
+      let status: Supplier['status'] = 'Unpaid'
+      if (totalPaid >= s.total_payable && s.total_payable > 0) status = 'Paid'
+      else if (totalPaid > 0) status = 'Partial'
+      return { ...updatedSupplier, status }
+    })
+    const updatedOrder = { ...order, suppliers: updatedSuppliers }
+    const supplier = order.suppliers.find((s) => s.id === supplierId)
 
-        const updatedSuppliers = order.suppliers.map((s) => {
-          if (s.id !== supplierId) return s
-          const updatedSupplier = {
-            ...s,
-            payments: [...s.payments, newPayment],
-          }
-          const totalPaid = updatedSupplier.payments.reduce(
-            (acc, p) => acc + p.amount,
-            0,
-          )
-          let status: Supplier['status'] = 'Unpaid'
-          if (totalPaid >= s.total_payable && s.total_payable > 0)
-            status = 'Paid'
-          else if (totalPaid > 0) status = 'Partial'
-          return { ...updatedSupplier, status }
-        })
-        return { ...order, suppliers: updatedSuppliers }
-      }),
-    )
+    await persistOrderUpdate(updatedOrder, {
+      action: 'Create',
+      module: 'Supplier Payments',
+      targetName: supplier?.name || 'Supplier',
+      targetId: newPayment.id,
+      summary: `Added payment of ${payment.amount} ${payment.currency} to ${supplier?.name}`,
+    })
   }
 
-  const updateSupplierPayment = (
+  const updateSupplierPayment = async (
     orderId: string,
     supplierId: string,
     paymentId: string,
     data: Partial<Payment>,
   ) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order
+    const order = orders.find((o) => o.id === orderId)
+    if (!order) return
 
-        const supplier = order.suppliers.find((s) => s.id === supplierId)
-        const oldPayment = supplier?.payments.find((p) => p.id === paymentId)
+    const supplier = order.suppliers.find((s) => s.id === supplierId)
+    const oldPayment = supplier?.payments.find((p) => p.id === paymentId)
 
-        if (supplier && oldPayment) {
-          const changes = calculateDiff(oldPayment, { ...oldPayment, ...data })
-          logActivity(
-            'Edit',
-            'Supplier Payments',
-            supplier.name,
-            paymentId,
-            `Updated payment for supplier ${supplier.name}`,
-            changes,
-          )
-        }
+    const updatedSuppliers = order.suppliers.map((s) => {
+      if (s.id !== supplierId) return s
+      const updatedSupplier = {
+        ...s,
+        payments: s.payments.map((p) =>
+          p.id === paymentId ? { ...p, ...data } : p,
+        ),
+      }
+      const totalPaid = updatedSupplier.payments.reduce(
+        (acc, p) => acc + p.amount,
+        0,
+      )
+      let status: Supplier['status'] = 'Unpaid'
+      if (totalPaid >= s.total_payable && s.total_payable > 0) status = 'Paid'
+      else if (totalPaid > 0) status = 'Partial'
+      return { ...updatedSupplier, status }
+    })
+    const updatedOrder = { ...order, suppliers: updatedSuppliers }
 
-        const updatedSuppliers = order.suppliers.map((s) => {
-          if (s.id !== supplierId) return s
-          const updatedSupplier = {
-            ...s,
-            payments: s.payments.map((p) =>
-              p.id === paymentId ? { ...p, ...data } : p,
-            ),
-          }
-          // Recalculate status
-          const totalPaid = updatedSupplier.payments.reduce(
-            (acc, p) => acc + p.amount,
-            0,
-          )
-          let status: Supplier['status'] = 'Unpaid'
-          if (totalPaid >= s.total_payable && s.total_payable > 0)
-            status = 'Paid'
-          else if (totalPaid > 0) status = 'Partial'
-          return { ...updatedSupplier, status }
-        })
-        return { ...order, suppliers: updatedSuppliers }
-      }),
-    )
+    const newSupplier = updatedOrder.suppliers.find((s) => s.id === supplierId)
+    const newPayment = newSupplier?.payments.find((p) => p.id === paymentId)
+    const changes =
+      oldPayment && newPayment
+        ? calculateDiff(oldPayment, newPayment)
+        : undefined
+
+    await persistOrderUpdate(updatedOrder, {
+      action: 'Edit',
+      module: 'Supplier Payments',
+      targetName: supplier?.name || 'Supplier',
+      targetId: paymentId,
+      summary: `Updated payment for supplier ${supplier?.name}`,
+      changes,
+    })
   }
 
-  const deleteSupplierPayment = (
+  const deleteSupplierPayment = async (
     orderId: string,
     supplierId: string,
     paymentId: string,
   ) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order
+    const order = orders.find((o) => o.id === orderId)
+    if (!order) return
 
-        const supplier = order.suppliers.find((s) => s.id === supplierId)
-        const payment = supplier?.payments.find((p) => p.id === paymentId)
+    const supplier = order.suppliers.find((s) => s.id === supplierId)
+    const payment = supplier?.payments.find((p) => p.id === paymentId)
 
-        if (payment && supplier) {
-          logActivity(
-            'Delete',
-            'Supplier Payments',
-            supplier.name,
-            paymentId,
-            `Deleted payment of ${payment.amount} ${payment.currency}`,
-          )
-        }
+    const updatedSuppliers = order.suppliers.map((s) => {
+      if (s.id !== supplierId) return s
+      const updatedSupplier = {
+        ...s,
+        payments: s.payments.filter((p) => p.id !== paymentId),
+      }
+      const totalPaid = updatedSupplier.payments.reduce(
+        (acc, p) => acc + p.amount,
+        0,
+      )
+      let status: Supplier['status'] = 'Unpaid'
+      if (totalPaid >= s.total_payable && s.total_payable > 0) status = 'Paid'
+      else if (totalPaid > 0) status = 'Partial'
+      return { ...updatedSupplier, status }
+    })
+    const updatedOrder = { ...order, suppliers: updatedSuppliers }
 
-        const updatedSuppliers = order.suppliers.map((s) => {
-          if (s.id !== supplierId) return s
-          const updatedSupplier = {
-            ...s,
-            payments: s.payments.filter((p) => p.id !== paymentId),
-          }
-          const totalPaid = updatedSupplier.payments.reduce(
-            (acc, p) => acc + p.amount,
-            0,
-          )
-          let status: Supplier['status'] = 'Unpaid'
-          if (totalPaid >= s.total_payable && s.total_payable > 0)
-            status = 'Paid'
-          else if (totalPaid > 0) status = 'Partial'
-          return { ...updatedSupplier, status }
-        })
-        return { ...order, suppliers: updatedSuppliers }
-      }),
-    )
+    await persistOrderUpdate(updatedOrder, {
+      action: 'Delete',
+      module: 'Supplier Payments',
+      targetName: supplier?.name || 'Supplier',
+      targetId: paymentId,
+      summary: `Deleted payment of ${payment?.amount} ${payment?.currency}`,
+    })
   }
 
-  const addExtraCost = (
+  const addExtraCost = async (
     orderId: string,
     supplierId: string,
     cost: Omit<ExtraCost, 'id'>,
   ) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order
-        const newCost = { ...cost, id: Math.random().toString(36).substring(7) }
+    const order = orders.find((o) => o.id === orderId)
+    if (!order) return
 
-        const supplier = order.suppliers.find((s) => s.id === supplierId)
-        if (supplier) {
-          logActivity(
-            'Create',
-            'Extra Costs',
-            supplier.name,
-            newCost.id,
-            `Added extra cost: ${cost.label}`,
-          )
-        }
+    const newCost = { ...cost, id: Math.random().toString(36).substring(7) }
+    const updatedSuppliers = order.suppliers.map((s) => {
+      if (s.id !== supplierId) return s
+      return { ...s, extra_costs: [...s.extra_costs, newCost] }
+    })
+    const updatedOrder = { ...order, suppliers: updatedSuppliers }
+    const supplier = order.suppliers.find((s) => s.id === supplierId)
 
-        const updatedSuppliers = order.suppliers.map((s) => {
-          if (s.id !== supplierId) return s
-          return { ...s, extra_costs: [...s.extra_costs, newCost] }
-        })
-        return { ...order, suppliers: updatedSuppliers }
-      }),
-    )
+    await persistOrderUpdate(updatedOrder, {
+      action: 'Create',
+      module: 'Extra Costs',
+      targetName: supplier?.name || 'Supplier',
+      targetId: newCost.id,
+      summary: `Added extra cost: ${cost.label}`,
+    })
   }
 
-  const deleteExtraCost = (
+  const deleteExtraCost = async (
     orderId: string,
     supplierId: string,
     costId: string,
   ) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order
-        const supplier = order.suppliers.find((s) => s.id === supplierId)
-        const cost = supplier?.extra_costs.find((c) => c.id === costId)
+    const order = orders.find((o) => o.id === orderId)
+    if (!order) return
 
-        if (cost && supplier) {
-          logActivity(
-            'Delete',
-            'Extra Costs',
-            supplier.name,
-            costId,
-            `Deleted extra cost: ${cost.label}`,
-          )
-        }
+    const supplier = order.suppliers.find((s) => s.id === supplierId)
+    const cost = supplier?.extra_costs.find((c) => c.id === costId)
 
-        const updatedSuppliers = order.suppliers.map((s) => {
-          if (s.id !== supplierId) return s
-          return {
-            ...s,
-            extra_costs: s.extra_costs.filter((c) => c.id !== costId),
-          }
-        })
-        return { ...order, suppliers: updatedSuppliers }
-      }),
-    )
+    const updatedSuppliers = order.suppliers.map((s) => {
+      if (s.id !== supplierId) return s
+      return {
+        ...s,
+        extra_costs: s.extra_costs.filter((c) => c.id !== costId),
+      }
+    })
+    const updatedOrder = { ...order, suppliers: updatedSuppliers }
+
+    await persistOrderUpdate(updatedOrder, {
+      action: 'Delete',
+      module: 'Extra Costs',
+      targetName: supplier?.name || 'Supplier',
+      targetId: costId,
+      summary: `Deleted extra cost: ${cost?.label}`,
+    })
   }
 
   const addToRecent = (id: string) => {
@@ -616,6 +577,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
       value={{
         orders,
         recentOrders,
+        isLoading,
         addOrder,
         updateOrder,
         deleteOrder,

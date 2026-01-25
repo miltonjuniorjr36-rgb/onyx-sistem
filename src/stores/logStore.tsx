@@ -1,6 +1,8 @@
-import React, { createContext, useContext, useState } from 'react'
+import React, { createContext, useContext, useState, useEffect } from 'react'
 import { LogEntry, LogChange, User } from '@/types'
 import { generateLogId } from '@/lib/utils'
+import { logService } from '@/services/logService'
+import { toast } from 'sonner'
 
 interface LogContextType {
   logs: LogEntry[]
@@ -21,22 +23,22 @@ const LogContext = createContext<LogContextType | undefined>(undefined)
 export const LogProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [logs, setLogs] = useState<LogEntry[]>([
-    {
-      id: '1',
-      userId: '1',
-      userName: 'Admin User',
-      userRole: 'Admin',
-      action: 'System Init',
-      module: 'Admin',
-      targetId: 'Application',
-      targetName: 'Application',
-      summary: 'System initialized',
-      timestamp: new Date().toISOString(),
-    },
-  ])
+  const [logs, setLogs] = useState<LogEntry[]>([])
 
-  const addLog = (params: {
+  useEffect(() => {
+    loadLogs()
+  }, [])
+
+  const loadLogs = async () => {
+    try {
+      const data = await logService.fetchLogs()
+      setLogs(data)
+    } catch (error) {
+      console.error('Failed to load logs', error)
+    }
+  }
+
+  const addLog = async (params: {
     user: User
     action: string
     module: string
@@ -45,6 +47,7 @@ export const LogProvider: React.FC<{ children: React.ReactNode }> = ({
     summary: string
     changes?: LogChange[]
   }) => {
+    // Optimistic update
     const newLog: LogEntry = {
       id: generateLogId(),
       userId: params.user.id,
@@ -59,10 +62,17 @@ export const LogProvider: React.FC<{ children: React.ReactNode }> = ({
       timestamp: new Date().toISOString(),
     }
     setLogs((prev) => [newLog, ...prev])
+
+    // Save to DB
+    try {
+      await logService.addLog(newLog)
+    } catch (error) {
+      console.error('Failed to save log', error)
+      toast.error('Failed to audit log action')
+    }
   }
 
   const clearLogs = () => {
-    // In a real system, clearing audit logs should be restricted or prohibited
     setLogs([])
   }
 
