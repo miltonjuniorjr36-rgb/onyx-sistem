@@ -73,6 +73,19 @@ export interface Customer {
   created_at: string
 }
 
+export interface CustomerCredit {
+  id: string
+  customer_id: string
+  amount: number
+  currency: Currency
+  date: string
+  payment_method: string
+  notes?: string
+  attachment_name?: string
+  attachment_url?: string
+  attachment_type?: string
+}
+
 export interface ProductCategory {
   id: string
   name: string

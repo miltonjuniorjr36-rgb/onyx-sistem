@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
@@ -43,16 +43,24 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover'
 import { toast } from 'sonner'
-import { ArrowLeft, Paperclip, X, Check, ChevronsUpDown } from 'lucide-react'
+import {
+  ArrowLeft,
+  Paperclip,
+  X,
+  Check,
+  ChevronsUpDown,
+  Info,
+} from 'lucide-react'
 import { useUserStore } from '@/stores/userStore'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { cn } from '@/lib/utils'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 
 export default function OrderForm() {
   const navigate = useNavigate()
   const { id } = useParams()
   const { addOrder, updateOrder, orders } = useOrderStore()
-  const { customers } = useCustomerStore()
+  const { customers, credits } = useCustomerStore()
   const { currentUser } = useUserStore()
   const { t } = useLanguage()
 
@@ -119,6 +127,57 @@ export default function OrderForm() {
     }
   }, [isEdit, existingOrder, form])
 
+  const selectedCustomerId = form.watch('customer_id')
+
+  // Calculate Credit Balance for selected customer
+  const customerFinancialStatus = useMemo(() => {
+    if (!selectedCustomerId) return null
+
+    const customerOrders = orders.filter(
+      (o) => o.customer_id === selectedCustomerId,
+    )
+    const customerCredits = credits.filter(
+      (c) => c.customer_id === selectedCustomerId,
+    )
+
+    let totalValueUSD = 0
+    let totalReceivedUSD = 0
+
+    // 1. Process Orders
+    customerOrders.forEach((order) => {
+      // Order Value in USD
+      if (order.currency === 'USD') {
+        totalValueUSD += order.total_value
+      } else {
+        totalValueUSD += order.total_value / 7.2
+      }
+
+      // Received Value from Orders in USD
+      const orderReceivedUSD = order.customer_payments.reduce((sum, p) => {
+        if (p.currency === 'USD') return sum + p.amount
+        return sum + p.amount / (p.exchange_rate || 7.2)
+      }, 0)
+
+      totalReceivedUSD += orderReceivedUSD
+    })
+
+    // 2. Process Credits
+    customerCredits.forEach((credit) => {
+      if (credit.currency === 'USD') {
+        totalReceivedUSD += credit.amount
+      } else {
+        totalReceivedUSD += credit.amount / 7.2
+      }
+    })
+
+    const balanceUSD = totalReceivedUSD - totalValueUSD
+
+    return {
+      balanceUSD,
+      hasCredit: balanceUSD > 0,
+    }
+  }, [selectedCustomerId, orders, credits])
+
   // Security Check moved after all hooks
   if (currentUser?.role === 'Staff') {
     return (
@@ -181,6 +240,28 @@ export default function OrderForm() {
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-6">
+              {/* Credit Balance Alert */}
+              {customerFinancialStatus && customerFinancialStatus.hasCredit && (
+                <Alert className="bg-emerald-50 border-emerald-200">
+                  <Info className="h-4 w-4 text-emerald-600" />
+                  <AlertTitle className="text-emerald-800">
+                    Credit Available
+                  </AlertTitle>
+                  <AlertDescription className="text-emerald-700">
+                    This customer has a positive credit balance of approx.{' '}
+                    <span className="font-bold">
+                      $
+                      {customerFinancialStatus.balanceUSD.toLocaleString(
+                        undefined,
+                        { maximumFractionDigits: 0 },
+                      )}{' '}
+                      USD
+                    </span>
+                    .
+                  </AlertDescription>
+                </Alert>
+              )}
+
               <div className="grid grid-cols-2 gap-4">
                 <FormField
                   control={form.control}

@@ -16,29 +16,38 @@ import {
 import { ArrowLeft, Edit, Trash2, Mail, Phone, Building } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { CustomerCreditsSection } from '@/components/customers/CustomerCreditsSection'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 export default function CustomerDetail() {
   const { id } = useParams<{ id: string }>()
-  const { customers, deleteCustomer } = useCustomerStore()
+  const { customers, deleteCustomer, credits } = useCustomerStore()
   const { orders } = useOrderStore()
   const { t } = useLanguage()
   const navigate = useNavigate()
 
   const customer = customers.find((c) => c.id === id)
 
-  // Filter orders for this customer (Moved up to avoid conditional hook call)
+  // Filter orders for this customer
   const customerOrders = useMemo(() => {
     if (!customer) return []
     return orders.filter((o) => o.customer_id === customer.id)
   }, [orders, customer])
 
-  // Calculate Aggregates (Moved up to avoid conditional hook call)
+  // Filter credits for this customer
+  const customerCredits = useMemo(() => {
+    if (!customer) return []
+    return credits.filter((c) => c.customer_id === customer.id)
+  }, [credits, customer])
+
+  // Calculate Aggregates
   const financialSummary = useMemo(() => {
     let totalValueUSD = 0
     let totalReceivedUSD = 0
     let totalValueRMB = 0
     let totalReceivedRMB = 0
 
+    // 1. Process Orders (Linked Payments)
     customerOrders.forEach((order) => {
       // Order Value
       if (order.currency === 'USD') {
@@ -49,7 +58,7 @@ export default function CustomerDetail() {
         totalValueRMB += order.total_value
       }
 
-      // Received Value
+      // Received Value from Orders
       const orderReceivedRMB = order.customer_payments.reduce((sum, p) => {
         if (p.currency === 'RMB') return sum + p.amount
         return sum + p.amount * (p.exchange_rate || 7.2)
@@ -64,15 +73,29 @@ export default function CustomerDetail() {
       totalReceivedUSD += orderReceivedUSD
     })
 
+    // 2. Process Credits (Unlinked Payments)
+    customerCredits.forEach((credit) => {
+      if (credit.currency === 'USD') {
+        totalReceivedUSD += credit.amount
+        totalReceivedRMB += credit.amount * 7.2
+      } else {
+        totalReceivedUSD += credit.amount / 7.2
+        totalReceivedRMB += credit.amount
+      }
+    })
+
+    const balanceUSD = totalReceivedUSD - totalValueUSD
+    const balanceRMB = totalReceivedRMB - totalValueRMB
+
     return {
       totalValueUSD,
       totalReceivedUSD,
-      balanceUSD: Math.max(0, totalValueUSD - totalReceivedUSD),
+      balanceUSD, // Positive means Credit, Negative means Dept
       totalValueRMB,
       totalReceivedRMB,
-      balanceRMB: Math.max(0, totalValueRMB - totalReceivedRMB),
+      balanceRMB,
     }
-  }, [customerOrders])
+  }, [customerOrders, customerCredits])
 
   if (!customer) {
     return (
@@ -94,6 +117,8 @@ export default function CustomerDetail() {
       navigate('/customers')
     }
   }
+
+  const isCreditPositive = financialSummary.balanceUSD >= 0
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500 pb-10">
@@ -183,7 +208,7 @@ export default function CustomerDetail() {
           <Card className="bg-green-50/50 border-green-100">
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium uppercase text-green-800">
-                {t('customers.total_received')}
+                Total Paid (Linked + Credits)
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -201,131 +226,160 @@ export default function CustomerDetail() {
               </div>
             </CardContent>
           </Card>
-          <Card className="bg-red-50/50 border-red-100">
+          <Card
+            className={
+              isCreditPositive
+                ? 'bg-emerald-50/50 border-emerald-100'
+                : 'bg-red-50/50 border-red-100'
+            }
+          >
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium uppercase text-red-800">
-                {t('customers.outstanding_balance')}
+              <CardTitle
+                className={`text-sm font-medium uppercase ${isCreditPositive ? 'text-emerald-800' : 'text-red-800'}`}
+              >
+                {isCreditPositive
+                  ? 'Credit Balance (Surplus)'
+                  : 'Outstanding Balance (Debt)'}
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-red-900">
+              <div
+                className={`text-2xl font-bold ${isCreditPositive ? 'text-emerald-900' : 'text-red-900'}`}
+              >
                 ${' '}
-                {financialSummary.balanceUSD.toLocaleString(undefined, {
-                  maximumFractionDigits: 0,
-                })}
+                {Math.abs(financialSummary.balanceUSD).toLocaleString(
+                  undefined,
+                  {
+                    maximumFractionDigits: 0,
+                  },
+                )}
               </div>
               <div className="text-xs text-muted-foreground mt-1">
                 ¥{' '}
-                {financialSummary.balanceRMB.toLocaleString(undefined, {
-                  maximumFractionDigits: 0,
-                })}
+                {Math.abs(financialSummary.balanceRMB).toLocaleString(
+                  undefined,
+                  {
+                    maximumFractionDigits: 0,
+                  },
+                )}
               </div>
             </CardContent>
           </Card>
         </div>
       </section>
 
-      {/* Order History */}
-      <section>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold">
+      {/* Tabs for Order History and Credits */}
+      <Tabs defaultValue="orders" className="w-full">
+        <TabsList className="mb-4">
+          <TabsTrigger value="orders">
             {t('customers.order_history')}
-          </h2>
-          <Badge variant="secondary">
-            {customerOrders.length} {t('common.all')}
-          </Badge>
-        </div>
-        <div className="rounded-md border bg-card">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>{t('order_form.internal_id')}</TableHead>
-                <TableHead>{t('order_form.order_date')}</TableHead>
-                <TableHead>{t('order_form.invoice_no')}</TableHead>
-                <TableHead className="text-right">
-                  {t('dashboard.total_value')}
-                </TableHead>
-                <TableHead className="text-right">
-                  {t('order_detail.amount_received')}
-                </TableHead>
-                <TableHead className="text-right">
-                  {t('order_detail.balance_due')}
-                </TableHead>
-                <TableHead>{t('common.status')}</TableHead>
-                <TableHead className="text-right">
-                  {t('common.actions')}
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {customerOrders.length === 0 ? (
-                <TableRow>
-                  <TableCell
-                    colSpan={8}
-                    className="text-center py-8 text-muted-foreground"
-                  >
-                    No orders linked to this customer.
-                  </TableCell>
-                </TableRow>
-              ) : (
-                customerOrders.map((order) => {
-                  const currencySymbol = order.currency === 'USD' ? '$' : '¥'
-                  const totalReceived = order.customer_payments.reduce(
-                    (acc, p) => {
-                      if (p.currency === order.currency) return acc + p.amount
-                      // Simple estimation for list display if mixed currencies
-                      const rate = p.exchange_rate || 7.2
-                      if (order.currency === 'USD') return acc + p.amount / rate
-                      return acc + p.amount * rate
-                    },
-                    0,
-                  )
-                  const balance = Math.max(0, order.total_value - totalReceived)
+          </TabsTrigger>
+          <TabsTrigger value="credits">Credits / Unlinked Payments</TabsTrigger>
+        </TabsList>
 
-                  return (
-                    <TableRow key={order.id} className="hover:bg-muted/50">
-                      <TableCell className="font-medium">
-                        {order.internal_id}
-                      </TableCell>
-                      <TableCell>{order.order_date}</TableCell>
-                      <TableCell>{order.invoice_no}</TableCell>
-                      <TableCell className="text-right font-mono">
-                        {currencySymbol} {order.total_value.toLocaleString()}
-                      </TableCell>
-                      <TableCell className="text-right font-mono text-green-600">
-                        {currencySymbol}{' '}
-                        {totalReceived.toLocaleString(undefined, {
-                          maximumFractionDigits: 2,
-                        })}
-                      </TableCell>
-                      <TableCell className="text-right font-mono text-red-600">
-                        {currencySymbol}{' '}
-                        {balance.toLocaleString(undefined, {
-                          maximumFractionDigits: 2,
-                        })}
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant="outline">
-                          {t(
-                            `status.${order.status.toLowerCase().replace(/ /g, '_')}`,
-                          )}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <Button variant="ghost" size="sm" asChild>
-                          <Link to={`/orders-amount/${order.id}`}>
-                            {t('common.details')}
-                          </Link>
-                        </Button>
-                      </TableCell>
-                    </TableRow>
-                  )
-                })
-              )}
-            </TableBody>
-          </Table>
-        </div>
-      </section>
+        <TabsContent value="orders">
+          <div className="rounded-md border bg-card">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t('order_form.internal_id')}</TableHead>
+                  <TableHead>{t('order_form.order_date')}</TableHead>
+                  <TableHead>{t('order_form.invoice_no')}</TableHead>
+                  <TableHead className="text-right">
+                    {t('dashboard.total_value')}
+                  </TableHead>
+                  <TableHead className="text-right">
+                    {t('order_detail.amount_received')}
+                  </TableHead>
+                  <TableHead className="text-right">
+                    {t('order_detail.balance_due')}
+                  </TableHead>
+                  <TableHead>{t('common.status')}</TableHead>
+                  <TableHead className="text-right">
+                    {t('common.actions')}
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {customerOrders.length === 0 ? (
+                  <TableRow>
+                    <TableCell
+                      colSpan={8}
+                      className="text-center py-8 text-muted-foreground"
+                    >
+                      No orders linked to this customer.
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  customerOrders.map((order) => {
+                    const currencySymbol = order.currency === 'USD' ? '$' : '¥'
+                    const totalReceived = order.customer_payments.reduce(
+                      (acc, p) => {
+                        if (p.currency === order.currency) return acc + p.amount
+                        const rate = p.exchange_rate || 7.2
+                        if (order.currency === 'USD')
+                          return acc + p.amount / rate
+                        return acc + p.amount * rate
+                      },
+                      0,
+                    )
+                    const balance = Math.max(
+                      0,
+                      order.total_value - totalReceived,
+                    )
+
+                    return (
+                      <TableRow key={order.id} className="hover:bg-muted/50">
+                        <TableCell className="font-medium">
+                          {order.internal_id}
+                        </TableCell>
+                        <TableCell>{order.order_date}</TableCell>
+                        <TableCell>{order.invoice_no}</TableCell>
+                        <TableCell className="text-right font-mono">
+                          {currencySymbol} {order.total_value.toLocaleString()}
+                        </TableCell>
+                        <TableCell className="text-right font-mono text-green-600">
+                          {currencySymbol}{' '}
+                          {totalReceived.toLocaleString(undefined, {
+                            maximumFractionDigits: 2,
+                          })}
+                        </TableCell>
+                        <TableCell className="text-right font-mono text-red-600">
+                          {currencySymbol}{' '}
+                          {balance.toLocaleString(undefined, {
+                            maximumFractionDigits: 2,
+                          })}
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant="outline">
+                            {t(
+                              `status.${order.status.toLowerCase().replace(/ /g, '_')}`,
+                            )}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <Button variant="ghost" size="sm" asChild>
+                            <Link to={`/orders-amount/${order.id}`}>
+                              {t('common.details')}
+                            </Link>
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    )
+                  })
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="credits">
+          <CustomerCreditsSection
+            customer={customer}
+            credits={customerCredits}
+          />
+        </TabsContent>
+      </Tabs>
     </div>
   )
 }
