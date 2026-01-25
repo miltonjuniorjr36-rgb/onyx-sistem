@@ -55,20 +55,6 @@ export default function Login() {
     },
   })
 
-  const checkUserExists = async (email: string) => {
-    try {
-      // Check public profiles to hint if user exists (admin troubleshooting)
-      const { data } = await supabase
-        .from('profiles')
-        .select('id')
-        .eq('email', email)
-        .maybeSingle()
-      return !!data
-    } catch {
-      return false
-    }
-  }
-
   const onSubmit = async (values: z.infer<typeof loginSchema>) => {
     setIsLoading(true)
 
@@ -88,15 +74,8 @@ export default function Login() {
         let errorMessage = 'Failed to sign in'
         let detailedError = error.message
 
-        // Handle generic 400 'Invalid login credentials' with clearer UI message
         if (error.message === 'Invalid login credentials') {
           errorMessage = 'Invalid email or password'
-
-          // Optional: Add advanced debug info to logs only, not to user
-          const userExists = await checkUserExists(normalizedEmail)
-          detailedError = userExists
-            ? 'User profile exists, but credentials failed (Wrong Password or Provider)'
-            : 'User profile not found or not accessible'
         } else if (error.message.includes('Email not confirmed')) {
           errorMessage = 'Please confirm your email address before signing in.'
         } else if (error.message.includes('Too many requests')) {
@@ -110,7 +89,6 @@ export default function Login() {
 
         toast.error(errorMessage)
 
-        // Log the failed attempt
         await logService.logAuthEvent(
           'Login Failed',
           `Failed login attempt: ${detailedError}`,
@@ -124,7 +102,6 @@ export default function Login() {
         return
       }
 
-      // Successful login
       await logService.logAuthEvent(
         'Login Success',
         'User successfully logged in',
@@ -133,8 +110,7 @@ export default function Login() {
 
       toast.success('Welcome back!')
 
-      // Navigation is handled by the useEffect watching 'session',
-      // but we force a state update here to ensure UI responsiveness if needed
+      // Let the useEffect handle redirection once auth state syncs
     } catch (error) {
       console.error('Unexpected login error:', error)
       toast.error(

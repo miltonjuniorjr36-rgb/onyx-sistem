@@ -41,6 +41,7 @@ const App = () => (
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
 
+              {/* Protected Routes Wrapper */}
               <Route element={<ProtectedRoute />}>
                 <Route
                   element={
@@ -235,6 +236,7 @@ const App = () => (
                   />
                 </Route>
               </Route>
+
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TooltipProvider>

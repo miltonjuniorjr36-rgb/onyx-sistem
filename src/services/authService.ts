@@ -87,9 +87,11 @@ export const authService = {
       if (!role) return []
 
       // 2. Get Permissions
+      // We use a safe join assuming the schema is correct.
+      // If role_permissions or permissions table is missing/malformed, this might fail, so we catch errors.
       const { data: rolePermissions, error: permError } = await supabase
         .from('role_permissions')
-        .select('permission_id, permissions(code)')
+        .select('permission_id, permissions!inner(code)')
         .eq('role_id', role.id)
 
       if (permError) {

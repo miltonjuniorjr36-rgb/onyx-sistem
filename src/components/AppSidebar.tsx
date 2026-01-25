@@ -31,7 +31,7 @@ import { cn } from '@/lib/utils'
 export function AppSidebar() {
   const location = useLocation()
   const { recentOrders } = useOrderStore()
-  const { can, signOut, user, permissions } = useAuth()
+  const { can, signOut, user } = useAuth()
   const { state } = useSidebar()
   const { t } = useLanguage()
   const isCollapsed = state === 'collapsed'

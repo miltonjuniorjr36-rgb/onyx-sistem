@@ -34300,7 +34300,7 @@ const authService = {
 				return [];
 			}
 			if (!role) return [];
-			const { data: rolePermissions, error: permError } = await supabase.from("role_permissions").select("permission_id, permissions(code)").eq("role_id", role.id);
+			const { data: rolePermissions, error: permError } = await supabase.from("role_permissions").select("permission_id, permissions!inner(code)").eq("role_id", role.id);
 			if (permError) {
 				console.error("[Auth Service] Error fetching permissions:", permError);
 				return [];
@@ -34394,7 +34394,7 @@ const AuthProvider = ({ children }) => {
 					setIsLoading(false);
 				}
 			} finally {
-				if (mountedRef.current && !session) setIsLoading((prev) => prev ? false : prev);
+				if (mountedRef.current) setIsLoading(false);
 			}
 		};
 		initializeAuth();
@@ -34414,54 +34414,55 @@ const AuthProvider = ({ children }) => {
 				setError(null);
 			} else if (event === "TOKEN_REFRESHED" && currentSession?.user) {
 				if (!profile) await fetchProfileAndPermissions(currentSession.user);
-			} else if (event === "INITIAL_SESSION") {
-				if (!currentSession) setIsLoading(false);
 			}
 		});
 		return () => {
 			mountedRef.current = false;
 			subscription.unsubscribe();
 		};
-	}, [fetchProfileAndPermissions, profile]);
-	const can = (0, import_react.useCallback)((permission) => {
-		if (profile?.role === "Admin") return true;
-		return Array.isArray(permissions) && permissions.includes(permission);
-	}, [profile, permissions]);
-	const signOut = (0, import_react.useCallback)(async () => {
-		try {
-			setIsLoading(true);
-			await supabase.auth.signOut();
-		} catch (err) {
-			console.error("[Auth Provider] Error signing out:", err);
-		} finally {
-			if (mountedRef.current) {
-				setProfile(null);
-				setPermissions([]);
-				setUser(null);
-				setSession(null);
-				setIsLoading(false);
-				setError(null);
-				window.location.href = "/login";
-			}
-		}
-	}, []);
-	const refreshProfile = (0, import_react.useCallback)(async () => {
-		if (user) {
-			setIsLoading(true);
-			await fetchProfileAndPermissions(user);
-			if (mountedRef.current) setIsLoading(false);
-		}
-	}, [user, fetchProfileAndPermissions]);
+	}, [fetchProfileAndPermissions]);
 	const value = {
 		user,
 		session,
 		profile,
-		isLoading: isLoading && !error,
+		isLoading,
 		error,
 		permissions,
-		can,
-		signOut,
-		refreshProfile
+		can: (0, import_react.useCallback)((permission) => {
+			if (isLoading || error) return false;
+			if (profile?.role === "Admin") return true;
+			return Array.isArray(permissions) && permissions.includes(permission);
+		}, [
+			profile,
+			permissions,
+			isLoading,
+			error
+		]),
+		signOut: (0, import_react.useCallback)(async () => {
+			try {
+				setIsLoading(true);
+				await supabase.auth.signOut();
+			} catch (err) {
+				console.error("[Auth Provider] Error signing out:", err);
+			} finally {
+				if (mountedRef.current) {
+					setProfile(null);
+					setPermissions([]);
+					setUser(null);
+					setSession(null);
+					setIsLoading(false);
+					setError(null);
+					window.location.href = "/login";
+				}
+			}
+		}, []),
+		refreshProfile: (0, import_react.useCallback)(async () => {
+			if (user) {
+				setIsLoading(true);
+				await fetchProfileAndPermissions(user);
+				if (mountedRef.current) setIsLoading(false);
+			}
+		}, [user, fetchProfileAndPermissions])
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthContext.Provider, {
 		value,
@@ -37521,7 +37522,7 @@ const useLanguage = () => {
 function AppSidebar() {
 	const location = useLocation();
 	const { recentOrders } = orderStore_default();
-	const { can, signOut, user, permissions } = useAuth();
+	const { can, signOut, user } = useAuth();
 	const { state } = useSidebar();
 	const { t: t$1 } = useLanguage();
 	const isCollapsed = state === "collapsed";
@@ -58744,14 +58745,6 @@ function Login() {
 			password: ""
 		}
 	});
-	const checkUserExists = async (email$1) => {
-		try {
-			const { data } = await supabase.from("profiles").select("id").eq("email", email$1).maybeSingle();
-			return !!data;
-		} catch {
-			return false;
-		}
-	};
 	const onSubmit = async (values) => {
 		setIsLoading(true);
 		const normalizedEmail = values.email.toLowerCase().trim();
@@ -58765,10 +58758,8 @@ function Login() {
 				console.error("Auth error:", error);
 				let errorMessage = "Failed to sign in";
 				let detailedError = error.message;
-				if (error.message === "Invalid login credentials") {
-					errorMessage = "Invalid email or password";
-					detailedError = await checkUserExists(normalizedEmail) ? "User profile exists, but credentials failed (Wrong Password or Provider)" : "User profile not found or not accessible";
-				} else if (error.message.includes("Email not confirmed")) errorMessage = "Please confirm your email address before signing in.";
+				if (error.message === "Invalid login credentials") errorMessage = "Invalid email or password";
+				else if (error.message.includes("Email not confirmed")) errorMessage = "Please confirm your email address before signing in.";
 				else if (error.message.includes("Too many requests")) errorMessage = "Too many failed attempts. Please try again later.";
 				else if (error.message.includes("fetch") || error.message.includes("network")) errorMessage = "Network error. Please check your internet connection.";
 				toast.error(errorMessage);
@@ -59035,22 +59026,22 @@ function ProtectedRoute({ requiredPermission }) {
 	const location = useLocation();
 	const [showLoading, setShowLoading] = (0, import_react.useState)(true);
 	(0, import_react.useEffect)(() => {
-		if (!isLoading) setShowLoading(false);
+		if (!isLoading) {
+			const timer = setTimeout(() => setShowLoading(false), 200);
+			return () => clearTimeout(timer);
+		} else setShowLoading(true);
 	}, [isLoading]);
 	(0, import_react.useEffect)(() => {
 		const timer = setTimeout(() => {
-			if (showLoading) {
-				console.warn("[ProtectedRoute] Loading timeout reached, forcing render.");
-				setShowLoading(false);
-			}
-		}, 8e3);
+			if (showLoading && isLoading) console.warn("[ProtectedRoute] Loading timeout reached.");
+		}, 1e4);
 		return () => clearTimeout(timer);
-	}, [showLoading]);
+	}, [showLoading, isLoading]);
 	if (isLoading || showLoading) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "h-screen w-full flex flex-col items-center justify-center bg-background space-y-4 animate-in fade-in duration-300",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-10 w-10 animate-spin text-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-			className: "text-muted-foreground animate-pulse text-sm",
-			children: "Verifying access privileges..."
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-12 w-12 animate-spin text-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			className: "text-muted-foreground animate-pulse text-sm font-medium",
+			children: "Loading your workspace..."
 		})]
 	});
 	if (!user) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
@@ -59061,7 +59052,7 @@ function ProtectedRoute({ requiredPermission }) {
 	if (error) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "h-screen w-full flex items-center justify-center bg-background p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-			className: "w-full max-w-md shadow-lg border-destructive/20",
+			className: "w-full max-w-md shadow-lg border-destructive/20 animate-in zoom-in-95 duration-300",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
 					className: "text-center",
@@ -59074,16 +59065,19 @@ function ProtectedRoute({ requiredPermission }) {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "We couldn't load your user profile and permissions." })
 					]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 					className: "text-center text-sm text-muted-foreground",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Please check your internet connection and try again." })
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "This may be due to a network connection issue or session expiry." }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "mt-2 text-xs text-destructive",
+						children: error.message
+					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardFooter, {
 					className: "flex justify-center gap-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						onClick: () => window.location.reload(),
 						variant: "outline",
-						children: "Reload"
+						children: "Reload Page"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						onClick: refreshProfile,
 						children: "Try Again"
@@ -59093,9 +59087,9 @@ function ProtectedRoute({ requiredPermission }) {
 		})
 	});
 	if (requiredPermission && !can(requiredPermission)) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "h-full w-full flex items-center justify-center p-8 animate-in fade-in zoom-in-95 duration-300",
+		className: "h-full w-full flex items-center justify-center p-8 animate-in fade-in zoom-in-95 duration-300 min-h-[60vh]",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-			className: "w-full max-w-lg shadow-md",
+			className: "w-full max-w-lg shadow-md border-orange-200 dark:border-orange-900",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
 					className: "text-center",
@@ -59115,39 +59109,47 @@ function ProtectedRoute({ requiredPermission }) {
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-					className: "text-center space-y-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-sm text-muted-foreground",
-						children: [
-							"Required Permission:",
-							" ",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-								className: "bg-muted px-1.5 py-0.5 rounded text-xs font-mono",
+					className: "text-center space-y-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "bg-muted p-3 rounded-md text-left text-sm space-y-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex justify-between",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-muted-foreground",
+								children: "Required Permission:"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+								className: "bg-background px-1.5 py-0.5 rounded text-xs font-mono border",
 								children: requiredPermission
-							})
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-sm text-muted-foreground",
-						children: [
-							"Your Role:",
-							" ",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex justify-between",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-muted-foreground",
+								children: "Your Role:"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "font-medium text-foreground",
 								children: user.user_metadata?.role || "User"
-							})
-						]
+							})]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-sm text-muted-foreground",
+						children: "If you believe this is an error, please contact your system administrator."
 					})]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardFooter, {
-					className: "flex justify-center",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardFooter, {
+					className: "flex justify-center gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						onClick: () => window.history.back(),
+						variant: "outline",
+						children: "Go Back"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						asChild: true,
 						variant: "default",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 							href: "/",
-							children: "Return to Dashboard"
+							children: "Dashboard"
 						})
-					})
+					})]
 				})
 			]
 		})
@@ -59388,4 +59390,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { chi
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-BQdOAxJo.js.map
+//# sourceMappingURL=index-CeXmma6l.js.map

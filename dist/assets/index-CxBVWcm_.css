@@ -964,6 +964,9 @@ section[aria-label='Notifications alt+T'] {
 .min-h-\[100vh\]{
   min-height: 100vh;
 }
+.min-h-\[60vh\]{
+  min-height: 60vh;
+}
 .min-h-\[80px\]{
   min-height: 80px;
 }
@@ -3420,6 +3423,10 @@ section[aria-label='Notifications alt+T'] {
 }
 .dark\:border-destructive:is(.dark *){
   border-color: hsl(var(--destructive));
+}
+.dark\:border-orange-900:is(.dark *){
+  --tw-border-opacity: 1;
+  border-color: rgb(124 45 18 / var(--tw-border-opacity, 1));
 }
 .dark\:bg-orange-900\/20:is(.dark *){
   background-color: rgb(124 45 18 / 0.2);

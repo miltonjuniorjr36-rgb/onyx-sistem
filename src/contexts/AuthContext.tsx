@@ -49,6 +49,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     async (currentUser: SupabaseUser) => {
       try {
         if (!mountedRef.current) return
+        // Don't clear error immediately to avoid UI flickering if we have a stale error
+        // but generally we want to try fresh.
         setError(null)
 
         console.log('[Auth Provider] Fetching profile for:', currentUser.id)
@@ -108,9 +110,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           setUser(initialSession?.user ?? null)
 
           if (initialSession?.user) {
+            // Keep loading true while fetching profile
             await fetchProfileAndPermissions(initialSession.user)
           } else {
-            // No user, stop loading
+            // No user, stop loading immediately
             setIsLoading(false)
           }
         }
@@ -118,16 +121,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         console.error('[Auth Provider] Initialization error:', err)
         if (mountedRef.current) {
           setError(err)
+          // Even on error, we must stop loading to show fallback UI or login
           setIsLoading(false)
         }
       } finally {
-        if (mountedRef.current && !session) {
-          // Ensure loading is false if no session was found to prevent infinite loading
-          setIsLoading((prev) => (prev ? false : prev))
+        if (mountedRef.current) {
+          // Ensure loading is false if it wasn't set false yet (e.g. successful fetch)
+          // But wait, if user exists, fetchProfileAndPermissions runs.
+          // We should set loading false AFTER fetchProfileAndPermissions.
+          // initializeAuth awaits it, so we are good here.
+          setIsLoading(false)
         }
       }
     }
 
+    // Start initialization
     initializeAuth()
 
     const {
@@ -136,6 +144,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       console.log('[Auth Provider] Auth state change:', event)
       if (!mountedRef.current) return
 
+      // Update basic session state immediately
       setSession(currentSession)
       setUser(currentSession?.user ?? null)
 
@@ -149,13 +158,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setIsLoading(false)
         setError(null)
       } else if (event === 'TOKEN_REFRESHED' && currentSession?.user) {
-        // Just ensure profile matches if needed, usually not strictly necessary to refetch
+        // Token refresh shouldn't necessarily block UI with loading, just background refresh if needed
+        // But ensure we have a profile
         if (!profile) {
           await fetchProfileAndPermissions(currentSession.user)
         }
-      } else if (event === 'INITIAL_SESSION') {
-        // handled by getSession logic but good fallback
-        if (!currentSession) setIsLoading(false)
       }
     })
 
@@ -163,17 +170,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       mountedRef.current = false
       subscription.unsubscribe()
     }
-  }, [fetchProfileAndPermissions, profile])
+  }, [fetchProfileAndPermissions]) // Intentionally removed 'profile' from deps to avoid loop
 
   const can = useCallback(
     (permission: string) => {
+      // Loading or Error state -> deny
+      if (isLoading || error) return false
+
       // Admin Bypass - Admins have all permissions
       if (profile?.role === 'Admin') return true
 
       // Safe check for permissions array
       return Array.isArray(permissions) && permissions.includes(permission)
     },
-    [profile, permissions],
+    [profile, permissions, isLoading, error],
   )
 
   const signOut = useCallback(async () => {
@@ -190,6 +200,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setSession(null)
         setIsLoading(false)
         setError(null)
+        // Force reload/redirect to ensure clean state
         window.location.href = '/login'
       }
     }
@@ -207,7 +218,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     user,
     session,
     profile,
-    isLoading: isLoading && !error, // Stop "loading" if we have an error to show fallback
+    isLoading,
     error,
     permissions,
     can,
