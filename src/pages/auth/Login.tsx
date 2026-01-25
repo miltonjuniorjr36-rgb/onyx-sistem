@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
 import { supabase } from '@/lib/supabase/client'
 import { logService } from '@/services/logService'
+import { useAuth } from '@/contexts/AuthContext'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -33,8 +34,18 @@ const loginSchema = z.object({
 export default function Login() {
   const navigate = useNavigate()
   const location = useLocation()
+  const { session, user } = useAuth()
   const [isLoading, setIsLoading] = useState(false)
+
+  // Default redirect path
   const from = location.state?.from?.pathname || '/'
+
+  // Redirect if already logged in
+  useEffect(() => {
+    if (session && user) {
+      navigate(from, { replace: true })
+    }
+  }, [session, user, navigate, from])
 
   const form = useForm<z.infer<typeof loginSchema>>({
     resolver: zodResolver(loginSchema),
@@ -60,6 +71,8 @@ export default function Login() {
 
   const onSubmit = async (values: z.infer<typeof loginSchema>) => {
     setIsLoading(true)
+
+    // Normalize input: trim and lowercase
     const normalizedEmail = values.email.toLowerCase().trim()
 
     try {
@@ -74,20 +87,22 @@ export default function Login() {
         let errorMessage = 'Failed to sign in'
         let detailedError = error.message
 
+        // Handle generic 400 'Invalid login credentials' with clearer UI message
         if (error.message === 'Invalid login credentials') {
-          // Advanced troubleshooting logic
+          errorMessage = 'Invalid email or password'
+
+          // Optional: Add advanced debug info to logs only, not to user
           const userExists = await checkUserExists(normalizedEmail)
-          if (userExists) {
-            errorMessage = 'Incorrect password'
-            detailedError = 'User exists, password mismatch'
-          } else {
-            errorMessage = 'User not found'
-            detailedError = 'No profile found for this email'
-          }
+          detailedError = userExists
+            ? 'User profile exists, but credentials failed (Wrong Password)'
+            : 'User profile not found (User does not exist)'
+        } else if (error.message.includes('Email not confirmed')) {
+          errorMessage = 'Please confirm your email address before signing in.'
         }
 
         toast.error(errorMessage)
 
+        // Log the failed attempt
         await logService.logAuthEvent(
           'Login Failed',
           `Failed login attempt: ${detailedError}`,
@@ -101,12 +116,15 @@ export default function Login() {
         return
       }
 
+      // Successful login
       await logService.logAuthEvent(
         'Login Success',
         'User successfully logged in',
         normalizedEmail,
       )
 
+      // Navigation is handled by the useEffect watching 'session',
+      // but we can force it here to be snappy
       navigate(from, { replace: true })
     } catch (error) {
       console.error('Unexpected login error:', error)
@@ -120,7 +138,7 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-zinc-900 p-4">
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-md animate-in fade-in zoom-in-95 duration-300">
         <CardHeader>
           <CardTitle className="text-2xl text-center">Welcome Back</CardTitle>
           <CardDescription className="text-center">
@@ -142,6 +160,7 @@ export default function Login() {
                         {...field}
                         disabled={isLoading}
                         autoComplete="email"
+                        type="email"
                       />
                     </FormControl>
                     <FormMessage />

@@ -34229,6 +34229,23 @@ const authService = {
 		if (error) throw error;
 		return data;
 	},
+	async ensureProfile(user) {
+		const { data, error } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+		if (data) return data;
+		const newProfile = {
+			id: user.id,
+			email: user.email,
+			full_name: user.user_metadata?.full_name || user.email?.split("@")[0] || "User",
+			role: user.user_metadata?.role || "Viewer",
+			status: "active"
+		};
+		const { data: created, error: createError } = await supabase.from("profiles").insert(newProfile).select().single();
+		if (createError) {
+			console.error("Failed to auto-create profile:", createError);
+			throw createError;
+		}
+		return created;
+	},
 	async getPermissions(roleName) {
 		const { data: role, error: roleError } = await supabase.from("roles").select("id").eq("name", roleName).single();
 		if (roleError || !role) return [];
@@ -34259,9 +34276,9 @@ const AuthProvider = ({ children }) => {
 	const [profile, setProfile] = (0, import_react.useState)(null);
 	const [permissions, setPermissions] = (0, import_react.useState)([]);
 	const [isLoading, setIsLoading] = (0, import_react.useState)(true);
-	const fetchProfileAndPermissions = async (userId) => {
+	const fetchProfileAndPermissions = async (currentUser) => {
 		try {
-			const userProfile = await authService.getProfile(userId);
+			const userProfile = await authService.ensureProfile(currentUser);
 			if (userProfile) {
 				if (userProfile.status === "disabled") {
 					await supabase.auth.signOut();
@@ -34273,6 +34290,7 @@ const AuthProvider = ({ children }) => {
 			}
 		} catch (error) {
 			console.error("Error fetching profile:", error);
+			toast.error("Failed to load user profile. Please try logging in again.");
 		}
 	};
 	(0, import_react.useEffect)(() => {
@@ -34283,7 +34301,7 @@ const AuthProvider = ({ children }) => {
 				if (mounted) {
 					setSession(session$1);
 					setUser(session$1?.user ?? null);
-					if (session$1?.user) await fetchProfileAndPermissions(session$1.user.id);
+					if (session$1?.user) await fetchProfileAndPermissions(session$1.user);
 				}
 			} catch (error) {
 				console.error("Auth init error", error);
@@ -34296,7 +34314,7 @@ const AuthProvider = ({ children }) => {
 			if (!mounted) return;
 			setSession(session$1);
 			setUser(session$1?.user ?? null);
-			if (session$1?.user) await fetchProfileAndPermissions(session$1.user.id);
+			if (session$1?.user) await fetchProfileAndPermissions(session$1.user);
 			else {
 				setProfile(null);
 				setPermissions([]);
@@ -34314,9 +34332,13 @@ const AuthProvider = ({ children }) => {
 	};
 	const signOut = async () => {
 		await supabase.auth.signOut();
+		setProfile(null);
+		setPermissions([]);
+		setUser(null);
+		setSession(null);
 	};
 	const refreshProfile = async () => {
-		if (user) await fetchProfileAndPermissions(user.id);
+		if (user) await fetchProfileAndPermissions(user);
 	};
 	const value = {
 		user,
@@ -58508,8 +58530,17 @@ var loginSchema = object({
 function Login() {
 	const navigate = useNavigate();
 	const location = useLocation();
+	const { session, user } = useAuth();
 	const [isLoading, setIsLoading] = (0, import_react.useState)(false);
 	const from = location.state?.from?.pathname || "/";
+	(0, import_react.useEffect)(() => {
+		if (session && user) navigate(from, { replace: true });
+	}, [
+		session,
+		user,
+		navigate,
+		from
+	]);
 	const form = useForm({
 		resolver: a(loginSchema),
 		defaultValues: {
@@ -58537,13 +58568,10 @@ function Login() {
 				console.error("Auth error:", error);
 				let errorMessage = "Failed to sign in";
 				let detailedError = error.message;
-				if (error.message === "Invalid login credentials") if (await checkUserExists(normalizedEmail)) {
-					errorMessage = "Incorrect password";
-					detailedError = "User exists, password mismatch";
-				} else {
-					errorMessage = "User not found";
-					detailedError = "No profile found for this email";
-				}
+				if (error.message === "Invalid login credentials") {
+					errorMessage = "Invalid email or password";
+					detailedError = await checkUserExists(normalizedEmail) ? "User profile exists, but credentials failed (Wrong Password)" : "User profile not found (User does not exist)";
+				} else if (error.message.includes("Email not confirmed")) errorMessage = "Please confirm your email address before signing in.";
 				toast.error(errorMessage);
 				await logService.logAuthEvent("Login Failed", `Failed login attempt: ${detailedError}`, normalizedEmail);
 				return;
@@ -58564,7 +58592,7 @@ function Login() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "min-h-screen flex items-center justify-center bg-gray-50 dark:bg-zinc-900 p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-			className: "w-full max-w-md",
+			className: "w-full max-w-md animate-in fade-in zoom-in-95 duration-300",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
 				className: "text-2xl text-center",
 				children: "Welcome Back"
@@ -58586,7 +58614,8 @@ function Login() {
 									placeholder: "name@example.com",
 									...field,
 									disabled: isLoading,
-									autoComplete: "email"
+									autoComplete: "email",
+									type: "email"
 								}) }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
 							] })
@@ -58998,4 +59027,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { chil
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-DF0w7wqW.js.map
+//# sourceMappingURL=index-C25kvAGQ.js.map

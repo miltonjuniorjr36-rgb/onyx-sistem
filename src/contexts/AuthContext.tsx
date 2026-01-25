@@ -39,9 +39,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [permissions, setPermissions] = useState<string[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
-  const fetchProfileAndPermissions = async (userId: string) => {
+  const fetchProfileAndPermissions = async (currentUser: SupabaseUser) => {
     try {
-      const userProfile = await authService.getProfile(userId)
+      // Use ensureProfile to automatically fix missing profile records
+      const userProfile = await authService.ensureProfile(currentUser)
+
       if (userProfile) {
         if (userProfile.status === 'disabled') {
           await supabase.auth.signOut()
@@ -58,6 +60,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       }
     } catch (error) {
       console.error('Error fetching profile:', error)
+      toast.error('Failed to load user profile. Please try logging in again.')
     }
   }
 
@@ -75,7 +78,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           setUser(session?.user ?? null)
 
           if (session?.user) {
-            await fetchProfileAndPermissions(session.user.id)
+            await fetchProfileAndPermissions(session.user)
           }
         }
       } catch (error) {
@@ -92,12 +95,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (!mounted) return
 
+      // Handle immediate session updates
       setSession(session)
       setUser(session?.user ?? null)
 
       if (session?.user) {
-        await fetchProfileAndPermissions(session.user.id)
+        // If we have a user, ensure we have their profile data
+        await fetchProfileAndPermissions(session.user)
       } else {
+        // Cleanup on logout
         setProfile(null)
         setPermissions([])
       }
@@ -118,11 +124,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signOut = async () => {
     await supabase.auth.signOut()
+    setProfile(null)
+    setPermissions([])
+    setUser(null)
+    setSession(null)
   }
 
   const refreshProfile = async () => {
     if (user) {
-      await fetchProfileAndPermissions(user.id)
+      await fetchProfileAndPermissions(user)
     }
   }
 
