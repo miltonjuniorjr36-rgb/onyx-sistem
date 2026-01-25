@@ -40774,11 +40774,11 @@ var Label = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE
 	...props
 }));
 Label.displayName = Root$2.displayName;
-function OrderPaymentModal({ order, isOpen, onClose, defaultTab = "customer" }) {
+function OrderPaymentModal({ order, isOpen, onClose, mode }) {
 	const { t: t$1 } = useLanguage();
 	const { addCustomerPayment, updateCustomerPayment, deleteCustomerPayment, addSupplierPayment, updateSupplierPayment, deleteSupplierPayment } = orderStore_default();
 	const { credits } = useCustomerStore();
-	const [activeTab, setActiveTab] = (0, import_react.useState)(defaultTab);
+	const [activeTab, setActiveTab] = (0, import_react.useState)("customer");
 	const [editingId, setEditingId] = (0, import_react.useState)(null);
 	const [customerForm, setCustomerForm] = (0, import_react.useState)({
 		date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
@@ -40800,6 +40800,8 @@ function OrderPaymentModal({ order, isOpen, onClose, defaultTab = "customer" }) 
 	(0, import_react.useEffect)(() => {
 		if (isOpen) {
 			setEditingId(null);
+			if (mode) setActiveTab(mode);
+			else setActiveTab("customer");
 			setCustomerForm({
 				date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
 				amount: "",
@@ -40820,7 +40822,11 @@ function OrderPaymentModal({ order, isOpen, onClose, defaultTab = "customer" }) 
 				});
 			} else setSelectedSupplierId("none");
 		}
-	}, [isOpen, order]);
+	}, [
+		isOpen,
+		order,
+		mode
+	]);
 	const getCustomerBalance = () => {
 		const totalReceived = order.customer_payments.reduce((acc, p$1) => {
 			if (p$1.currency === order.currency) return acc + p$1.amount;
@@ -40926,12 +40932,7 @@ function OrderPaymentModal({ order, isOpen, onClose, defaultTab = "customer" }) 
 		onOpenChange: onClose,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
 			className: "max-w-4xl max-h-[90vh] overflow-y-auto",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogTitle, { children: [
-				t$1("order_detail.customer_payments"),
-				" &",
-				" ",
-				t$1("order_detail.supplier_management")
-			] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogDescription, { children: [
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: mode === "customer" ? t$1("order_detail.customer_payments") : mode === "supplier" ? t$1("order_detail.supplier_management") : `${t$1("order_detail.customer_payments")} & ${t$1("order_detail.supplier_management")}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogDescription, { children: [
 				t$1("dashboard.invoice"),
 				": ",
 				order.invoice_no,
@@ -40945,7 +40946,7 @@ function OrderPaymentModal({ order, isOpen, onClose, defaultTab = "customer" }) 
 				onValueChange: (v) => setActiveTab(v),
 				className: "w-full",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TabsList, {
+					!mode && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TabsList, {
 						className: "grid w-full grid-cols-2",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsTrigger, {
 							value: "customer",
@@ -46652,7 +46653,7 @@ function CustomerPaymentSection({ order }) {
 		order,
 		isOpen: isModalOpen,
 		onClose: () => setIsModalOpen(false),
-		defaultTab: "customer"
+		mode: "customer"
 	})] });
 }
 var COLLAPSIBLE_NAME = "Collapsible";
@@ -47475,7 +47476,7 @@ function SupplierSection({ order }) {
 				order,
 				isOpen: isPaymentModalOpen,
 				onClose: () => setIsPaymentModalOpen(false),
-				defaultTab: "supplier"
+				mode: "supplier"
 			})
 		]
 	});
@@ -58310,4 +58311,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index--UMxcJoq.js.map
+//# sourceMappingURL=index-ByNrHcnf.js.map
