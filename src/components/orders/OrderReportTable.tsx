@@ -7,151 +7,123 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { useLanguage } from '@/contexts/LanguageContext'
+import { Currency } from '@/types'
+import { Badge } from '@/components/ui/badge'
 
-interface ReportData {
-  monthLabel: string
-  sortKey: string
-  revenueUSD: number
-  revenueRMB: number
-  expensesRMB: number
-  profitRMB: number
-  orderCount: number
-}
-
-interface ReportTotals {
-  revenueUSD: number
-  revenueRMB: number
-  expensesRMB: number
-  profitRMB: number
-  orderCount: number
+export interface OrderReportItem {
+  orderId: string
+  internalId: string
+  customerName: string
+  orderDate: string | null
+  moneyIn: number
+  supplierCosts: number
+  fobCost: number
+  extraCosts: number
+  totalCosts: number
+  profit: number
 }
 
 interface OrderReportTableProps {
-  reportData: ReportData[]
-  totals: ReportTotals
+  data: OrderReportItem[]
+  currency: Currency
 }
 
-export function OrderReportTable({
-  reportData,
-  totals,
-}: OrderReportTableProps) {
-  const { t } = useLanguage()
+export function OrderReportTable({ data, currency }: OrderReportTableProps) {
+  const symbol = currency === 'USD' ? '$' : '¥'
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{t('reports.monthly_details')}</CardTitle>
+        <CardTitle>Detailed Transaction Breakdown</CardTitle>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>{t('reports.month')}</TableHead>
-              <TableHead className="text-center">
-                {t('reports.total_orders')}
+              <TableHead>Order</TableHead>
+              <TableHead>Date</TableHead>
+              <TableHead className="text-right">
+                Total Money In ({currency})
               </TableHead>
               <TableHead className="text-right">
-                {t('reports.revenue')} (USD)
+                Supplier Payments ({currency})
               </TableHead>
               <TableHead className="text-right">
-                {t('reports.revenue')} (RMB)
+                FOB Cost ({currency})
               </TableHead>
               <TableHead className="text-right">
-                {t('reports.expenses')} (RMB)
+                Extra Costs ({currency})
               </TableHead>
               <TableHead className="text-right">
-                {t('reports.net_profit')} (RMB)
+                Net Profit ({currency})
               </TableHead>
-              <TableHead className="text-right">{t('profit.margin')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {reportData.map((row) => (
-              <TableRow key={row.sortKey}>
-                <TableCell className="font-medium capitalize">
-                  {row.monthLabel}
-                </TableCell>
-                <TableCell className="text-center font-medium">
-                  {row.orderCount}
-                </TableCell>
-                <TableCell className="text-right font-mono text-muted-foreground">
-                  $ {row.revenueUSD.toLocaleString()}
-                </TableCell>
-                <TableCell className="text-right font-mono">
-                  ¥{' '}
-                  {row.revenueRMB.toLocaleString(undefined, {
-                    maximumFractionDigits: 0,
-                  })}
-                </TableCell>
-                <TableCell className="text-right font-mono text-orange-600">
-                  ¥{' '}
-                  {row.expensesRMB.toLocaleString(undefined, {
-                    maximumFractionDigits: 0,
-                  })}
-                </TableCell>
-                <TableCell
-                  className={`text-right font-mono font-bold ${row.profitRMB >= 0 ? 'text-green-600' : 'text-red-600'}`}
-                >
-                  ¥{' '}
-                  {row.profitRMB.toLocaleString(undefined, {
-                    maximumFractionDigits: 0,
-                  })}
-                </TableCell>
-                <TableCell className="text-right text-sm">
-                  {row.revenueRMB > 0
-                    ? ((row.profitRMB / row.revenueRMB) * 100).toFixed(1)
-                    : 0}
-                  %
-                </TableCell>
-              </TableRow>
-            ))}
-            {reportData.length === 0 && (
+            {data.length === 0 ? (
               <TableRow>
                 <TableCell
                   colSpan={7}
-                  className="text-center py-6 text-muted-foreground"
+                  className="text-center h-24 text-muted-foreground"
                 >
-                  No data for the selected period.
+                  No orders found for the selected period.
                 </TableCell>
               </TableRow>
-            )}
-            {reportData.length > 0 && (
-              <TableRow className="bg-muted/50 font-bold border-t-2">
-                <TableCell>{t('reports.total_annual')}</TableCell>
-                <TableCell className="text-center">
-                  {totals.orderCount}
-                </TableCell>
-                <TableCell className="text-right font-mono">
-                  $ {totals.revenueUSD.toLocaleString()}
-                </TableCell>
-                <TableCell className="text-right font-mono">
-                  ¥{' '}
-                  {totals.revenueRMB.toLocaleString(undefined, {
-                    maximumFractionDigits: 0,
-                  })}
-                </TableCell>
-                <TableCell className="text-right font-mono text-orange-700">
-                  ¥{' '}
-                  {totals.expensesRMB.toLocaleString(undefined, {
-                    maximumFractionDigits: 0,
-                  })}
-                </TableCell>
-                <TableCell
-                  className={`text-right font-mono ${totals.profitRMB >= 0 ? 'text-green-700' : 'text-red-700'}`}
-                >
-                  ¥{' '}
-                  {totals.profitRMB.toLocaleString(undefined, {
-                    maximumFractionDigits: 0,
-                  })}
-                </TableCell>
-                <TableCell className="text-right">
-                  {totals.revenueRMB > 0
-                    ? ((totals.profitRMB / totals.revenueRMB) * 100).toFixed(1)
-                    : 0}
-                  %
-                </TableCell>
-              </TableRow>
+            ) : (
+              data.map((item) => (
+                <TableRow key={item.orderId}>
+                  <TableCell>
+                    <div className="flex flex-col">
+                      <span className="font-medium">{item.internalId}</span>
+                      <span className="text-xs text-muted-foreground">
+                        {item.customerName}
+                      </span>
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-xs">
+                    {item.orderDate || '-'}
+                  </TableCell>
+                  <TableCell className="text-right font-mono font-medium text-blue-700">
+                    {symbol}{' '}
+                    {item.moneyIn.toLocaleString(undefined, {
+                      maximumFractionDigits: 2,
+                    })}
+                  </TableCell>
+                  <TableCell className="text-right font-mono text-muted-foreground">
+                    {symbol}{' '}
+                    {item.supplierCosts.toLocaleString(undefined, {
+                      maximumFractionDigits: 2,
+                    })}
+                  </TableCell>
+                  <TableCell className="text-right font-mono text-muted-foreground">
+                    {symbol}{' '}
+                    {item.fobCost.toLocaleString(undefined, {
+                      maximumFractionDigits: 2,
+                    })}
+                  </TableCell>
+                  <TableCell className="text-right font-mono text-muted-foreground">
+                    {symbol}{' '}
+                    {item.extraCosts.toLocaleString(undefined, {
+                      maximumFractionDigits: 2,
+                    })}
+                  </TableCell>
+                  <TableCell className="text-right font-mono">
+                    <Badge
+                      variant="outline"
+                      className={
+                        item.profit >= 0
+                          ? 'bg-green-50 text-green-700 border-green-200'
+                          : 'bg-red-50 text-red-700 border-red-200'
+                      }
+                    >
+                      {symbol}{' '}
+                      {item.profit.toLocaleString(undefined, {
+                        maximumFractionDigits: 2,
+                      })}
+                    </Badge>
+                  </TableCell>
+                </TableRow>
+              ))
             )}
           </TableBody>
         </Table>
