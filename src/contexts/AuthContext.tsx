@@ -48,31 +48,40 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const fetchProfileAndPermissions = useCallback(
     async (currentUser: SupabaseUser) => {
       try {
+        if (!mountedRef.current) return
         setError(null)
+
+        console.log('[Auth Provider] Fetching profile for:', currentUser.id)
         const userProfile = await authService.ensureProfile(currentUser)
 
-        if (mountedRef.current) {
-          if (userProfile) {
-            if (userProfile.status === 'disabled') {
-              await supabase.auth.signOut()
-              toast.error('Your account has been disabled.')
-              return
-            }
-            setProfile(userProfile)
+        if (!mountedRef.current) return
 
-            if (userProfile.role) {
-              const perms = await authService.getPermissions(userProfile.role)
-              if (mountedRef.current) {
-                setPermissions(perms)
-              }
+        if (userProfile) {
+          if (userProfile.status === 'disabled') {
+            console.warn('[Auth Provider] User is disabled, signing out.')
+            await supabase.auth.signOut()
+            toast.error('Your account has been disabled.')
+            return
+          }
+          setProfile(userProfile)
+
+          if (userProfile.role) {
+            const perms = await authService.getPermissions(userProfile.role)
+            if (mountedRef.current) {
+              setPermissions(perms || [])
             }
           }
+        } else {
+          console.error('[Auth Provider] Profile not found after ensureProfile')
+          setError(new Error('Profile could not be loaded'))
         }
       } catch (err: any) {
-        console.error('Error fetching profile:', err)
+        console.error('[Auth Provider Error] Error fetching profile:', err)
         if (mountedRef.current) {
           setError(err)
-          // Don't show toast on initial load to avoid spam, user will see error state in UI
+          toast.error(
+            'Failed to load user profile. Some features may be unavailable.',
+          )
         }
       }
     },
@@ -86,7 +95,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       try {
         const {
           data: { session: initialSession },
+          error: sessionError,
         } = await supabase.auth.getSession()
+
+        if (sessionError) {
+          console.error('[Auth Provider] Session error:', sessionError)
+          throw sessionError
+        }
 
         if (mountedRef.current) {
           setSession(initialSession)
@@ -94,16 +109,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
           if (initialSession?.user) {
             await fetchProfileAndPermissions(initialSession.user)
+          } else {
+            // No user, stop loading
+            setIsLoading(false)
           }
         }
       } catch (err: any) {
-        console.error('Auth initialization error:', err)
+        console.error('[Auth Provider] Initialization error:', err)
         if (mountedRef.current) {
           setError(err)
+          setIsLoading(false)
         }
       } finally {
-        if (mountedRef.current) {
-          setIsLoading(false)
+        if (mountedRef.current && !session) {
+          // Ensure loading is false if no session was found to prevent infinite loading
+          setIsLoading((prev) => (prev ? false : prev))
         }
       }
     }
@@ -113,6 +133,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(async (event, currentSession) => {
+      console.log('[Auth Provider] Auth state change:', event)
       if (!mountedRef.current) return
 
       setSession(currentSession)
@@ -128,9 +149,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setIsLoading(false)
         setError(null)
       } else if (event === 'TOKEN_REFRESHED' && currentSession?.user) {
+        // Just ensure profile matches if needed, usually not strictly necessary to refetch
         if (!profile) {
           await fetchProfileAndPermissions(currentSession.user)
         }
+      } else if (event === 'INITIAL_SESSION') {
+        // handled by getSession logic but good fallback
+        if (!currentSession) setIsLoading(false)
       }
     })
 
@@ -142,8 +167,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const can = useCallback(
     (permission: string) => {
+      // Admin Bypass - Admins have all permissions
       if (profile?.role === 'Admin') return true
-      return permissions.includes(permission)
+
+      // Safe check for permissions array
+      return Array.isArray(permissions) && permissions.includes(permission)
     },
     [profile, permissions],
   )
@@ -153,7 +181,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setIsLoading(true)
       await supabase.auth.signOut()
     } catch (err) {
-      console.error('Error signing out:', err)
+      console.error('[Auth Provider] Error signing out:', err)
     } finally {
       if (mountedRef.current) {
         setProfile(null)
@@ -162,6 +190,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setSession(null)
         setIsLoading(false)
         setError(null)
+        window.location.href = '/login'
       }
     }
   }, [])
@@ -178,7 +207,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     user,
     session,
     profile,
-    isLoading,
+    isLoading: isLoading && !error, // Stop "loading" if we have an error to show fallback
     error,
     permissions,
     can,

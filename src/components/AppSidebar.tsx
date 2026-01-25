@@ -31,7 +31,7 @@ import { cn } from '@/lib/utils'
 export function AppSidebar() {
   const location = useLocation()
   const { recentOrders } = useOrderStore()
-  const { can, signOut, user } = useAuth()
+  const { can, signOut, user, permissions } = useAuth()
   const { state } = useSidebar()
   const { t } = useLanguage()
   const isCollapsed = state === 'collapsed'
@@ -84,8 +84,20 @@ export function AppSidebar() {
     },
   ]
 
-  const filteredNavItems = navItems.filter((item) => can(item.permission))
-  const filteredAdminItems = adminItems.filter((item) => can(item.permission))
+  // Defensive check: Ensure can() is safe even if permissions aren't loaded yet
+  const safeCan = (perm: string) => {
+    try {
+      return can(perm)
+    } catch (e) {
+      console.warn(`[AppSidebar] Permission check failed for ${perm}`, e)
+      return false
+    }
+  }
+
+  const filteredNavItems = navItems.filter((item) => safeCan(item.permission))
+  const filteredAdminItems = adminItems.filter((item) =>
+    safeCan(item.permission),
+  )
 
   return (
     <Sidebar collapsible="icon">
@@ -101,7 +113,7 @@ export function AppSidebar() {
         {isCollapsed && <span className="text-primary font-bold">O</span>}
       </SidebarHeader>
       <SidebarContent>
-        {user && (
+        {user && filteredNavItems.length > 0 && (
           <SidebarGroup>
             <SidebarGroupLabel>{t('nav.main_menu')}</SidebarGroupLabel>
             <SidebarGroupContent>
@@ -149,17 +161,22 @@ export function AppSidebar() {
           </SidebarGroup>
         )}
 
-        {user && recentOrders.length > 0 && can('orders.view') && (
+        {user && recentOrders?.length > 0 && safeCan('orders.view') && (
           <SidebarGroup>
             <SidebarGroupLabel>{t('nav.quick_access')}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {recentOrders.map((order) => (
                   <SidebarMenuItem key={order.id}>
-                    <SidebarMenuButton asChild tooltip={order.customer_name}>
+                    <SidebarMenuButton
+                      asChild
+                      tooltip={order.customer_name || 'Order'}
+                    >
                       <Link to={`/orders-amount/${order.id}`}>
                         <Clock className="text-muted-foreground" />
-                        <span className="truncate">{order.customer_name}</span>
+                        <span className="truncate">
+                          {order.customer_name || 'Unknown'}
+                        </span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
