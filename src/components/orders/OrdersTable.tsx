@@ -21,8 +21,15 @@ export function OrdersTable({ orders }: OrdersTableProps) {
   const navigate = useNavigate()
 
   const translateStatus = (status: string) => {
-    // Override specific status labels if needed to match User Story requirements
-    // if the translation file hasn't been updated yet
+    // Exact mapping for new statuses
+    if (status === 'Pending Customer Payment') return 'Pending Customer Payment'
+    if (status === 'Partially Paid by Customer')
+      return 'Partially Paid by Customer'
+    if (status === 'Customer Paid / Waiting Supplier Payment')
+      return 'Paid / Waiting Supplier'
+    if (status === 'Completed / Fully Settled') return 'Completed'
+
+    // Legacy support
     if (status === 'Paid Total') return t('status.paid') || 'Paid'
     if (status === 'Paid Partial')
       return t('status.partially_paid') || 'Partially Paid'
@@ -31,6 +38,45 @@ export function OrdersTable({ orders }: OrdersTableProps) {
 
     const key = `status.${status.toLowerCase().replace(/ /g, '_')}`
     return t(key)
+  }
+
+  const getStatusVariant = (status: string) => {
+    switch (status) {
+      case 'Completed / Fully Settled':
+      case 'Paid Total':
+      case 'Finished':
+        return 'default' // Green-ish usually if styled via class
+      case 'Partially Paid by Customer':
+      case 'Paid Partial':
+        return 'secondary'
+      case 'Customer Paid / Waiting Supplier Payment':
+        return 'secondary'
+      case 'Pending Customer Payment':
+      case 'Awaiting Payment':
+        return 'outline'
+      case 'Cancelled':
+        return 'destructive'
+      default:
+        return 'secondary'
+    }
+  }
+
+  const getStatusClass = (status: string) => {
+    switch (status) {
+      case 'Completed / Fully Settled':
+      case 'Paid Total':
+        return 'bg-green-500 hover:bg-green-600 text-white'
+      case 'Customer Paid / Waiting Supplier Payment':
+        return 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'
+      case 'Partially Paid by Customer':
+      case 'Paid Partial':
+        return 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'
+      case 'Pending Customer Payment':
+      case 'Awaiting Payment':
+        return 'text-muted-foreground border-dashed'
+      default:
+        return ''
+    }
   }
 
   return (
@@ -63,7 +109,6 @@ export function OrdersTable({ orders }: OrdersTableProps) {
             orders.map((order) => {
               const totalReceived = order.customer_payments.reduce((acc, p) => {
                 if (p.currency === order.currency) return acc + p.amount
-                // Conversion for progress bar only
                 const rate = p.exchange_rate || 7.2
                 if (order.currency === 'USD' && p.currency === 'RMB')
                   return acc + p.amount / rate
@@ -115,20 +160,8 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                   </TableCell>
                   <TableCell>
                     <Badge
-                      variant={
-                        order.status === 'Paid Total'
-                          ? 'default'
-                          : order.status === 'Paid Partial'
-                            ? 'secondary'
-                            : order.status === 'Awaiting Payment'
-                              ? 'outline'
-                              : 'secondary'
-                      }
-                      className={
-                        order.status === 'Paid Total'
-                          ? 'bg-green-500 hover:bg-green-600'
-                          : ''
-                      }
+                      variant={getStatusVariant(order.status)}
+                      className={getStatusClass(order.status)}
                     >
                       {translateStatus(order.status)}
                     </Badge>

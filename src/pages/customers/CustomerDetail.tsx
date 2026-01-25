@@ -19,6 +19,7 @@ import { CustomerCreditsSection } from '@/components/customers/CustomerCreditsSe
 import { CustomerLedger } from '@/components/customers/CustomerLedger'
 import { CustomerFinancialOverview } from '@/components/customers/CustomerFinancialOverview'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { cn } from '@/lib/utils'
 
 export default function CustomerDetail() {
   const { id } = useParams<{ id: string }>()
@@ -108,6 +109,33 @@ export default function CustomerDetail() {
       toast.success(t('common.delete'))
       navigate('/customers')
     }
+  }
+
+  const getStatusClass = (status: string) => {
+    switch (status) {
+      case 'Completed / Fully Settled':
+      case 'Paid Total':
+        return 'bg-green-500 hover:bg-green-600 text-white'
+      case 'Customer Paid / Waiting Supplier Payment':
+        return 'bg-purple-100 text-purple-800 border-purple-200'
+      case 'Partially Paid by Customer':
+      case 'Paid Partial':
+        return 'bg-blue-100 text-blue-800 border-blue-200'
+      case 'Pending Customer Payment':
+      case 'Awaiting Payment':
+        return 'text-muted-foreground border-dashed'
+      default:
+        return 'bg-secondary'
+    }
+  }
+
+  const simplifyStatus = (status: string) => {
+    if (status === 'Completed / Fully Settled') return 'Completed'
+    if (status === 'Customer Paid / Waiting Supplier Payment')
+      return 'Paid / Supplier Pending'
+    if (status === 'Partially Paid by Customer') return 'Partial'
+    if (status === 'Pending Customer Payment') return 'Pending'
+    return status
   }
 
   return (
@@ -292,10 +320,14 @@ export default function CustomerDetail() {
                           )}
                         </TableCell>
                         <TableCell>
-                          <Badge variant="outline">
-                            {t(
-                              `status.${order.status.toLowerCase().replace(/ /g, '_')}`,
+                          <Badge
+                            className={cn(
+                              'whitespace-nowrap',
+                              getStatusClass(order.status),
                             )}
+                            variant="secondary"
+                          >
+                            {simplifyStatus(order.status)}
                           </Badge>
                         </TableCell>
                         <TableCell className="text-right">

@@ -10,6 +10,10 @@ export type OrderStatus =
   | 'Paid Total'
   | 'Paid Partial'
   | 'Cancelled'
+  | 'Pending Customer Payment'
+  | 'Partially Paid by Customer'
+  | 'Customer Paid / Waiting Supplier Payment'
+  | 'Completed / Fully Settled'
 
 export interface Payment {
   id: string

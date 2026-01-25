@@ -39533,10 +39533,40 @@ function OrdersTable({ orders }) {
 	const { t: t$1 } = useLanguage();
 	const navigate = useNavigate();
 	const translateStatus = (status) => {
+		if (status === "Pending Customer Payment") return "Pending Customer Payment";
+		if (status === "Partially Paid by Customer") return "Partially Paid by Customer";
+		if (status === "Customer Paid / Waiting Supplier Payment") return "Paid / Waiting Supplier";
+		if (status === "Completed / Fully Settled") return "Completed";
 		if (status === "Paid Total") return t$1("status.paid") || "Paid";
 		if (status === "Paid Partial") return t$1("status.partially_paid") || "Partially Paid";
 		if (status === "Awaiting Payment") return t$1("status.pending_payment") || "Pending Payment";
 		return t$1(`status.${status.toLowerCase().replace(/ /g, "_")}`);
+	};
+	const getStatusVariant = (status) => {
+		switch (status) {
+			case "Completed / Fully Settled":
+			case "Paid Total":
+			case "Finished": return "default";
+			case "Partially Paid by Customer":
+			case "Paid Partial": return "secondary";
+			case "Customer Paid / Waiting Supplier Payment": return "secondary";
+			case "Pending Customer Payment":
+			case "Awaiting Payment": return "outline";
+			case "Cancelled": return "destructive";
+			default: return "secondary";
+		}
+	};
+	const getStatusClass = (status) => {
+		switch (status) {
+			case "Completed / Fully Settled":
+			case "Paid Total": return "bg-green-500 hover:bg-green-600 text-white";
+			case "Customer Paid / Waiting Supplier Payment": return "bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200";
+			case "Partially Paid by Customer":
+			case "Paid Partial": return "bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200";
+			case "Pending Customer Payment":
+			case "Awaiting Payment": return "text-muted-foreground border-dashed";
+			default: return "";
+		}
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "overflow-x-auto",
@@ -39603,8 +39633,8 @@ function OrdersTable({ orders }) {
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-						variant: order.status === "Paid Total" ? "default" : order.status === "Paid Partial" ? "secondary" : order.status === "Awaiting Payment" ? "outline" : "secondary",
-						className: order.status === "Paid Total" ? "bg-green-500 hover:bg-green-600" : "",
+						variant: getStatusVariant(order.status),
+						className: getStatusClass(order.status),
 						children: translateStatus(order.status)
 					}) }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -53417,12 +53447,23 @@ function OrderReportTable({ data }) {
 	};
 	const getStatusColor = (status) => {
 		switch (status) {
+			case "Completed / Fully Settled":
 			case "Paid Total": return "bg-green-100 text-green-800 border-green-200";
+			case "Customer Paid / Waiting Supplier Payment": return "bg-purple-100 text-purple-800 border-purple-200";
+			case "Partially Paid by Customer":
 			case "Paid Partial": return "bg-blue-100 text-blue-800 border-blue-200";
 			case "Finished": return "bg-slate-100 text-slate-800 border-slate-200";
 			case "Cancelled": return "bg-red-100 text-red-800 border-red-200";
+			case "Pending Customer Payment": return "bg-gray-100 text-gray-800 border-dashed border-gray-300";
 			default: return "bg-gray-100 text-gray-800 border-gray-200";
 		}
+	};
+	const simplifyStatus = (status) => {
+		if (status === "Completed / Fully Settled") return "Completed";
+		if (status === "Customer Paid / Waiting Supplier Payment") return "Paid / Supplier Pending";
+		if (status === "Partially Paid by Customer") return "Partial";
+		if (status === "Pending Customer Payment") return "Pending";
+		return status;
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
 		className: "border-slate-200 shadow-sm",
@@ -53540,7 +53581,7 @@ function OrderReportTable({ data }) {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 							variant: "outline",
 							className: cn("whitespace-nowrap", getStatusColor(item.status)),
-							children: item.status
+							children: simplifyStatus(item.status)
 						})
 					})
 				]
@@ -56779,6 +56820,25 @@ function CustomerDetail() {
 			navigate("/customers");
 		}
 	};
+	const getStatusClass = (status) => {
+		switch (status) {
+			case "Completed / Fully Settled":
+			case "Paid Total": return "bg-green-500 hover:bg-green-600 text-white";
+			case "Customer Paid / Waiting Supplier Payment": return "bg-purple-100 text-purple-800 border-purple-200";
+			case "Partially Paid by Customer":
+			case "Paid Partial": return "bg-blue-100 text-blue-800 border-blue-200";
+			case "Pending Customer Payment":
+			case "Awaiting Payment": return "text-muted-foreground border-dashed";
+			default: return "bg-secondary";
+		}
+	};
+	const simplifyStatus = (status) => {
+		if (status === "Completed / Fully Settled") return "Completed";
+		if (status === "Customer Paid / Waiting Supplier Payment") return "Paid / Supplier Pending";
+		if (status === "Partially Paid by Customer") return "Partial";
+		if (status === "Pending Customer Payment") return "Pending";
+		return status;
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8 animate-in fade-in duration-500 pb-10",
 		children: [
@@ -56986,8 +57046,9 @@ function CustomerDetail() {
 											})
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-											variant: "outline",
-											children: t$1(`status.${order.status.toLowerCase().replace(/ /g, "_")}`)
+											className: cn("whitespace-nowrap", getStatusClass(order.status)),
+											variant: "secondary",
+											children: simplifyStatus(order.status)
 										}) }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 											className: "text-right",
@@ -57786,4 +57847,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-b4v8JOcZ.js.map
+//# sourceMappingURL=index-DawkBnoT.js.map
