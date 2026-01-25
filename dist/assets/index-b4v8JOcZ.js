@@ -21084,16 +21084,6 @@ function convertAmount(amount, fromCurrency, toCurrency, exchangeRate = 7.2) {
 	if (toCurrency === "RMB" && fromCurrency === "USD") return amount * (exchangeRate || 7.2);
 	return amount;
 }
-function calculatePaymentStatus(totalValue, payments, currency) {
-	if (totalValue <= 0) return "Paid Total";
-	const totalReceived = (payments || []).reduce((acc, p$1) => {
-		return acc + convertAmount(p$1.amount, p$1.currency, currency, p$1.exchange_rate);
-	}, 0);
-	const tolerance = .01;
-	if (totalReceived >= totalValue - tolerance) return "Paid Total";
-	if (totalReceived > tolerance) return "Paid Partial";
-	return "Awaiting Payment";
-}
 var ToastProvider = Provider$1;
 var ToastViewport = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Viewport$1, {
 	ref,
@@ -34433,6 +34423,20 @@ const OrderProvider = ({ children }) => {
 		};
 		fetchOrders();
 	}, []);
+	(0, import_react.useEffect)(() => {
+		const channel = supabase.channel("orders_realtime").on("postgres_changes", {
+			event: "*",
+			schema: "public",
+			table: "orders"
+		}, (payload) => {
+			if (payload.eventType === "INSERT") setOrders((prev) => [payload.new, ...prev]);
+			else if (payload.eventType === "UPDATE") setOrders((prev) => prev.map((o$1) => o$1.id === payload.new.id ? payload.new : o$1));
+			else if (payload.eventType === "DELETE") setOrders((prev) => prev.filter((o$1) => o$1.id !== payload.old.id));
+		}).subscribe();
+		return () => {
+			supabase.removeChannel(channel);
+		};
+	}, []);
 	const logActivity = (action, module$1, targetName, targetId, summary, changes) => {
 		if (currentUser) addLog({
 			user: currentUser,
@@ -34508,22 +34512,16 @@ const OrderProvider = ({ children }) => {
 		}
 		return reconciledPayments;
 	};
-	const refreshOrderStatus = (order) => {
-		if (order.status === "Cancelled" || order.status === "In Production" || order.status === "Shipped" || order.status === "Finished") return order;
-		const newStatus = calculatePaymentStatus(order.total_value, order.customer_payments, order.currency);
-		return {
-			...order,
-			status: newStatus
-		};
-	};
 	const persistOrderUpdate = async (updatedOrder, actionInfo) => {
 		try {
 			const persistedOrder = await orderService.updateOrder(updatedOrder.id, updatedOrder);
 			setOrders((prev) => prev.map((o$1) => o$1.id === updatedOrder.id ? persistedOrder : o$1));
 			if (actionInfo) logActivity(actionInfo.action, actionInfo.module, actionInfo.targetName, actionInfo.targetId, actionInfo.summary, actionInfo.changes);
+			return persistedOrder;
 		} catch (error) {
 			console.error(error);
 			toast.error("Failed to update order");
+			throw error;
 		}
 	};
 	const addOrder = async (order) => {
@@ -34545,16 +34543,11 @@ const OrderProvider = ({ children }) => {
 			...updatedOrder
 		};
 		if (updatedOrder.total_value !== void 0 && updatedOrder.total_value !== oldOrder.total_value) fullUpdatedOrder.customer_payments = await reconcilePayments(fullUpdatedOrder, fullUpdatedOrder.customer_payments);
-		if (updatedOrder.total_value !== void 0 || updatedOrder.currency !== void 0 || updatedOrder.customer_payments) fullUpdatedOrder = refreshOrderStatus(fullUpdatedOrder);
-		const changes = calculateDiff(oldOrder, fullUpdatedOrder);
-		await persistOrderUpdate(fullUpdatedOrder, {
-			action: "Edit",
-			module: "Orders",
-			targetName: oldOrder.internal_id,
-			targetId: id,
-			summary: `Updated order ${oldOrder.internal_id}`,
-			changes
-		});
+		const persistedOrder = await persistOrderUpdate(fullUpdatedOrder);
+		if (persistedOrder) {
+			const changes = calculateDiff(oldOrder, persistedOrder);
+			logActivity("Edit", "Orders", oldOrder.internal_id, id, `Updated order ${oldOrder.internal_id}`, changes);
+		}
 	};
 	const deleteOrder = async (id) => {
 		const order = orders.find((o$1) => o$1.id === id);
@@ -34578,11 +34571,10 @@ const OrderProvider = ({ children }) => {
 			id: Math.random().toString(36).substring(7)
 		};
 		const reconciledPayments = await reconcilePayments(order, [...order.customer_payments, newPayment]);
-		const updatedOrder = refreshOrderStatus({
+		const finalPayment = (await persistOrderUpdate({
 			...order,
 			customer_payments: reconciledPayments
-		});
-		const finalPayment = updatedOrder.customer_payments.find((p$1) => p$1.id === newPayment.id);
+		})).customer_payments.find((p$1) => p$1.id === newPayment.id);
 		if (order.customer_id) await ledgerService.createEntry({
 			customer_id: order.customer_id,
 			type: "Allocation",
@@ -34593,13 +34585,7 @@ const OrderProvider = ({ children }) => {
 			reference_id: order.id,
 			created_by: currentUser?.id
 		});
-		await persistOrderUpdate(updatedOrder, {
-			action: "Create",
-			module: "Payments",
-			targetName: `${order.internal_id} - Payment`,
-			targetId: newPayment.id,
-			summary: `Added payment of ${payment.amount} ${payment.currency}` + (finalPayment?.excess_amount ? ` (${finalPayment.excess_amount} excess credited)` : "")
-		});
+		logActivity("Create", "Payments", `${order.internal_id} - Payment`, newPayment.id, `Added payment of ${payment.amount} ${payment.currency}` + (finalPayment?.excess_amount ? ` (${finalPayment.excess_amount} excess credited)` : ""));
 	};
 	const updateCustomerPayment = async (orderId, paymentId, data) => {
 		const order = orders.find((o$1) => o$1.id === orderId);
@@ -34609,20 +34595,12 @@ const OrderProvider = ({ children }) => {
 			...p$1,
 			...data
 		} : p$1));
-		const updatedOrder = refreshOrderStatus({
+		const newPayment = (await persistOrderUpdate({
 			...order,
 			customer_payments: reconciledPayments
-		});
-		const newPayment = updatedOrder.customer_payments.find((p$1) => p$1.id === paymentId);
+		})).customer_payments.find((p$1) => p$1.id === paymentId);
 		const changes = oldPayment && newPayment ? calculateDiff(oldPayment, newPayment) : void 0;
-		await persistOrderUpdate(updatedOrder, {
-			action: "Edit",
-			module: "Payments",
-			targetName: `${order.internal_id} - Payment`,
-			targetId: paymentId,
-			summary: `Updated payment for order ${order.internal_id}`,
-			changes
-		});
+		logActivity("Edit", "Payments", `${order.internal_id} - Payment`, paymentId, `Updated payment for order ${order.internal_id}`, changes);
 	};
 	const deleteCustomerPayment = async (orderId, paymentId) => {
 		const order = orders.find((o$1) => o$1.id === orderId);
@@ -34630,10 +34608,10 @@ const OrderProvider = ({ children }) => {
 		const payment = order.customer_payments.find((p$1) => p$1.id === paymentId);
 		if (payment?.credit_id) await customerService.deleteCredit(payment.credit_id);
 		const reconciledPayments = await reconcilePayments(order, order.customer_payments.filter((p$1) => p$1.id !== paymentId));
-		await persistOrderUpdate(refreshOrderStatus({
+		await persistOrderUpdate({
 			...order,
 			customer_payments: reconciledPayments
-		}), {
+		}, {
 			action: "Delete",
 			module: "Payments",
 			targetName: `${order.internal_id} - Payment`,
@@ -45273,19 +45251,8 @@ function OrdersList() {
 	const [selectedMonth, setSelectedMonth] = (0, import_react.useState)(/* @__PURE__ */ new Date());
 	const [statusFilter, setStatusFilter] = (0, import_react.useState)("all");
 	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
-	const processedOrders = (0, import_react.useMemo)(() => {
-		return orders.map((order) => {
-			if (order.status === "Cancelled" || order.status === "Finished" || order.status === "Shipped" || order.status === "In Production") return order;
-			const calculated = calculatePaymentStatus(order.total_value, order.customer_payments, order.currency);
-			if (order.status !== calculated) return {
-				...order,
-				status: calculated
-			};
-			return order;
-		});
-	}, [orders]);
 	const filteredOrders = (0, import_react.useMemo)(() => {
-		return processedOrders.filter((order) => {
+		return orders.filter((order) => {
 			if (selectedCustomerId !== "all" && order.customer_id !== selectedCustomerId) return false;
 			if (statusFilter !== "all") {
 				const status = order.status;
@@ -45310,7 +45277,7 @@ function OrdersList() {
 			return true;
 		});
 	}, [
-		processedOrders,
+		orders,
 		selectedCustomerId,
 		statusFilter,
 		dateFilterType,
@@ -57819,4 +57786,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-2I6Iq3js.js.map
+//# sourceMappingURL=index-b4v8JOcZ.js.map

@@ -79,7 +79,7 @@ export default function OrderForm() {
         order_date: z.string().min(1, t('validation.required')),
         total_value: z.coerce.number().min(0, t('validation.positive')),
         currency: z.enum(['USD', 'RMB']),
-        // Updated to include all statuses to prevent validation blocks on edit
+        // Status enum includes all to allow form to display existing status
         status: z.enum([
           'Awaiting Payment',
           'In Production',
@@ -89,7 +89,6 @@ export default function OrderForm() {
           'Paid Partial',
           'Cancelled',
         ] as const),
-        // Made optional to relax validation, especially on Edit
         invoice_attachment: z
           .object({
             name: z.string(),
@@ -120,7 +119,7 @@ export default function OrderForm() {
     if (isEdit && existingOrder) {
       form.reset({
         internal_id: existingOrder.internal_id,
-        customer_id: existingOrder.customer_id || '', // Fallback if no ID yet (should migrate)
+        customer_id: existingOrder.customer_id || '',
         invoice_no: existingOrder.invoice_no,
         order_date: existingOrder.order_date,
         total_value: existingOrder.total_value,
@@ -202,7 +201,7 @@ export default function OrderForm() {
     const customer = customers.find((c) => c.id === data.customer_id)
     const customerName = customer ? customer.name : 'Unknown'
 
-    // Prepare data, ensuring optional fields are handled correctly (null to clear)
+    // Prepare data
     const submissionData = {
       ...data,
       customer_name: customerName,
@@ -512,7 +511,7 @@ export default function OrderForm() {
                         <SelectItem value="Finished">
                           {t('status.finished')}
                         </SelectItem>
-                        {/* Include system statuses to ensure they can be displayed/preserved on edit */}
+                        {/* Statuses that might be auto-calculated but user can set for legacy or workflow override */}
                         <SelectItem value="Paid Total">
                           {t('status.paid_total') || 'Paid Total'}
                         </SelectItem>

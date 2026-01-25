@@ -2,15 +2,12 @@ import React, { createContext, useContext, useState, useEffect } from 'react'
 import { Order, Supplier, Payment, ExtraCost } from '@/types'
 import { useLogStore } from './logStore'
 import { useUserStore } from './userStore'
-import {
-  calculateDiff,
-  convertAmount,
-  calculatePaymentStatus,
-} from '@/lib/utils'
+import { calculateDiff, convertAmount } from '@/lib/utils'
 import { orderService } from '@/services/orderService'
 import { customerService } from '@/services/customerService'
 import { ledgerService } from '@/services/ledgerService'
 import { toast } from 'sonner'
+import { supabase } from '@/lib/supabase/client'
 
 interface OrderContextType {
   orders: Order[]
@@ -80,6 +77,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
   const { addLog } = useLogStore()
   const { currentUser } = useUserStore()
 
+  // Fetch initial data
   useEffect(() => {
     const fetchOrders = async () => {
       setIsLoading(true)
@@ -94,6 +92,34 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
       }
     }
     fetchOrders()
+  }, [])
+
+  // Real-time subscription to ensure Single Source of Truth from DB
+  useEffect(() => {
+    const channel = supabase
+      .channel('orders_realtime')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'orders' },
+        (payload) => {
+          if (payload.eventType === 'INSERT') {
+            setOrders((prev) => [payload.new as Order, ...prev])
+          } else if (payload.eventType === 'UPDATE') {
+            setOrders((prev) =>
+              prev.map((o) =>
+                o.id === payload.new.id ? (payload.new as Order) : o,
+              ),
+            )
+          } else if (payload.eventType === 'DELETE') {
+            setOrders((prev) => prev.filter((o) => o.id !== payload.old.id))
+          }
+        },
+      )
+      .subscribe()
+
+    return () => {
+      supabase.removeChannel(channel)
+    }
   }, [])
 
   const logActivity = (
@@ -233,32 +259,14 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     return reconciledPayments
   }
 
-  const refreshOrderStatus = (order: Order): Order => {
-    // Preserve workflow statuses
-    if (
-      order.status === 'Cancelled' ||
-      order.status === 'In Production' ||
-      order.status === 'Shipped' ||
-      order.status === 'Finished'
-    ) {
-      return order
-    }
-
-    const newStatus = calculatePaymentStatus(
-      order.total_value,
-      order.customer_payments,
-      order.currency,
-    )
-
-    return { ...order, status: newStatus }
-  }
-
   const persistOrderUpdate = async (updatedOrder: Order, actionInfo?: any) => {
     try {
       const persistedOrder = await orderService.updateOrder(
         updatedOrder.id,
         updatedOrder,
       )
+      // NOTE: We do not manually set status here. We rely on DB trigger.
+      // The persistedOrder returned from Supabase will have the correct Status.
       setOrders((prev) =>
         prev.map((o) => (o.id === updatedOrder.id ? persistedOrder : o)),
       )
@@ -273,9 +281,12 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
           actionInfo.changes,
         )
       }
+
+      return persistedOrder
     } catch (error) {
       console.error(error)
       toast.error('Failed to update order')
+      throw error
     }
   }
 
@@ -314,25 +325,24 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
       )
     }
 
-    // Always refresh status if financial fields are updated
-    if (
-      updatedOrder.total_value !== undefined ||
-      updatedOrder.currency !== undefined ||
-      updatedOrder.customer_payments
-    ) {
-      fullUpdatedOrder = refreshOrderStatus(fullUpdatedOrder)
+    // We NO LONGER calculate status on frontend.
+    // DB Trigger will handle it.
+
+    // Persist and get the calculated state from DB
+    const persistedOrder = await persistOrderUpdate(fullUpdatedOrder)
+
+    // Calculate changes for audit log comparing old vs what DB returned
+    if (persistedOrder) {
+      const changes = calculateDiff(oldOrder, persistedOrder)
+      logActivity(
+        'Edit',
+        'Orders',
+        oldOrder.internal_id,
+        id,
+        `Updated order ${oldOrder.internal_id}`,
+        changes,
+      )
     }
-
-    const changes = calculateDiff(oldOrder, fullUpdatedOrder)
-
-    await persistOrderUpdate(fullUpdatedOrder, {
-      action: 'Edit',
-      module: 'Orders',
-      targetName: oldOrder.internal_id,
-      targetId: id,
-      summary: `Updated order ${oldOrder.internal_id}`,
-      changes,
-    })
   }
 
   const deleteOrder = async (id: string) => {
@@ -381,12 +391,15 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     const mergedPayments = [...order.customer_payments, newPayment]
     const reconciledPayments = await reconcilePayments(order, mergedPayments)
 
-    const updatedOrder = refreshOrderStatus({
+    const updatedOrder = {
       ...order,
       customer_payments: reconciledPayments,
-    })
+    }
 
-    const finalPayment = updatedOrder.customer_payments.find(
+    // Persist to DB (Trigger will update status)
+    const persistedOrder = await persistOrderUpdate(updatedOrder)
+
+    const finalPayment = persistedOrder.customer_payments.find(
       (p) => p.id === newPayment.id,
     )
 
@@ -403,17 +416,16 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
       })
     }
 
-    await persistOrderUpdate(updatedOrder, {
-      action: 'Create',
-      module: 'Payments',
-      targetName: `${order.internal_id} - Payment`,
-      targetId: newPayment.id,
-      summary:
-        `Added payment of ${payment.amount} ${payment.currency}` +
+    logActivity(
+      'Create',
+      'Payments',
+      `${order.internal_id} - Payment`,
+      newPayment.id,
+      `Added payment of ${payment.amount} ${payment.currency}` +
         (finalPayment?.excess_amount
           ? ` (${finalPayment.excess_amount} excess credited)`
           : ''),
-    })
+    )
   }
 
   const updateCustomerPayment = async (
@@ -431,12 +443,14 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
 
     const reconciledPayments = await reconcilePayments(order, mergedPayments)
 
-    const updatedOrder = refreshOrderStatus({
+    const updatedOrder = {
       ...order,
       customer_payments: reconciledPayments,
-    })
+    }
 
-    const newPayment = updatedOrder.customer_payments.find(
+    const persistedOrder = await persistOrderUpdate(updatedOrder)
+
+    const newPayment = persistedOrder.customer_payments.find(
       (p) => p.id === paymentId,
     )
     const changes =
@@ -444,14 +458,14 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
         ? calculateDiff(oldPayment, newPayment)
         : undefined
 
-    await persistOrderUpdate(updatedOrder, {
-      action: 'Edit',
-      module: 'Payments',
-      targetName: `${order.internal_id} - Payment`,
-      targetId: paymentId,
-      summary: `Updated payment for order ${order.internal_id}`,
+    logActivity(
+      'Edit',
+      'Payments',
+      `${order.internal_id} - Payment`,
+      paymentId,
+      `Updated payment for order ${order.internal_id}`,
       changes,
-    })
+    )
   }
 
   const deleteCustomerPayment = async (orderId: string, paymentId: string) => {
@@ -470,10 +484,10 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
 
     const reconciledPayments = await reconcilePayments(order, remainingPayments)
 
-    const updatedOrder = refreshOrderStatus({
+    const updatedOrder = {
       ...order,
       customer_payments: reconciledPayments,
-    })
+    }
 
     await persistOrderUpdate(updatedOrder, {
       action: 'Delete',
