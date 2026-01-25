@@ -712,9 +712,6 @@ section[aria-label='Notifications alt+T'] {
 .z-\[1\]{
   z-index: 1;
 }
-.col-span-2{
-  grid-column: span 2 / span 2;
-}
 .col-span-full{
   grid-column: 1 / -1;
 }
@@ -725,10 +722,6 @@ section[aria-label='Notifications alt+T'] {
 .-mx-2{
   margin-left: -0.5rem;
   margin-right: -0.5rem;
-}
-.-my-2{
-  margin-top: -0.5rem;
-  margin-bottom: -0.5rem;
 }
 .mx-2{
   margin-left: 0.5rem;
@@ -1267,6 +1260,9 @@ section[aria-label='Notifications alt+T'] {
 .grid-cols-2{
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.grid-cols-3{
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .flex-row{
   flex-direction: row;
 }
@@ -1479,9 +1475,6 @@ section[aria-label='Notifications alt+T'] {
 .border{
   border-width: 1px;
 }
-.border-0{
-  border-width: 0px;
-}
 .border-2{
   border-width: 2px;
 }
@@ -1543,6 +1536,10 @@ section[aria-label='Notifications alt+T'] {
   --tw-border-opacity: 1;
   border-color: rgb(167 243 208 / var(--tw-border-opacity, 1));
 }
+.border-gray-200{
+  --tw-border-opacity: 1;
+  border-color: rgb(229 231 235 / var(--tw-border-opacity, 1));
+}
 .border-green-100{
   --tw-border-opacity: 1;
   border-color: rgb(220 252 231 / var(--tw-border-opacity, 1));
@@ -1575,6 +1572,10 @@ section[aria-label='Notifications alt+T'] {
 .border-purple-100{
   --tw-border-opacity: 1;
   border-color: rgb(243 232 255 / var(--tw-border-opacity, 1));
+}
+.border-purple-200{
+  --tw-border-opacity: 1;
+  border-color: rgb(233 213 255 / var(--tw-border-opacity, 1));
 }
 .border-red-100{
   --tw-border-opacity: 1;
@@ -1639,10 +1640,6 @@ section[aria-label='Notifications alt+T'] {
 .bg-blue-100{
   --tw-bg-opacity: 1;
   background-color: rgb(219 234 254 / var(--tw-bg-opacity, 1));
-}
-.bg-blue-200{
-  --tw-bg-opacity: 1;
-  background-color: rgb(191 219 254 / var(--tw-bg-opacity, 1));
 }
 .bg-blue-50{
   --tw-bg-opacity: 1;
@@ -1745,16 +1742,16 @@ section[aria-label='Notifications alt+T'] {
 .bg-primary\/10{
   background-color: hsl(var(--primary) / 0.1);
 }
+.bg-purple-100{
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 232 255 / var(--tw-bg-opacity, 1));
+}
 .bg-purple-50\/50{
   background-color: rgb(250 245 255 / 0.5);
 }
 .bg-red-100{
   --tw-bg-opacity: 1;
   background-color: rgb(254 226 226 / var(--tw-bg-opacity, 1));
-}
-.bg-red-200{
-  --tw-bg-opacity: 1;
-  background-color: rgb(254 202 202 / var(--tw-bg-opacity, 1));
 }
 .bg-red-50{
   --tw-bg-opacity: 1;
@@ -2190,6 +2187,10 @@ section[aria-label='Notifications alt+T'] {
   --tw-text-opacity: 1;
   color: rgb(126 34 206 / var(--tw-text-opacity, 1));
 }
+.text-purple-800{
+  --tw-text-opacity: 1;
+  color: rgb(107 33 168 / var(--tw-text-opacity, 1));
+}
 .text-red-600{
   --tw-text-opacity: 1;
   color: rgb(220 38 38 / var(--tw-text-opacity, 1));
@@ -2614,6 +2615,10 @@ section[aria-label='Notifications alt+T'] {
 }
 .hover\:bg-primary\/90:hover{
   background-color: hsl(var(--primary) / 0.9);
+}
+.hover\:bg-purple-200:hover{
+  --tw-bg-opacity: 1;
+  background-color: rgb(233 213 255 / var(--tw-bg-opacity, 1));
 }
 .hover\:bg-red-200:hover{
   --tw-bg-opacity: 1;

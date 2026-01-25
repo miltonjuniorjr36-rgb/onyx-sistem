@@ -41,64 +41,54 @@ export default function CustomerDetail() {
     return credits.filter((c) => c.customer_id === customer.id)
   }, [credits, customer])
 
-  // Calculate Aggregates
+  // Calculate Aggregates based on User Story requirements
   const financialSummary = useMemo(() => {
-    let totalValueUSD = 0
-    let totalReceivedUSD = 0
-    let totalValueRMB = 0
-    let totalReceivedRMB = 0
-    let usdCreditBalance = 0
-    let rmbCreditBalance = 0
-
-    // 1. Process Orders (Linked Payments)
-    customerOrders.forEach((order) => {
-      // Order Value
-      if (order.currency === 'USD') {
-        totalValueUSD += order.total_value
-      } else {
-        totalValueRMB += order.total_value
-      }
-
-      // Received Value from Orders (Applied)
-      order.customer_payments.forEach((p) => {
-        const applied = p.applied_amount ?? p.amount
-        if (p.currency === 'USD') {
-          totalReceivedUSD += applied
-        } else {
-          totalReceivedRMB += applied
-        }
-      })
-    })
-
-    // 2. Process Credits (Unlinked Payments / Available Balance)
-    customerCredits.forEach((credit) => {
-      if (credit.currency === 'USD') {
-        usdCreditBalance += credit.amount
-      } else {
-        rmbCreditBalance += credit.amount
-      }
-    })
-
-    // Balance calculation (Total Received - Total Invoiced) is tricky with mixed currencies
-    // Here we just display what was invoiced vs what was paid/credited.
-    const balanceUSD = totalReceivedUSD + usdCreditBalance - totalValueUSD
-    const balanceRMB = totalReceivedRMB + rmbCreditBalance - totalValueRMB
-
-    const outstandingUSD = Math.max(0, totalValueUSD - totalReceivedUSD)
-    const outstandingRMB = Math.max(0, totalValueRMB - totalReceivedRMB)
-
-    return {
-      totalValueUSD,
-      totalReceivedUSD, // Applied to orders
-      balanceUSD,
-      totalValueRMB,
-      totalReceivedRMB, // Applied to orders
-      balanceRMB,
-      usdCreditBalance, // Available in Wallet
-      rmbCreditBalance, // Available in Wallet
-      outstandingUSD,
-      outstandingRMB,
+    // Initialize totals
+    const summary = {
+      totalOrdersUSD: 0,
+      totalPaidUSD: 0, // Sent by customer
+      totalOrdersRMB: 0,
+      totalPaidRMB: 0, // Sent by customer
     }
+
+    // 1. Calculate Total Orders (Sum of total_value by currency)
+    customerOrders.forEach((order) => {
+      if (order.currency === 'USD') {
+        summary.totalOrdersUSD += order.total_value
+      } else {
+        summary.totalOrdersRMB += order.total_value
+      }
+
+      // 2. Calculate Order-Linked Payments (New Money Only)
+      // We exclude payments that came from existing credits (credit_id is present)
+      if (order.customer_payments) {
+        order.customer_payments.forEach((payment) => {
+          // If payment has a credit_id, it means it was paid using internal credit, not new money sent.
+          if (!payment.credit_id) {
+            if (payment.currency === 'USD') {
+              summary.totalPaidUSD += payment.amount
+            } else {
+              summary.totalPaidRMB += payment.amount
+            }
+          }
+        })
+      }
+    })
+
+    // 3. Calculate Unlinked Credits / Deposits (New Money Only)
+    // We exclude credits that were generated from order excess (source_order_id is present)
+    customerCredits.forEach((credit) => {
+      // If credit has a source_order_id, it means it's change/excess from an order payment, not new money.
+      if (!credit.source_order_id) {
+        if (credit.currency === 'USD') {
+          summary.totalPaidUSD += credit.amount
+        } else {
+          summary.totalPaidRMB += credit.amount
+        }
+      }
+    })
+
+    return summary
   }, [customerOrders, customerCredits])
 
   if (!customer) {
@@ -234,17 +224,14 @@ export default function CustomerDetail() {
                   customerOrders.map((order) => {
                     const currencySymbol = order.currency === 'USD' ? '$' : '¥'
 
-                    // Calculate totals
+                    // Calculate totals for display in table row
                     let totalApplied = 0
                     let totalExcess = 0
 
-                    order.customer_payments.forEach((p) => {
-                      // Normalize to Order Currency if needed for display aggregation,
-                      // but usually "Paid" means "Applied in Order Currency"
+                    order.customer_payments?.forEach((p) => {
+                      // Normalize to Order Currency if needed for display aggregation
                       const applied = p.applied_amount ?? p.amount
                       const excess = p.excess_amount ?? 0
-
-                      // We need to convert if payment currency differs from order currency
                       const rate = p.exchange_rate || 7.2
 
                       if (p.currency === order.currency) {
