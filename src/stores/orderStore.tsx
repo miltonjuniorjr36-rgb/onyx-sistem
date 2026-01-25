@@ -5,6 +5,7 @@ import { useUserStore } from './userStore'
 import { calculateDiff } from '@/lib/utils'
 import { orderService } from '@/services/orderService'
 import { customerService } from '@/services/customerService'
+import { ledgerService } from '@/services/ledgerService'
 import { toast } from 'sonner'
 
 interface OrderContextType {
@@ -171,7 +172,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
         excess_amount: excess,
       }
 
-      // Handle Customer Credit Side Effects
+      // Handle Customer Credit Side Effects (Excess)
       if (excess > 0) {
         if (p.credit_id) {
           // Update existing credit
@@ -198,6 +199,18 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
             })
             newPayment.credit_id = credit.id
 
+            // Log Excess Deposit to Ledger
+            await ledgerService.createEntry({
+              customer_id: order.customer_id,
+              type: 'Deposit',
+              amount: excess,
+              currency: p.currency,
+              date: p.date,
+              description: `Overpayment on Order ${order.internal_id}`,
+              reference_id: credit.id,
+              created_by: currentUser?.id,
+            })
+
             logActivity(
               'Create',
               'Credits',
@@ -212,18 +225,16 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
       } else {
         // No excess
         if (p.credit_id) {
-          // Delete existing credit if it exists
+          // Delete existing credit if it exists (was used fully)
           try {
             await customerService.deleteCredit(p.credit_id)
             newPayment.credit_id = undefined
 
-            logActivity(
-              'Delete',
-              'Credits',
-              order.internal_id,
-              p.credit_id,
-              `Removed credit from order ${order.internal_id} due to payment adjustment`,
-            )
+            // Log consumption if we deleted the credit?
+            // Actually, usually this credit ID comes from being created *by* this order logic.
+            // If it came from an external credit being applied, that is handled in addCustomerPayment logic separate from this.
+            // But if this logic created the credit in a previous run and now consumes it, we should log deletion?
+            // Let's assume this loop handles credits created *by this order*.
           } catch (e) {
             console.error('Failed to delete credit', e)
           }
@@ -240,10 +251,11 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     if (order.status === 'Cancelled') return order
 
     const totalReceived = order.customer_payments.reduce((acc, p) => {
-      // Use raw amount for total received tracking, ignoring caps for status?
-      // Usually "Paid Total" means they paid enough.
+      // Use applied amount for status check if available, else raw amount
+      // Usually status depends on total money in hand vs total value
+      const val = p.applied_amount ?? p.amount
       const amountInOrderCurrency = convertToOrderCurrency(
-        p.amount,
+        val,
         p.currency,
         order.currency,
         p.exchange_rate || 7.2,
@@ -392,6 +404,21 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
       (p) => p.id === newPayment.id,
     )
 
+    // Log to Ledger (Allocation or Deposit depending on context, usually simple payment is Allocation to order?)
+    // Actually, "Payment Applied to Order" is what we want.
+    if (order.customer_id) {
+      await ledgerService.createEntry({
+        customer_id: order.customer_id,
+        type: 'Allocation',
+        amount: finalPayment?.applied_amount || payment.amount,
+        currency: payment.currency,
+        date: payment.date,
+        description: `Payment Applied to Order ${order.internal_id}`,
+        reference_id: order.id,
+        created_by: currentUser?.id,
+      })
+    }
+
     await persistOrderUpdate(updatedOrder, {
       action: 'Create',
       module: 'Payments',
@@ -449,7 +476,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
 
     const payment = order.customer_payments.find((p) => p.id === paymentId)
 
-    // If the payment to delete has a credit linked, we must delete the credit first
     if (payment?.credit_id) {
       await customerService.deleteCredit(payment.credit_id)
     }
@@ -458,7 +484,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
       (p) => p.id !== paymentId,
     )
 
-    // We still run reconcile to ensure later payments can now fill the gap
     const reconciledPayments = await reconcilePayments(order, remainingPayments)
 
     const updatedOrder = refreshOrderStatus({

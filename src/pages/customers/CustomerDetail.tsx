@@ -4,7 +4,6 @@ import { useCustomerStore } from '@/stores/customerStore'
 import { useOrderStore } from '@/stores/orderStore'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   Table,
   TableBody,
@@ -17,6 +16,8 @@ import { ArrowLeft, Edit, Trash2, Mail, Phone, Building } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { CustomerCreditsSection } from '@/components/customers/CustomerCreditsSection'
+import { CustomerLedger } from '@/components/customers/CustomerLedger'
+import { CustomerFinancialOverview } from '@/components/customers/CustomerFinancialOverview'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 export default function CustomerDetail() {
@@ -46,54 +47,52 @@ export default function CustomerDetail() {
     let totalReceivedUSD = 0
     let totalValueRMB = 0
     let totalReceivedRMB = 0
+    let usdCreditBalance = 0
+    let rmbCreditBalance = 0
 
     // 1. Process Orders (Linked Payments)
     customerOrders.forEach((order) => {
       // Order Value
       if (order.currency === 'USD') {
         totalValueUSD += order.total_value
-        totalValueRMB += order.total_value * 7.2
       } else {
-        totalValueUSD += order.total_value / 7.2
         totalValueRMB += order.total_value
       }
 
-      // Received Value from Orders
-      const orderReceivedRMB = order.customer_payments.reduce((sum, p) => {
-        if (p.currency === 'RMB') return sum + p.amount
-        return sum + p.amount * (p.exchange_rate || 7.2)
-      }, 0)
-
-      const orderReceivedUSD = order.customer_payments.reduce((sum, p) => {
-        if (p.currency === 'USD') return sum + p.amount
-        return sum + p.amount / (p.exchange_rate || 7.2)
-      }, 0)
-
-      totalReceivedRMB += orderReceivedRMB
-      totalReceivedUSD += orderReceivedUSD
+      // Received Value from Orders (Applied)
+      order.customer_payments.forEach((p) => {
+        const applied = p.applied_amount ?? p.amount
+        if (p.currency === 'USD') {
+          totalReceivedUSD += applied
+        } else {
+          totalReceivedRMB += applied
+        }
+      })
     })
 
-    // 2. Process Credits (Unlinked Payments)
+    // 2. Process Credits (Unlinked Payments / Available Balance)
     customerCredits.forEach((credit) => {
       if (credit.currency === 'USD') {
-        totalReceivedUSD += credit.amount
-        totalReceivedRMB += credit.amount * 7.2
+        usdCreditBalance += credit.amount
       } else {
-        totalReceivedUSD += credit.amount / 7.2
-        totalReceivedRMB += credit.amount
+        rmbCreditBalance += credit.amount
       }
     })
 
-    const balanceUSD = totalReceivedUSD - totalValueUSD
-    const balanceRMB = totalReceivedRMB - totalValueRMB
+    // Balance calculation (Total Received - Total Invoiced) is tricky with mixed currencies
+    // Here we just display what was invoiced vs what was paid/credited.
+    const balanceUSD = totalReceivedUSD + usdCreditBalance - totalValueUSD
+    const balanceRMB = totalReceivedRMB + rmbCreditBalance - totalValueRMB
 
     return {
       totalValueUSD,
-      totalReceivedUSD,
-      balanceUSD, // Positive means Credit, Negative means Dept
+      totalReceivedUSD, // Applied to orders
+      balanceUSD,
       totalValueRMB,
-      totalReceivedRMB,
+      totalReceivedRMB, // Applied to orders
       balanceRMB,
+      usdCreditBalance, // Available in Wallet
+      rmbCreditBalance, // Available in Wallet
     }
   }, [customerOrders, customerCredits])
 
@@ -117,8 +116,6 @@ export default function CustomerDetail() {
       navigate('/customers')
     }
   }
-
-  const isCreditPositive = financialSummary.balanceUSD >= 0
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500 pb-10">
@@ -178,103 +175,20 @@ export default function CustomerDetail() {
         </div>
       </div>
 
-      {/* Financial Overview Cards */}
-      <section>
-        <h2 className="text-xl font-semibold mb-4">
-          {t('customers.financial_overview')}
-        </h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          <Card className="bg-blue-50/50 border-blue-100">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium uppercase text-blue-800">
-                {t('customers.total_value')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-blue-900">
-                ${' '}
-                {financialSummary.totalValueUSD.toLocaleString(undefined, {
-                  maximumFractionDigits: 0,
-                })}
-              </div>
-              <div className="text-xs text-muted-foreground mt-1">
-                ¥{' '}
-                {financialSummary.totalValueRMB.toLocaleString(undefined, {
-                  maximumFractionDigits: 0,
-                })}
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="bg-green-50/50 border-green-100">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium uppercase text-green-800">
-                Total Paid (Linked + Credits)
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-green-900">
-                ${' '}
-                {financialSummary.totalReceivedUSD.toLocaleString(undefined, {
-                  maximumFractionDigits: 0,
-                })}
-              </div>
-              <div className="text-xs text-muted-foreground mt-1">
-                ¥{' '}
-                {financialSummary.totalReceivedRMB.toLocaleString(undefined, {
-                  maximumFractionDigits: 0,
-                })}
-              </div>
-            </CardContent>
-          </Card>
-          <Card
-            className={
-              isCreditPositive
-                ? 'bg-emerald-50/50 border-emerald-100'
-                : 'bg-red-50/50 border-red-100'
-            }
-          >
-            <CardHeader className="pb-2">
-              <CardTitle
-                className={`text-sm font-medium uppercase ${isCreditPositive ? 'text-emerald-800' : 'text-red-800'}`}
-              >
-                {isCreditPositive
-                  ? 'Credit Balance (Surplus)'
-                  : 'Outstanding Balance (Debt)'}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div
-                className={`text-2xl font-bold ${isCreditPositive ? 'text-emerald-900' : 'text-red-900'}`}
-              >
-                ${' '}
-                {Math.abs(financialSummary.balanceUSD).toLocaleString(
-                  undefined,
-                  {
-                    maximumFractionDigits: 0,
-                  },
-                )}
-              </div>
-              <div className="text-xs text-muted-foreground mt-1">
-                ¥{' '}
-                {Math.abs(financialSummary.balanceRMB).toLocaleString(
-                  undefined,
-                  {
-                    maximumFractionDigits: 0,
-                  },
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+      {/* Financial Overview Component */}
+      <CustomerFinancialOverview
+        summary={financialSummary}
+        customer={customer}
+      />
 
-      {/* Tabs for Order History and Credits */}
+      {/* Tabs */}
       <Tabs defaultValue="orders" className="w-full">
         <TabsList className="mb-4">
           <TabsTrigger value="orders">
             {t('customers.order_history')}
           </TabsTrigger>
-          <TabsTrigger value="credits">Credits / Unlinked Payments</TabsTrigger>
+          <TabsTrigger value="credits">Credits / Deposits</TabsTrigger>
+          <TabsTrigger value="ledger">Wallet Ledger</TabsTrigger>
         </TabsList>
 
         <TabsContent value="orders">
@@ -315,11 +229,13 @@ export default function CustomerDetail() {
                     const currencySymbol = order.currency === 'USD' ? '$' : '¥'
                     const totalReceived = order.customer_payments.reduce(
                       (acc, p) => {
-                        if (p.currency === order.currency) return acc + p.amount
+                        const applied = p.applied_amount ?? p.amount
+                        if (p.currency === order.currency) return acc + applied
+                        // Estimate conversion for display
                         const rate = p.exchange_rate || 7.2
                         if (order.currency === 'USD')
-                          return acc + p.amount / rate
-                        return acc + p.amount * rate
+                          return acc + applied / rate
+                        return acc + applied * rate
                       },
                       0,
                     )
@@ -378,6 +294,10 @@ export default function CustomerDetail() {
             customer={customer}
             credits={customerCredits}
           />
+        </TabsContent>
+
+        <TabsContent value="ledger">
+          <CustomerLedger customerId={customer.id} />
         </TabsContent>
       </Tabs>
     </div>

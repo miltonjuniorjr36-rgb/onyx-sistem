@@ -89,6 +89,27 @@ export interface CustomerCredit {
   attachment_type?: string
 }
 
+export type LedgerEntryType =
+  | 'Deposit'
+  | 'Withdrawal'
+  | 'Allocation'
+  | 'Conversion'
+  | 'Adjustment'
+
+export interface CustomerLedgerEntry {
+  id: string
+  customer_id: string
+  type: LedgerEntryType
+  amount: number
+  currency: Currency
+  date: string
+  reference_id?: string
+  description?: string
+  exchange_rate?: number
+  created_by?: string
+  created_at: string
+}
+
 export interface ProductCategory {
   id: string
   name: string

@@ -18915,6 +18915,24 @@ var ArrowLeft = createLucideIcon("arrow-left", [["path", {
 	d: "M19 12H5",
 	key: "x3x0zl"
 }]]);
+var ArrowRightLeft = createLucideIcon("arrow-right-left", [
+	["path", {
+		d: "m16 3 4 4-4 4",
+		key: "1x1c3m"
+	}],
+	["path", {
+		d: "M20 7H4",
+		key: "zbl0bi"
+	}],
+	["path", {
+		d: "m8 21-4-4 4-4",
+		key: "h9nckh"
+	}],
+	["path", {
+		d: "M4 17h16",
+		key: "g4d7ey"
+	}]
+]);
 var ArrowUpDown = createLucideIcon("arrow-up-down", [
 	["path", {
 		d: "m21 16-4 4-4-4",
@@ -34261,6 +34279,23 @@ const customerService = {
 		if (error) throw error;
 	}
 };
+const ledgerService = {
+	async fetchLedger(customerId) {
+		const { data, error } = await supabase.from("customer_ledger").select("*").eq("customer_id", customerId).order("date", { ascending: false }).order("created_at", { ascending: false });
+		if (error) throw error;
+		return data;
+	},
+	async createEntry(entry) {
+		const { data, error } = await supabase.from("customer_ledger").insert(entry).select().single();
+		if (error) throw error;
+		return data;
+	},
+	async createEntries(entries) {
+		const { data, error } = await supabase.from("customer_ledger").insert(entries).select();
+		if (error) throw error;
+		return data;
+	}
+};
 var OrderContext = (0, import_react.createContext)(void 0);
 const OrderProvider = ({ children }) => {
 	const [orders, setOrders] = (0, import_react.useState)([]);
@@ -34337,6 +34372,16 @@ const OrderProvider = ({ children }) => {
 						notes: `Excess from order ${order.internal_id} (Invoice: ${order.invoice_no})`
 					});
 					newPayment.credit_id = credit.id;
+					await ledgerService.createEntry({
+						customer_id: order.customer_id,
+						type: "Deposit",
+						amount: excess,
+						currency: p$1.currency,
+						date: p$1.date,
+						description: `Overpayment on Order ${order.internal_id}`,
+						reference_id: credit.id,
+						created_by: currentUser?.id
+					});
 					logActivity("Create", "Credits", order.internal_id, credit.id, `Created credit of ${excess} ${p$1.currency} from order overpayment`);
 				} catch (e) {
 					console.error("Failed to create credit", e);
@@ -34344,7 +34389,6 @@ const OrderProvider = ({ children }) => {
 			} else if (p$1.credit_id) try {
 				await customerService.deleteCredit(p$1.credit_id);
 				newPayment.credit_id = void 0;
-				logActivity("Delete", "Credits", order.internal_id, p$1.credit_id, `Removed credit from order ${order.internal_id} due to payment adjustment`);
 			} catch (e) {
 				console.error("Failed to delete credit", e);
 			}
@@ -34355,7 +34399,7 @@ const OrderProvider = ({ children }) => {
 	const refreshOrderStatus = (order) => {
 		if (order.status === "Cancelled") return order;
 		const totalReceived = order.customer_payments.reduce((acc, p$1) => {
-			return acc + convertToOrderCurrency(p$1.amount, p$1.currency, order.currency, p$1.exchange_rate || 7.2);
+			return acc + convertToOrderCurrency(p$1.applied_amount ?? p$1.amount, p$1.currency, order.currency, p$1.exchange_rate || 7.2);
 		}, 0);
 		let newStatus = order.status;
 		if (totalReceived >= order.total_value - .01 && order.total_value > 0) newStatus = "Paid Total";
@@ -34432,6 +34476,16 @@ const OrderProvider = ({ children }) => {
 			customer_payments: reconciledPayments
 		});
 		const finalPayment = updatedOrder.customer_payments.find((p$1) => p$1.id === newPayment.id);
+		if (order.customer_id) await ledgerService.createEntry({
+			customer_id: order.customer_id,
+			type: "Allocation",
+			amount: finalPayment?.applied_amount || payment.amount,
+			currency: payment.currency,
+			date: payment.date,
+			description: `Payment Applied to Order ${order.internal_id}`,
+			reference_id: order.id,
+			created_by: currentUser?.id
+		});
 		await persistOrderUpdate(updatedOrder, {
 			action: "Create",
 			module: "Payments",
@@ -38690,6 +38744,7 @@ var CustomerContext = (0, import_react.createContext)(void 0);
 const CustomerProvider = ({ children }) => {
 	const [customers, setCustomers] = (0, import_react.useState)([]);
 	const [credits, setCredits] = (0, import_react.useState)([]);
+	const [ledger, setLedger] = (0, import_react.useState)([]);
 	const [isLoading, setIsLoading] = (0, import_react.useState)(true);
 	const { addLog } = useLogStore();
 	const { currentUser } = useUserStore();
@@ -38759,6 +38814,16 @@ const CustomerProvider = ({ children }) => {
 		try {
 			const newCredit = await customerService.createCredit(data);
 			setCredits((prev) => [newCredit, ...prev]);
+			await ledgerService.createEntry({
+				customer_id: data.customer_id,
+				type: "Deposit",
+				amount: data.amount,
+				currency: data.currency,
+				date: data.date,
+				description: `Credit Added: ${data.notes || data.payment_method}`,
+				reference_id: newCredit.id,
+				created_by: currentUser?.id
+			});
 			logActivity("Create", customers.find((c) => c.id === data.customer_id)?.name || "Unknown", newCredit.id, `Added credit/payment of ${data.amount} ${data.currency}`);
 		} catch (error) {
 			console.error(error);
@@ -38785,23 +38850,113 @@ const CustomerProvider = ({ children }) => {
 		try {
 			await customerService.deleteCredit(id);
 			setCredits((prev) => prev.filter((c) => c.id !== id));
-			if (credit) logActivity("Delete", customers.find((c) => c.id === credit.customer_id)?.name || "Unknown", id, `Deleted credit of ${credit.amount} ${credit.currency}`);
+			if (credit) {
+				await ledgerService.createEntry({
+					customer_id: credit.customer_id,
+					type: "Adjustment",
+					amount: -credit.amount,
+					currency: credit.currency,
+					date: (/* @__PURE__ */ new Date()).toISOString(),
+					description: `Credit Deleted/Removed`,
+					reference_id: id,
+					created_by: currentUser?.id
+				});
+				logActivity("Delete", customers.find((c) => c.id === credit.customer_id)?.name || "Unknown", id, `Deleted credit of ${credit.amount} ${credit.currency}`);
+			}
 		} catch (error) {
 			console.error(error);
 			toast.error("Failed to delete credit");
+		}
+	};
+	const fetchCustomerLedger = async (customerId) => {
+		try {
+			setLedger(await ledgerService.fetchLedger(customerId));
+		} catch (error) {
+			console.error("Failed to fetch ledger", error);
+		}
+	};
+	const convertCredit = async (customerId, amountUSD, exchangeRate, date$2, notes) => {
+		const customerCreditsUSD = credits.filter((c) => c.customer_id === customerId && c.currency === "USD");
+		if (customerCreditsUSD.reduce((sum, c) => sum + c.amount, 0) < amountUSD) {
+			toast.error("Insufficient USD balance for conversion");
+			return;
+		}
+		try {
+			let remainingToConsume = amountUSD;
+			const creditsToUpdate = [];
+			const sortedCredits = [...customerCreditsUSD].sort((a$1, b$1) => a$1.date.localeCompare(b$1.date));
+			for (const credit of sortedCredits) {
+				if (remainingToConsume <= 0) break;
+				const consume = Math.min(credit.amount, remainingToConsume);
+				creditsToUpdate.push({
+					id: credit.id,
+					newAmount: credit.amount - consume,
+					oldAmount: credit.amount
+				});
+				remainingToConsume -= consume;
+			}
+			for (const item of creditsToUpdate) if (item.newAmount <= .001) await customerService.deleteCredit(item.id);
+			else await customerService.updateCredit(item.id, { amount: item.newAmount });
+			setCredits((prev) => {
+				let newCredits = [...prev];
+				for (const item of creditsToUpdate) if (item.newAmount <= .001) newCredits = newCredits.filter((c) => c.id !== item.id);
+				else newCredits = newCredits.map((c) => c.id === item.id ? {
+					...c,
+					amount: item.newAmount
+				} : c);
+				return newCredits;
+			});
+			const amountRMB = amountUSD * exchangeRate;
+			const newCreditRMB = await customerService.createCredit({
+				customer_id: customerId,
+				amount: amountRMB,
+				currency: "RMB",
+				date: date$2,
+				payment_method: "Conversion from USD",
+				notes: `Converted ${amountUSD} USD at rate ${exchangeRate}. ${notes || ""}`
+			});
+			setCredits((prev) => [newCreditRMB, ...prev]);
+			await ledgerService.createEntries([{
+				customer_id: customerId,
+				type: "Conversion",
+				amount: -amountUSD,
+				currency: "USD",
+				date: date$2,
+				description: `Converted to RMB (Rate: ${exchangeRate})`,
+				exchange_rate: exchangeRate,
+				created_by: currentUser?.id
+			}, {
+				customer_id: customerId,
+				type: "Conversion",
+				amount: amountRMB,
+				currency: "RMB",
+				date: date$2,
+				description: `Converted from USD (Amount: ${amountUSD})`,
+				exchange_rate: exchangeRate,
+				created_by: currentUser?.id
+			}]);
+			fetchCustomerLedger(customerId);
+			logActivity("Convert", "Customer Balance", customerId, `Converted ${amountUSD} USD to ${amountRMB} RMB`);
+			toast.success("Conversion successful");
+		} catch (error) {
+			console.error("Conversion failed", error);
+			toast.error("Failed to convert credits");
 		}
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerContext.Provider, {
 		value: {
 			customers,
 			credits,
+			ledger,
 			isLoading,
 			addCustomer,
 			updateCustomer,
 			deleteCustomer,
 			addCredit,
 			updateCredit,
-			deleteCredit
+			deleteCredit,
+			fetchCustomerLedger,
+			convertCredit
 		},
 		children
 	});
@@ -55979,6 +56134,303 @@ function CustomerCreditsSection({ customer, credits }) {
 		})
 	] });
 }
+function CustomerLedger({ customerId }) {
+	const { ledger, fetchCustomerLedger } = useCustomerStore();
+	(0, import_react.useEffect)(() => {
+		fetchCustomerLedger(customerId);
+	}, [customerId]);
+	const getTypeColor = (type) => {
+		switch (type) {
+			case "Deposit": return "bg-green-100 text-green-800 hover:bg-green-200";
+			case "Withdrawal":
+			case "Allocation": return "bg-red-100 text-red-800 hover:bg-red-200";
+			case "Conversion": return "bg-blue-100 text-blue-800 hover:bg-blue-200";
+			default: return "bg-gray-100 text-gray-800";
+		}
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Wallet / Ledger (Extrato)" }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "rounded-md border",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Timestamp" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Type" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Description" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+				className: "text-right",
+				children: "Amount"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Currency" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Rate" })
+		] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: ledger.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+			colSpan: 6,
+			className: "text-center py-8 text-muted-foreground",
+			children: "No transactions recorded."
+		}) }) : ledger.map((entry) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+				className: "text-xs",
+				children: format(new Date(entry.date), "yyyy-MM-dd HH:mm")
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+				variant: "outline",
+				className: `border-0 ${getTypeColor(entry.type)}`,
+				children: entry.type
+			}) }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+				className: "max-w-[300px] truncate text-sm",
+				children: entry.description || "-"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+				className: `text-right font-mono font-medium ${entry.amount > 0 ? "text-green-600" : "text-red-600"}`,
+				children: [entry.amount > 0 ? "+" : "", entry.amount.toLocaleString()]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+				className: "text-xs font-bold",
+				children: entry.currency
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+				className: "text-xs text-muted-foreground",
+				children: entry.exchange_rate ? entry.exchange_rate.toFixed(4) : "-"
+			})
+		] }, entry.id)) })] })
+	}) })] });
+}
+function CurrencyConversionDialog({ open, onOpenChange, customerId, maxUSD }) {
+	const { convertCredit } = useCustomerStore();
+	const [loading, setLoading] = (0, import_react.useState)(false);
+	const [formData, setFormData] = (0, import_react.useState)({
+		amount: "",
+		rate: "",
+		date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
+		notes: ""
+	});
+	const amount = parseFloat(formData.amount || "0");
+	const rate = parseFloat(formData.rate || "0");
+	const resultRMB = (amount * rate).toFixed(2);
+	const handleSubmit = async () => {
+		if (amount <= 0 || amount > maxUSD || rate <= 0) return;
+		setLoading(true);
+		try {
+			await convertCredit(customerId, amount, rate, formData.date, formData.notes);
+			onOpenChange(false);
+			setFormData({
+				amount: "",
+				rate: "",
+				date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
+				notes: ""
+			});
+		} finally {
+			setLoading(false);
+		}
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, {
+		open,
+		onOpenChange,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
+			className: "sm:max-w-[425px]",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogTitle, {
+					className: "flex items-center gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRightLeft, { className: "h-5 w-5" }), "Convert Credit (USD to RMB)"]
+				}) }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid gap-4 py-4",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-muted p-3 rounded-md text-sm text-center",
+							children: [
+								"Available Balance:",
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "font-bold text-green-600",
+									children: ["$ ", maxUSD.toLocaleString()]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "USD Amount" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									type: "number",
+									value: formData.amount,
+									onChange: (e) => setFormData({
+										...formData,
+										amount: e.target.value
+									}),
+									max: maxUSD,
+									placeholder: "0.00"
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Exchange Rate" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									type: "number",
+									value: formData.rate,
+									onChange: (e) => setFormData({
+										...formData,
+										rate: e.target.value
+									}),
+									placeholder: "Ex: 7.20"
+								})]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Date" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								type: "date",
+								value: formData.date,
+								onChange: (e) => setFormData({
+									...formData,
+									date: e.target.value
+								})
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Notes (Optional)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								value: formData.notes,
+								onChange: (e) => setFormData({
+									...formData,
+									notes: e.target.value
+								}),
+								placeholder: "Reason for conversion"
+							})]
+						}),
+						amount > 0 && rate > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-blue-50 border border-blue-100 p-3 rounded-md text-center",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-blue-600 uppercase font-semibold",
+								children: "You will receive"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-xl font-bold text-blue-700",
+								children: ["¥ ", parseFloat(resultRMB).toLocaleString()]
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+					variant: "outline",
+					onClick: () => onOpenChange(false),
+					disabled: loading,
+					children: "Cancel"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+					onClick: handleSubmit,
+					disabled: loading || amount <= 0 || amount > maxUSD || rate <= 0,
+					children: [loading && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "mr-2 h-4 w-4 animate-spin" }), "Confirm Conversion"]
+				})] })
+			]
+		})
+	});
+}
+function CustomerFinancialOverview({ summary, customer }) {
+	const [conversionOpen, setConversionOpen] = (0, import_react.useState)(false);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-6",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center justify-between",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					className: "text-xl font-semibold",
+					children: "Financial Overview"
+				}), summary.usdCreditBalance > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+					variant: "outline",
+					size: "sm",
+					onClick: () => setConversionOpen(true),
+					className: "gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRightLeft, { className: "h-4 w-4" }), "Convert USD Credit"]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid gap-4 md:grid-cols-2 lg:grid-cols-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+					className: "bg-white border-blue-200 shadow-sm col-span-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+						className: "pb-2 bg-blue-50/50 border-b border-blue-100",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardTitle, {
+							className: "text-sm font-bold uppercase text-blue-700 flex justify-between items-center",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "USD Financials" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs bg-blue-200 px-2 py-0.5 rounded text-blue-800",
+								children: "Primary"
+							})]
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+						className: "p-4 grid grid-cols-3 gap-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-muted-foreground uppercase",
+								children: "Orders Total"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-lg font-bold",
+								children: ["$ ", summary.totalValueUSD.toLocaleString()]
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-muted-foreground uppercase",
+								children: "Paid / Applied"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-lg font-bold text-green-600",
+								children: ["$ ", summary.totalReceivedUSD.toLocaleString()]
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "bg-blue-50 p-2 rounded -my-2 border border-blue-100",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs text-blue-600 uppercase font-bold",
+									children: "Available Credit"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "text-xl font-extrabold text-blue-700",
+									children: ["$ ", summary.usdCreditBalance.toLocaleString()]
+								})]
+							})
+						]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+					className: "bg-white border-red-200 shadow-sm col-span-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+						className: "pb-2 bg-red-50/50 border-b border-red-100",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardTitle, {
+							className: "text-sm font-bold uppercase text-red-700 flex justify-between items-center",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "RMB Financials" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs bg-red-200 px-2 py-0.5 rounded text-red-800",
+								children: "Secondary"
+							})]
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+						className: "p-4 grid grid-cols-3 gap-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-muted-foreground uppercase",
+								children: "Orders Total"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-lg font-bold",
+								children: ["¥ ", summary.totalValueRMB.toLocaleString()]
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-muted-foreground uppercase",
+								children: "Paid / Applied"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-lg font-bold text-green-600",
+								children: ["¥ ", summary.totalReceivedRMB.toLocaleString()]
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "bg-red-50 p-2 rounded -my-2 border border-red-100",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs text-red-600 uppercase font-bold",
+									children: "Available Credit"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "text-xl font-extrabold text-red-700",
+									children: ["¥ ", summary.rmbCreditBalance.toLocaleString()]
+								})]
+							})
+						]
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CurrencyConversionDialog, {
+				open: conversionOpen,
+				onOpenChange: setConversionOpen,
+				customerId: customer.id,
+				maxUSD: summary.usdCreditBalance
+			})
+		]
+	});
+}
 function CustomerDetail() {
 	const { id } = useParams();
 	const { customers, deleteCustomer, credits } = useCustomerStore();
@@ -55999,43 +56451,32 @@ function CustomerDetail() {
 		let totalReceivedUSD = 0;
 		let totalValueRMB = 0;
 		let totalReceivedRMB = 0;
+		let usdCreditBalance = 0;
+		let rmbCreditBalance = 0;
 		customerOrders.forEach((order) => {
-			if (order.currency === "USD") {
-				totalValueUSD += order.total_value;
-				totalValueRMB += order.total_value * 7.2;
-			} else {
-				totalValueUSD += order.total_value / 7.2;
-				totalValueRMB += order.total_value;
-			}
-			const orderReceivedRMB = order.customer_payments.reduce((sum, p$1) => {
-				if (p$1.currency === "RMB") return sum + p$1.amount;
-				return sum + p$1.amount * (p$1.exchange_rate || 7.2);
-			}, 0);
-			const orderReceivedUSD = order.customer_payments.reduce((sum, p$1) => {
-				if (p$1.currency === "USD") return sum + p$1.amount;
-				return sum + p$1.amount / (p$1.exchange_rate || 7.2);
-			}, 0);
-			totalReceivedRMB += orderReceivedRMB;
-			totalReceivedUSD += orderReceivedUSD;
+			if (order.currency === "USD") totalValueUSD += order.total_value;
+			else totalValueRMB += order.total_value;
+			order.customer_payments.forEach((p$1) => {
+				const applied = p$1.applied_amount ?? p$1.amount;
+				if (p$1.currency === "USD") totalReceivedUSD += applied;
+				else totalReceivedRMB += applied;
+			});
 		});
 		customerCredits.forEach((credit) => {
-			if (credit.currency === "USD") {
-				totalReceivedUSD += credit.amount;
-				totalReceivedRMB += credit.amount * 7.2;
-			} else {
-				totalReceivedUSD += credit.amount / 7.2;
-				totalReceivedRMB += credit.amount;
-			}
+			if (credit.currency === "USD") usdCreditBalance += credit.amount;
+			else rmbCreditBalance += credit.amount;
 		});
-		const balanceUSD = totalReceivedUSD - totalValueUSD;
-		const balanceRMB = totalReceivedRMB - totalValueRMB;
+		const balanceUSD = totalReceivedUSD + usdCreditBalance - totalValueUSD;
+		const balanceRMB = totalReceivedRMB + rmbCreditBalance - totalValueRMB;
 		return {
 			totalValueUSD,
 			totalReceivedUSD,
 			balanceUSD,
 			totalValueRMB,
 			totalReceivedRMB,
-			balanceRMB
+			balanceRMB,
+			usdCreditBalance,
+			rmbCreditBalance
 		};
 	}, [customerOrders, customerCredits]);
 	if (!customer) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -56055,7 +56496,6 @@ function CustomerDetail() {
 			navigate("/customers");
 		}
 	};
-	const isCreditPositive = financialSummary.balanceUSD >= 0;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8 animate-in fade-in duration-500 pb-10",
 		children: [
@@ -56134,99 +56574,30 @@ function CustomerDetail() {
 					})]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-				className: "text-xl font-semibold mb-4",
-				children: t$1("customers.financial_overview")
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid gap-4 md:grid-cols-3",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						className: "bg-blue-50/50 border-blue-100",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-							className: "pb-2",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								className: "text-sm font-medium uppercase text-blue-800",
-								children: t$1("customers.total_value")
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-2xl font-bold text-blue-900",
-							children: [
-								"$",
-								" ",
-								financialSummary.totalValueUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
-							]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-xs text-muted-foreground mt-1",
-							children: [
-								"¥",
-								" ",
-								financialSummary.totalValueRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-							]
-						})] })]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						className: "bg-green-50/50 border-green-100",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-							className: "pb-2",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								className: "text-sm font-medium uppercase text-green-800",
-								children: "Total Paid (Linked + Credits)"
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-2xl font-bold text-green-900",
-							children: [
-								"$",
-								" ",
-								financialSummary.totalReceivedUSD.toLocaleString(void 0, { maximumFractionDigits: 0 })
-							]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-xs text-muted-foreground mt-1",
-							children: [
-								"¥",
-								" ",
-								financialSummary.totalReceivedRMB.toLocaleString(void 0, { maximumFractionDigits: 0 })
-							]
-						})] })]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						className: isCreditPositive ? "bg-emerald-50/50 border-emerald-100" : "bg-red-50/50 border-red-100",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-							className: "pb-2",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								className: `text-sm font-medium uppercase ${isCreditPositive ? "text-emerald-800" : "text-red-800"}`,
-								children: isCreditPositive ? "Credit Balance (Surplus)" : "Outstanding Balance (Debt)"
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: `text-2xl font-bold ${isCreditPositive ? "text-emerald-900" : "text-red-900"}`,
-							children: [
-								"$",
-								" ",
-								Math.abs(financialSummary.balanceUSD).toLocaleString(void 0, { maximumFractionDigits: 0 })
-							]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-xs text-muted-foreground mt-1",
-							children: [
-								"¥",
-								" ",
-								Math.abs(financialSummary.balanceRMB).toLocaleString(void 0, { maximumFractionDigits: 0 })
-							]
-						})] })]
-					})
-				]
-			})] }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerFinancialOverview, {
+				summary: financialSummary,
+				customer
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Tabs, {
 				defaultValue: "orders",
 				className: "w-full",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TabsList, {
 						className: "mb-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsTrigger, {
-							value: "orders",
-							children: t$1("customers.order_history")
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsTrigger, {
-							value: "credits",
-							children: "Credits / Unlinked Payments"
-						})]
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsTrigger, {
+								value: "orders",
+								children: t$1("customers.order_history")
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsTrigger, {
+								value: "credits",
+								children: "Credits / Deposits"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsTrigger, {
+								value: "ledger",
+								children: "Wallet Ledger"
+							})
+						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsContent, {
 						value: "orders",
@@ -56260,10 +56631,11 @@ function CustomerDetail() {
 							}) }) : customerOrders.map((order) => {
 								const currencySymbol = order.currency === "USD" ? "$" : "¥";
 								const totalReceived = order.customer_payments.reduce((acc, p$1) => {
-									if (p$1.currency === order.currency) return acc + p$1.amount;
+									const applied = p$1.applied_amount ?? p$1.amount;
+									if (p$1.currency === order.currency) return acc + applied;
 									const rate = p$1.exchange_rate || 7.2;
-									if (order.currency === "USD") return acc + p$1.amount / rate;
-									return acc + p$1.amount * rate;
+									if (order.currency === "USD") return acc + applied / rate;
+									return acc + applied * rate;
 								}, 0);
 								const balance = Math.max(0, order.total_value - totalReceived);
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
@@ -56326,6 +56698,10 @@ function CustomerDetail() {
 							customer,
 							credits: customerCredits
 						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsContent, {
+						value: "ledger",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerLedger, { customerId: customer.id })
 					})
 				]
 			})
@@ -56676,4 +57052,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-DBv4-qll.js.map
+//# sourceMappingURL=index-BSI-s1zO.js.map
