@@ -1,4 +1,5 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { Order } from '@/types'
 import {
   Table,
   TableBody,
@@ -7,10 +8,13 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Order } from '@/types'
+import { Button } from '@/components/ui/button'
+import { Eye, Edit, Trash2 } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { useAuth } from '@/contexts/AuthContext'
+import useOrderStore from '@/stores/orderStore'
+import { cn } from '@/lib/utils'
 
 interface OrdersTableProps {
   orders: Order[]
@@ -18,46 +22,14 @@ interface OrdersTableProps {
 
 export function OrdersTable({ orders }: OrdersTableProps) {
   const { t } = useLanguage()
+  const { can } = useAuth()
   const navigate = useNavigate()
+  const { deleteOrder } = useOrderStore()
 
-  const translateStatus = (status: string) => {
-    // Exact mapping for new statuses
-    if (status === 'Pending Customer Payment') return 'Pending Customer Payment'
-    if (status === 'Partially Paid by Customer')
-      return 'Partially Paid by Customer'
-    if (status === 'Customer Paid / Waiting Supplier Payment')
-      return 'Paid / Waiting Supplier'
-    if (status === 'Completed / Fully Settled') return 'Completed'
-
-    // Legacy support
-    if (status === 'Paid Total') return t('status.paid') || 'Paid'
-    if (status === 'Paid Partial')
-      return t('status.partially_paid') || 'Partially Paid'
-    if (status === 'Awaiting Payment')
-      return t('status.pending_payment') || 'Pending Payment'
-
-    const key = `status.${status.toLowerCase().replace(/ /g, '_')}`
-    return t(key)
-  }
-
-  const getStatusVariant = (status: string) => {
-    switch (status) {
-      case 'Completed / Fully Settled':
-      case 'Paid Total':
-      case 'Finished':
-        return 'default' // Green-ish usually if styled via class
-      case 'Partially Paid by Customer':
-      case 'Paid Partial':
-        return 'secondary'
-      case 'Customer Paid / Waiting Supplier Payment':
-        return 'secondary'
-      case 'Pending Customer Payment':
-      case 'Awaiting Payment':
-        return 'outline'
-      case 'Cancelled':
-        return 'destructive'
-      default:
-        return 'secondary'
+  const handleDelete = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation()
+    if (confirm(t('order_detail.delete_confirm'))) {
+      deleteOrder(id)
     }
   }
 
@@ -65,138 +37,135 @@ export function OrdersTable({ orders }: OrdersTableProps) {
     switch (status) {
       case 'Completed / Fully Settled':
       case 'Paid Total':
-        return 'bg-green-500 hover:bg-green-600 text-white'
+        return 'bg-green-500 hover:bg-green-600 text-white border-transparent'
       case 'Customer Paid / Waiting Supplier Payment':
-        return 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'
+        return 'bg-purple-100 text-purple-800 border-purple-200'
       case 'Partially Paid by Customer':
       case 'Paid Partial':
-        return 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'
+        return 'bg-blue-100 text-blue-800 border-blue-200'
       case 'Pending Customer Payment':
       case 'Awaiting Payment':
-        return 'text-muted-foreground border-dashed'
+        return 'bg-secondary text-secondary-foreground'
+      case 'Cancelled':
+        return 'bg-destructive/10 text-destructive border-destructive/20'
       default:
-        return ''
+        return 'bg-secondary text-secondary-foreground'
     }
   }
 
+  const translateStatus = (status: string) => {
+    // Basic mapping or direct translation
+    if (status === 'Pending Customer Payment')
+      return t('status.awaiting_payment')
+    if (status === 'Partially Paid by Customer') return t('status.paid_partial')
+    if (status === 'Customer Paid / Waiting Supplier Payment')
+      return 'Paid / Supplier Pending'
+    if (status === 'Completed / Fully Settled') return t('status.finished')
+
+    // Check for direct keys
+    const key = `status.${status.toLowerCase().replace(/ /g, '_')}`
+    return t(key) === key ? status : t(key)
+  }
+
+  if (orders.length === 0) {
+    return (
+      <div className="p-8 text-center text-muted-foreground">
+        {t('dashboard.no_orders')}
+      </div>
+    )
+  }
+
   return (
-    <div className="overflow-x-auto">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-[180px]">
-              {t('dashboard.ref_date')}
-            </TableHead>
-            <TableHead>{t('dashboard.customer')}</TableHead>
-            <TableHead>{t('dashboard.invoice')}</TableHead>
-            <TableHead>{t('dashboard.total_value')}</TableHead>
-            <TableHead>{t('common.status')}</TableHead>
-            <TableHead>{t('dashboard.progress')}</TableHead>
-            <TableHead className="text-right">{t('common.actions')}</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {orders.length === 0 ? (
-            <TableRow>
-              <TableCell
-                colSpan={7}
-                className="text-center h-24 text-muted-foreground"
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>{t('dashboard.ref_date')}</TableHead>
+          <TableHead>{t('dashboard.customer')}</TableHead>
+          <TableHead className="text-right">
+            {t('dashboard.total_value')}
+          </TableHead>
+          <TableHead className="text-center">{t('common.status')}</TableHead>
+          <TableHead className="text-right">{t('common.actions')}</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {orders.map((order) => (
+          <TableRow
+            key={order.id}
+            className="cursor-pointer hover:bg-muted/50 transition-colors"
+            onClick={() => navigate(`/orders-amount/${order.id}`)}
+          >
+            <TableCell>
+              <div className="font-medium text-foreground">
+                {order.internal_id}
+              </div>
+              <div className="text-xs text-muted-foreground">
+                {order.order_date}
+              </div>
+            </TableCell>
+            <TableCell>
+              <div className="font-medium">{order.customer_name}</div>
+              <div className="text-xs text-muted-foreground">
+                {order.invoice_no}
+              </div>
+            </TableCell>
+            <TableCell className="text-right font-mono">
+              <div className="font-medium">
+                {order.currency === 'USD' ? '$' : '¥'}{' '}
+                {order.total_value.toLocaleString()}
+              </div>
+            </TableCell>
+            <TableCell className="text-center">
+              <Badge
+                variant="outline"
+                className={cn(
+                  'whitespace-nowrap font-normal',
+                  getStatusClass(order.status),
+                )}
               >
-                {t('dashboard.no_orders')}
-              </TableCell>
-            </TableRow>
-          ) : (
-            orders.map((order) => {
-              const totalReceived = order.customer_payments.reduce((acc, p) => {
-                if (p.currency === order.currency) return acc + p.amount
-                const rate = p.exchange_rate || 7.2
-                if (order.currency === 'USD' && p.currency === 'RMB')
-                  return acc + p.amount / rate
-                if (order.currency === 'RMB' && p.currency === 'USD')
-                  return acc + p.amount * rate
-                return acc + p.amount
-              }, 0)
-
-              const percent =
-                order.total_value > 0
-                  ? Math.min((totalReceived / order.total_value) * 100, 100)
-                  : 0
-              const currencySymbol = order.currency === 'USD' ? '$' : '¥'
-
-              return (
-                <TableRow
-                  key={order.id}
-                  className="cursor-pointer hover:bg-muted/50"
-                  onClick={() => navigate(`/orders-amount/${order.id}`)}
-                >
-                  <TableCell>
-                    <div className="font-semibold text-foreground">
-                      {order.internal_id}
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                      {order.order_date}
-                    </div>
-                  </TableCell>
-                  <TableCell className="font-medium">
-                    {order.customer_id ? (
-                      <span
-                        className="hover:underline text-primary"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          navigate(`/customers/${order.customer_id}`)
-                        }}
-                      >
-                        {order.customer_name}
-                      </span>
-                    ) : (
-                      order.customer_name
-                    )}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-sm">
-                    {order.invoice_no}
-                  </TableCell>
-                  <TableCell className="font-mono font-medium">
-                    {currencySymbol} {order.total_value.toLocaleString()}
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={getStatusVariant(order.status)}
-                      className={getStatusClass(order.status)}
+                {translateStatus(order.status)}
+              </Badge>
+            </TableCell>
+            <TableCell className="text-right">
+              <div
+                className="flex justify-end gap-2"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Link to={`/orders-amount/${order.id}`}>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 text-muted-foreground hover:text-primary"
+                  >
+                    <Eye className="h-4 w-4" />
+                  </Button>
+                </Link>
+                {can('orders.edit') && (
+                  <Link to={`/orders-amount/${order.id}/edit`}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 text-muted-foreground hover:text-primary"
                     >
-                      {translateStatus(order.status)}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <div className="w-full max-w-[120px] space-y-1.5">
-                      <div className="flex justify-between text-xs">
-                        <span className="text-muted-foreground">
-                          {t('status.paid')}
-                        </span>
-                        <span className="font-medium">
-                          {Math.round(percent)}%
-                        </span>
-                      </div>
-                      <div className="h-1.5 w-full bg-secondary rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-green-500 transition-all duration-500"
-                          style={{ width: `${percent}%` }}
-                        ></div>
-                      </div>
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex justify-end gap-2">
-                      <Button size="sm" variant="ghost">
-                        {t('common.details')}
-                      </Button>
-                    </div>
-                  </TableCell>
-                </TableRow>
-              )
-            })
-          )}
-        </TableBody>
-      </Table>
-    </div>
+                      <Edit className="h-4 w-4" />
+                    </Button>
+                  </Link>
+                )}
+                {can('orders.delete') && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                    onClick={(e) => handleDelete(order.id, e)}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
   )
 }

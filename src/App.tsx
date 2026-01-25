@@ -21,6 +21,7 @@ import ExpenseForm from './pages/expenses/ExpenseForm'
 import Login from './pages/auth/Login'
 import ForgotPassword from './pages/auth/ForgotPassword'
 import ResetPassword from './pages/auth/ResetPassword'
+import Index from './pages/Index'
 import ProtectedRoute from './components/ProtectedRoute'
 import { LanguageProvider } from '@/contexts/LanguageContext'
 import { AuthProvider } from '@/contexts/AuthContext'
@@ -50,10 +51,7 @@ const App = () => (
                     </ErrorBoundary>
                   }
                 >
-                  <Route
-                    path="/"
-                    element={<Navigate to="/orders-amount" replace />}
-                  />
+                  <Route path="/" element={<Index />} />
 
                   {/* Orders Routes */}
                   <Route

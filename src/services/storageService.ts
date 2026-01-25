@@ -1,24 +1,27 @@
 import { supabase } from '@/lib/supabase/client'
 
+const BUCKET_NAME = 'attachments'
+
 export const uploadAttachment = async (file: File) => {
   const fileExt = file.name.split('.').pop()
-  const fileName = `${Math.random().toString(36).substring(2)}_${Date.now()}.${fileExt}`
+  const fileName = `${Math.random().toString(36).substring(2)}.${fileExt}`
   const filePath = `${fileName}`
 
-  const { error: uploadError } = await supabase.storage
-    .from('attachments')
+  const { data, error } = await supabase.storage
+    .from(BUCKET_NAME)
     .upload(filePath, file)
 
-  if (uploadError) {
-    console.error('Error uploading file:', uploadError)
-    throw uploadError
+  if (error) {
+    throw error
   }
 
-  const { data } = supabase.storage.from('attachments').getPublicUrl(filePath)
+  const {
+    data: { publicUrl },
+  } = supabase.storage.from(BUCKET_NAME).getPublicUrl(filePath)
 
   return {
     name: file.name,
-    url: data.publicUrl,
+    url: publicUrl,
     type: file.type,
   }
 }

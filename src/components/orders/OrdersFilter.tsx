@@ -1,23 +1,6 @@
-import { useState } from 'react'
-import {
-  Check,
-  ChevronsUpDown,
-  CalendarIcon,
-  X,
-  Filter,
-  CalendarDays,
-} from 'lucide-react'
-import { format } from 'date-fns'
 import { DateRange } from 'react-day-picker'
-import { cn } from '@/lib/utils'
+import { format } from 'date-fns'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { Button } from '@/components/ui/button'
-import { Calendar } from '@/components/ui/calendar'
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover'
 import {
   Select,
   SelectContent,
@@ -25,15 +8,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { Button } from '@/components/ui/button'
 import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from '@/components/ui/command'
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover'
+import { Calendar } from '@/components/ui/calendar'
+import { Calendar as CalendarIcon, X } from 'lucide-react'
 import { Customer } from '@/types'
+import { cn } from '@/lib/utils'
 
 export type DateFilterType = 'all' | 'range' | 'month'
 
@@ -67,225 +51,185 @@ export function OrdersFilter({
   onClearFilters,
 }: OrdersFilterProps) {
   const { t, locale } = useLanguage()
-  const [openCustomer, setOpenCustomer] = useState(false)
-
-  // Generate years for Month Picker (e.g. 2020 to Next Year)
-  const currentYear = new Date().getFullYear()
-  const years = Array.from({ length: 6 }, (_, i) => currentYear - 4 + i)
-  const months = Array.from({ length: 12 }, (_, i) => i)
-
-  const selectedMonthYear = selectedMonth?.getFullYear().toString()
-  const selectedMonthIndex = selectedMonth?.getMonth().toString()
-
-  const handleMonthChange = (monthIndex: string) => {
-    const year = selectedMonth ? selectedMonth.getFullYear() : currentYear
-    const newDate = new Date(year, parseInt(monthIndex), 1)
-    onSelectMonth(newDate)
-  }
-
-  const handleYearChange = (yearStr: string) => {
-    const month = selectedMonth ? selectedMonth.getMonth() : 0
-    const newDate = new Date(parseInt(yearStr), month, 1)
-    onSelectMonth(newDate)
-  }
 
   const hasActiveFilters =
     selectedCustomerId !== 'all' ||
-    dateFilterType !== 'all' ||
-    statusFilter !== 'all'
+    statusFilter !== 'all' ||
+    dateFilterType !== 'all'
 
   return (
-    <div className="bg-card border rounded-lg p-4 shadow-sm space-y-4 md:space-y-0 md:flex md:items-center md:gap-4 md:flex-wrap">
-      {/* Customer Filter */}
-      <Popover open={openCustomer} onOpenChange={setOpenCustomer}>
-        <PopoverTrigger asChild>
-          <Button
-            variant="outline"
-            role="combobox"
-            aria-expanded={openCustomer}
-            className="w-full md:w-[200px] justify-between"
-          >
-            {selectedCustomerId === 'all'
-              ? t('filters.customer')
-              : customers.find((c) => c.id === selectedCustomerId)?.name ||
-                t('filters.customer')}
-            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent className="w-[200px] p-0">
-          <Command>
-            <CommandInput placeholder={t('common.search')} />
-            <CommandList>
-              <CommandEmpty>{t('customers.no_customers')}</CommandEmpty>
-              <CommandGroup>
-                <CommandItem
-                  value="all"
-                  onSelect={() => {
-                    onSelectCustomer('all')
-                    setOpenCustomer(false)
-                  }}
-                >
-                  <Check
-                    className={cn(
-                      'mr-2 h-4 w-4',
-                      selectedCustomerId === 'all'
-                        ? 'opacity-100'
-                        : 'opacity-0',
-                    )}
-                  />
-                  {t('filters.all_customers')}
-                </CommandItem>
-                {customers.map((customer) => (
-                  <CommandItem
-                    key={customer.id}
-                    value={customer.name}
-                    onSelect={() => {
-                      onSelectCustomer(customer.id)
-                      setOpenCustomer(false)
-                    }}
-                  >
-                    <Check
-                      className={cn(
-                        'mr-2 h-4 w-4',
-                        selectedCustomerId === customer.id
-                          ? 'opacity-100'
-                          : 'opacity-0',
-                      )}
-                    />
-                    {customer.name}
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            </CommandList>
-          </Command>
-        </PopoverContent>
-      </Popover>
-
-      {/* Status Filter */}
-      <Select value={statusFilter} onValueChange={onSelectStatus}>
-        <SelectTrigger className="w-full md:w-[180px]">
-          <SelectValue placeholder={t('filters.all_statuses')} />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="all">{t('filters.all_statuses')}</SelectItem>
-          <SelectItem value="Finished">{t('status.finished')}</SelectItem>
-          <SelectItem value="Paid Partial">{t('status.partial')}</SelectItem>
-          <SelectItem value="Awaiting Payment">
-            {t('status.awaiting_payment')}
-          </SelectItem>
-          <SelectItem value="In Production">
-            {t('status.in_production')}
-          </SelectItem>
-          <SelectItem value="Cancelled">{t('status.cancelled')}</SelectItem>
-        </SelectContent>
-      </Select>
-
-      {/* Date Filter Type */}
-      <Select
-        value={dateFilterType}
-        onValueChange={(val) => onSelectDateFilterType(val as DateFilterType)}
-      >
-        <SelectTrigger className="w-full md:w-[160px]">
-          <div className="flex items-center gap-2">
-            <CalendarDays className="h-4 w-4 text-muted-foreground" />
-            <SelectValue />
-          </div>
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="all">{t('filters.all_time')}</SelectItem>
-          <SelectItem value="range">{t('filters.date_range')}</SelectItem>
-          <SelectItem value="month">{t('filters.specific_month')}</SelectItem>
-        </SelectContent>
-      </Select>
-
-      {/* Conditional Date Picker */}
-      {dateFilterType === 'range' && (
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              id="date"
-              variant={'outline'}
-              className={cn(
-                'w-full md:w-[260px] justify-start text-left font-normal',
-                !dateRange && 'text-muted-foreground',
-              )}
-            >
-              <CalendarIcon className="mr-2 h-4 w-4" />
-              {dateRange?.from ? (
-                dateRange.to ? (
-                  <>
-                    {format(dateRange.from, 'LLL dd, y', { locale })} -{' '}
-                    {format(dateRange.to, 'LLL dd, y', { locale })}
-                  </>
-                ) : (
-                  format(dateRange.from, 'LLL dd, y', { locale })
-                )
-              ) : (
-                <span>{t('filters.pick_date')}</span>
-              )}
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-auto p-0" align="start">
-            <Calendar
-              initialFocus
-              mode="range"
-              defaultMonth={dateRange?.from}
-              selected={dateRange}
-              onSelect={onSelectDateRange}
-              numberOfMonths={2}
-              locale={locale}
-            />
-          </PopoverContent>
-        </Popover>
-      )}
-
-      {dateFilterType === 'month' && (
-        <div className="flex gap-2">
-          <Select
-            value={selectedMonthIndex}
-            onValueChange={handleMonthChange}
-            defaultValue={new Date().getMonth().toString()}
-          >
-            <SelectTrigger className="w-[130px]">
-              <SelectValue placeholder={t('filters.select_month')} />
+    <div className="bg-card border rounded-lg p-4 flex flex-col gap-4 shadow-sm">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Customer Filter */}
+        <div className="space-y-2">
+          <label className="text-xs font-medium text-muted-foreground uppercase">
+            {t('filters.customer')}
+          </label>
+          <Select value={selectedCustomerId} onValueChange={onSelectCustomer}>
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder={t('filters.all_customers')} />
             </SelectTrigger>
             <SelectContent>
-              {months.map((m) => (
-                <SelectItem key={m} value={m.toString()}>
-                  {format(new Date(2000, m, 1), 'MMMM', { locale })}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Select
-            value={selectedMonthYear}
-            onValueChange={handleYearChange}
-            defaultValue={currentYear.toString()}
-          >
-            <SelectTrigger className="w-[100px]">
-              <SelectValue placeholder={t('filters.select_year')} />
-            </SelectTrigger>
-            <SelectContent>
-              {years.map((y) => (
-                <SelectItem key={y} value={y.toString()}>
-                  {y}
+              <SelectItem value="all">{t('filters.all_customers')}</SelectItem>
+              {customers.map((customer) => (
+                <SelectItem key={customer.id} value={customer.id}>
+                  {customer.name}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
-      )}
 
-      {/* Clear Filters */}
+        {/* Status Filter */}
+        <div className="space-y-2">
+          <label className="text-xs font-medium text-muted-foreground uppercase">
+            {t('common.status')}
+          </label>
+          <Select value={statusFilter} onValueChange={onSelectStatus}>
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder={t('filters.all_statuses')} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">{t('filters.all_statuses')}</SelectItem>
+              <SelectItem value="Awaiting Payment">
+                {t('status.awaiting_payment')}
+              </SelectItem>
+              <SelectItem value="In Production">
+                {t('status.in_production')}
+              </SelectItem>
+              <SelectItem value="Shipped">{t('status.shipped')}</SelectItem>
+              <SelectItem value="Finished">{t('status.finished')}</SelectItem>
+              <SelectItem value="Cancelled">{t('status.cancelled')}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Date Filter Type */}
+        <div className="space-y-2">
+          <label className="text-xs font-medium text-muted-foreground uppercase">
+            {t('filters.date_type')}
+          </label>
+          <Select
+            value={dateFilterType}
+            onValueChange={(v) => onSelectDateFilterType(v as DateFilterType)}
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">{t('filters.all_time')}</SelectItem>
+              <SelectItem value="month">
+                {t('filters.specific_month')}
+              </SelectItem>
+              <SelectItem value="range">{t('filters.date_range')}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Date Picker (Conditional) */}
+        <div className="space-y-2">
+          <label className="text-xs font-medium text-muted-foreground uppercase">
+            {t('common.date')}
+          </label>
+          {dateFilterType === 'range' ? (
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  id="date"
+                  variant={'outline'}
+                  className={cn(
+                    'w-full justify-start text-left font-normal',
+                    !dateRange && 'text-muted-foreground',
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {dateRange?.from ? (
+                    dateRange.to ? (
+                      <>
+                        {format(dateRange.from, 'LLL dd, y')} -{' '}
+                        {format(dateRange.to, 'LLL dd, y')}
+                      </>
+                    ) : (
+                      format(dateRange.from, 'LLL dd, y')
+                    )
+                  ) : (
+                    <span>{t('filters.pick_date')}</span>
+                  )}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  initialFocus
+                  mode="range"
+                  defaultMonth={dateRange?.from}
+                  selected={dateRange}
+                  onSelect={onSelectDateRange}
+                  numberOfMonths={2}
+                  locale={locale}
+                />
+              </PopoverContent>
+            </Popover>
+          ) : dateFilterType === 'month' ? (
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant={'outline'}
+                  className={cn(
+                    'w-full justify-start text-left font-normal',
+                    !selectedMonth && 'text-muted-foreground',
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {selectedMonth
+                    ? format(selectedMonth, 'MMMM yyyy', { locale })
+                    : t('filters.select_month')}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <div className="p-4 bg-popover rounded-md shadow-md border">
+                  {/* Simplified Month Picker using basic inputs or custom UI if needed. 
+                      Since shadcn Calendar doesn't support month picking natively easily, 
+                      we use a standard input type="month" fallback or custom impl. 
+                      For now, using a standard input for simplicity within the popover context is tricky 
+                      due to browser styling. Let's use a simple list or just DayPicker with different config?
+                      Actually, standard input type="month" is best but outside popover.
+                      Let's assume we use standard input for 'month' type directly.
+                  */}
+                  <input
+                    type="month"
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    onChange={(e) => {
+                      if (e.target.value) {
+                        onSelectMonth(new Date(e.target.value + '-01'))
+                      }
+                    }}
+                    value={
+                      selectedMonth ? format(selectedMonth, 'yyyy-MM') : ''
+                    }
+                  />
+                </div>
+              </PopoverContent>
+            </Popover>
+          ) : (
+            <div className="h-10 w-full bg-muted/20 rounded-md border border-transparent flex items-center px-3 text-sm text-muted-foreground italic">
+              {t('filters.all_time')}
+            </div>
+          )}
+        </div>
+      </div>
+
       {hasActiveFilters && (
-        <Button
-          variant="ghost"
-          onClick={onClearFilters}
-          className="ml-auto text-muted-foreground hover:text-foreground"
-        >
-          <X className="mr-2 h-4 w-4" />
-          {t('common.clear_filters')}
-        </Button>
+        <div className="flex justify-end">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onClearFilters}
+            className="text-muted-foreground hover:text-foreground"
+          >
+            <X className="mr-2 h-4 w-4" />
+            {t('common.clear_filters')}
+          </Button>
+        </div>
       )}
     </div>
   )

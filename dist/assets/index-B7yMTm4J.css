@@ -145,7 +145,7 @@ html,
   -moz-tab-size: 4; /* 3 */
   -o-tab-size: 4;
      tab-size: 4; /* 3 */
-  font-family: Inter var, SF Pro Display, system-ui, sans-serif; /* 4 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
   font-feature-settings: normal; /* 5 */
   font-variation-settings: normal; /* 6 */
   -webkit-tap-highlight-color: transparent; /* 7 */
@@ -542,26 +542,6 @@ section[aria-label='Notifications alt+T'] {
   padding-right: 2rem;
   padding-left: 2rem;
 }
-@media (min-width: 640px){
-  .container{
-    max-width: 640px;
-  }
-}
-@media (min-width: 768px){
-  .container{
-    max-width: 768px;
-  }
-}
-@media (min-width: 1024px){
-  .container{
-    max-width: 1024px;
-  }
-}
-@media (min-width: 1280px){
-  .container{
-    max-width: 1280px;
-  }
-}
 @media (min-width: 1400px){
   .container{
     max-width: 1400px;
@@ -803,9 +783,6 @@ section[aria-label='Notifications alt+T'] {
 .mt-24{
   margin-top: 6rem;
 }
-.mt-3{
-  margin-top: 0.75rem;
-}
 .mt-4{
   margin-top: 1rem;
 }
@@ -817,9 +794,6 @@ section[aria-label='Notifications alt+T'] {
 }
 .block{
   display: block;
-}
-.inline-block{
-  display: inline-block;
 }
 .flex{
   display: flex;
@@ -835,6 +809,12 @@ section[aria-label='Notifications alt+T'] {
 }
 .hidden{
   display: none;
+}
+.aspect-square{
+  aspect-ratio: 1 / 1;
+}
+.aspect-video{
+  aspect-ratio: 16 / 9;
 }
 .size-4{
   width: 1rem;
@@ -1048,17 +1028,11 @@ section[aria-label='Notifications alt+T'] {
 .w-\[120px\]{
   width: 120px;
 }
-.w-\[130px\]{
-  width: 130px;
-}
 .w-\[140px\]{
   width: 140px;
 }
 .w-\[160px\]{
   width: 160px;
-}
-.w-\[180px\]{
-  width: 180px;
 }
 .w-\[1px\]{
   width: 1px;
@@ -1139,9 +1113,6 @@ section[aria-label='Notifications alt+T'] {
 }
 .max-w-\[--skeleton-width\]{
   max-width: var(--skeleton-width);
-}
-.max-w-\[120px\]{
-  max-width: 120px;
 }
 .max-w-\[150px\]{
   max-width: 150px;
@@ -1426,9 +1397,6 @@ section[aria-label='Notifications alt+T'] {
 .overflow-hidden{
   overflow: hidden;
 }
-.overflow-x-auto{
-  overflow-x: auto;
-}
 .overflow-y-auto{
   overflow-y: auto;
 }
@@ -1642,17 +1610,9 @@ section[aria-label='Notifications alt+T'] {
 .border-transparent{
   border-color: transparent;
 }
-.border-l-blue-500{
-  --tw-border-opacity: 1;
-  border-left-color: rgb(59 130 246 / var(--tw-border-opacity, 1));
-}
 .border-l-green-500{
   --tw-border-opacity: 1;
   border-left-color: rgb(34 197 94 / var(--tw-border-opacity, 1));
-}
-.border-l-orange-500{
-  --tw-border-opacity: 1;
-  border-left-color: rgb(249 115 22 / var(--tw-border-opacity, 1));
 }
 .border-l-red-500{
   --tw-border-opacity: 1;
@@ -2095,9 +2055,6 @@ section[aria-label='Notifications alt+T'] {
   --tw-numeric-spacing: tabular-nums;
   font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
 }
-.leading-4{
-  line-height: 1rem;
-}
 .leading-none{
   line-height: 1;
 }
@@ -2184,10 +2141,6 @@ section[aria-label='Notifications alt+T'] {
   --tw-text-opacity: 1;
   color: rgb(31 41 55 / var(--tw-text-opacity, 1));
 }
-.text-green-500{
-  --tw-text-opacity: 1;
-  color: rgb(34 197 94 / var(--tw-text-opacity, 1));
-}
 .text-green-600{
   --tw-text-opacity: 1;
   color: rgb(22 163 74 / var(--tw-text-opacity, 1));
@@ -2206,10 +2159,6 @@ section[aria-label='Notifications alt+T'] {
 }
 .text-muted-foreground{
   color: hsl(var(--muted-foreground));
-}
-.text-orange-500{
-  --tw-text-opacity: 1;
-  color: rgb(249 115 22 / var(--tw-text-opacity, 1));
 }
 .text-orange-600{
   --tw-text-opacity: 1;
@@ -2983,6 +2932,28 @@ section[aria-label='Notifications alt+T'] {
   --tw-translate-x: var(--radix-toast-swipe-move-x);
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
+@keyframes accordion-up{
+  from{
+    height: var(--radix-accordion-content-height);
+  }
+  to{
+    height: 0;
+  }
+}
+.data-\[state\=closed\]\:animate-accordion-up[data-state="closed"]{
+  animation: accordion-up 0.2s ease-out;
+}
+@keyframes accordion-down{
+  from{
+    height: 0;
+  }
+  to{
+    height: var(--radix-accordion-content-height);
+  }
+}
+.data-\[state\=open\]\:animate-accordion-down[data-state="open"]{
+  animation: accordion-down 0.2s ease-out;
+}
 .data-\[panel-group-direction\=vertical\]\:flex-col[data-panel-group-direction="vertical"]{
   flex-direction: column;
 }
@@ -3492,9 +3463,6 @@ section[aria-label='Notifications alt+T'] {
   .sm\:justify-end{
     justify-content: flex-end;
   }
-  .sm\:gap-0{
-    gap: 0px;
-  }
   .sm\:gap-2\.5{
     gap: 0.625rem;
   }
@@ -3538,17 +3506,11 @@ section[aria-label='Notifications alt+T'] {
   .md\:w-\[150px\]{
     width: 150px;
   }
-  .md\:w-\[160px\]{
-    width: 160px;
-  }
   .md\:w-\[180px\]{
     width: 180px;
   }
   .md\:w-\[200px\]{
     width: 200px;
-  }
-  .md\:w-\[260px\]{
-    width: 260px;
   }
   .md\:w-\[300px\]{
     width: 300px;
@@ -3565,9 +3527,6 @@ section[aria-label='Notifications alt+T'] {
   .md\:grid-cols-2{
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .md\:grid-cols-3{
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   .md\:grid-cols-4{
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -3577,9 +3536,6 @@ section[aria-label='Notifications alt+T'] {
   .md\:flex-row{
     flex-direction: row;
   }
-  .md\:flex-wrap{
-    flex-wrap: wrap;
-  }
   .md\:items-start{
     align-items: flex-start;
   }
@@ -3588,14 +3544,6 @@ section[aria-label='Notifications alt+T'] {
   }
   .md\:justify-between{
     justify-content: space-between;
-  }
-  .md\:gap-4{
-    gap: 1rem;
-  }
-  .md\:space-y-0 > :not([hidden]) ~ :not([hidden]){
-    --tw-space-y-reverse: 0;
-    margin-top: calc(0px * calc(1 - var(--tw-space-y-reverse)));
-    margin-bottom: calc(0px * var(--tw-space-y-reverse));
   }
   .md\:p-8{
     padding: 2rem;

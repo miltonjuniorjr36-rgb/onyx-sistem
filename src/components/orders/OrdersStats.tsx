@@ -1,5 +1,5 @@
-import { DollarSign, TrendingDown } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { DollarSign, Briefcase, TrendingUp, Activity } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
 
 interface FinancialSummary {
@@ -23,76 +23,84 @@ export function OrdersStats({
   const { t } = useLanguage()
 
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      <Card className="shadow-sm border-l-4 border-l-blue-500">
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium text-muted-foreground">
+          <CardTitle className="text-sm font-medium">
             {t('dashboard.total_received')}
           </CardTitle>
-          <DollarSign className="h-4 w-4 text-blue-500" />
+          <DollarSign className="h-4 w-4 text-green-600" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold">
+          <div className="text-2xl font-bold text-green-700">
             ${' '}
             {financialSummary.receivedUSD.toLocaleString(undefined, {
               maximumFractionDigits: 0,
             })}
           </div>
-          <p className="text-xs text-muted-foreground mt-1">
+          <p className="text-xs text-muted-foreground">
             {t('dashboard.accumulated_cash_in')}
           </p>
-          <div className="mt-3 text-xs font-medium text-blue-600 bg-blue-50 inline-block px-2 py-1 rounded">
-            {t('dashboard.receivable')}: ${' '}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+          <CardTitle className="text-sm font-medium">
+            {t('dashboard.receivable')} (USD)
+          </CardTitle>
+          <TrendingUp className="h-4 w-4 text-blue-600" />
+        </CardHeader>
+        <CardContent>
+          <div className="text-2xl font-bold text-blue-700">
+            ${' '}
             {financialSummary.receivableUSD.toLocaleString(undefined, {
               maximumFractionDigits: 0,
             })}
           </div>
+          <p className="text-xs text-muted-foreground">
+            Pending from customers
+          </p>
         </CardContent>
       </Card>
 
-      <Card className="shadow-sm border-l-4 border-l-orange-500">
+      <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium text-muted-foreground">
+          <CardTitle className="text-sm font-medium">
             {t('dashboard.total_outflows')}
           </CardTitle>
-          <TrendingDown className="h-4 w-4 text-orange-500" />
+          <Briefcase className="h-4 w-4 text-orange-600" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold">
+          <div className="text-2xl font-bold text-orange-700">
             ¥{' '}
             {financialSummary.paidSupplierRMB.toLocaleString(undefined, {
               maximumFractionDigits: 0,
             })}
           </div>
-          <p className="text-xs text-muted-foreground mt-1">
+          <p className="text-xs text-muted-foreground">
             {t('dashboard.suppliers_extra')}
           </p>
-          <div className="mt-3 text-xs font-medium text-orange-600 bg-orange-50 inline-block px-2 py-1 rounded">
-            {t('dashboard.total_committed')}: ¥{' '}
-            {financialSummary.committedPayableRMB.toLocaleString(undefined, {
-              maximumFractionDigits: 0,
-            })}
-          </div>
         </CardContent>
       </Card>
 
-      <Card className="shadow-sm border-l-4 border-l-green-500">
+      <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium text-muted-foreground">
+          <CardTitle className="text-sm font-medium">
             {t('dashboard.active_orders')}
           </CardTitle>
-          <div className="h-4 w-4 text-green-500 font-bold text-center leading-4">
-            #
-          </div>
+          <Activity className="h-4 w-4 text-muted-foreground" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold">{activeOrdersCount}</div>
-          <p className="text-xs text-muted-foreground mt-1">
+          <div className="text-2xl font-bold">
+            {activeOrdersCount}{' '}
+            <span className="text-sm font-normal text-muted-foreground">
+              / {totalOrdersCount}
+            </span>
+          </div>
+          <p className="text-xs text-muted-foreground">
             {t('dashboard.in_progress')}
           </p>
-          <div className="mt-3 text-xs font-medium text-green-600 bg-green-50 inline-block px-2 py-1 rounded">
-            {t('dashboard.total_registered')}: {totalOrdersCount}
-          </div>
         </CardContent>
       </Card>
     </div>
