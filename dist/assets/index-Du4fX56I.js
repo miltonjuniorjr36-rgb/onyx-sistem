@@ -58492,8 +58492,8 @@ function ExpenseForm() {
 	});
 }
 var loginSchema = object({
-	email: string().email(),
-	password: string().min(6)
+	email: string().email("Please enter a valid email address"),
+	password: string().min(1, "Password is required")
 });
 function Login() {
 	const navigate = useNavigate();
@@ -58510,17 +58510,24 @@ function Login() {
 	const onSubmit = async (values) => {
 		setIsLoading(true);
 		try {
-			const { error } = await supabase.auth.signInWithPassword({
+			const { data, error } = await supabase.auth.signInWithPassword({
 				email: values.email,
 				password: values.password
 			});
 			if (error) {
-				toast.error(error.message);
+				console.error("Auth error:", error);
+				if (error.message === "Invalid login credentials") toast.error("Invalid email or password. Please try again.");
+				else toast.error(error.message || "Failed to sign in");
+				return;
+			}
+			if (!data.session) {
+				toast.error("Unable to establish session. Please try again.");
 				return;
 			}
 			navigate(from, { replace: true });
 		} catch (error) {
-			toast.error("An unexpected error occurred");
+			console.error("Unexpected login error:", error);
+			toast.error("An unexpected error occurred. Please check your connection and try again.");
 		} finally {
 			setIsLoading(false);
 		}
@@ -58548,7 +58555,9 @@ function Login() {
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Email" }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									placeholder: "name@example.com",
-									...field
+									...field,
+									disabled: isLoading,
+									autoComplete: "email"
 								}) }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
 							] })
@@ -58561,7 +58570,9 @@ function Login() {
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 									type: "password",
 									placeholder: "••••••••",
-									...field
+									...field,
+									disabled: isLoading,
+									autoComplete: "current-password"
 								}) }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
 							] })
@@ -58953,4 +58964,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { chil
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-CMBf0qU6.js.map
+//# sourceMappingURL=index-Du4fX56I.js.map

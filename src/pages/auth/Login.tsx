@@ -25,8 +25,8 @@ import { toast } from 'sonner'
 import { Loader2 } from 'lucide-react'
 
 const loginSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(6),
+  email: z.string().email('Please enter a valid email address'),
+  password: z.string().min(1, 'Password is required'),
 })
 
 export default function Login() {
@@ -46,19 +46,32 @@ export default function Login() {
   const onSubmit = async (values: z.infer<typeof loginSchema>) => {
     setIsLoading(true)
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await supabase.auth.signInWithPassword({
         email: values.email,
         password: values.password,
       })
 
       if (error) {
-        toast.error(error.message)
+        console.error('Auth error:', error)
+        if (error.message === 'Invalid login credentials') {
+          toast.error('Invalid email or password. Please try again.')
+        } else {
+          toast.error(error.message || 'Failed to sign in')
+        }
+        return
+      }
+
+      if (!data.session) {
+        toast.error('Unable to establish session. Please try again.')
         return
       }
 
       navigate(from, { replace: true })
     } catch (error) {
-      toast.error('An unexpected error occurred')
+      console.error('Unexpected login error:', error)
+      toast.error(
+        'An unexpected error occurred. Please check your connection and try again.',
+      )
     } finally {
       setIsLoading(false)
     }
@@ -83,7 +96,12 @@ export default function Login() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="name@example.com" {...field} />
+                      <Input
+                        placeholder="name@example.com"
+                        {...field}
+                        disabled={isLoading}
+                        autoComplete="email"
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -100,6 +118,8 @@ export default function Login() {
                         type="password"
                         placeholder="••••••••"
                         {...field}
+                        disabled={isLoading}
+                        autoComplete="current-password"
                       />
                     </FormControl>
                     <FormMessage />
