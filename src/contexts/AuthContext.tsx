@@ -75,8 +75,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setSession(session)
         setUser(session?.user ?? null)
 
-        // If no session, we can stop loading immediately
-        if (!session) {
+        if (session) {
+          // Ensure loading state is active while we fetch the profile
+          setIsLoading(true)
+        } else {
+          // Clear state immediately on logout/no session
           setProfile(null)
           setPermissions([])
           setIsLoading(false)
@@ -91,6 +94,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setUser(session?.user ?? null)
         if (!session) {
           setIsLoading(false)
+        } else {
+          // If session exists, we ensure loading is true until profile is fetched
+          setIsLoading(true)
         }
       }
     })
@@ -107,6 +113,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     async function loadProfile() {
       if (user) {
+        // Double check loading state is true
+        setIsLoading(true)
         await fetchProfileAndPermissions(user)
       }
       if (mounted) setIsLoading(false)
@@ -125,17 +133,24 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }
 
   const signOut = async () => {
-    await supabase.auth.signOut()
-    setProfile(null)
-    setPermissions([])
-    setUser(null)
-    setSession(null)
-    setIsLoading(false)
+    try {
+      await supabase.auth.signOut()
+    } catch (error) {
+      console.error('Error signing out:', error)
+    } finally {
+      setProfile(null)
+      setPermissions([])
+      setUser(null)
+      setSession(null)
+      setIsLoading(false)
+    }
   }
 
   const refreshProfile = async () => {
     if (user) {
+      setIsLoading(true)
       await fetchProfileAndPermissions(user)
+      setIsLoading(false)
     }
   }
 

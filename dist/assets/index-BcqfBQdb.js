@@ -34299,7 +34299,8 @@ const AuthProvider = ({ children }) => {
 			if (mounted) {
 				setSession(session$1);
 				setUser(session$1?.user ?? null);
-				if (!session$1) {
+				if (session$1) setIsLoading(true);
+				else {
 					setProfile(null);
 					setPermissions([]);
 					setIsLoading(false);
@@ -34311,6 +34312,7 @@ const AuthProvider = ({ children }) => {
 				setSession(session$1);
 				setUser(session$1?.user ?? null);
 				if (!session$1) setIsLoading(false);
+				else setIsLoading(true);
 			}
 		});
 		return () => {
@@ -34321,7 +34323,10 @@ const AuthProvider = ({ children }) => {
 	(0, import_react.useEffect)(() => {
 		let mounted = true;
 		async function loadProfile() {
-			if (user) await fetchProfileAndPermissions(user);
+			if (user) {
+				setIsLoading(true);
+				await fetchProfileAndPermissions(user);
+			}
 			if (mounted) setIsLoading(false);
 		}
 		loadProfile();
@@ -34334,15 +34339,24 @@ const AuthProvider = ({ children }) => {
 		return permissions.includes(permission);
 	};
 	const signOut = async () => {
-		await supabase.auth.signOut();
-		setProfile(null);
-		setPermissions([]);
-		setUser(null);
-		setSession(null);
-		setIsLoading(false);
+		try {
+			await supabase.auth.signOut();
+		} catch (error) {
+			console.error("Error signing out:", error);
+		} finally {
+			setProfile(null);
+			setPermissions([]);
+			setUser(null);
+			setSession(null);
+			setIsLoading(false);
+		}
 	};
 	const refreshProfile = async () => {
-		if (user) await fetchProfileAndPermissions(user);
+		if (user) {
+			setIsLoading(true);
+			await fetchProfileAndPermissions(user);
+			setIsLoading(false);
+		}
 	};
 	const value = {
 		user,
@@ -58534,14 +58548,15 @@ var loginSchema = object({
 function Login() {
 	const navigate = useNavigate();
 	const location = useLocation();
-	const { session, user } = useAuth();
+	const { session, user, isLoading: authLoading } = useAuth();
 	const [isLoading, setIsLoading] = (0, import_react.useState)(false);
 	const from = location.state?.from?.pathname || "/";
 	(0, import_react.useEffect)(() => {
-		if (session && user) navigate(from, { replace: true });
+		if (!authLoading && session && user) navigate(from, { replace: true });
 	}, [
 		session,
 		user,
+		authLoading,
 		navigate,
 		from
 	]);
@@ -58563,10 +58578,11 @@ function Login() {
 	const onSubmit = async (values) => {
 		setIsLoading(true);
 		const normalizedEmail = values.email.toLowerCase().trim();
+		const password = values.password;
 		try {
 			const { data, error } = await supabase.auth.signInWithPassword({
 				email: normalizedEmail,
-				password: values.password
+				password
 			});
 			if (error) {
 				console.error("Auth error:", error);
@@ -58574,9 +58590,10 @@ function Login() {
 				let detailedError = error.message;
 				if (error.message === "Invalid login credentials") {
 					errorMessage = "Invalid email or password";
-					detailedError = await checkUserExists(normalizedEmail) ? "User profile exists, but credentials failed (Wrong Password)" : "User profile not found or not accessible (User might not exist)";
+					detailedError = await checkUserExists(normalizedEmail) ? "User profile exists, but credentials failed (Wrong Password or Provider)" : "User profile not found or not accessible";
 				} else if (error.message.includes("Email not confirmed")) errorMessage = "Please confirm your email address before signing in.";
 				else if (error.message.includes("Too many requests")) errorMessage = "Too many failed attempts. Please try again later.";
+				else if (error.message.includes("fetch") || error.message.includes("network")) errorMessage = "Network error. Please check your internet connection.";
 				toast.error(errorMessage);
 				await logService.logAuthEvent("Login Failed", `Failed login attempt: ${detailedError}`, normalizedEmail);
 				return;
@@ -58586,7 +58603,7 @@ function Login() {
 				return;
 			}
 			await logService.logAuthEvent("Login Success", "User successfully logged in", normalizedEmail);
-			navigate(from, { replace: true });
+			toast.success("Welcome back!");
 		} catch (error) {
 			console.error("Unexpected login error:", error);
 			toast.error("An unexpected error occurred. Please check your connection and try again.");
@@ -58620,7 +58637,8 @@ function Login() {
 									...field,
 									disabled: isLoading,
 									autoComplete: "email",
-									type: "email"
+									type: "email",
+									onChange: (e) => field.onChange(e.target.value.toLowerCase().trim())
 								}) }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
 							] })
@@ -59032,4 +59050,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { chil
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-BPWb5EYN.js.map
+//# sourceMappingURL=index-BcqfBQdb.js.map
