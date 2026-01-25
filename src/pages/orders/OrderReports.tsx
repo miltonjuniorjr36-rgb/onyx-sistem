@@ -6,9 +6,11 @@ import {
   isWithinInterval,
   parseISO,
   isValid,
+  startOfDay,
+  endOfDay,
 } from 'date-fns'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { CalendarIcon, Download } from 'lucide-react'
+import { CalendarIcon, Download, Filter } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
@@ -30,127 +32,143 @@ import {
   OrderReportItem,
 } from '@/components/orders/OrderReportTable'
 import useOrderStore from '@/stores/orderStore'
-import { Currency } from '@/types'
 import { DateRange } from 'react-day-picker'
+import { Separator } from '@/components/ui/separator'
+
+type ReportMode = 'month' | 'range'
 
 export default function OrderReports() {
   const { orders } = useOrderStore()
   const { t, locale } = useLanguage()
 
   // State
-  const [currency, setCurrency] = useState<Currency>('RMB')
+  const [mode, setMode] = useState<ReportMode>('month')
+
+  // Date Range State
   const [dateRange, setDateRange] = useState<DateRange | undefined>({
     from: startOfMonth(new Date()),
     to: endOfMonth(new Date()),
   })
 
+  // Month/Year State
+  const [selectedMonth, setSelectedMonth] = useState<string>(
+    new Date().getMonth().toString(),
+  )
+  const [selectedYear, setSelectedYear] = useState<string>(
+    new Date().getFullYear().toString(),
+  )
+
+  // Generate Year Options (Current - 4 to Current + 1)
+  const currentYear = new Date().getFullYear()
+  const years = Array.from({ length: 6 }, (_, i) => currentYear - 4 + i)
+  const months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ]
+
   // Calculations
   const processedData = useMemo(() => {
-    if (!dateRange?.from || !dateRange?.to) {
-      return {
-        stats: { count: 0, moneyIn: 0, costs: 0, profit: 0 },
-        items: [],
-      }
+    let rangeStart: Date
+    let rangeEnd: Date
+
+    if (mode === 'month') {
+      const y = parseInt(selectedYear)
+      const m = parseInt(selectedMonth)
+      rangeStart = startOfMonth(new Date(y, m))
+      rangeEnd = endOfMonth(new Date(y, m))
+    } else {
+      if (!dateRange?.from)
+        return {
+          stats: { count: 0, moneyIn: 0, costs: 0, profit: 0 },
+          items: [],
+        }
+      rangeStart = startOfDay(dateRange.from)
+      rangeEnd = endOfDay(dateRange.to || dateRange.from)
     }
 
-    const interval = { start: dateRange.from, end: dateRange.to }
+    const interval = { start: rangeStart, end: rangeEnd }
     let count = 0
     let totalMoneyIn = 0
     let totalCosts = 0
     const items: OrderReportItem[] = []
 
-    const convert = (
+    const convertToRMB = (
       amount: number,
-      fromCurrency: Currency,
+      currency: string,
       rate?: number,
     ): number => {
-      if (fromCurrency === currency) return amount
-      // Conversion logic
+      if (currency === 'RMB') return amount
+      // Default rate 7.2 if not provided
       const r = rate || 7.2
-      if (currency === 'RMB' && fromCurrency === 'USD') return amount * r
-      if (currency === 'USD' && fromCurrency === 'RMB') return amount / r
+      if (currency === 'USD') return amount * r
       return amount
     }
 
     orders.forEach((order) => {
-      let orderMoneyIn = 0
-      let orderSupplierCosts = 0
-      let orderFobCost = 0
-      let orderExtraCosts = 0
-      let hasActivity = false
+      // 1. Filter by Order Date
+      if (!order.order_date) return
+      const orderDate = parseISO(order.order_date)
+      if (!isValid(orderDate) || !isWithinInterval(orderDate, interval)) return
 
-      // 1. Check if Order Created in Period (for Count and FOB)
-      const orderDate = order.order_date ? parseISO(order.order_date) : null
-      const isCreatedInPeriod =
-        orderDate && isValid(orderDate) && isWithinInterval(orderDate, interval)
+      count++
 
-      if (isCreatedInPeriod) {
-        count++
-        // Include FOB Cost if order created in period
-        if (order.fob_cost) {
-          orderFobCost = convert(order.fob_cost, order.fob_currency || 'RMB')
-          hasActivity = true
-        }
-      }
-
-      // 2. Customer Payments (Money In) - Based on Payment Date
+      // 2. Calculate Money In (RMB)
+      let moneyInRMB = 0
       order.customer_payments.forEach((p) => {
-        if (!p.date) return
-        const pDate = parseISO(p.date)
-        if (isValid(pDate) && isWithinInterval(pDate, interval)) {
-          // Use applied_amount to avoid inflating with excess/credit
-          const val = p.applied_amount ?? p.amount
-          orderMoneyIn += convert(val, p.currency, p.exchange_rate)
-          hasActivity = true
-        }
+        // Use applied_amount to avoid credits/excess
+        // Fallback to amount if applied_amount is missing (legacy)
+        const val = p.applied_amount ?? p.amount
+        moneyInRMB += convertToRMB(val, p.currency, p.exchange_rate)
       })
 
-      // 3. Supplier Payments (Order Costs) - Based on Payment Date
+      // 3. Calculate Costs (RMB)
+      let costsRMB = 0
+
+      // Suppliers
       order.suppliers.forEach((s) => {
+        // Payments
         s.payments.forEach((p) => {
-          if (!p.date) return
-          const pDate = parseISO(p.date)
-          if (isValid(pDate) && isWithinInterval(pDate, interval)) {
-            // Supplier payments usually don't have exchange_rate stored on payment level in types,
-            // but if they do we use it. If not, use defaults.
-            // Looking at types: Payment interface HAS exchange_rate.
-            orderSupplierCosts += convert(p.amount, p.currency, p.exchange_rate)
-            hasActivity = true
-          }
+          costsRMB += convertToRMB(p.amount, p.currency, p.exchange_rate)
         })
-
-        // 4. Extra Costs - Based on Date
+        // Extra Costs
         s.extra_costs.forEach((c) => {
-          if (!c.date) return
-          const cDate = parseISO(c.date)
-          if (isValid(cDate) && isWithinInterval(cDate, interval)) {
-            orderExtraCosts += convert(c.amount, c.currency)
-            hasActivity = true
-          }
+          costsRMB += convertToRMB(c.amount, c.currency) // Extra costs usually don't have exchange rate stored, assume 7.2 default if USD
         })
       })
 
-      if (hasActivity) {
-        const totalOrderCosts =
-          orderSupplierCosts + orderFobCost + orderExtraCosts
-        const profit = orderMoneyIn - totalOrderCosts
-
-        items.push({
-          orderId: order.id,
-          internalId: order.internal_id,
-          customerName: order.customer_name || 'Unknown',
-          orderDate: order.order_date,
-          moneyIn: orderMoneyIn,
-          supplierCosts: orderSupplierCosts,
-          fobCost: orderFobCost,
-          extraCosts: orderExtraCosts,
-          totalCosts: totalOrderCosts,
-          profit,
-        })
-
-        totalMoneyIn += orderMoneyIn
-        totalCosts += totalOrderCosts
+      // FOB Cost
+      if (order.fob_cost) {
+        costsRMB += convertToRMB(order.fob_cost, order.fob_currency || 'RMB')
       }
+
+      const profitRMB = moneyInRMB - costsRMB
+
+      items.push({
+        id: order.id,
+        internalId: order.internal_id,
+        invoiceNo: order.invoice_no,
+        customerName: order.customer_name || 'Unknown',
+        orderDate: order.order_date,
+        orderCurrency: order.currency,
+        orderTotalValue: order.total_value,
+        moneyInRMB,
+        costsRMB,
+        profitRMB,
+        status: order.status,
+      })
+
+      totalMoneyIn += moneyInRMB
+      totalCosts += costsRMB
     })
 
     return {
@@ -164,28 +182,36 @@ export default function OrderReports() {
         (b.orderDate || '').localeCompare(a.orderDate || ''),
       ),
     }
-  }, [orders, dateRange, currency])
+  }, [orders, mode, dateRange, selectedMonth, selectedYear])
 
   const handleExport = () => {
-    // Basic CSV export of current view
     if (processedData.items.length === 0) return
+
     const csvContent = [
       [
-        'Order ID',
+        'Internal ID',
+        'Invoice No',
         'Customer',
         'Date',
-        `Money In (${currency})`,
-        `Costs (${currency})`,
-        `Profit (${currency})`,
+        'Currency',
+        'Total Value',
+        'Received (RMB)',
+        'Costs (RMB)',
+        'Profit (RMB)',
+        'Status',
       ].join(','),
       ...processedData.items.map((item) =>
         [
           item.internalId,
+          item.invoiceNo,
           `"${item.customerName}"`,
           item.orderDate,
-          item.moneyIn.toFixed(2),
-          item.totalCosts.toFixed(2),
-          item.profit.toFixed(2),
+          item.orderCurrency,
+          item.orderTotalValue.toFixed(2),
+          item.moneyInRMB.toFixed(2),
+          item.costsRMB.toFixed(2),
+          item.profitRMB.toFixed(2),
+          item.status,
         ].join(','),
       ),
     ].join('\n')
@@ -196,7 +222,7 @@ export default function OrderReports() {
     link.href = url
     link.setAttribute(
       'download',
-      `financial_report_${currency}_${format(new Date(), 'yyyy-MM-dd')}.csv`,
+      `financial_report_${format(new Date(), 'yyyy-MM-dd')}.csv`,
     )
     document.body.appendChild(link)
     link.click()
@@ -208,11 +234,11 @@ export default function OrderReports() {
       <div className="flex flex-col gap-6">
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900">
               Financial Reports
             </h1>
             <p className="text-muted-foreground mt-1">
-              Analyze cash flow and profitability based on real payments.
+              Consolidated financial overview and profitability analysis (RMB).
             </p>
           </div>
           <Button variant="outline" className="gap-2" onClick={handleExport}>
@@ -220,67 +246,124 @@ export default function OrderReports() {
           </Button>
         </div>
 
-        <div className="p-4 bg-card border rounded-lg shadow-sm flex flex-col sm:flex-row gap-4 items-end sm:items-center">
-          {/* Date Picker */}
-          <div className="grid gap-2 flex-1 w-full sm:w-auto">
-            <label className="text-xs font-medium text-muted-foreground uppercase">
-              Date Period
+        {/* Filter Bar */}
+        <div className="bg-white p-4 border rounded-lg shadow-sm flex flex-col md:flex-row gap-6 items-end md:items-center">
+          {/* Mode Selection */}
+          <div className="w-full md:w-auto flex flex-col gap-2">
+            <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              Period Mode
             </label>
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  id="date"
-                  variant={'outline'}
-                  className={cn(
-                    'w-full justify-start text-left font-normal',
-                    !dateRange && 'text-muted-foreground',
-                  )}
-                >
-                  <CalendarIcon className="mr-2 h-4 w-4" />
-                  {dateRange?.from ? (
-                    dateRange.to ? (
-                      <>
-                        {format(dateRange.from, 'LLL dd, y')} -{' '}
-                        {format(dateRange.to, 'LLL dd, y')}
-                      </>
-                    ) : (
-                      format(dateRange.from, 'LLL dd, y')
-                    )
-                  ) : (
-                    <span>Pick a date</span>
-                  )}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
-                <Calendar
-                  initialFocus
-                  mode="range"
-                  defaultMonth={dateRange?.from}
-                  selected={dateRange}
-                  onSelect={setDateRange}
-                  numberOfMonths={2}
-                />
-              </PopoverContent>
-            </Popover>
+            <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-md">
+              <Button
+                variant={mode === 'month' ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setMode('month')}
+                className="flex-1"
+              >
+                Month / Year
+              </Button>
+              <Button
+                variant={mode === 'range' ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setMode('range')}
+                className="flex-1"
+              >
+                Date Range
+              </Button>
+            </div>
           </div>
 
-          {/* Currency Selector */}
-          <div className="grid gap-2 w-full sm:w-[200px]">
-            <label className="text-xs font-medium text-muted-foreground uppercase">
-              Report Currency
-            </label>
-            <Select
-              value={currency}
-              onValueChange={(v) => setCurrency(v as Currency)}
-            >
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="RMB">RMB (¥)</SelectItem>
-                <SelectItem value="USD">USD ($)</SelectItem>
-              </SelectContent>
-            </Select>
+          <Separator orientation="vertical" className="hidden md:block h-10" />
+
+          {/* Controls based on Mode */}
+          {mode === 'month' ? (
+            <div className="flex gap-4 w-full md:w-auto">
+              <div className="flex flex-col gap-2 w-full md:w-[180px]">
+                <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  Month
+                </label>
+                <Select value={selectedMonth} onValueChange={setSelectedMonth}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {months.map((m, i) => (
+                      <SelectItem key={i} value={i.toString()}>
+                        {m}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex flex-col gap-2 w-full md:w-[120px]">
+                <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  Year
+                </label>
+                <Select value={selectedYear} onValueChange={setSelectedYear}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {years.map((y) => (
+                      <SelectItem key={y} value={y.toString()}>
+                        {y}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2 w-full md:w-auto flex-1">
+              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                Select Range
+              </label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    id="date"
+                    variant={'outline'}
+                    className={cn(
+                      'w-full md:w-[300px] justify-start text-left font-normal',
+                      !dateRange && 'text-muted-foreground',
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {dateRange?.from ? (
+                      dateRange.to ? (
+                        <>
+                          {format(dateRange.from, 'LLL dd, y')} -{' '}
+                          {format(dateRange.to, 'LLL dd, y')}
+                        </>
+                      ) : (
+                        format(dateRange.from, 'LLL dd, y')
+                      )
+                    ) : (
+                      <span>Pick a date range</span>
+                    )}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    initialFocus
+                    mode="range"
+                    defaultMonth={dateRange?.from}
+                    selected={dateRange}
+                    onSelect={setDateRange}
+                    numberOfMonths={2}
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+          )}
+
+          <div className="hidden md:flex flex-1 justify-end items-center">
+            <div className="flex items-center gap-2 text-sm text-slate-500">
+              <Filter className="w-4 h-4" />
+              <span>
+                Filtering by <strong>Order Date</strong>
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -290,10 +373,9 @@ export default function OrderReports() {
         moneyIn={processedData.stats.moneyIn}
         costs={processedData.stats.costs}
         profit={processedData.stats.profit}
-        currency={currency}
       />
 
-      <OrderReportTable data={processedData.items} currency={currency} />
+      <OrderReportTable data={processedData.items} />
     </div>
   )
 }

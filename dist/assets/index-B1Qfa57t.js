@@ -24553,14 +24553,14 @@ function isValidOrientation(orientation) {
 	return ORIENTATIONS.includes(orientation);
 }
 var Root$5 = Separator$3;
-var Separator$2 = import_react.forwardRef(({ className, orientation = "horizontal", decorative = true, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$5, {
+var Separator = import_react.forwardRef(({ className, orientation = "horizontal", decorative = true, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$5, {
 	ref,
 	decorative,
 	orientation,
 	className: cn("shrink-0 bg-border", orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]", className),
 	...props
 }));
-Separator$2.displayName = Root$5.displayName;
+Separator.displayName = Root$5.displayName;
 var AUTOFOCUS_ON_MOUNT = "focusScope.autoFocusOnMount";
 var AUTOFOCUS_ON_UNMOUNT = "focusScope.autoFocusOnUnmount";
 var EVENT_OPTIONS$1 = {
@@ -26017,7 +26017,7 @@ var SidebarFooter = import_react.forwardRef(({ className, ...props }, ref) => {
 });
 SidebarFooter.displayName = "SidebarFooter";
 var SidebarSeparator = import_react.forwardRef(({ className, ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Separator$2, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Separator, {
 		ref,
 		"data-sidebar": "separator",
 		className: cn("mx-2 w-auto bg-sidebar-border", className),
@@ -38176,7 +38176,7 @@ var CheckboxItem = MenuCheckboxItem;
 var RadioGroup = MenuRadioGroup;
 var RadioItem = MenuRadioItem;
 var ItemIndicator$1 = MenuItemIndicator;
-var Separator$1 = MenuSeparator;
+var Separator$2 = MenuSeparator;
 var Arrow2 = MenuArrow;
 var SubTrigger = MenuSubTrigger;
 var SubContent = MenuSubContent;
@@ -38378,7 +38378,7 @@ var SEPARATOR_NAME$1 = "DropdownMenuSeparator";
 var DropdownMenuSeparator$1 = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeDropdownMenu, ...separatorProps } = props;
 	const menuScope = useMenuScope(__scopeDropdownMenu);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Separator$1, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Separator$2, {
 		...menuScope,
 		...separatorProps,
 		ref: forwardedRef
@@ -43933,7 +43933,7 @@ var ItemText = SelectItemText;
 var ItemIndicator = SelectItemIndicator;
 var ScrollUpButton = SelectScrollUpButton$1;
 var ScrollDownButton = SelectScrollDownButton$1;
-var Separator = SelectSeparator$1;
+var Separator$1 = SelectSeparator$1;
 var Select = Root2$3;
 var SelectValue = Value;
 var SelectTrigger = import_react.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Trigger$2, {
@@ -43991,12 +43991,12 @@ var SelectItem = import_react.forwardRef(({ className, children, ...props }, ref
 	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ItemText, { children })]
 }));
 SelectItem.displayName = Item$1.displayName;
-var SelectSeparator = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Separator, {
+var SelectSeparator = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Separator$1, {
 	ref,
 	className: cn("-mx-1 my-1 h-px bg-muted", className),
 	...props
 }));
-SelectSeparator.displayName = Separator.displayName;
+SelectSeparator.displayName = Separator$1.displayName;
 var U = 1, Y$1 = .9, H = .8, J = .17, p = .1, u = .999, $ = .9999;
 var k$1 = .99, m = /[\\\/_+.#"@\[\(\{&]/, B$1 = /[\\\/_+.#"@\[\(\{&]/g, K$1 = /[\s-]/, X$1 = /[\s-]/g;
 function G(_$1, C, h, P$1, A, f, O$1) {
@@ -53016,309 +53016,347 @@ function OrderForm() {
 		})]
 	});
 }
-function OrderReportStats({ count: count$3, moneyIn, costs, profit, currency }) {
-	const { t: t$1 } = useLanguage();
-	const symbol = currency === "USD" ? "$" : "¥";
+function OrderReportStats({ count: count$3, moneyIn, costs, profit }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "grid gap-4 md:grid-cols-2 lg:grid-cols-4",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				className: "bg-slate-50/80 border-slate-200",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-					className: "flex flex-row items-center justify-between space-y-0 pb-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-						className: "text-sm font-medium text-slate-700 uppercase tracking-wider",
-						children: t$1("reports.total_orders")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShoppingCart, { className: "h-4 w-4 text-slate-500" })]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "text-2xl font-bold text-slate-800",
-					children: count$3
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-xs text-muted-foreground mt-1",
-					children: "Orders created in period"
-				})] })]
+				className: "bg-white border-slate-200 shadow-sm relative overflow-hidden",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "absolute top-0 right-0 p-4 opacity-10",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShoppingCart, { className: "w-16 h-16" })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+						className: "flex flex-row items-center justify-between space-y-0 pb-2",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+							className: "text-sm font-medium text-slate-600 uppercase tracking-wider",
+							children: "Total Orders"
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-3xl font-bold text-slate-900",
+						children: count$3
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: "Orders created in period"
+					})] })
+				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				className: "bg-blue-50/50 border-blue-100",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-					className: "flex flex-row items-center justify-between space-y-0 pb-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardTitle, {
-						className: "text-sm font-medium text-blue-800 uppercase tracking-wider",
-						children: [
-							"Total Money In (",
-							currency,
-							")"
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowDownToLine, { className: "h-4 w-4 text-blue-600" })]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "text-2xl font-bold text-blue-900",
-					children: [
-						symbol,
-						" ",
-						moneyIn.toLocaleString(void 0, { maximumFractionDigits: 2 })
-					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-xs text-muted-foreground mt-1",
-					children: "Actual payments received"
-				})] })]
+				className: "bg-white border-slate-200 shadow-sm relative overflow-hidden",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "absolute top-0 right-0 p-4 opacity-10",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowDownToLine, { className: "w-16 h-16 text-blue-600" })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+						className: "flex flex-row items-center justify-between space-y-0 pb-2",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+							className: "text-sm font-medium text-slate-600 uppercase tracking-wider",
+							children: "Total Received (RMB)"
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-3xl font-bold text-blue-600",
+						children: ["¥ ", moneyIn.toLocaleString(void 0, { maximumFractionDigits: 2 })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: "Actual payments applied"
+					})] })
+				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				className: "bg-orange-50/50 border-orange-100",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-					className: "flex flex-row items-center justify-between space-y-0 pb-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardTitle, {
-						className: "text-sm font-medium text-orange-800 uppercase tracking-wider",
-						children: [
-							"Total Order Costs (",
-							currency,
-							")"
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpFromLine, { className: "h-4 w-4 text-orange-600" })]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "text-2xl font-bold text-orange-900",
-					children: [
-						symbol,
-						" ",
-						costs.toLocaleString(void 0, { maximumFractionDigits: 2 })
-					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-xs text-muted-foreground mt-1",
-					children: "Suppliers + FOB + Extra"
-				})] })]
+				className: "bg-white border-slate-200 shadow-sm relative overflow-hidden",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "absolute top-0 right-0 p-4 opacity-10",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpFromLine, { className: "w-16 h-16 text-orange-600" })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+						className: "flex flex-row items-center justify-between space-y-0 pb-2",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+							className: "text-sm font-medium text-slate-600 uppercase tracking-wider",
+							children: "Total Costs (RMB)"
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-3xl font-bold text-orange-600",
+						children: ["¥ ", costs.toLocaleString(void 0, { maximumFractionDigits: 2 })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: "Suppliers + FOB + Extra"
+					})] })
+				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				className: cn("border-l-4", profit >= 0 ? "border-l-green-500 bg-green-50/50 border-green-100" : "border-l-red-500 bg-red-50/50 border-red-100"),
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-					className: "flex flex-row items-center justify-between space-y-0 pb-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardTitle, {
-						className: cn("text-sm font-medium uppercase tracking-wider", profit >= 0 ? "text-green-800" : "text-red-800"),
-						children: [
-							"Net Profit (",
-							currency,
-							")"
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wallet, { className: cn("h-4 w-4", profit >= 0 ? "text-green-600" : "text-red-600") })]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: cn("text-2xl font-bold", profit >= 0 ? "text-green-900" : "text-red-900"),
-					children: [
-						symbol,
-						" ",
-						profit.toLocaleString(void 0, { maximumFractionDigits: 2 })
-					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-xs text-muted-foreground mt-1",
-					children: [
-						"Margin: ",
-						moneyIn > 0 ? (profit / moneyIn * 100).toFixed(1) : 0,
-						"%"
-					]
-				})] })]
+				className: "bg-white border-slate-200 shadow-sm relative overflow-hidden",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "absolute top-0 right-0 p-4 opacity-10",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wallet, { className: cn("w-16 h-16", profit >= 0 ? "text-green-600" : "text-red-600") })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+						className: "flex flex-row items-center justify-between space-y-0 pb-2",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+							className: "text-sm font-medium text-slate-600 uppercase tracking-wider",
+							children: "Total Real Profit (RMB)"
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: cn("text-3xl font-bold", profit >= 0 ? "text-green-600" : "text-red-600"),
+						children: ["¥ ", profit.toLocaleString(void 0, { maximumFractionDigits: 2 })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-muted-foreground mt-1",
+						children: "Received - Costs"
+					})] })
+				]
 			})
 		]
 	});
 }
-function OrderReportTable({ data, currency }) {
-	const symbol = currency === "USD" ? "$" : "¥";
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, { children: "Detailed Transaction Breakdown" }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Order" }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Date" }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
-			className: "text-right",
-			children: [
-				"Total Money In (",
-				currency,
-				")"
-			]
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
-			className: "text-right",
-			children: [
-				"Supplier Payments (",
-				currency,
-				")"
-			]
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
-			className: "text-right",
-			children: [
-				"FOB Cost (",
-				currency,
-				")"
-			]
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
-			className: "text-right",
-			children: [
-				"Extra Costs (",
-				currency,
-				")"
-			]
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableHead, {
-			className: "text-right",
-			children: [
-				"Net Profit (",
-				currency,
-				")"
-			]
-		})
-	] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: data.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-		colSpan: 7,
-		className: "text-center h-24 text-muted-foreground",
-		children: "No orders found for the selected period."
-	}) }) : data.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "flex flex-col",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: "font-medium",
-				children: item.internalId
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: "text-xs text-muted-foreground",
-				children: item.customerName
-			})]
-		}) }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-			className: "text-xs",
-			children: item.orderDate || "-"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-			className: "text-right font-mono font-medium text-blue-700",
-			children: [
-				symbol,
-				" ",
-				item.moneyIn.toLocaleString(void 0, { maximumFractionDigits: 2 })
-			]
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-			className: "text-right font-mono text-muted-foreground",
-			children: [
-				symbol,
-				" ",
-				item.supplierCosts.toLocaleString(void 0, { maximumFractionDigits: 2 })
-			]
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-			className: "text-right font-mono text-muted-foreground",
-			children: [
-				symbol,
-				" ",
-				item.fobCost.toLocaleString(void 0, { maximumFractionDigits: 2 })
-			]
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-			className: "text-right font-mono text-muted-foreground",
-			children: [
-				symbol,
-				" ",
-				item.extraCosts.toLocaleString(void 0, { maximumFractionDigits: 2 })
-			]
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-			className: "text-right font-mono",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Badge, {
-				variant: "outline",
-				className: item.profit >= 0 ? "bg-green-50 text-green-700 border-green-200" : "bg-red-50 text-red-700 border-red-200",
-				children: [
-					symbol,
-					" ",
-					item.profit.toLocaleString(void 0, { maximumFractionDigits: 2 })
-				]
+function OrderReportTable({ data }) {
+	const formatDate$1 = (dateString) => {
+		if (!dateString) return "-";
+		const date$2 = parseISO(dateString);
+		return isValid(date$2) ? format(date$2, "MMM dd, yyyy") : "-";
+	};
+	const formatCurrency = (amount, currency) => {
+		return `${currency === "USD" ? "$" : "¥"} ${amount.toLocaleString(void 0, {
+			minimumFractionDigits: 2,
+			maximumFractionDigits: 2
+		})}`;
+	};
+	const getStatusColor = (status) => {
+		switch (status) {
+			case "Paid Total": return "bg-green-100 text-green-800 border-green-200";
+			case "Paid Partial": return "bg-blue-100 text-blue-800 border-blue-200";
+			case "Finished": return "bg-slate-100 text-slate-800 border-slate-200";
+			case "Cancelled": return "bg-red-100 text-red-800 border-red-200";
+			default: return "bg-gray-100 text-gray-800 border-gray-200";
+		}
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+		className: "border-slate-200 shadow-sm",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+			className: "bg-slate-50 border-b border-slate-100",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+				className: "text-lg font-semibold text-slate-800",
+				children: "Detailed Orders Breakdown"
 			})
-		})
-	] }, item.orderId)) })] }) })] });
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+			className: "p-0",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
+				className: "bg-slate-50 hover:bg-slate-50",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "font-semibold text-slate-600",
+						children: "Reference"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "font-semibold text-slate-600",
+						children: "Customer"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "font-semibold text-slate-600",
+						children: "Date"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-right font-semibold text-slate-600",
+						children: "Total Value"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-right font-semibold text-blue-600",
+						children: "Received (RMB)"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-right font-semibold text-orange-600",
+						children: "Costs (RMB)"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-right font-semibold text-slate-800",
+						children: "Real Profit (RMB)"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+						className: "text-center font-semibold text-slate-600",
+						children: "Status"
+					})
+				]
+			}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: data.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+				colSpan: 8,
+				className: "text-center h-32 text-muted-foreground",
+				children: "No orders found for the selected period."
+			}) }) : data.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
+				className: "hover:bg-slate-50/50",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+						className: "font-medium text-slate-700",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-col",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.internalId }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs text-muted-foreground",
+								children: item.invoiceNo
+							})]
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+						className: "text-slate-600",
+						children: item.customerName
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+						className: "text-slate-600",
+						children: formatDate$1(item.orderDate)
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+						className: "text-right font-mono text-slate-600",
+						children: formatCurrency(item.orderTotalValue, item.orderCurrency)
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+						className: "text-right font-mono text-blue-700 font-medium",
+						children: [
+							"¥",
+							" ",
+							item.moneyInRMB.toLocaleString(void 0, {
+								minimumFractionDigits: 2,
+								maximumFractionDigits: 2
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+						className: "text-right font-mono text-orange-700 font-medium",
+						children: [
+							"¥",
+							" ",
+							item.costsRMB.toLocaleString(void 0, {
+								minimumFractionDigits: 2,
+								maximumFractionDigits: 2
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+						className: "text-right font-mono",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: cn("font-bold", item.profitRMB >= 0 ? "text-green-600" : "text-red-600"),
+							children: [
+								"¥",
+								" ",
+								item.profitRMB.toLocaleString(void 0, {
+									minimumFractionDigits: 2,
+									maximumFractionDigits: 2
+								})
+							]
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+						className: "text-center",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+							variant: "outline",
+							className: cn("whitespace-nowrap", getStatusColor(item.status)),
+							children: item.status
+						})
+					})
+				]
+			}, item.id)) })] })
+		})]
+	});
 }
 function OrderReports() {
 	const { orders } = orderStore_default();
 	const { t: t$1, locale } = useLanguage();
-	const [currency, setCurrency] = (0, import_react.useState)("RMB");
+	const [mode, setMode] = (0, import_react.useState)("month");
 	const [dateRange, setDateRange] = (0, import_react.useState)({
 		from: startOfMonth(/* @__PURE__ */ new Date()),
 		to: endOfMonth(/* @__PURE__ */ new Date())
 	});
+	const [selectedMonth, setSelectedMonth] = (0, import_react.useState)((/* @__PURE__ */ new Date()).getMonth().toString());
+	const [selectedYear, setSelectedYear] = (0, import_react.useState)((/* @__PURE__ */ new Date()).getFullYear().toString());
+	const currentYear = (/* @__PURE__ */ new Date()).getFullYear();
+	const years = Array.from({ length: 6 }, (_$1, i$2) => currentYear - 4 + i$2);
+	const months = [
+		"January",
+		"February",
+		"March",
+		"April",
+		"May",
+		"June",
+		"July",
+		"August",
+		"September",
+		"October",
+		"November",
+		"December"
+	];
 	const processedData = (0, import_react.useMemo)(() => {
-		if (!dateRange?.from || !dateRange?.to) return {
-			stats: {
-				count: 0,
-				moneyIn: 0,
-				costs: 0,
-				profit: 0
-			},
-			items: []
-		};
+		let rangeStart;
+		let rangeEnd;
+		if (mode === "month") {
+			const y = parseInt(selectedYear);
+			const m$1 = parseInt(selectedMonth);
+			rangeStart = startOfMonth(new Date(y, m$1));
+			rangeEnd = endOfMonth(new Date(y, m$1));
+		} else {
+			if (!dateRange?.from) return {
+				stats: {
+					count: 0,
+					moneyIn: 0,
+					costs: 0,
+					profit: 0
+				},
+				items: []
+			};
+			rangeStart = startOfDay(dateRange.from);
+			rangeEnd = endOfDay(dateRange.to || dateRange.from);
+		}
 		const interval = {
-			start: dateRange.from,
-			end: dateRange.to
+			start: rangeStart,
+			end: rangeEnd
 		};
 		let count$3 = 0;
 		let totalMoneyIn = 0;
 		let totalCosts = 0;
 		const items = [];
-		const convert = (amount, fromCurrency, rate) => {
-			if (fromCurrency === currency) return amount;
+		const convertToRMB = (amount, currency, rate) => {
+			if (currency === "RMB") return amount;
 			const r$2 = rate || 7.2;
-			if (currency === "RMB" && fromCurrency === "USD") return amount * r$2;
-			if (currency === "USD" && fromCurrency === "RMB") return amount / r$2;
+			if (currency === "USD") return amount * r$2;
 			return amount;
 		};
 		orders.forEach((order) => {
-			let orderMoneyIn = 0;
-			let orderSupplierCosts = 0;
-			let orderFobCost = 0;
-			let orderExtraCosts = 0;
-			let hasActivity = false;
-			const orderDate = order.order_date ? parseISO(order.order_date) : null;
-			if (orderDate && isValid(orderDate) && isWithinInterval(orderDate, interval)) {
-				count$3++;
-				if (order.fob_cost) {
-					orderFobCost = convert(order.fob_cost, order.fob_currency || "RMB");
-					hasActivity = true;
-				}
-			}
+			if (!order.order_date) return;
+			const orderDate = parseISO(order.order_date);
+			if (!isValid(orderDate) || !isWithinInterval(orderDate, interval)) return;
+			count$3++;
+			let moneyInRMB = 0;
 			order.customer_payments.forEach((p$1) => {
-				if (!p$1.date) return;
-				const pDate = parseISO(p$1.date);
-				if (isValid(pDate) && isWithinInterval(pDate, interval)) {
-					const val = p$1.applied_amount ?? p$1.amount;
-					orderMoneyIn += convert(val, p$1.currency, p$1.exchange_rate);
-					hasActivity = true;
-				}
+				const val = p$1.applied_amount ?? p$1.amount;
+				moneyInRMB += convertToRMB(val, p$1.currency, p$1.exchange_rate);
 			});
+			let costsRMB = 0;
 			order.suppliers.forEach((s$2) => {
 				s$2.payments.forEach((p$1) => {
-					if (!p$1.date) return;
-					const pDate = parseISO(p$1.date);
-					if (isValid(pDate) && isWithinInterval(pDate, interval)) {
-						orderSupplierCosts += convert(p$1.amount, p$1.currency, p$1.exchange_rate);
-						hasActivity = true;
-					}
+					costsRMB += convertToRMB(p$1.amount, p$1.currency, p$1.exchange_rate);
 				});
 				s$2.extra_costs.forEach((c) => {
-					if (!c.date) return;
-					const cDate = parseISO(c.date);
-					if (isValid(cDate) && isWithinInterval(cDate, interval)) {
-						orderExtraCosts += convert(c.amount, c.currency);
-						hasActivity = true;
-					}
+					costsRMB += convertToRMB(c.amount, c.currency);
 				});
 			});
-			if (hasActivity) {
-				const totalOrderCosts = orderSupplierCosts + orderFobCost + orderExtraCosts;
-				const profit = orderMoneyIn - totalOrderCosts;
-				items.push({
-					orderId: order.id,
-					internalId: order.internal_id,
-					customerName: order.customer_name || "Unknown",
-					orderDate: order.order_date,
-					moneyIn: orderMoneyIn,
-					supplierCosts: orderSupplierCosts,
-					fobCost: orderFobCost,
-					extraCosts: orderExtraCosts,
-					totalCosts: totalOrderCosts,
-					profit
-				});
-				totalMoneyIn += orderMoneyIn;
-				totalCosts += totalOrderCosts;
-			}
+			if (order.fob_cost) costsRMB += convertToRMB(order.fob_cost, order.fob_currency || "RMB");
+			const profitRMB = moneyInRMB - costsRMB;
+			items.push({
+				id: order.id,
+				internalId: order.internal_id,
+				invoiceNo: order.invoice_no,
+				customerName: order.customer_name || "Unknown",
+				orderDate: order.order_date,
+				orderCurrency: order.currency,
+				orderTotalValue: order.total_value,
+				moneyInRMB,
+				costsRMB,
+				profitRMB,
+				status: order.status
+			});
+			totalMoneyIn += moneyInRMB;
+			totalCosts += costsRMB;
 		});
 		return {
 			stats: {
@@ -53331,31 +53369,41 @@ function OrderReports() {
 		};
 	}, [
 		orders,
+		mode,
 		dateRange,
-		currency
+		selectedMonth,
+		selectedYear
 	]);
 	const handleExport = () => {
 		if (processedData.items.length === 0) return;
 		const csvContent = [[
-			"Order ID",
+			"Internal ID",
+			"Invoice No",
 			"Customer",
 			"Date",
-			`Money In (${currency})`,
-			`Costs (${currency})`,
-			`Profit (${currency})`
+			"Currency",
+			"Total Value",
+			"Received (RMB)",
+			"Costs (RMB)",
+			"Profit (RMB)",
+			"Status"
 		].join(","), ...processedData.items.map((item) => [
 			item.internalId,
+			item.invoiceNo,
 			`"${item.customerName}"`,
 			item.orderDate,
-			item.moneyIn.toFixed(2),
-			item.totalCosts.toFixed(2),
-			item.profit.toFixed(2)
+			item.orderCurrency,
+			item.orderTotalValue.toFixed(2),
+			item.moneyInRMB.toFixed(2),
+			item.costsRMB.toFixed(2),
+			item.profitRMB.toFixed(2),
+			item.status
 		].join(","))].join("\n");
 		const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
 		const url = URL.createObjectURL(blob);
 		const link = document.createElement("a");
 		link.href = url;
-		link.setAttribute("download", `financial_report_${currency}_${format(/* @__PURE__ */ new Date(), "yyyy-MM-dd")}.csv`);
+		link.setAttribute("download", `financial_report_${format(/* @__PURE__ */ new Date(), "yyyy-MM-dd")}.csv`);
 		document.body.appendChild(link);
 		link.click();
 		document.body.removeChild(link);
@@ -53368,11 +53416,11 @@ function OrderReports() {
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex justify-between items-start",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-						className: "text-3xl font-bold tracking-tight",
+						className: "text-3xl font-bold tracking-tight text-slate-900",
 						children: "Financial Reports"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-muted-foreground mt-1",
-						children: "Analyze cash flow and profitability based on real payments."
+						children: "Consolidated financial overview and profitability analysis (RMB)."
 					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 						variant: "outline",
 						className: "gap-2",
@@ -53380,67 +53428,111 @@ function OrderReports() {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4" }), " Export CSV"]
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "p-4 bg-card border rounded-lg shadow-sm flex flex-col sm:flex-row gap-4 items-end sm:items-center",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid gap-2 flex-1 w-full sm:w-auto",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							className: "text-xs font-medium text-muted-foreground uppercase",
-							children: "Date Period"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popover, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverTrigger, {
-							asChild: true,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-								id: "date",
-								variant: "outline",
-								className: cn("w-full justify-start text-left font-normal", !dateRange && "text-muted-foreground"),
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "mr-2 h-4 w-4" }), dateRange?.from ? dateRange.to ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-									format(dateRange.from, "LLL dd, y"),
-									" -",
-									" ",
-									format(dateRange.to, "LLL dd, y")
-								] }) : format(dateRange.from, "LLL dd, y") : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Pick a date" })]
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContent, {
-							className: "w-auto p-0",
-							align: "start",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar$1, {
-								initialFocus: true,
-								mode: "range",
-								defaultMonth: dateRange?.from,
-								selected: dateRange,
-								onSelect: setDateRange,
-								numberOfMonths: 2
-							})
-						})] })]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid gap-2 w-full sm:w-[200px]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							className: "text-xs font-medium text-muted-foreground uppercase",
-							children: "Report Currency"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
-							value: currency,
-							onValueChange: (v) => setCurrency(v),
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-								value: "RMB",
-								children: "RMB (¥)"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-								value: "USD",
-								children: "USD ($)"
+					className: "bg-white p-4 border rounded-lg shadow-sm flex flex-col md:flex-row gap-6 items-end md:items-center",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "w-full md:w-auto flex flex-col gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
+								children: "Period Mode"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2 bg-slate-100 p-1 rounded-md",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									variant: mode === "month" ? "default" : "ghost",
+									size: "sm",
+									onClick: () => setMode("month"),
+									className: "flex-1",
+									children: "Month / Year"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									variant: mode === "range" ? "default" : "ghost",
+									size: "sm",
+									onClick: () => setMode("range"),
+									className: "flex-1",
+									children: "Date Range"
+								})]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Separator, {
+							orientation: "vertical",
+							className: "hidden md:block h-10"
+						}),
+						mode === "month" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex gap-4 w-full md:w-auto",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-col gap-2 w-full md:w-[180px]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
+									children: "Month"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+									value: selectedMonth,
+									onValueChange: setSelectedMonth,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: months.map((m$1, i$2) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+										value: i$2.toString(),
+										children: m$1
+									}, i$2)) })]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-col gap-2 w-full md:w-[120px]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
+									children: "Year"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+									value: selectedYear,
+									onValueChange: setSelectedYear,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: years.map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+										value: y.toString(),
+										children: y
+									}, y)) })]
+								})]
+							})]
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-col gap-2 w-full md:w-auto flex-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
+								children: "Select Range"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popover, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverTrigger, {
+								asChild: true,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+									id: "date",
+									variant: "outline",
+									className: cn("w-full md:w-[300px] justify-start text-left font-normal", !dateRange && "text-muted-foreground"),
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "mr-2 h-4 w-4" }), dateRange?.from ? dateRange.to ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+										format(dateRange.from, "LLL dd, y"),
+										" -",
+										" ",
+										format(dateRange.to, "LLL dd, y")
+									] }) : format(dateRange.from, "LLL dd, y") : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Pick a date range" })]
+								})
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContent, {
+								className: "w-auto p-0",
+								align: "start",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar$1, {
+									initialFocus: true,
+									mode: "range",
+									defaultMonth: dateRange?.from,
+									selected: dateRange,
+									onSelect: setDateRange,
+									numberOfMonths: 2
+								})
 							})] })]
-						})]
-					})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "hidden md:flex flex-1 justify-end items-center",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2 text-sm text-slate-500",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Filtering by ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Order Date" })] })]
+							})
+						})
+					]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderReportStats, {
 				count: processedData.stats.count,
 				moneyIn: processedData.stats.moneyIn,
 				costs: processedData.stats.costs,
-				profit: processedData.stats.profit,
-				currency
+				profit: processedData.stats.profit
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderReportTable, {
-				data: processedData.items,
-				currency
-			})
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderReportTable, { data: processedData.items })
 		]
 	});
 }
@@ -56938,4 +57030,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-AN1YACjW.js.map
+//# sourceMappingURL=index-B1Qfa57t.js.map

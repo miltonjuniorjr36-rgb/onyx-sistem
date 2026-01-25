@@ -7,55 +7,89 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Currency } from '@/types'
 import { Badge } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
+import { format, parseISO, isValid } from 'date-fns'
 
 export interface OrderReportItem {
-  orderId: string
+  id: string
   internalId: string
+  invoiceNo: string
   customerName: string
   orderDate: string | null
-  moneyIn: number
-  supplierCosts: number
-  fobCost: number
-  extraCosts: number
-  totalCosts: number
-  profit: number
+  orderCurrency: string
+  orderTotalValue: number
+  moneyInRMB: number
+  costsRMB: number
+  profitRMB: number
+  status: string
 }
 
 interface OrderReportTableProps {
   data: OrderReportItem[]
-  currency: Currency
 }
 
-export function OrderReportTable({ data, currency }: OrderReportTableProps) {
-  const symbol = currency === 'USD' ? '$' : '¥'
+export function OrderReportTable({ data }: OrderReportTableProps) {
+  const formatDate = (dateString: string | null) => {
+    if (!dateString) return '-'
+    const date = parseISO(dateString)
+    return isValid(date) ? format(date, 'MMM dd, yyyy') : '-'
+  }
+
+  const formatCurrency = (amount: number, currency: string) => {
+    const symbol = currency === 'USD' ? '$' : '¥'
+    return `${symbol} ${amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  }
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'Paid Total':
+        return 'bg-green-100 text-green-800 border-green-200'
+      case 'Paid Partial':
+        return 'bg-blue-100 text-blue-800 border-blue-200'
+      case 'Finished':
+        return 'bg-slate-100 text-slate-800 border-slate-200'
+      case 'Cancelled':
+        return 'bg-red-100 text-red-800 border-red-200'
+      default:
+        return 'bg-gray-100 text-gray-800 border-gray-200'
+    }
+  }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Detailed Transaction Breakdown</CardTitle>
+    <Card className="border-slate-200 shadow-sm">
+      <CardHeader className="bg-slate-50 border-b border-slate-100">
+        <CardTitle className="text-lg font-semibold text-slate-800">
+          Detailed Orders Breakdown
+        </CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-0">
         <Table>
           <TableHeader>
-            <TableRow>
-              <TableHead>Order</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead className="text-right">
-                Total Money In ({currency})
+            <TableRow className="bg-slate-50 hover:bg-slate-50">
+              <TableHead className="font-semibold text-slate-600">
+                Reference
               </TableHead>
-              <TableHead className="text-right">
-                Supplier Payments ({currency})
+              <TableHead className="font-semibold text-slate-600">
+                Customer
               </TableHead>
-              <TableHead className="text-right">
-                FOB Cost ({currency})
+              <TableHead className="font-semibold text-slate-600">
+                Date
               </TableHead>
-              <TableHead className="text-right">
-                Extra Costs ({currency})
+              <TableHead className="text-right font-semibold text-slate-600">
+                Total Value
               </TableHead>
-              <TableHead className="text-right">
-                Net Profit ({currency})
+              <TableHead className="text-right font-semibold text-blue-600">
+                Received (RMB)
+              </TableHead>
+              <TableHead className="text-right font-semibold text-orange-600">
+                Costs (RMB)
+              </TableHead>
+              <TableHead className="text-right font-semibold text-slate-800">
+                Real Profit (RMB)
+              </TableHead>
+              <TableHead className="text-center font-semibold text-slate-600">
+                Status
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -63,63 +97,69 @@ export function OrderReportTable({ data, currency }: OrderReportTableProps) {
             {data.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={7}
-                  className="text-center h-24 text-muted-foreground"
+                  colSpan={8}
+                  className="text-center h-32 text-muted-foreground"
                 >
                   No orders found for the selected period.
                 </TableCell>
               </TableRow>
             ) : (
               data.map((item) => (
-                <TableRow key={item.orderId}>
-                  <TableCell>
+                <TableRow key={item.id} className="hover:bg-slate-50/50">
+                  <TableCell className="font-medium text-slate-700">
                     <div className="flex flex-col">
-                      <span className="font-medium">{item.internalId}</span>
+                      <span>{item.internalId}</span>
                       <span className="text-xs text-muted-foreground">
-                        {item.customerName}
+                        {item.invoiceNo}
                       </span>
                     </div>
                   </TableCell>
-                  <TableCell className="text-xs">
-                    {item.orderDate || '-'}
+                  <TableCell className="text-slate-600">
+                    {item.customerName}
                   </TableCell>
-                  <TableCell className="text-right font-mono font-medium text-blue-700">
-                    {symbol}{' '}
-                    {item.moneyIn.toLocaleString(undefined, {
+                  <TableCell className="text-slate-600">
+                    {formatDate(item.orderDate)}
+                  </TableCell>
+                  <TableCell className="text-right font-mono text-slate-600">
+                    {formatCurrency(item.orderTotalValue, item.orderCurrency)}
+                  </TableCell>
+                  <TableCell className="text-right font-mono text-blue-700 font-medium">
+                    ¥{' '}
+                    {item.moneyInRMB.toLocaleString(undefined, {
+                      minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
                     })}
                   </TableCell>
-                  <TableCell className="text-right font-mono text-muted-foreground">
-                    {symbol}{' '}
-                    {item.supplierCosts.toLocaleString(undefined, {
-                      maximumFractionDigits: 2,
-                    })}
-                  </TableCell>
-                  <TableCell className="text-right font-mono text-muted-foreground">
-                    {symbol}{' '}
-                    {item.fobCost.toLocaleString(undefined, {
-                      maximumFractionDigits: 2,
-                    })}
-                  </TableCell>
-                  <TableCell className="text-right font-mono text-muted-foreground">
-                    {symbol}{' '}
-                    {item.extraCosts.toLocaleString(undefined, {
+                  <TableCell className="text-right font-mono text-orange-700 font-medium">
+                    ¥{' '}
+                    {item.costsRMB.toLocaleString(undefined, {
+                      minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
                     })}
                   </TableCell>
                   <TableCell className="text-right font-mono">
-                    <Badge
-                      variant="outline"
-                      className={
-                        item.profit >= 0
-                          ? 'bg-green-50 text-green-700 border-green-200'
-                          : 'bg-red-50 text-red-700 border-red-200'
-                      }
+                    <span
+                      className={cn(
+                        'font-bold',
+                        item.profitRMB >= 0 ? 'text-green-600' : 'text-red-600',
+                      )}
                     >
-                      {symbol}{' '}
-                      {item.profit.toLocaleString(undefined, {
+                      ¥{' '}
+                      {item.profitRMB.toLocaleString(undefined, {
+                        minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                       })}
+                    </span>
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <Badge
+                      variant="outline"
+                      className={cn(
+                        'whitespace-nowrap',
+                        getStatusColor(item.status),
+                      )}
+                    >
+                      {item.status}
                     </Badge>
                   </TableCell>
                 </TableRow>
