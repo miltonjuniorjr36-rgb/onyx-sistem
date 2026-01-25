@@ -55481,65 +55481,44 @@ const uploadAttachment = async (file) => {
 		type: file.type
 	};
 };
-function CustomerCreditsSection({ customer, credits }) {
-	const { addCredit, updateCredit, deleteCredit } = useCustomerStore();
-	const { currentUser } = useUserStore();
+var formSchema = object({
+	date: string().min(1, "Date is required"),
+	amount: number().min(.01, "Amount must be positive"),
+	currency: _enum(["USD", "RMB"]),
+	payment_method: string().min(1, "Payment method is required"),
+	notes: string().optional()
+});
+function CustomerCreditForm({ customerId, creditToEdit, onSuccess, onCancel }) {
+	const { addCredit, updateCredit } = useCustomerStore();
 	const { t: t$1 } = useLanguage();
-	const [isAddOpen, setIsAddOpen] = (0, import_react.useState)(false);
-	const [isEditOpen, setIsEditOpen] = (0, import_react.useState)(false);
-	const [selectedCredit, setSelectedCredit] = (0, import_react.useState)(null);
 	const [isSubmitting, setIsSubmitting] = (0, import_react.useState)(false);
-	const canManage = currentUser?.role === "Admin" || currentUser?.role === "Manager";
-	const [formData, setFormData] = (0, import_react.useState)({
-		date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
-		amount: "",
-		currency: "USD",
-		payment_method: "",
-		notes: "",
-		attachment: void 0
+	const [attachment, setAttachment] = (0, import_react.useState)(creditToEdit?.attachment_url ? {
+		name: creditToEdit.attachment_name || "Attachment",
+		url: creditToEdit.attachment_url,
+		type: creditToEdit.attachment_type || ""
+	} : void 0);
+	const defaultValues = {
+		date: creditToEdit?.date || (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
+		amount: creditToEdit?.amount || void 0,
+		currency: creditToEdit?.currency || "USD",
+		payment_method: creditToEdit?.payment_method || "",
+		notes: creditToEdit?.notes || ""
+	};
+	const form = useForm({
+		resolver: a(formSchema),
+		defaultValues,
+		mode: "onChange"
 	});
-	const resetForm = () => {
-		setFormData({
-			date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
-			amount: "",
-			currency: "USD",
-			payment_method: "",
-			notes: "",
-			attachment: void 0
-		});
-		setSelectedCredit(null);
-		setIsSubmitting(false);
-	};
-	const handleEditClick = (credit) => {
-		setSelectedCredit(credit);
-		setFormData({
-			date: credit.date,
-			amount: credit.amount.toString(),
-			currency: credit.currency,
-			payment_method: credit.payment_method || "",
-			notes: credit.notes || "",
-			attachment: credit.attachment_url ? {
-				name: credit.attachment_name || "Attachment",
-				url: credit.attachment_url,
-				type: credit.attachment_type || ""
-			} : void 0
-		});
-		setIsEditOpen(true);
-	};
-	const handleSave = async (isEdit) => {
-		if (!formData.amount || !formData.date || !formData.payment_method) {
-			toast.error(t$1("validation.required"));
-			return;
-		}
+	const onSubmit = async (values) => {
 		setIsSubmitting(true);
 		try {
 			let attachmentData = {
-				attachment_name: formData.attachment?.name,
-				attachment_url: formData.attachment?.url,
-				attachment_type: formData.attachment?.type
+				attachment_name: attachment?.name,
+				attachment_url: attachment?.url,
+				attachment_type: attachment?.type
 			};
-			if (formData.attachment?.file) try {
-				const uploaded = await uploadAttachment(formData.attachment.file);
+			if (attachment?.file) try {
+				const uploaded = await uploadAttachment(attachment.file);
 				attachmentData = {
 					attachment_name: uploaded.name,
 					attachment_url: uploaded.url,
@@ -55551,28 +55530,168 @@ function CustomerCreditsSection({ customer, credits }) {
 				return;
 			}
 			const creditData = {
-				customer_id: customer.id,
-				date: formData.date,
-				amount: parseFloat(formData.amount),
-				currency: formData.currency,
-				payment_method: formData.payment_method,
-				notes: formData.notes,
+				customer_id: customerId,
+				...values,
 				...attachmentData
 			};
-			if (isEdit && selectedCredit) {
-				await updateCredit(selectedCredit.id, creditData);
+			if (creditToEdit) {
+				await updateCredit(creditToEdit.id, creditData);
 				toast.success(t$1("common.save"));
-				setIsEditOpen(false);
 			} else {
 				await addCredit(creditData);
 				toast.success(t$1("common.save"));
-				setIsAddOpen(false);
 			}
-			resetForm();
-		} catch (error) {} finally {
+			onSuccess();
+		} catch (error) {
+			console.error(error);
+		} finally {
 			setIsSubmitting(false);
 		}
 	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
+		...form,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+			onSubmit: form.handleSubmit(onSubmit),
+			className: "grid gap-4 py-4",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-2 gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+						control: form.control,
+						name: "date",
+						render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("common.date") }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								type: "date",
+								disabled: isSubmitting,
+								...field
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+						] })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+						control: form.control,
+						name: "currency",
+						render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("common.currency") }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+								onValueChange: field.onChange,
+								defaultValue: field.value,
+								disabled: isSubmitting,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Select currency" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+									value: "USD",
+									children: "USD ($)"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+									value: "RMB",
+									children: "RMB (¥)"
+								})] })]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+						] })
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-2 gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+						control: form.control,
+						name: "amount",
+						render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("common.amount") }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								type: "number",
+								step: "0.01",
+								placeholder: "0.00",
+								disabled: isSubmitting,
+								...field
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+						] })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+						control: form.control,
+						name: "payment_method",
+						render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Method" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								placeholder: "Ex: Bank Transfer",
+								disabled: isSubmitting,
+								...field
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+						] })
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+					control: form.control,
+					name: "notes",
+					render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: t$1("common.note") }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Textarea, {
+							placeholder: "Optional notes or reference number...",
+							disabled: isSubmitting,
+							...field
+						}) }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+					] })
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Attachment (Proof)" }), !attachment ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+						type: "file",
+						disabled: isSubmitting,
+						className: "cursor-pointer",
+						onChange: (e) => {
+							const file = e.target.files?.[0];
+							if (file) setAttachment({
+								name: file.name,
+								url: "",
+								type: file.type,
+								file
+							});
+						}
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2 p-2 bg-muted/50 rounded-md border border-dashed",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Paperclip, { className: "h-4 w-4" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "flex-1 truncate text-sm",
+								children: attachment.name
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								type: "button",
+								variant: "ghost",
+								size: "icon",
+								className: "h-8 w-8 text-destructive hover:bg-destructive/10",
+								onClick: () => setAttachment(void 0),
+								disabled: isSubmitting,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
+							})
+						]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, {
+					className: "gap-2 sm:gap-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						type: "button",
+						variant: "outline",
+						onClick: onCancel,
+						disabled: isSubmitting,
+						children: t$1("common.cancel")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						type: "submit",
+						disabled: isSubmitting || !form.formState.isDirty && !attachment?.file && !creditToEdit,
+						children: [isSubmitting && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "mr-2 h-4 w-4 animate-spin" }), t$1("common.save")]
+					})]
+				})
+			]
+		})
+	});
+}
+function CustomerCreditsSection({ customer, credits }) {
+	const { deleteCredit } = useCustomerStore();
+	const { currentUser } = useUserStore();
+	const { t: t$1 } = useLanguage();
+	const [isAddOpen, setIsAddOpen] = (0, import_react.useState)(false);
+	const [editingCredit, setEditingCredit] = (0, import_react.useState)(null);
+	const canManage = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const handleDelete = (id) => {
 		if (confirm(t$1("common.warning"))) {
 			deleteCredit(id);
@@ -55581,128 +55700,6 @@ function CustomerCreditsSection({ customer, credits }) {
 	};
 	const totalUSD = credits.filter((c) => c.currency === "USD").reduce((sum, c) => sum + c.amount, 0);
 	const totalRMB = credits.filter((c) => c.currency === "RMB").reduce((sum, c) => sum + c.amount, 0);
-	const CreditForm = ({ isEdit = false }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "grid gap-4 py-4",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-2 gap-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "space-y-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.date") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-						type: "date",
-						value: formData.date,
-						onChange: (e) => setFormData({
-							...formData,
-							date: e.target.value
-						}),
-						disabled: isSubmitting
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "space-y-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.currency") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
-						value: formData.currency,
-						onValueChange: (v) => setFormData({
-							...formData,
-							currency: v
-						}),
-						disabled: isSubmitting,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-							value: "USD",
-							children: "USD ($)"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-							value: "RMB",
-							children: "RMB (¥)"
-						})] })]
-					})]
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-2 gap-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "space-y-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.amount") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-						type: "number",
-						step: "0.01",
-						placeholder: "0.00",
-						value: formData.amount,
-						onChange: (e) => setFormData({
-							...formData,
-							amount: e.target.value
-						}),
-						disabled: isSubmitting
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "space-y-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Method" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-						placeholder: "Ex: Bank Transfer",
-						value: formData.payment_method,
-						onChange: (e) => setFormData({
-							...formData,
-							payment_method: e.target.value
-						}),
-						disabled: isSubmitting
-					})]
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "space-y-2",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.note") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Textarea, {
-					placeholder: "Optional notes or reference number...",
-					value: formData.notes,
-					onChange: (e) => setFormData({
-						...formData,
-						notes: e.target.value
-					}),
-					disabled: isSubmitting
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "space-y-2",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Attachment (Proof)" }), !formData.attachment ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-					type: "file",
-					disabled: isSubmitting,
-					onChange: (e) => {
-						const file = e.target.files?.[0];
-						if (file) setFormData({
-							...formData,
-							attachment: {
-								name: file.name,
-								url: "",
-								type: file.type,
-								file
-							}
-						});
-					}
-				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-2 p-2 bg-muted/50 rounded-md border border-dashed",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Paperclip, { className: "h-4 w-4" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "flex-1 truncate text-sm",
-							children: formData.attachment.name
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							type: "button",
-							variant: "ghost",
-							size: "icon",
-							className: "h-8 w-8 text-destructive",
-							onClick: () => setFormData({
-								...formData,
-								attachment: void 0
-							}),
-							disabled: isSubmitting,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
-						})
-					]
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooter, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-				onClick: () => handleSave(isEdit),
-				disabled: isSubmitting,
-				children: [isSubmitting && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "mr-2 h-4 w-4 animate-spin" }), t$1("common.save")]
-			}) })
-		]
-	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
 			className: "flex flex-row items-center justify-between pb-4",
@@ -55711,10 +55708,7 @@ function CustomerCreditsSection({ customer, credits }) {
 				children: "Customer Credits / Unlinked Payments"
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, { children: "Manage advance payments not linked to specific orders." })] }), canManage && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Dialog, {
 				open: isAddOpen,
-				onOpenChange: (open) => {
-					if (!open) resetForm();
-					setIsAddOpen(open);
-				},
+				onOpenChange: setIsAddOpen,
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTrigger, {
 					asChild: true,
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
@@ -55726,7 +55720,17 @@ function CustomerCreditsSection({ customer, credits }) {
 							t$1("common.add")
 						]
 					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Add Customer Credit" }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CreditForm, { isEdit: false })] })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
+					onInteractOutside: (e) => {
+						e.preventDefault();
+					},
+					className: "sm:max-w-[500px]",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Add Customer Credit" }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerCreditForm, {
+						customerId: customer.id,
+						onSuccess: () => setIsAddOpen(false),
+						onCancel: () => setIsAddOpen(false)
+					})]
+				})]
 			})]
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -55787,6 +55791,7 @@ function CustomerCreditsSection({ customer, credits }) {
 						target: "_blank",
 						rel: "noopener noreferrer",
 						className: "ml-2 inline-flex items-center text-blue-600 hover:underline",
+						onClick: (e) => e.stopPropagation(),
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Paperclip, { className: "h-3 w-3 mr-1" }), " Att."]
 					})]
 				}),
@@ -55798,7 +55803,7 @@ function CustomerCreditsSection({ customer, credits }) {
 							variant: "ghost",
 							size: "icon",
 							className: "h-8 w-8",
-							onClick: () => handleEditClick(credit),
+							onClick: () => setEditingCredit(credit),
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4" })
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
@@ -55811,13 +55816,19 @@ function CustomerCreditsSection({ customer, credits }) {
 				})
 			] }, credit.id)) })] })
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, {
-			open: isEditOpen,
-			onOpenChange: (open) => {
-				if (!open) resetForm();
-				setIsEditOpen(open);
-			},
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Edit Customer Credit" }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CreditForm, { isEdit: true })] })
+		canManage && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, {
+			open: !!editingCredit,
+			onOpenChange: (open) => !open && setEditingCredit(null),
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
+				onInteractOutside: (e) => e.preventDefault(),
+				className: "sm:max-w-[500px]",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Edit Customer Credit" }) }), editingCredit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerCreditForm, {
+					customerId: customer.id,
+					creditToEdit: editingCredit,
+					onSuccess: () => setEditingCredit(null),
+					onCancel: () => setEditingCredit(null)
+				})]
+			})
 		})
 	] });
 }
@@ -56518,4 +56529,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-Bx-mBBoe.js.map
+//# sourceMappingURL=index-CItfV3fT.js.map
