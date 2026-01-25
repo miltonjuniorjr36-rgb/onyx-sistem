@@ -182,6 +182,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
               currency: p.currency,
               date: p.date,
               notes: `Excess from order ${order.internal_id} (Invoice: ${order.invoice_no})`,
+              source_order_id: order.id,
             })
           } catch (e) {
             console.error('Failed to update credit', e)
@@ -196,6 +197,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
               date: p.date,
               payment_method: 'Order Overpayment',
               notes: `Excess from order ${order.internal_id} (Invoice: ${order.invoice_no})`,
+              source_order_id: order.id,
             })
             newPayment.credit_id = credit.id
 
@@ -206,8 +208,8 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
               amount: excess,
               currency: p.currency,
               date: p.date,
-              description: `Overpayment on Order ${order.internal_id}`,
-              reference_id: credit.id,
+              description: `Generated from Order: ${order.internal_id}`,
+              reference_id: order.id,
               created_by: currentUser?.id,
             })
 
@@ -229,12 +231,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
           try {
             await customerService.deleteCredit(p.credit_id)
             newPayment.credit_id = undefined
-
-            // Log consumption if we deleted the credit?
-            // Actually, usually this credit ID comes from being created *by* this order logic.
-            // If it came from an external credit being applied, that is handled in addCustomerPayment logic separate from this.
-            // But if this logic created the credit in a previous run and now consumes it, we should log deletion?
-            // Let's assume this loop handles credits created *by this order*.
           } catch (e) {
             console.error('Failed to delete credit', e)
           }
@@ -251,8 +247,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     if (order.status === 'Cancelled') return order
 
     const totalReceived = order.customer_payments.reduce((acc, p) => {
-      // Use applied amount for status check if available, else raw amount
-      // Usually status depends on total money in hand vs total value
+      // Use applied amount for status check
       const val = p.applied_amount ?? p.amount
       const amountInOrderCurrency = convertToOrderCurrency(
         val,
@@ -404,8 +399,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
       (p) => p.id === newPayment.id,
     )
 
-    // Log to Ledger (Allocation or Deposit depending on context, usually simple payment is Allocation to order?)
-    // Actually, "Payment Applied to Order" is what we want.
     if (order.customer_id) {
       await ledgerService.createEntry({
         customer_id: order.customer_id,

@@ -87,6 +87,7 @@ export interface CustomerCredit {
   attachment_name?: string
   attachment_url?: string
   attachment_type?: string
+  source_order_id?: string
 }
 
 export type LedgerEntryType =

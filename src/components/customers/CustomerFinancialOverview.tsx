@@ -1,10 +1,4 @@
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Customer } from '@/types'
 import { ArrowRightLeft } from 'lucide-react'
@@ -20,6 +14,8 @@ interface FinancialSummary {
   balanceRMB: number
   usdCreditBalance: number
   rmbCreditBalance: number
+  outstandingUSD: number
+  outstandingRMB: number
 }
 
 interface CustomerFinancialOverviewProps {
@@ -61,7 +57,7 @@ export function CustomerFinancialOverview({
               </span>
             </CardTitle>
           </CardHeader>
-          <CardContent className="p-4 grid grid-cols-3 gap-4">
+          <CardContent className="p-4 grid grid-cols-2 gap-4">
             <div>
               <p className="text-xs text-muted-foreground uppercase">
                 Orders Total
@@ -76,6 +72,14 @@ export function CustomerFinancialOverview({
               </p>
               <p className="text-lg font-bold text-green-600">
                 $ {summary.totalReceivedUSD.toLocaleString()}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-red-600 uppercase font-bold">
+                Outstanding Balance
+              </p>
+              <p className="text-xl font-extrabold text-red-600">
+                $ {summary.outstandingUSD.toLocaleString()}
               </p>
             </div>
             <div className="bg-blue-50 p-2 rounded -my-2 border border-blue-100">
@@ -99,7 +103,7 @@ export function CustomerFinancialOverview({
               </span>
             </CardTitle>
           </CardHeader>
-          <CardContent className="p-4 grid grid-cols-3 gap-4">
+          <CardContent className="p-4 grid grid-cols-2 gap-4">
             <div>
               <p className="text-xs text-muted-foreground uppercase">
                 Orders Total
@@ -114,6 +118,14 @@ export function CustomerFinancialOverview({
               </p>
               <p className="text-lg font-bold text-green-600">
                 ¥ {summary.totalReceivedRMB.toLocaleString()}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-red-600 uppercase font-bold">
+                Outstanding Balance
+              </p>
+              <p className="text-xl font-extrabold text-red-600">
+                ¥ {summary.outstandingRMB.toLocaleString()}
               </p>
             </div>
             <div className="bg-red-50 p-2 rounded -my-2 border border-red-100">

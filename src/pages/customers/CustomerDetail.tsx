@@ -84,6 +84,9 @@ export default function CustomerDetail() {
     const balanceUSD = totalReceivedUSD + usdCreditBalance - totalValueUSD
     const balanceRMB = totalReceivedRMB + rmbCreditBalance - totalValueRMB
 
+    const outstandingUSD = Math.max(0, totalValueUSD - totalReceivedUSD)
+    const outstandingRMB = Math.max(0, totalValueRMB - totalReceivedRMB)
+
     return {
       totalValueUSD,
       totalReceivedUSD, // Applied to orders
@@ -93,6 +96,8 @@ export default function CustomerDetail() {
       balanceRMB,
       usdCreditBalance, // Available in Wallet
       rmbCreditBalance, // Available in Wallet
+      outstandingUSD,
+      outstandingRMB,
     }
   }, [customerOrders, customerCredits])
 
@@ -198,15 +203,18 @@ export default function CustomerDetail() {
                 <TableRow>
                   <TableHead>{t('order_form.internal_id')}</TableHead>
                   <TableHead>{t('order_form.order_date')}</TableHead>
-                  <TableHead>{t('order_form.invoice_no')}</TableHead>
+                  <TableHead>Currency</TableHead>
                   <TableHead className="text-right">
                     {t('dashboard.total_value')}
                   </TableHead>
                   <TableHead className="text-right">
-                    {t('order_detail.amount_received')}
+                    Total Paid (Applied)
                   </TableHead>
                   <TableHead className="text-right">
-                    {t('order_detail.balance_due')}
+                    Outstanding Balance
+                  </TableHead>
+                  <TableHead className="text-right text-orange-600">
+                    Credit Generated
                   </TableHead>
                   <TableHead>{t('common.status')}</TableHead>
                   <TableHead className="text-right">
@@ -218,7 +226,7 @@ export default function CustomerDetail() {
                 {customerOrders.length === 0 ? (
                   <TableRow>
                     <TableCell
-                      colSpan={8}
+                      colSpan={9}
                       className="text-center py-8 text-muted-foreground"
                     >
                       No orders linked to this customer.
@@ -227,21 +235,37 @@ export default function CustomerDetail() {
                 ) : (
                   customerOrders.map((order) => {
                     const currencySymbol = order.currency === 'USD' ? '$' : '¥'
-                    const totalReceived = order.customer_payments.reduce(
-                      (acc, p) => {
-                        const applied = p.applied_amount ?? p.amount
-                        if (p.currency === order.currency) return acc + applied
-                        // Estimate conversion for display
-                        const rate = p.exchange_rate || 7.2
-                        if (order.currency === 'USD')
-                          return acc + applied / rate
-                        return acc + applied * rate
-                      },
-                      0,
-                    )
+
+                    // Calculate totals
+                    let totalApplied = 0
+                    let totalExcess = 0
+
+                    order.customer_payments.forEach((p) => {
+                      // Normalize to Order Currency if needed for display aggregation,
+                      // but usually "Paid" means "Applied in Order Currency"
+                      const applied = p.applied_amount ?? p.amount
+                      const excess = p.excess_amount ?? 0
+
+                      // We need to convert if payment currency differs from order currency
+                      const rate = p.exchange_rate || 7.2
+
+                      if (p.currency === order.currency) {
+                        totalApplied += applied
+                        totalExcess += excess
+                      } else {
+                        if (order.currency === 'USD') {
+                          totalApplied += applied / rate
+                          totalExcess += excess / rate
+                        } else {
+                          totalApplied += applied * rate
+                          totalExcess += excess * rate
+                        }
+                      }
+                    })
+
                     const balance = Math.max(
                       0,
-                      order.total_value - totalReceived,
+                      order.total_value - totalApplied,
                     )
 
                     return (
@@ -250,13 +274,15 @@ export default function CustomerDetail() {
                           {order.internal_id}
                         </TableCell>
                         <TableCell>{order.order_date}</TableCell>
-                        <TableCell>{order.invoice_no}</TableCell>
+                        <TableCell>
+                          <Badge variant="outline">{order.currency}</Badge>
+                        </TableCell>
                         <TableCell className="text-right font-mono">
                           {currencySymbol} {order.total_value.toLocaleString()}
                         </TableCell>
                         <TableCell className="text-right font-mono text-green-600">
                           {currencySymbol}{' '}
-                          {totalReceived.toLocaleString(undefined, {
+                          {totalApplied.toLocaleString(undefined, {
                             maximumFractionDigits: 2,
                           })}
                         </TableCell>
@@ -265,6 +291,20 @@ export default function CustomerDetail() {
                           {balance.toLocaleString(undefined, {
                             maximumFractionDigits: 2,
                           })}
+                        </TableCell>
+                        <TableCell className="text-right font-mono text-orange-600">
+                          {totalExcess > 0 ? (
+                            <span className="font-bold">
+                              {currencySymbol}{' '}
+                              {totalExcess.toLocaleString(undefined, {
+                                maximumFractionDigits: 2,
+                              })}
+                            </span>
+                          ) : (
+                            <span className="text-muted-foreground opacity-30">
+                              -
+                            </span>
+                          )}
                         </TableCell>
                         <TableCell>
                           <Badge variant="outline">

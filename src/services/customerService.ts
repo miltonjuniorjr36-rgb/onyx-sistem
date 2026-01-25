@@ -54,9 +54,10 @@ export const customerService = {
   },
 
   async createCredit(credit: Omit<CustomerCredit, 'id'>) {
+    // Cast to any to bypass strict type check against generated Database types which we cannot update
     const { data, error } = await supabase
       .from('customer_credits')
-      .insert(credit)
+      .insert(credit as any)
       .select()
       .single()
 
@@ -67,7 +68,7 @@ export const customerService = {
   async updateCredit(id: string, updates: Partial<CustomerCredit>) {
     const { data, error } = await supabase
       .from('customer_credits')
-      .update(updates)
+      .update(updates as any)
       .eq('id', id)
       .select()
       .single()

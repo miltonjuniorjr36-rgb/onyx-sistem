@@ -34357,7 +34357,8 @@ const OrderProvider = ({ children }) => {
 						amount: excess,
 						currency: p$1.currency,
 						date: p$1.date,
-						notes: `Excess from order ${order.internal_id} (Invoice: ${order.invoice_no})`
+						notes: `Excess from order ${order.internal_id} (Invoice: ${order.invoice_no})`,
+						source_order_id: order.id
 					});
 				} catch (e) {
 					console.error("Failed to update credit", e);
@@ -34369,7 +34370,8 @@ const OrderProvider = ({ children }) => {
 						currency: p$1.currency,
 						date: p$1.date,
 						payment_method: "Order Overpayment",
-						notes: `Excess from order ${order.internal_id} (Invoice: ${order.invoice_no})`
+						notes: `Excess from order ${order.internal_id} (Invoice: ${order.invoice_no})`,
+						source_order_id: order.id
 					});
 					newPayment.credit_id = credit.id;
 					await ledgerService.createEntry({
@@ -34378,8 +34380,8 @@ const OrderProvider = ({ children }) => {
 						amount: excess,
 						currency: p$1.currency,
 						date: p$1.date,
-						description: `Overpayment on Order ${order.internal_id}`,
-						reference_id: credit.id,
+						description: `Generated from Order: ${order.internal_id}`,
+						reference_id: order.id,
 						created_by: currentUser?.id
 					});
 					logActivity("Create", "Credits", order.internal_id, credit.id, `Created credit of ${excess} ${p$1.currency} from order overpayment`);
@@ -56352,7 +56354,7 @@ function CustomerFinancialOverview({ summary, customer }) {
 							})]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-						className: "p-4 grid grid-cols-3 gap-4",
+						className: "p-4 grid grid-cols-2 gap-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-muted-foreground uppercase",
@@ -56367,6 +56369,13 @@ function CustomerFinancialOverview({ summary, customer }) {
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 								className: "text-lg font-bold text-green-600",
 								children: ["$ ", summary.totalReceivedUSD.toLocaleString()]
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-red-600 uppercase font-bold",
+								children: "Outstanding Balance"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-xl font-extrabold text-red-600",
+								children: ["$ ", summary.outstandingUSD.toLocaleString()]
 							})] }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "bg-blue-50 p-2 rounded -my-2 border border-blue-100",
@@ -56392,7 +56401,7 @@ function CustomerFinancialOverview({ summary, customer }) {
 							})]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-						className: "p-4 grid grid-cols-3 gap-4",
+						className: "p-4 grid grid-cols-2 gap-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-muted-foreground uppercase",
@@ -56407,6 +56416,13 @@ function CustomerFinancialOverview({ summary, customer }) {
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 								className: "text-lg font-bold text-green-600",
 								children: ["¥ ", summary.totalReceivedRMB.toLocaleString()]
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-red-600 uppercase font-bold",
+								children: "Outstanding Balance"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-xl font-extrabold text-red-600",
+								children: ["¥ ", summary.outstandingRMB.toLocaleString()]
 							})] }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "bg-red-50 p-2 rounded -my-2 border border-red-100",
@@ -56468,6 +56484,8 @@ function CustomerDetail() {
 		});
 		const balanceUSD = totalReceivedUSD + usdCreditBalance - totalValueUSD;
 		const balanceRMB = totalReceivedRMB + rmbCreditBalance - totalValueRMB;
+		const outstandingUSD = Math.max(0, totalValueUSD - totalReceivedUSD);
+		const outstandingRMB = Math.max(0, totalValueRMB - totalReceivedRMB);
 		return {
 			totalValueUSD,
 			totalReceivedUSD,
@@ -56476,7 +56494,9 @@ function CustomerDetail() {
 			totalReceivedRMB,
 			balanceRMB,
 			usdCreditBalance,
-			rmbCreditBalance
+			rmbCreditBalance,
+			outstandingUSD,
+			outstandingRMB
 		};
 	}, [customerOrders, customerCredits]);
 	if (!customer) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -56606,18 +56626,22 @@ function CustomerDetail() {
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("order_form.internal_id") }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("order_form.order_date") }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("order_form.invoice_no") }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: "Currency" }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 									className: "text-right",
 									children: t$1("dashboard.total_value")
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 									className: "text-right",
-									children: t$1("order_detail.amount_received")
+									children: "Total Paid (Applied)"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 									className: "text-right",
-									children: t$1("order_detail.balance_due")
+									children: "Outstanding Balance"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+									className: "text-right text-orange-600",
+									children: "Credit Generated"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.status") }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
@@ -56625,19 +56649,29 @@ function CustomerDetail() {
 									children: t$1("common.actions")
 								})
 							] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: customerOrders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-								colSpan: 8,
+								colSpan: 9,
 								className: "text-center py-8 text-muted-foreground",
 								children: "No orders linked to this customer."
 							}) }) : customerOrders.map((order) => {
 								const currencySymbol = order.currency === "USD" ? "$" : "¥";
-								const totalReceived = order.customer_payments.reduce((acc, p$1) => {
+								let totalApplied = 0;
+								let totalExcess = 0;
+								order.customer_payments.forEach((p$1) => {
 									const applied = p$1.applied_amount ?? p$1.amount;
-									if (p$1.currency === order.currency) return acc + applied;
+									const excess = p$1.excess_amount ?? 0;
 									const rate = p$1.exchange_rate || 7.2;
-									if (order.currency === "USD") return acc + applied / rate;
-									return acc + applied * rate;
-								}, 0);
-								const balance = Math.max(0, order.total_value - totalReceived);
+									if (p$1.currency === order.currency) {
+										totalApplied += applied;
+										totalExcess += excess;
+									} else if (order.currency === "USD") {
+										totalApplied += applied / rate;
+										totalExcess += excess / rate;
+									} else {
+										totalApplied += applied * rate;
+										totalExcess += excess * rate;
+									}
+								});
+								const balance = Math.max(0, order.total_value - totalApplied);
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
 									className: "hover:bg-muted/50",
 									children: [
@@ -56646,7 +56680,10 @@ function CustomerDetail() {
 											children: order.internal_id
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: order.order_date }),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: order.invoice_no }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+											variant: "outline",
+											children: order.currency
+										}) }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 											className: "text-right font-mono",
 											children: [
@@ -56660,7 +56697,7 @@ function CustomerDetail() {
 											children: [
 												currencySymbol,
 												" ",
-												totalReceived.toLocaleString(void 0, { maximumFractionDigits: 2 })
+												totalApplied.toLocaleString(void 0, { maximumFractionDigits: 2 })
 											]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
@@ -56670,6 +56707,20 @@ function CustomerDetail() {
 												" ",
 												balance.toLocaleString(void 0, { maximumFractionDigits: 2 })
 											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+											className: "text-right font-mono text-orange-600",
+											children: totalExcess > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-bold",
+												children: [
+													currencySymbol,
+													" ",
+													totalExcess.toLocaleString(void 0, { maximumFractionDigits: 2 })
+												]
+											}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-muted-foreground opacity-30",
+												children: "-"
+											})
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 											variant: "outline",
@@ -57052,4 +57103,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-BSI-s1zO.js.map
+//# sourceMappingURL=index-BN61ghG5.js.map

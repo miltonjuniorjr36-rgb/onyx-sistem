@@ -102,6 +102,48 @@ export type Database = {
         }
         Relationships: []
       }
+      customer_ledger: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string | null
+          currency: string
+          customer_id: string
+          date: string
+          description: string | null
+          exchange_rate: number | null
+          id: string
+          reference_id: string | null
+          type: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          customer_id: string
+          date?: string
+          description?: string | null
+          exchange_rate?: number | null
+          id?: string
+          reference_id?: string | null
+          type: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          customer_id?: string
+          date?: string
+          description?: string | null
+          exchange_rate?: number | null
+          id?: string
+          reference_id?: string | null
+          type?: string
+        }
+        Relationships: []
+      }
       customers: {
         Row: {
           company_name: string | null
