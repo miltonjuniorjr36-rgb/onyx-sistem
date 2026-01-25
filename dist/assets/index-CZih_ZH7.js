@@ -21013,6 +21013,22 @@ function calculateDiff(oldObj, newObj) {
 function generateLogId() {
 	return Math.random().toString(36).substring(2, 9);
 }
+function convertAmount(amount, fromCurrency, toCurrency, exchangeRate = 7.2) {
+	if (fromCurrency === toCurrency) return amount;
+	if (toCurrency === "USD" && fromCurrency === "RMB") return amount / (exchangeRate || 7.2);
+	if (toCurrency === "RMB" && fromCurrency === "USD") return amount * (exchangeRate || 7.2);
+	return amount;
+}
+function calculatePaymentStatus(totalValue, payments, currency) {
+	if (totalValue <= 0) return "Paid Total";
+	const totalReceived = (payments || []).reduce((acc, p$1) => {
+		return acc + convertAmount(p$1.amount, p$1.currency, currency, p$1.exchange_rate);
+	}, 0);
+	const tolerance = .01;
+	if (totalReceived >= totalValue - tolerance) return "Paid Total";
+	if (totalReceived > tolerance) return "Paid Partial";
+	return "Awaiting Payment";
+}
 var ToastProvider = Provider$1;
 var ToastViewport = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Viewport$1, {
 	ref,
@@ -34363,18 +34379,12 @@ const OrderProvider = ({ children }) => {
 			changes
 		});
 	};
-	const convertToOrderCurrency = (amount, paymentCurrency, orderCurrency, rate) => {
-		if (paymentCurrency === orderCurrency) return amount;
-		if (orderCurrency === "USD" && paymentCurrency === "RMB") return amount / (rate || 7.2);
-		if (orderCurrency === "RMB" && paymentCurrency === "USD") return amount * (rate || 7.2);
-		return amount;
-	};
 	const reconcilePayments = async (order, payments) => {
 		const sortedPayments = [...payments].sort((a$1, b$1) => a$1.date.localeCompare(b$1.date));
 		let runningAppliedTotalOrderCurrency = 0;
 		const reconciledPayments = [];
 		for (const p$1 of sortedPayments) {
-			const amountInOrderCurrency = convertToOrderCurrency(p$1.amount, p$1.currency, order.currency, p$1.exchange_rate || 7.2);
+			const amountInOrderCurrency = convertAmount(p$1.amount, p$1.currency, order.currency, p$1.exchange_rate);
 			const spaceRemaining = Math.max(0, order.total_value - runningAppliedTotalOrderCurrency);
 			const appliedInOrderCurrency = Math.min(amountInOrderCurrency, spaceRemaining);
 			const ratio = amountInOrderCurrency > 0 ? appliedInOrderCurrency / amountInOrderCurrency : 0;
@@ -34434,17 +34444,8 @@ const OrderProvider = ({ children }) => {
 		return reconciledPayments;
 	};
 	const refreshOrderStatus = (order) => {
-		if (order.status === "Cancelled") return order;
-		const totalReceived = order.customer_payments.reduce((acc, p$1) => {
-			return acc + convertToOrderCurrency(p$1.applied_amount ?? p$1.amount, p$1.currency, order.currency, p$1.exchange_rate || 7.2);
-		}, 0);
-		let newStatus = order.status;
-		const tolerance = .01;
-		if (order.total_value > 0) {
-			if (totalReceived >= order.total_value - tolerance) newStatus = "Paid Total";
-			else if (totalReceived > tolerance) newStatus = "Paid Partial";
-			else if (order.status === "Paid Total" || order.status === "Paid Partial") newStatus = "Awaiting Payment";
-		} else if (order.status !== "Cancelled" && order.status !== "Shipped" && order.status !== "Finished") newStatus = "Paid Total";
+		if (order.status === "Cancelled" || order.status === "In Production" || order.status === "Shipped" || order.status === "Finished") return order;
+		const newStatus = calculatePaymentStatus(order.total_value, order.customer_payments, order.currency);
 		return {
 			...order,
 			status: newStatus
@@ -45021,8 +45022,19 @@ function OrdersList() {
 	const [selectedMonth, setSelectedMonth] = (0, import_react.useState)(/* @__PURE__ */ new Date());
 	const [statusFilter, setStatusFilter] = (0, import_react.useState)("all");
 	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
+	const processedOrders = (0, import_react.useMemo)(() => {
+		return orders.map((order) => {
+			if (order.status === "Cancelled" || order.status === "Finished" || order.status === "Shipped" || order.status === "In Production") return order;
+			const calculated = calculatePaymentStatus(order.total_value, order.customer_payments, order.currency);
+			if (order.status !== calculated) return {
+				...order,
+				status: calculated
+			};
+			return order;
+		});
+	}, [orders]);
 	const filteredOrders = (0, import_react.useMemo)(() => {
-		return orders.filter((order) => {
+		return processedOrders.filter((order) => {
 			if (selectedCustomerId !== "all" && order.customer_id !== selectedCustomerId) return false;
 			if (statusFilter !== "all") {
 				const status = order.status;
@@ -45047,7 +45059,7 @@ function OrdersList() {
 			return true;
 		});
 	}, [
-		orders,
+		processedOrders,
 		selectedCustomerId,
 		statusFilter,
 		dateFilterType,
@@ -57037,4 +57049,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-D_59iEz3.js.map
+//# sourceMappingURL=index-CZih_ZH7.js.map

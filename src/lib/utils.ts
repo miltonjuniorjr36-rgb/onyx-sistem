@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
+import { Currency, Payment } from '@/types'
 
 /**
  * Merges multiple class names into a single string
@@ -72,4 +73,47 @@ export function calculateDiff(
 
 export function generateLogId() {
   return Math.random().toString(36).substring(2, 9)
+}
+
+/**
+ * Converts an amount from one currency to another
+ */
+export function convertAmount(
+  amount: number,
+  fromCurrency: Currency,
+  toCurrency: Currency,
+  exchangeRate: number = 7.2,
+): number {
+  if (fromCurrency === toCurrency) return amount
+  if (toCurrency === 'USD' && fromCurrency === 'RMB')
+    return amount / (exchangeRate || 7.2)
+  if (toCurrency === 'RMB' && fromCurrency === 'USD')
+    return amount * (exchangeRate || 7.2)
+  return amount
+}
+
+/**
+ * Calculates the payment status of an order based on total value and payments
+ */
+export function calculatePaymentStatus(
+  totalValue: number,
+  payments: Payment[] | null | undefined,
+  currency: Currency,
+): 'Paid Total' | 'Paid Partial' | 'Awaiting Payment' {
+  if (totalValue <= 0) return 'Paid Total'
+
+  const validPayments = payments || []
+  const totalReceived = validPayments.reduce((acc, p) => {
+    return acc + convertAmount(p.amount, p.currency, currency, p.exchange_rate)
+  }, 0)
+
+  const tolerance = 0.01
+
+  if (totalReceived >= totalValue - tolerance) {
+    return 'Paid Total'
+  }
+  if (totalReceived > tolerance) {
+    return 'Paid Partial'
+  }
+  return 'Awaiting Payment'
 }

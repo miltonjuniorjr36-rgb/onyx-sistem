@@ -11,10 +11,9 @@ import { OrdersStats } from '@/components/orders/OrdersStats'
 import { OrdersTable } from '@/components/orders/OrdersTable'
 import { OrdersFilter, DateFilterType } from '@/components/orders/OrdersFilter'
 import { exportToExcel, prepareGlobalExportData } from '@/lib/export'
+import { calculatePaymentStatus } from '@/lib/utils'
 import {
   format,
-  startOfMonth,
-  endOfMonth,
   isWithinInterval,
   isSameMonth,
   isSameYear,
@@ -40,8 +39,35 @@ export default function OrdersList() {
   const canEdit =
     currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
 
+  // Pre-process orders to ensure status accuracy based on payments
+  // This handles stale DB data by calculating status on the fly for display
+  const processedOrders = useMemo(() => {
+    return orders.map((order) => {
+      // Logic to preserve workflow statuses
+      if (
+        order.status === 'Cancelled' ||
+        order.status === 'Finished' ||
+        order.status === 'Shipped' ||
+        order.status === 'In Production'
+      ) {
+        return order
+      }
+
+      const calculated = calculatePaymentStatus(
+        order.total_value,
+        order.customer_payments,
+        order.currency,
+      )
+
+      if (order.status !== calculated) {
+        return { ...order, status: calculated }
+      }
+      return order
+    })
+  }, [orders])
+
   const filteredOrders = useMemo(() => {
-    return orders.filter((order) => {
+    return processedOrders.filter((order) => {
       // 1. Customer Filter
       if (
         selectedCustomerId !== 'all' &&
@@ -89,7 +115,7 @@ export default function OrdersList() {
       return true
     })
   }, [
-    orders,
+    processedOrders,
     selectedCustomerId,
     statusFilter,
     dateFilterType,

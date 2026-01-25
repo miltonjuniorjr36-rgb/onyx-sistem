@@ -1,8 +1,12 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
-import { Order, Supplier, Payment, ExtraCost, Currency } from '@/types'
+import { Order, Supplier, Payment, ExtraCost } from '@/types'
 import { useLogStore } from './logStore'
 import { useUserStore } from './userStore'
-import { calculateDiff } from '@/lib/utils'
+import {
+  calculateDiff,
+  convertAmount,
+  calculatePaymentStatus,
+} from '@/lib/utils'
 import { orderService } from '@/services/orderService'
 import { customerService } from '@/services/customerService'
 import { ledgerService } from '@/services/ledgerService'
@@ -113,20 +117,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }
 
-  const convertToOrderCurrency = (
-    amount: number,
-    paymentCurrency: Currency,
-    orderCurrency: Currency,
-    rate: number,
-  ) => {
-    if (paymentCurrency === orderCurrency) return amount
-    if (orderCurrency === 'USD' && paymentCurrency === 'RMB')
-      return amount / (rate || 7.2)
-    if (orderCurrency === 'RMB' && paymentCurrency === 'USD')
-      return amount * (rate || 7.2)
-    return amount
-  }
-
   const reconcilePayments = async (order: Order, payments: Payment[]) => {
     // Sort payments by date to ensure consistent application
     const sortedPayments = [...payments].sort((a, b) =>
@@ -137,11 +127,11 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     const reconciledPayments: Payment[] = []
 
     for (const p of sortedPayments) {
-      const amountInOrderCurrency = convertToOrderCurrency(
+      const amountInOrderCurrency = convertAmount(
         p.amount,
         p.currency,
         order.currency,
-        p.exchange_rate || 7.2,
+        p.exchange_rate,
       )
 
       const spaceRemaining = Math.max(
@@ -244,45 +234,21 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
   }
 
   const refreshOrderStatus = (order: Order): Order => {
-    if (order.status === 'Cancelled') return order
-
-    const totalReceived = order.customer_payments.reduce((acc, p) => {
-      // Use applied amount for status check
-      const val = p.applied_amount ?? p.amount
-      const amountInOrderCurrency = convertToOrderCurrency(
-        val,
-        p.currency,
-        order.currency,
-        p.exchange_rate || 7.2,
-      )
-      return acc + amountInOrderCurrency
-    }, 0)
-
-    let newStatus = order.status
-    const tolerance = 0.01
-
-    if (order.total_value > 0) {
-      if (totalReceived >= order.total_value - tolerance) {
-        newStatus = 'Paid Total'
-      } else if (totalReceived > tolerance) {
-        newStatus = 'Paid Partial'
-      } else {
-        // Only revert to Awaiting Payment if it was previously a financial status
-        // allowing 'In Production' etc to persist if set manually before payment
-        if (order.status === 'Paid Total' || order.status === 'Paid Partial') {
-          newStatus = 'Awaiting Payment'
-        }
-      }
-    } else {
-      // Special case for zero value orders, if not cancelled/shipped, consider Paid
-      if (
-        order.status !== 'Cancelled' &&
-        order.status !== 'Shipped' &&
-        order.status !== 'Finished'
-      ) {
-        newStatus = 'Paid Total'
-      }
+    // Preserve workflow statuses
+    if (
+      order.status === 'Cancelled' ||
+      order.status === 'In Production' ||
+      order.status === 'Shipped' ||
+      order.status === 'Finished'
+    ) {
+      return order
     }
+
+    const newStatus = calculatePaymentStatus(
+      order.total_value,
+      order.customer_payments,
+      order.currency,
+    )
 
     return { ...order, status: newStatus }
   }
