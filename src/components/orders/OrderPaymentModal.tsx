@@ -17,7 +17,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import {
   Table,
@@ -27,11 +27,11 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import { Trash2, Edit } from 'lucide-react'
+import { Trash2, Edit, Plus, Coins, Receipt } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
 import useOrderStore from '@/stores/orderStore'
 import { useCustomerStore } from '@/stores/customerStore'
-import { Order, Currency, Payment } from '@/types'
+import { Order, Currency, Payment, ExtraCost } from '@/types'
 import { cn } from '@/lib/utils'
 
 interface OrderPaymentModalProps {
@@ -55,6 +55,9 @@ export function OrderPaymentModal({
     addSupplierPayment,
     updateSupplierPayment,
     deleteSupplierPayment,
+    addExtraCost,
+    updateExtraCost,
+    deleteExtraCost,
   } = useOrderStore()
   const { credits } = useCustomerStore()
 
@@ -62,6 +65,7 @@ export function OrderPaymentModal({
     'customer',
   )
   const [editingId, setEditingId] = useState<string | null>(null)
+  const [editingCostId, setEditingCostId] = useState<string | null>(null)
 
   // Customer Payment Form State
   const [customerForm, setCustomerForm] = useState({
@@ -84,9 +88,18 @@ export function OrderPaymentModal({
     note: '',
   })
 
+  // Extra Cost Form State
+  const [costForm, setCostForm] = useState({
+    label: '',
+    date: new Date().toISOString().split('T')[0],
+    amount: '',
+    currency: 'RMB' as Currency,
+  })
+
   useEffect(() => {
     if (isOpen) {
       setEditingId(null)
+      setEditingCostId(null)
       // Set active tab based on mode or default
       if (mode) {
         setActiveTab(mode)
@@ -106,12 +119,19 @@ export function OrderPaymentModal({
       })
       if (order.suppliers.length > 0) {
         setSelectedSupplierId(order.suppliers[0].id)
+        const supplier = order.suppliers[0]
         setSupplierForm({
           date: new Date().toISOString().split('T')[0],
           amount: '',
-          currency: order.suppliers[0].currency,
+          currency: supplier.currency,
           exchange_rate: '',
           note: '',
+        })
+        setCostForm({
+          label: '',
+          date: new Date().toISOString().split('T')[0],
+          amount: '',
+          currency: supplier.currency,
         })
       } else {
         setSelectedSupplierId('none')
@@ -140,6 +160,12 @@ export function OrderPaymentModal({
     if (!supplier) return 0
     const totalPaid = supplier.payments.reduce((acc, p) => acc + p.amount, 0)
     return Math.max(0, supplier.total_payable - totalPaid)
+  }
+
+  const getTotalExtraCosts = (supplierId: string) => {
+    const supplier = order.suppliers.find((s) => s.id === supplierId)
+    if (!supplier) return 0
+    return supplier.extra_costs.reduce((acc, c) => acc + c.amount, 0)
   }
 
   const handleCustomerSubmit = async () => {
@@ -212,6 +238,35 @@ export function OrderPaymentModal({
     }
   }
 
+  const handleCostSubmit = async () => {
+    if (!costForm.amount || !costForm.label || selectedSupplierId === 'none')
+      return
+
+    const costData: Omit<ExtraCost, 'id'> = {
+      label: costForm.label,
+      date: costForm.date,
+      amount: parseFloat(costForm.amount),
+      currency: costForm.currency,
+    }
+
+    try {
+      if (editingCostId) {
+        await updateExtraCost(
+          order.id,
+          selectedSupplierId,
+          editingCostId,
+          costData,
+        )
+      } else {
+        await addExtraCost(order.id, selectedSupplierId, costData)
+      }
+      setEditingCostId(null)
+      setCostForm({ ...costForm, label: '', amount: '' })
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
   const editCustomerPayment = (p: Payment) => {
     setEditingId(p.id)
     setCustomerForm({
@@ -234,12 +289,28 @@ export function OrderPaymentModal({
       exchange_rate: p.exchange_rate?.toString() || '',
       note: p.note || '',
     })
+    // Ensure we are not editing cost at the same time
+    setEditingCostId(null)
+  }
+
+  const editExtraCost = (c: ExtraCost) => {
+    setEditingCostId(c.id)
+    setCostForm({
+      label: c.label,
+      date: c.date,
+      amount: c.amount.toString(),
+      currency: c.currency,
+    })
+    // Ensure we are not editing payment at the same time
+    setEditingId(null)
   }
 
   const cancelEdit = () => {
     setEditingId(null)
+    setEditingCostId(null)
     setCustomerForm((prev) => ({ ...prev, amount: '', note: '' }))
     setSupplierForm((prev) => ({ ...prev, amount: '', note: '' }))
+    setCostForm((prev) => ({ ...prev, label: '', amount: '' }))
   }
 
   const relevantCredits = credits.filter(
@@ -597,6 +668,7 @@ export function OrderPaymentModal({
               </div>
             ) : (
               <>
+                {/* Supplier Selector and Summary */}
                 <div className="flex items-center gap-4">
                   <div className="w-1/2">
                     <Label>Select Supplier</Label>
@@ -605,11 +677,16 @@ export function OrderPaymentModal({
                       onValueChange={(v) => {
                         setSelectedSupplierId(v)
                         const s = order.suppliers.find((sup) => sup.id === v)
-                        if (s)
+                        if (s) {
                           setSupplierForm((prev) => ({
                             ...prev,
                             currency: s.currency,
                           }))
+                          setCostForm((prev) => ({
+                            ...prev,
+                            currency: s.currency,
+                          }))
+                        }
                       }}
                     >
                       <SelectTrigger>
@@ -666,8 +743,189 @@ export function OrderPaymentModal({
 
                 {selectedSupplierId !== 'none' && (
                   <>
-                    {/* Input Form */}
-                    <Card className="bg-muted/30">
+                    {/* Extra Costs Section */}
+                    <Card className="border-purple-200">
+                      <CardHeader className="py-3 px-4 bg-purple-50/50 flex flex-row items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Receipt className="h-4 w-4 text-purple-600" />
+                          <CardTitle className="text-sm font-bold text-purple-900 uppercase">
+                            Extra Costs
+                          </CardTitle>
+                        </div>
+                        <div className="font-mono text-sm font-bold text-purple-700">
+                          Total:{' '}
+                          {order.suppliers.find(
+                            (s) => s.id === selectedSupplierId,
+                          )?.currency === 'USD'
+                            ? '$'
+                            : '¥'}{' '}
+                          {getTotalExtraCosts(
+                            selectedSupplierId,
+                          ).toLocaleString()}
+                        </div>
+                      </CardHeader>
+                      <CardContent className="p-4 space-y-4">
+                        {/* Add Cost Form */}
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 items-end bg-muted/20 p-3 rounded-md">
+                          <div className="space-y-1">
+                            <Label className="text-xs">Description</Label>
+                            <Input
+                              placeholder="Cost label"
+                              className="h-8"
+                              value={costForm.label}
+                              onChange={(e) =>
+                                setCostForm({
+                                  ...costForm,
+                                  label: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <Label className="text-xs">Date</Label>
+                            <Input
+                              type="date"
+                              className="h-8"
+                              value={costForm.date}
+                              onChange={(e) =>
+                                setCostForm({
+                                  ...costForm,
+                                  date: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <Label className="text-xs">
+                              Amount ({costForm.currency})
+                            </Label>
+                            <Input
+                              type="number"
+                              placeholder="0.00"
+                              className="h-8"
+                              value={costForm.amount}
+                              onChange={(e) =>
+                                setCostForm({
+                                  ...costForm,
+                                  amount: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+                          <div className="flex gap-2">
+                            <Button
+                              size="sm"
+                              className="w-full h-8"
+                              onClick={handleCostSubmit}
+                              disabled={!costForm.amount || !costForm.label}
+                            >
+                              {editingCostId ? 'Save Cost' : 'Add Cost'}
+                            </Button>
+                            {editingCostId && (
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                className="h-8 px-2"
+                                onClick={cancelEdit}
+                              >
+                                X
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Costs List */}
+                        <div className="rounded-md border">
+                          <Table>
+                            <TableHeader>
+                              <TableRow className="h-8 bg-muted/50">
+                                <TableHead className="h-8 text-xs py-1">
+                                  Description
+                                </TableHead>
+                                <TableHead className="h-8 text-xs py-1">
+                                  Date
+                                </TableHead>
+                                <TableHead className="h-8 text-xs py-1 text-right">
+                                  Amount
+                                </TableHead>
+                                <TableHead className="h-8 text-xs py-1 w-[80px] text-right">
+                                  Actions
+                                </TableHead>
+                              </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                              {order.suppliers.find(
+                                (s) => s.id === selectedSupplierId,
+                              )?.extra_costs.length === 0 ? (
+                                <TableRow>
+                                  <TableCell
+                                    colSpan={4}
+                                    className="text-center text-xs text-muted-foreground py-4"
+                                  >
+                                    No extra costs recorded
+                                  </TableCell>
+                                </TableRow>
+                              ) : (
+                                order.suppliers
+                                  .find((s) => s.id === selectedSupplierId)
+                                  ?.extra_costs.map((c) => (
+                                    <TableRow key={c.id} className="h-9">
+                                      <TableCell className="py-1 text-xs font-medium">
+                                        {c.label}
+                                      </TableCell>
+                                      <TableCell className="py-1 text-xs text-muted-foreground">
+                                        {c.date}
+                                      </TableCell>
+                                      <TableCell className="py-1 text-xs text-right font-mono">
+                                        {c.currency === 'USD' ? '$' : '¥'}{' '}
+                                        {c.amount.toLocaleString()}
+                                      </TableCell>
+                                      <TableCell className="py-1 text-xs text-right">
+                                        <div className="flex justify-end gap-1">
+                                          <Button
+                                            size="icon"
+                                            variant="ghost"
+                                            className="h-6 w-6"
+                                            onClick={() => editExtraCost(c)}
+                                          >
+                                            <Edit className="h-3 w-3" />
+                                          </Button>
+                                          <Button
+                                            size="icon"
+                                            variant="ghost"
+                                            className="h-6 w-6 text-destructive"
+                                            onClick={() => {
+                                              if (confirm('Delete extra cost?'))
+                                                deleteExtraCost(
+                                                  order.id,
+                                                  selectedSupplierId,
+                                                  c.id,
+                                                )
+                                            }}
+                                          >
+                                            <Trash2 className="h-3 w-3" />
+                                          </Button>
+                                        </div>
+                                      </TableCell>
+                                    </TableRow>
+                                  ))
+                              )}
+                            </TableBody>
+                          </Table>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Payments Section */}
+                    <Card>
+                      <CardHeader className="py-3 px-4 bg-muted/30 flex flex-row items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Coins className="h-4 w-4 text-muted-foreground" />
+                          <CardTitle className="text-sm font-bold text-foreground uppercase">
+                            Supplier Payments
+                          </CardTitle>
+                        </div>
+                      </CardHeader>
                       <CardContent className="p-4 space-y-4">
                         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                           <div className="space-y-2">
@@ -755,78 +1013,80 @@ export function OrderPaymentModal({
                             )}
                           </div>
                         </div>
-                      </CardContent>
-                    </Card>
 
-                    {/* List */}
-                    <div className="rounded-md border">
-                      <Table>
-                        <TableHeader>
-                          <TableRow>
-                            <TableHead>{t('common.date')}</TableHead>
-                            <TableHead>{t('common.amount')}</TableHead>
-                            <TableHead>{t('common.note')}</TableHead>
-                            <TableHead className="text-right">
-                              {t('common.actions')}
-                            </TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          {order.suppliers.find(
-                            (s) => s.id === selectedSupplierId,
-                          )?.payments.length === 0 ? (
-                            <TableRow>
-                              <TableCell
-                                colSpan={4}
-                                className="text-center text-muted-foreground py-8"
-                              >
-                                No payments recorded
-                              </TableCell>
-                            </TableRow>
-                          ) : (
-                            order.suppliers
-                              .find((s) => s.id === selectedSupplierId)
-                              ?.payments.map((p) => (
-                                <TableRow key={p.id}>
-                                  <TableCell>{p.date}</TableCell>
-                                  <TableCell className="font-mono">
-                                    {p.currency === 'USD' ? '$' : '¥'}{' '}
-                                    {p.amount.toLocaleString()}
-                                  </TableCell>
-                                  <TableCell>{p.note}</TableCell>
-                                  <TableCell className="text-right">
-                                    <div className="flex justify-end gap-2">
-                                      <Button
-                                        size="icon"
-                                        variant="ghost"
-                                        className="h-8 w-8"
-                                        onClick={() => editSupplierPayment(p)}
-                                      >
-                                        <Edit className="h-4 w-4" />
-                                      </Button>
-                                      <Button
-                                        size="icon"
-                                        variant="ghost"
-                                        className="h-8 w-8 text-destructive"
-                                        onClick={() => {
-                                          if (confirm('Delete payment?'))
-                                            deleteSupplierPayment(
-                                              order.id,
-                                              selectedSupplierId,
-                                              p.id,
-                                            )
-                                        }}
-                                      >
-                                        <Trash2 className="h-4 w-4" />
-                                      </Button>
-                                    </div>
+                        {/* List */}
+                        <div className="rounded-md border">
+                          <Table>
+                            <TableHeader>
+                              <TableRow>
+                                <TableHead>{t('common.date')}</TableHead>
+                                <TableHead>{t('common.amount')}</TableHead>
+                                <TableHead>{t('common.note')}</TableHead>
+                                <TableHead className="text-right">
+                                  {t('common.actions')}
+                                </TableHead>
+                              </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                              {order.suppliers.find(
+                                (s) => s.id === selectedSupplierId,
+                              )?.payments.length === 0 ? (
+                                <TableRow>
+                                  <TableCell
+                                    colSpan={4}
+                                    className="text-center text-muted-foreground py-8"
+                                  >
+                                    No payments recorded
                                   </TableCell>
                                 </TableRow>
-                              ))
-                          )}
-                        </TableBody>
-                      </Table>
-                    </div>
+                              ) : (
+                                order.suppliers
+                                  .find((s) => s.id === selectedSupplierId)
+                                  ?.payments.map((p) => (
+                                    <TableRow key={p.id}>
+                                      <TableCell>{p.date}</TableCell>
+                                      <TableCell className="font-mono">
+                                        {p.currency === 'USD' ? '$' : '¥'}{' '}
+                                        {p.amount.toLocaleString()}
+                                      </TableCell>
+                                      <TableCell>{p.note}</TableCell>
+                                      <TableCell className="text-right">
+                                        <div className="flex justify-end gap-2">
+                                          <Button
+                                            size="icon"
+                                            variant="ghost"
+                                            className="h-8 w-8"
+                                            onClick={() =>
+                                              editSupplierPayment(p)
+                                            }
+                                          >
+                                            <Edit className="h-4 w-4" />
+                                          </Button>
+                                          <Button
+                                            size="icon"
+                                            variant="ghost"
+                                            className="h-8 w-8 text-destructive"
+                                            onClick={() => {
+                                              if (confirm('Delete payment?'))
+                                                deleteSupplierPayment(
+                                                  order.id,
+                                                  selectedSupplierId,
+                                                  p.id,
+                                                )
+                                            }}
+                                          >
+                                            <Trash2 className="h-4 w-4" />
+                                          </Button>
+                                        </div>
+                                      </TableCell>
+                                    </TableRow>
+                                  ))
+                              )}
+                            </TableBody>
+                          </Table>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </>
                 )}
               </>

@@ -19193,6 +19193,26 @@ var Clock = createLucideIcon("clock", [["path", {
 	r: "10",
 	key: "1mglay"
 }]]);
+var Coins = createLucideIcon("coins", [
+	["circle", {
+		cx: "8",
+		cy: "8",
+		r: "6",
+		key: "3yglwk"
+	}],
+	["path", {
+		d: "M18.09 10.37A6 6 0 1 1 10.34 18",
+		key: "t5s6rm"
+	}],
+	["path", {
+		d: "M7 6h1v4",
+		key: "1obek4"
+	}],
+	["path", {
+		d: "m16.71 13.88.7.71-2.82 2.82",
+		key: "1rbuyh"
+	}]
+]);
 var DollarSign = createLucideIcon("dollar-sign", [["line", {
 	x1: "12",
 	x2: "12",
@@ -34803,6 +34823,36 @@ const OrderProvider = ({ children }) => {
 			summary: `Added extra cost: ${cost.label}`
 		});
 	};
+	const updateExtraCost = async (orderId, supplierId, costId, data) => {
+		const order = orders.find((o$1) => o$1.id === orderId);
+		if (!order) return;
+		const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
+		const oldCost = supplier?.extra_costs.find((c) => c.id === costId);
+		const updatedSuppliers = order.suppliers.map((s$2) => {
+			if (s$2.id !== supplierId) return s$2;
+			return {
+				...s$2,
+				extra_costs: s$2.extra_costs.map((c) => c.id === costId ? {
+					...c,
+					...data
+				} : c)
+			};
+		});
+		const updatedOrder = {
+			...order,
+			suppliers: updatedSuppliers
+		};
+		const newCost = updatedOrder.suppliers.find((s$2) => s$2.id === supplierId)?.extra_costs.find((c) => c.id === costId);
+		const changes = oldCost && newCost ? calculateDiff(oldCost, newCost) : void 0;
+		await persistOrderUpdate(updatedOrder, {
+			action: "Edit",
+			module: "Extra Costs",
+			targetName: supplier?.name || "Supplier",
+			targetId: costId,
+			summary: `Updated extra cost: ${oldCost?.label}`,
+			changes
+		});
+	};
 	const deleteExtraCost = async (orderId, supplierId, costId) => {
 		const order = orders.find((o$1) => o$1.id === orderId);
 		if (!order) return;
@@ -34850,6 +34900,7 @@ const OrderProvider = ({ children }) => {
 			updateSupplierPayment,
 			deleteSupplierPayment,
 			addExtraCost,
+			updateExtraCost,
 			deleteExtraCost,
 			addToRecent
 		},
@@ -40776,10 +40827,11 @@ var Label = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE
 Label.displayName = Root$2.displayName;
 function OrderPaymentModal({ order, isOpen, onClose, mode }) {
 	const { t: t$1 } = useLanguage();
-	const { addCustomerPayment, updateCustomerPayment, deleteCustomerPayment, addSupplierPayment, updateSupplierPayment, deleteSupplierPayment } = orderStore_default();
+	const { addCustomerPayment, updateCustomerPayment, deleteCustomerPayment, addSupplierPayment, updateSupplierPayment, deleteSupplierPayment, addExtraCost, updateExtraCost, deleteExtraCost } = orderStore_default();
 	const { credits } = useCustomerStore();
 	const [activeTab, setActiveTab] = (0, import_react.useState)("customer");
 	const [editingId, setEditingId] = (0, import_react.useState)(null);
+	const [editingCostId, setEditingCostId] = (0, import_react.useState)(null);
 	const [customerForm, setCustomerForm] = (0, import_react.useState)({
 		date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
 		amount: "",
@@ -40797,9 +40849,16 @@ function OrderPaymentModal({ order, isOpen, onClose, mode }) {
 		exchange_rate: "",
 		note: ""
 	});
+	const [costForm, setCostForm] = (0, import_react.useState)({
+		label: "",
+		date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
+		amount: "",
+		currency: "RMB"
+	});
 	(0, import_react.useEffect)(() => {
 		if (isOpen) {
 			setEditingId(null);
+			setEditingCostId(null);
 			if (mode) setActiveTab(mode);
 			else setActiveTab("customer");
 			setCustomerForm({
@@ -40813,12 +40872,19 @@ function OrderPaymentModal({ order, isOpen, onClose, mode }) {
 			});
 			if (order.suppliers.length > 0) {
 				setSelectedSupplierId(order.suppliers[0].id);
+				const supplier = order.suppliers[0];
 				setSupplierForm({
 					date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
 					amount: "",
-					currency: order.suppliers[0].currency,
+					currency: supplier.currency,
 					exchange_rate: "",
 					note: ""
+				});
+				setCostForm({
+					label: "",
+					date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
+					amount: "",
+					currency: supplier.currency
 				});
 			} else setSelectedSupplierId("none");
 		}
@@ -40842,6 +40908,11 @@ function OrderPaymentModal({ order, isOpen, onClose, mode }) {
 		if (!supplier) return 0;
 		const totalPaid = supplier.payments.reduce((acc, p$1) => acc + p$1.amount, 0);
 		return Math.max(0, supplier.total_payable - totalPaid);
+	};
+	const getTotalExtraCosts = (supplierId) => {
+		const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
+		if (!supplier) return 0;
+		return supplier.extra_costs.reduce((acc, c) => acc + c.amount, 0);
 	};
 	const handleCustomerSubmit = async () => {
 		if (!customerForm.amount) return;
@@ -40890,6 +40961,27 @@ function OrderPaymentModal({ order, isOpen, onClose, mode }) {
 			console.error(error);
 		}
 	};
+	const handleCostSubmit = async () => {
+		if (!costForm.amount || !costForm.label || selectedSupplierId === "none") return;
+		const costData = {
+			label: costForm.label,
+			date: costForm.date,
+			amount: parseFloat(costForm.amount),
+			currency: costForm.currency
+		};
+		try {
+			if (editingCostId) await updateExtraCost(order.id, selectedSupplierId, editingCostId, costData);
+			else await addExtraCost(order.id, selectedSupplierId, costData);
+			setEditingCostId(null);
+			setCostForm({
+				...costForm,
+				label: "",
+				amount: ""
+			});
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const editCustomerPayment = (p$1) => {
 		setEditingId(p$1.id);
 		setCustomerForm({
@@ -40911,9 +41003,21 @@ function OrderPaymentModal({ order, isOpen, onClose, mode }) {
 			exchange_rate: p$1.exchange_rate?.toString() || "",
 			note: p$1.note || ""
 		});
+		setEditingCostId(null);
+	};
+	const editExtraCost = (c) => {
+		setEditingCostId(c.id);
+		setCostForm({
+			label: c.label,
+			date: c.date,
+			amount: c.amount.toString(),
+			currency: c.currency
+		});
+		setEditingId(null);
 	};
 	const cancelEdit = () => {
 		setEditingId(null);
+		setEditingCostId(null);
 		setCustomerForm((prev) => ({
 			...prev,
 			amount: "",
@@ -40923,6 +41027,11 @@ function OrderPaymentModal({ order, isOpen, onClose, mode }) {
 			...prev,
 			amount: "",
 			note: ""
+		}));
+		setCostForm((prev) => ({
+			...prev,
+			label: "",
+			amount: ""
 		}));
 	};
 	const relevantCredits = credits.filter((c) => c.customer_id === order.customer_id && c.amount > 0);
@@ -41253,10 +41362,16 @@ function OrderPaymentModal({ order, isOpen, onClose, mode }) {
 									onValueChange: (v) => {
 										setSelectedSupplierId(v);
 										const s$2 = order.suppliers.find((sup) => sup.id === v);
-										if (s$2) setSupplierForm((prev) => ({
-											...prev,
-											currency: s$2.currency
-										}));
+										if (s$2) {
+											setSupplierForm((prev) => ({
+												...prev,
+												currency: s$2.currency
+											}));
+											setCostForm((prev) => ({
+												...prev,
+												currency: s$2.currency
+											}));
+										}
 									},
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Select supplier" }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: order.suppliers.map((s$2) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectItem, {
 										value: s$2.id,
@@ -41304,136 +41419,304 @@ function OrderPaymentModal({ order, isOpen, onClose, mode }) {
 									})
 								})]
 							})]
-						}), selectedSupplierId !== "none" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Card, {
-							className: "bg-muted/30",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
+						}), selectedSupplierId !== "none" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+							className: "border-purple-200",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
+								className: "py-3 px-4 bg-purple-50/50 flex flex-row items-center justify-between",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Receipt, { className: "h-4 w-4 text-purple-600" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+										className: "text-sm font-bold text-purple-900 uppercase",
+										children: "Extra Costs"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono text-sm font-bold text-purple-700",
+									children: [
+										"Total:",
+										" ",
+										order.suppliers.find((s$2) => s$2.id === selectedSupplierId)?.currency === "USD" ? "$" : "¥",
+										" ",
+										getTotalExtraCosts(selectedSupplierId).toLocaleString()
+									]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
 								className: "p-4 space-y-4",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "grid grid-cols-2 md:grid-cols-5 gap-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-2 md:grid-cols-4 gap-4 items-end bg-muted/20 p-3 rounded-md",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "space-y-2",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.date") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+											className: "space-y-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
+												className: "text-xs",
+												children: "Description"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+												placeholder: "Cost label",
+												className: "h-8",
+												value: costForm.label,
+												onChange: (e) => setCostForm({
+													...costForm,
+													label: e.target.value
+												})
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "space-y-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
+												className: "text-xs",
+												children: "Date"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 												type: "date",
-												value: supplierForm.date,
-												onChange: (e) => setSupplierForm({
-													...supplierForm,
+												className: "h-8",
+												value: costForm.date,
+												onChange: (e) => setCostForm({
+													...costForm,
 													date: e.target.value
 												})
 											})]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "space-y-2",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.amount") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "relative",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													className: "absolute left-2.5 top-2.5 text-xs text-muted-foreground",
-													children: supplierForm.currency
-												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-													className: "pl-8",
-													type: "number",
-													placeholder: "0.00",
-													value: supplierForm.amount,
-													onChange: (e) => setSupplierForm({
-														...supplierForm,
-														amount: e.target.value
-													})
-												})]
-											})]
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "space-y-2",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.currency") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
-												value: supplierForm.currency,
-												onValueChange: (v) => setSupplierForm({
-													...supplierForm,
-													currency: v
-												}),
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-													value: "USD",
-													children: "USD"
-												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-													value: "RMB",
-													children: "RMB"
-												})] })]
-											})]
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "space-y-2",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.note") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-												placeholder: "Optional...",
-												value: supplierForm.note,
-												onChange: (e) => setSupplierForm({
-													...supplierForm,
-													note: e.target.value
+											className: "space-y-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Label, {
+												className: "text-xs",
+												children: [
+													"Amount (",
+													costForm.currency,
+													")"
+												]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+												type: "number",
+												placeholder: "0.00",
+												className: "h-8",
+												value: costForm.amount,
+												onChange: (e) => setCostForm({
+													...costForm,
+													amount: e.target.value
 												})
 											})]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex items-end",
+											className: "flex gap-2",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-												className: "w-full",
-												onClick: handleSupplierSubmit,
-												disabled: !supplierForm.amount,
-												children: editingId ? t$1("common.save") : t$1("common.add")
-											}), editingId && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+												size: "sm",
+												className: "w-full h-8",
+												onClick: handleCostSubmit,
+												disabled: !costForm.amount || !costForm.label,
+												children: editingCostId ? "Save Cost" : "Add Cost"
+											}), editingCostId && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+												size: "sm",
 												variant: "ghost",
+												className: "h-8 px-2",
 												onClick: cancelEdit,
-												className: "ml-2",
-												children: "Cancel"
+												children: "X"
 											})]
 										})
 									]
-								})
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "rounded-md border",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
+										className: "h-8 bg-muted/50",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+												className: "h-8 text-xs py-1",
+												children: "Description"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+												className: "h-8 text-xs py-1",
+												children: "Date"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+												className: "h-8 text-xs py-1 text-right",
+												children: "Amount"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+												className: "h-8 text-xs py-1 w-[80px] text-right",
+												children: "Actions"
+											})
+										]
+									}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: order.suppliers.find((s$2) => s$2.id === selectedSupplierId)?.extra_costs.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+										colSpan: 4,
+										className: "text-center text-xs text-muted-foreground py-4",
+										children: "No extra costs recorded"
+									}) }) : order.suppliers.find((s$2) => s$2.id === selectedSupplierId)?.extra_costs.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
+										className: "h-9",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+												className: "py-1 text-xs font-medium",
+												children: c.label
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+												className: "py-1 text-xs text-muted-foreground",
+												children: c.date
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+												className: "py-1 text-xs text-right font-mono",
+												children: [
+													c.currency === "USD" ? "$" : "¥",
+													" ",
+													c.amount.toLocaleString()
+												]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+												className: "py-1 text-xs text-right",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex justify-end gap-1",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+														size: "icon",
+														variant: "ghost",
+														className: "h-6 w-6",
+														onClick: () => editExtraCost(c),
+														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-3 w-3" })
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+														size: "icon",
+														variant: "ghost",
+														className: "h-6 w-6 text-destructive",
+														onClick: () => {
+															if (confirm("Delete extra cost?")) deleteExtraCost(order.id, selectedSupplierId, c.id);
+														},
+														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-3 w-3" })
+													})]
+												})
+											})
+										]
+									}, c.id)) })] })
+								})]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
+							className: "py-3 px-4 bg-muted/30 flex flex-row items-center justify-between",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Coins, { className: "h-4 w-4 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+									className: "text-sm font-bold text-foreground uppercase",
+									children: "Supplier Payments"
+								})]
 							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "rounded-md border",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.date") }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.amount") }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.note") }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									className: "text-right",
-									children: t$1("common.actions")
-								})
-							] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: order.suppliers.find((s$2) => s$2.id === selectedSupplierId)?.payments.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-								colSpan: 4,
-								className: "text-center text-muted-foreground py-8",
-								children: "No payments recorded"
-							}) }) : order.suppliers.find((s$2) => s$2.id === selectedSupplierId)?.payments.map((p$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: p$1.date }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-									className: "font-mono",
-									children: [
-										p$1.currency === "USD" ? "$" : "¥",
-										" ",
-										p$1.amount.toLocaleString()
-									]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: p$1.note }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									className: "text-right",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex justify-end gap-2",
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+							className: "p-4 space-y-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "grid grid-cols-2 md:grid-cols-5 gap-4",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.date") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+											type: "date",
+											value: supplierForm.date,
+											onChange: (e) => setSupplierForm({
+												...supplierForm,
+												date: e.target.value
+											})
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.amount") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "relative",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "absolute left-2.5 top-2.5 text-xs text-muted-foreground",
+												children: supplierForm.currency
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+												className: "pl-8",
+												type: "number",
+												placeholder: "0.00",
+												value: supplierForm.amount,
+												onChange: (e) => setSupplierForm({
+													...supplierForm,
+													amount: e.target.value
+												})
+											})]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.currency") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+											value: supplierForm.currency,
+											onValueChange: (v) => setSupplierForm({
+												...supplierForm,
+												currency: v
+											}),
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+												value: "USD",
+												children: "USD"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+												value: "RMB",
+												children: "RMB"
+											})] })]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: t$1("common.note") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+											placeholder: "Optional...",
+											value: supplierForm.note,
+											onChange: (e) => setSupplierForm({
+												...supplierForm,
+												note: e.target.value
+											})
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-end",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-											size: "icon",
+											className: "w-full",
+											onClick: handleSupplierSubmit,
+											disabled: !supplierForm.amount,
+											children: editingId ? t$1("common.save") : t$1("common.add")
+										}), editingId && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 											variant: "ghost",
-											className: "h-8 w-8",
-											onClick: () => editSupplierPayment(p$1),
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4" })
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-											size: "icon",
-											variant: "ghost",
-											className: "h-8 w-8 text-destructive",
-											onClick: () => {
-												if (confirm("Delete payment?")) deleteSupplierPayment(order.id, selectedSupplierId, p$1.id);
-											},
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+											onClick: cancelEdit,
+											className: "ml-2",
+											children: "Cancel"
 										})]
 									})
-								})
-							] }, p$1.id)) })] })
-						})] })] })
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "rounded-md border",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.date") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.amount") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { children: t$1("common.note") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+										className: "text-right",
+										children: t$1("common.actions")
+									})
+								] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: order.suppliers.find((s$2) => s$2.id === selectedSupplierId)?.payments.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+									colSpan: 4,
+									className: "text-center text-muted-foreground py-8",
+									children: "No payments recorded"
+								}) }) : order.suppliers.find((s$2) => s$2.id === selectedSupplierId)?.payments.map((p$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: p$1.date }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+										className: "font-mono",
+										children: [
+											p$1.currency === "USD" ? "$" : "¥",
+											" ",
+											p$1.amount.toLocaleString()
+										]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: p$1.note }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+										className: "text-right",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex justify-end gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+												size: "icon",
+												variant: "ghost",
+												className: "h-8 w-8",
+												onClick: () => editSupplierPayment(p$1),
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4" })
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+												size: "icon",
+												variant: "ghost",
+												className: "h-8 w-8 text-destructive",
+												onClick: () => {
+													if (confirm("Delete payment?")) deleteSupplierPayment(order.id, selectedSupplierId, p$1.id);
+												},
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+											})]
+										})
+									})
+								] }, p$1.id)) })] })
+							})]
+						})] })] })] })
 					})
 				]
 			})]
@@ -58311,4 +58594,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-ByNrHcnf.js.map
+//# sourceMappingURL=index-B099aoEc.js.map

@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import { Order, Supplier, Payment, ExtraCost } from '@/types'
 import { useLogStore } from './logStore'
-import { useUserStore } from './userStore'
+import { useUserStore } from '@/stores/userStore'
 import { calculateDiff, convertAmount } from '@/lib/utils'
 import { orderService } from '@/services/orderService'
 import { customerService } from '@/services/customerService'
@@ -56,6 +56,12 @@ interface OrderContextType {
     orderId: string,
     supplierId: string,
     cost: Omit<ExtraCost, 'id'>,
+  ) => Promise<void>
+  updateExtraCost: (
+    orderId: string,
+    supplierId: string,
+    costId: string,
+    data: Partial<ExtraCost>,
   ) => Promise<void>
   deleteExtraCost: (
     orderId: string,
@@ -726,6 +732,45 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     })
   }
 
+  const updateExtraCost = async (
+    orderId: string,
+    supplierId: string,
+    costId: string,
+    data: Partial<ExtraCost>,
+  ) => {
+    const order = orders.find((o) => o.id === orderId)
+    if (!order) return
+
+    const supplier = order.suppliers.find((s) => s.id === supplierId)
+    const oldCost = supplier?.extra_costs.find((c) => c.id === costId)
+
+    const updatedSuppliers = order.suppliers.map((s) => {
+      if (s.id !== supplierId) return s
+      return {
+        ...s,
+        extra_costs: s.extra_costs.map((c) =>
+          c.id === costId ? { ...c, ...data } : c,
+        ),
+      }
+    })
+    const updatedOrder = { ...order, suppliers: updatedSuppliers }
+
+    const newSupplier = updatedOrder.suppliers.find((s) => s.id === supplierId)
+    const newCost = newSupplier?.extra_costs.find((c) => c.id === costId)
+
+    const changes =
+      oldCost && newCost ? calculateDiff(oldCost, newCost) : undefined
+
+    await persistOrderUpdate(updatedOrder, {
+      action: 'Edit',
+      module: 'Extra Costs',
+      targetName: supplier?.name || 'Supplier',
+      targetId: costId,
+      summary: `Updated extra cost: ${oldCost?.label}`,
+      changes,
+    })
+  }
+
   const deleteExtraCost = async (
     orderId: string,
     supplierId: string,
@@ -785,6 +830,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
         updateSupplierPayment,
         deleteSupplierPayment,
         addExtraCost,
+        updateExtraCost,
         deleteExtraCost,
         addToRecent,
       }}
