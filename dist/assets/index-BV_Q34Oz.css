@@ -590,6 +590,9 @@ section[aria-label='Notifications alt+T'] {
 .invisible{
   visibility: hidden;
 }
+.static{
+  position: static;
+}
 .fixed{
   position: fixed;
 }
@@ -951,6 +954,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .min-h-0{
   min-height: 0px;
+}
+.min-h-\[50vh\]{
+  min-height: 50vh;
 }
 .min-h-\[80px\]{
   min-height: 80px;
@@ -1685,6 +1691,9 @@ section[aria-label='Notifications alt+T'] {
 }
 .bg-destructive{
   background-color: hsl(var(--destructive));
+}
+.bg-destructive\/10{
+  background-color: hsl(var(--destructive) / 0.1);
 }
 .bg-emerald-50{
   --tw-bg-opacity: 1;

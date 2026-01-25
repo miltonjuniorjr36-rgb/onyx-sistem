@@ -4,6 +4,7 @@ import {
   useEffect,
   useState,
   ReactNode,
+  useRef,
 } from 'react'
 import { User as SupabaseUser, Session } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase/client'
@@ -39,23 +40,30 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [permissions, setPermissions] = useState<string[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
+  // Use a ref to track if component is mounted to prevent state updates on unmount
+  const mountedRef = useRef(true)
+
   const fetchProfileAndPermissions = async (currentUser: SupabaseUser) => {
     try {
       // Use ensureProfile to automatically fix missing profile records
       const userProfile = await authService.ensureProfile(currentUser)
 
-      if (userProfile) {
-        if (userProfile.status === 'disabled') {
-          await supabase.auth.signOut()
-          toast.error('Your account has been disabled.')
-          return
-        }
-        setProfile(userProfile)
+      if (mountedRef.current) {
+        if (userProfile) {
+          if (userProfile.status === 'disabled') {
+            await supabase.auth.signOut()
+            toast.error('Your account has been disabled.')
+            return
+          }
+          setProfile(userProfile)
 
-        // Fetch permissions based on role
-        if (userProfile.role) {
-          const perms = await authService.getPermissions(userProfile.role)
-          setPermissions(perms)
+          // Fetch permissions based on role
+          if (userProfile.role) {
+            const perms = await authService.getPermissions(userProfile.role)
+            if (mountedRef.current) {
+              setPermissions(perms)
+            }
+          }
         }
       }
     } catch (error) {
@@ -65,67 +73,68 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }
 
   useEffect(() => {
-    let mounted = true
+    mountedRef.current = true
 
-    // 1. Setup Listener for Auth Changes
+    const initializeAuth = async () => {
+      try {
+        // 1. Check current session first
+        const {
+          data: { session: initialSession },
+        } = await supabase.auth.getSession()
+
+        if (mountedRef.current) {
+          setSession(initialSession)
+          setUser(initialSession?.user ?? null)
+
+          if (initialSession?.user) {
+            await fetchProfileAndPermissions(initialSession.user)
+          }
+        }
+      } catch (error) {
+        console.error('Auth initialization error:', error)
+      } finally {
+        if (mountedRef.current) {
+          setIsLoading(false)
+        }
+      }
+    }
+
+    initializeAuth()
+
+    // 2. Setup Listener for Auth Changes
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      if (mounted) {
-        setSession(session)
-        setUser(session?.user ?? null)
+    } = supabase.auth.onAuthStateChange(async (event, currentSession) => {
+      if (!mountedRef.current) return
 
-        if (session) {
-          // Ensure loading state is active while we fetch the profile
-          setIsLoading(true)
-        } else {
-          // Clear state immediately on logout/no session
-          setProfile(null)
-          setPermissions([])
-          setIsLoading(false)
-        }
-      }
-    })
+      // Update basic auth state
+      setSession(currentSession)
+      setUser(currentSession?.user ?? null)
 
-    // 2. Check Initial Session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (mounted) {
-        setSession(session)
-        setUser(session?.user ?? null)
-        if (!session) {
-          setIsLoading(false)
-        } else {
-          // If session exists, we ensure loading is true until profile is fetched
-          setIsLoading(true)
+      if (event === 'SIGNED_IN' && currentSession?.user) {
+        // Force loading state when signing in to fetch profile
+        setIsLoading(true)
+        await fetchProfileAndPermissions(currentSession.user)
+        if (mountedRef.current) setIsLoading(false)
+      } else if (event === 'SIGNED_OUT') {
+        // Clear all state on sign out
+        setProfile(null)
+        setPermissions([])
+        setIsLoading(false)
+      } else if (event === 'TOKEN_REFRESHED' && currentSession?.user) {
+        // Just ensure profile is loaded if missing
+        if (!profile) {
+          await fetchProfileAndPermissions(currentSession.user)
         }
       }
     })
 
     return () => {
-      mounted = false
+      mountedRef.current = false
       subscription.unsubscribe()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  // 3. Effect to fetch profile when user changes
-  useEffect(() => {
-    let mounted = true
-
-    async function loadProfile() {
-      if (user) {
-        // Double check loading state is true
-        setIsLoading(true)
-        await fetchProfileAndPermissions(user)
-      }
-      if (mounted) setIsLoading(false)
-    }
-
-    loadProfile()
-
-    return () => {
-      mounted = false
-    }
-  }, [user])
 
   const can = (permission: string) => {
     if (profile?.role === 'Admin') return true
@@ -134,15 +143,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signOut = async () => {
     try {
+      setIsLoading(true)
       await supabase.auth.signOut()
     } catch (error) {
       console.error('Error signing out:', error)
     } finally {
-      setProfile(null)
-      setPermissions([])
-      setUser(null)
-      setSession(null)
-      setIsLoading(false)
+      if (mountedRef.current) {
+        setProfile(null)
+        setPermissions([])
+        setUser(null)
+        setSession(null)
+        setIsLoading(false)
+      }
     }
   }
 
@@ -150,7 +162,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (user) {
       setIsLoading(true)
       await fetchProfileAndPermissions(user)
-      setIsLoading(false)
+      if (mountedRef.current) setIsLoading(false)
     }
   }
 

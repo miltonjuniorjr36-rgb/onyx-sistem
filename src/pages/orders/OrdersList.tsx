@@ -17,6 +17,7 @@ import {
   isSameMonth,
   isSameYear,
   parseISO,
+  isValid,
 } from 'date-fns'
 import { DateRange } from 'react-day-picker'
 
@@ -60,25 +61,36 @@ export default function OrdersList() {
 
       // 3. Date Filter
       if (dateFilterType !== 'all') {
-        const orderDate = parseISO(order.order_date)
-        if (dateFilterType === 'range' && dateRange?.from) {
-          const from = dateRange.from
-          const to = dateRange.to || dateRange.from
-          if (
-            !isWithinInterval(orderDate, {
-              start: from,
-              end: to,
-            })
-          ) {
-            return false
+        if (!order.order_date) return false
+
+        try {
+          const orderDate = parseISO(order.order_date)
+
+          // Double check validity to prevent crash
+          if (!isValid(orderDate)) return false
+
+          if (dateFilterType === 'range' && dateRange?.from) {
+            const from = dateRange.from
+            const to = dateRange.to || dateRange.from
+            if (
+              !isWithinInterval(orderDate, {
+                start: from,
+                end: to,
+              })
+            ) {
+              return false
+            }
+          } else if (dateFilterType === 'month' && selectedMonth) {
+            if (
+              !isSameMonth(orderDate, selectedMonth) ||
+              !isSameYear(orderDate, selectedMonth)
+            ) {
+              return false
+            }
           }
-        } else if (dateFilterType === 'month' && selectedMonth) {
-          if (
-            !isSameMonth(orderDate, selectedMonth) ||
-            !isSameYear(orderDate, selectedMonth)
-          ) {
-            return false
-          }
+        } catch (e) {
+          console.warn('Invalid date for order:', order.internal_id)
+          return false
         }
       }
 

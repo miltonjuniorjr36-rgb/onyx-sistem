@@ -313,7 +313,7 @@ var require_scheduler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var require_react_development = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	(function() {
 		function defineDeprecationWarning(methodName, info) {
-			Object.defineProperty(Component.prototype, methodName, { get: function() {
+			Object.defineProperty(Component$1.prototype, methodName, { get: function() {
 				console.warn("%s(...) is deprecated in plain JavaScript React classes. %s", info[0], info[1]);
 			} });
 		}
@@ -327,7 +327,7 @@ var require_react_development = /* @__PURE__ */ __commonJSMin(((exports, module)
 			var warningKey = publicInstance + "." + callerName;
 			didWarnStateUpdateForUnmountedComponent[warningKey] || (console.error("Can't call %s on a component that is not yet mounted. This is a no-op, but it might indicate a bug in your application. Instead, assign to `this.state` directly or define a `state = {};` class property with the desired state in the %s component.", callerName, publicInstance), didWarnStateUpdateForUnmountedComponent[warningKey] = !0);
 		}
-		function Component(props, context, updater) {
+		function Component$1(props, context, updater) {
 			this.props = props;
 			this.context = context;
 			this.refs = emptyObject;
@@ -680,12 +680,12 @@ var require_react_development = /* @__PURE__ */ __commonJSMin(((exports, module)
 			}
 		}, assign = Object.assign, emptyObject = {};
 		Object.freeze(emptyObject);
-		Component.prototype.isReactComponent = {};
-		Component.prototype.setState = function(partialState, callback) {
+		Component$1.prototype.isReactComponent = {};
+		Component$1.prototype.setState = function(partialState, callback) {
 			if ("object" !== typeof partialState && "function" !== typeof partialState && null != partialState) throw Error("takes an object of state variables to update or a function which returns an object of state variables.");
 			this.updater.enqueueSetState(this, partialState, callback, "setState");
 		};
-		Component.prototype.forceUpdate = function(callback) {
+		Component$1.prototype.forceUpdate = function(callback) {
 			this.updater.enqueueForceUpdate(this, callback, "forceUpdate");
 		};
 		var deprecatedAPIs = {
@@ -693,10 +693,10 @@ var require_react_development = /* @__PURE__ */ __commonJSMin(((exports, module)
 			replaceState: ["replaceState", "Refactor your code to use setState instead (see https://github.com/facebook/react/issues/3236)."]
 		};
 		for (fnName in deprecatedAPIs) deprecatedAPIs.hasOwnProperty(fnName) && defineDeprecationWarning(fnName, deprecatedAPIs[fnName]);
-		ComponentDummy.prototype = Component.prototype;
+		ComponentDummy.prototype = Component$1.prototype;
 		deprecatedAPIs = PureComponent.prototype = new ComponentDummy();
 		deprecatedAPIs.constructor = PureComponent;
-		assign(deprecatedAPIs, Component.prototype);
+		assign(deprecatedAPIs, Component$1.prototype);
 		deprecatedAPIs.isPureReactComponent = !0;
 		var isArrayImpl = Array.isArray, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = {
 			H: null,
@@ -772,7 +772,7 @@ var require_react_development = /* @__PURE__ */ __commonJSMin(((exports, module)
 		};
 		exports.Activity = REACT_ACTIVITY_TYPE;
 		exports.Children = fnName;
-		exports.Component = Component;
+		exports.Component = Component$1;
 		exports.Fragment = REACT_FRAGMENT_TYPE;
 		exports.Profiler = REACT_PROFILER_TYPE;
 		exports.PureComponent = PureComponent;
@@ -3708,9 +3708,9 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			this._debugHookTypes = null;
 			hasBadMapPolyfill || "function" !== typeof Object.preventExtensions || Object.preventExtensions(this);
 		}
-		function shouldConstruct(Component) {
-			Component = Component.prototype;
-			return !(!Component || !Component.isReactComponent);
+		function shouldConstruct(Component$1) {
+			Component$1 = Component$1.prototype;
+			return !(!Component$1 || !Component$1.isReactComponent);
 		}
 		function createWorkInProgress(current$1, pendingProps) {
 			var workInProgress$1 = current$1.alternate;
@@ -5185,25 +5185,25 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			for (var i$2 = 0; i$2 < prevDeps.length && i$2 < nextDeps.length; i$2++) if (!objectIs(nextDeps[i$2], prevDeps[i$2])) return !1;
 			return !0;
 		}
-		function renderWithHooks(current$1, workInProgress$1, Component, props, secondArg, nextRenderLanes) {
+		function renderWithHooks(current$1, workInProgress$1, Component$1, props, secondArg, nextRenderLanes) {
 			renderLanes = nextRenderLanes;
 			currentlyRenderingFiber = workInProgress$1;
 			hookTypesDev = null !== current$1 ? current$1._debugHookTypes : null;
 			hookTypesUpdateIndexDev = -1;
 			ignorePreviousDependencies = null !== current$1 && current$1.type !== workInProgress$1.type;
-			if ("[object AsyncFunction]" === Object.prototype.toString.call(Component) || "[object AsyncGeneratorFunction]" === Object.prototype.toString.call(Component)) nextRenderLanes = getComponentNameFromFiber(currentlyRenderingFiber), didWarnAboutAsyncClientComponent.has(nextRenderLanes) || (didWarnAboutAsyncClientComponent.add(nextRenderLanes), console.error("%s is an async Client Component. Only Server Components can be async at the moment. This error is often caused by accidentally adding `'use client'` to a module that was originally written for the server.", null === nextRenderLanes ? "An unknown Component" : "<" + nextRenderLanes + ">"));
+			if ("[object AsyncFunction]" === Object.prototype.toString.call(Component$1) || "[object AsyncGeneratorFunction]" === Object.prototype.toString.call(Component$1)) nextRenderLanes = getComponentNameFromFiber(currentlyRenderingFiber), didWarnAboutAsyncClientComponent.has(nextRenderLanes) || (didWarnAboutAsyncClientComponent.add(nextRenderLanes), console.error("%s is an async Client Component. Only Server Components can be async at the moment. This error is often caused by accidentally adding `'use client'` to a module that was originally written for the server.", null === nextRenderLanes ? "An unknown Component" : "<" + nextRenderLanes + ">"));
 			workInProgress$1.memoizedState = null;
 			workInProgress$1.updateQueue = null;
 			workInProgress$1.lanes = 0;
 			ReactSharedInternals.H = null !== current$1 && null !== current$1.memoizedState ? HooksDispatcherOnUpdateInDEV : null !== hookTypesDev ? HooksDispatcherOnMountWithHookTypesInDEV : HooksDispatcherOnMountInDEV;
 			shouldDoubleInvokeUserFnsInHooksDEV = nextRenderLanes = (workInProgress$1.mode & StrictLegacyMode) !== NoMode;
-			var children = callComponentInDEV(Component, props, secondArg);
+			var children = callComponentInDEV(Component$1, props, secondArg);
 			shouldDoubleInvokeUserFnsInHooksDEV = !1;
-			didScheduleRenderPhaseUpdateDuringThisPass && (children = renderWithHooksAgain(workInProgress$1, Component, props, secondArg));
+			didScheduleRenderPhaseUpdateDuringThisPass && (children = renderWithHooksAgain(workInProgress$1, Component$1, props, secondArg));
 			if (nextRenderLanes) {
 				setIsStrictModeForDevtools(!0);
 				try {
-					children = renderWithHooksAgain(workInProgress$1, Component, props, secondArg);
+					children = renderWithHooksAgain(workInProgress$1, Component$1, props, secondArg);
 				} finally {
 					setIsStrictModeForDevtools(!1);
 				}
@@ -5232,7 +5232,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			needsToResetSuspendedThenableDEV ? (needsToResetSuspendedThenableDEV = !1, current$1 = !0) : current$1 = !1;
 			current$1 && (workInProgress$1 = getComponentNameFromFiber(workInProgress$1) || "Unknown", didWarnAboutUseWrappedInTryCatch.has(workInProgress$1) || didWarnAboutAsyncClientComponent.has(workInProgress$1) || (didWarnAboutUseWrappedInTryCatch.add(workInProgress$1), console.error("`use` was called from inside a try/catch block. This is not allowed and can lead to unexpected behavior. To handle errors triggered by `use`, wrap your component in a error boundary.")));
 		}
-		function renderWithHooksAgain(workInProgress$1, Component, props, secondArg) {
+		function renderWithHooksAgain(workInProgress$1, Component$1, props, secondArg) {
 			currentlyRenderingFiber = workInProgress$1;
 			var numberOfReRenders = 0;
 			do {
@@ -5252,7 +5252,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 				}
 				hookTypesUpdateIndexDev = -1;
 				ReactSharedInternals.H = HooksDispatcherOnRerenderInDEV;
-				children = callComponentInDEV(Component, props, secondArg);
+				children = callComponentInDEV(Component$1, props, secondArg);
 			} while (didScheduleRenderPhaseUpdateDuringThisPass);
 			return children;
 		}
@@ -6228,15 +6228,15 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			"function" === typeof instance.UNSAFE_componentWillReceiveProps && instance.UNSAFE_componentWillReceiveProps(newProps, nextContext);
 			instance.state !== oldState && (workInProgress$1 = getComponentNameFromFiber(workInProgress$1) || "Component", didWarnAboutStateAssignmentForComponent.has(workInProgress$1) || (didWarnAboutStateAssignmentForComponent.add(workInProgress$1), console.error("%s.componentWillReceiveProps(): Assigning directly to this.state is deprecated (except inside a component's constructor). Use setState instead.", workInProgress$1)), classComponentUpdater.enqueueReplaceState(instance, instance.state, null));
 		}
-		function resolveClassComponentProps(Component, baseProps) {
+		function resolveClassComponentProps(Component$1, baseProps) {
 			var newProps = baseProps;
 			if ("ref" in baseProps) {
 				newProps = {};
 				for (var propName in baseProps) "ref" !== propName && (newProps[propName] = baseProps[propName]);
 			}
-			if (Component = Component.defaultProps) {
+			if (Component$1 = Component$1.defaultProps) {
 				newProps === baseProps && (newProps = assign({}, newProps));
-				for (var _propName in Component) void 0 === newProps[_propName] && (newProps[_propName] = Component[_propName]);
+				for (var _propName in Component$1) void 0 === newProps[_propName] && (newProps[_propName] = Component$1[_propName]);
 			}
 			return newProps;
 		}
@@ -6372,15 +6372,15 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 		function reconcileChildren(current$1, workInProgress$1, nextChildren, renderLanes$1) {
 			workInProgress$1.child = null === current$1 ? mountChildFibers(workInProgress$1, null, nextChildren, renderLanes$1) : reconcileChildFibers(workInProgress$1, current$1.child, nextChildren, renderLanes$1);
 		}
-		function updateForwardRef(current$1, workInProgress$1, Component, nextProps, renderLanes$1) {
-			Component = Component.render;
+		function updateForwardRef(current$1, workInProgress$1, Component$1, nextProps, renderLanes$1) {
+			Component$1 = Component$1.render;
 			var ref = workInProgress$1.ref;
 			if ("ref" in nextProps) {
 				var propsWithoutRef = {};
 				for (var key in nextProps) "ref" !== key && (propsWithoutRef[key] = nextProps[key]);
 			} else propsWithoutRef = nextProps;
 			prepareToReadContext(workInProgress$1);
-			nextProps = renderWithHooks(current$1, workInProgress$1, Component, propsWithoutRef, ref, renderLanes$1);
+			nextProps = renderWithHooks(current$1, workInProgress$1, Component$1, propsWithoutRef, ref, renderLanes$1);
 			key = checkDidRenderIdHook();
 			if (null !== current$1 && !didReceiveUpdate) return bailoutHooks(current$1, workInProgress$1, renderLanes$1), bailoutOnAlreadyFinishedWork(current$1, workInProgress$1, renderLanes$1);
 			isHydrating && key && pushMaterializedTreeId(workInProgress$1);
@@ -6388,11 +6388,11 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			reconcileChildren(current$1, workInProgress$1, nextProps, renderLanes$1);
 			return workInProgress$1.child;
 		}
-		function updateMemoComponent(current$1, workInProgress$1, Component, nextProps, renderLanes$1) {
+		function updateMemoComponent(current$1, workInProgress$1, Component$1, nextProps, renderLanes$1) {
 			if (null === current$1) {
-				var type = Component.type;
-				if ("function" === typeof type && !shouldConstruct(type) && void 0 === type.defaultProps && null === Component.compare) return Component = resolveFunctionForHotReloading(type), workInProgress$1.tag = 15, workInProgress$1.type = Component, validateFunctionComponentInDev(workInProgress$1, type), updateSimpleMemoComponent(current$1, workInProgress$1, Component, nextProps, renderLanes$1);
-				current$1 = createFiberFromTypeAndProps(Component.type, null, nextProps, workInProgress$1, workInProgress$1.mode, renderLanes$1);
+				var type = Component$1.type;
+				if ("function" === typeof type && !shouldConstruct(type) && void 0 === type.defaultProps && null === Component$1.compare) return Component$1 = resolveFunctionForHotReloading(type), workInProgress$1.tag = 15, workInProgress$1.type = Component$1, validateFunctionComponentInDev(workInProgress$1, type), updateSimpleMemoComponent(current$1, workInProgress$1, Component$1, nextProps, renderLanes$1);
+				current$1 = createFiberFromTypeAndProps(Component$1.type, null, nextProps, workInProgress$1, workInProgress$1.mode, renderLanes$1);
 				current$1.ref = workInProgress$1.ref;
 				current$1.return = workInProgress$1;
 				return workInProgress$1.child = current$1;
@@ -6400,9 +6400,9 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			type = current$1.child;
 			if (!checkScheduledUpdateOrContext(current$1, renderLanes$1)) {
 				var prevProps = type.memoizedProps;
-				Component = Component.compare;
-				Component = null !== Component ? Component : shallowEqual;
-				if (Component(prevProps, nextProps) && current$1.ref === workInProgress$1.ref) return bailoutOnAlreadyFinishedWork(current$1, workInProgress$1, renderLanes$1);
+				Component$1 = Component$1.compare;
+				Component$1 = null !== Component$1 ? Component$1 : shallowEqual;
+				if (Component$1(prevProps, nextProps) && current$1.ref === workInProgress$1.ref) return bailoutOnAlreadyFinishedWork(current$1, workInProgress$1, renderLanes$1);
 			}
 			workInProgress$1.flags |= 1;
 			current$1 = createWorkInProgress(type, nextProps);
@@ -6410,13 +6410,13 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			current$1.return = workInProgress$1;
 			return workInProgress$1.child = current$1;
 		}
-		function updateSimpleMemoComponent(current$1, workInProgress$1, Component, nextProps, renderLanes$1) {
+		function updateSimpleMemoComponent(current$1, workInProgress$1, Component$1, nextProps, renderLanes$1) {
 			if (null !== current$1) {
 				var prevProps = current$1.memoizedProps;
 				if (shallowEqual(prevProps, nextProps) && current$1.ref === workInProgress$1.ref && workInProgress$1.type === current$1.type) if (didReceiveUpdate = !1, workInProgress$1.pendingProps = nextProps = prevProps, checkScheduledUpdateOrContext(current$1, renderLanes$1)) 0 !== (current$1.flags & 131072) && (didReceiveUpdate = !0);
 				else return workInProgress$1.lanes = current$1.lanes, bailoutOnAlreadyFinishedWork(current$1, workInProgress$1, renderLanes$1);
 			}
-			return updateFunctionComponent(current$1, workInProgress$1, Component, nextProps, renderLanes$1);
+			return updateFunctionComponent(current$1, workInProgress$1, Component$1, nextProps, renderLanes$1);
 		}
 		function updateOffscreenComponent(current$1, workInProgress$1, renderLanes$1, nextProps) {
 			var nextChildren = nextProps.children, prevState = null !== current$1 ? current$1.memoizedState : null;
@@ -6545,37 +6545,37 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 				if (null === current$1 || current$1.ref !== ref) workInProgress$1.flags |= 4194816;
 			}
 		}
-		function updateFunctionComponent(current$1, workInProgress$1, Component, nextProps, renderLanes$1) {
-			if (Component.prototype && "function" === typeof Component.prototype.render) {
-				var componentName$1 = getComponentNameFromType(Component) || "Unknown";
+		function updateFunctionComponent(current$1, workInProgress$1, Component$1, nextProps, renderLanes$1) {
+			if (Component$1.prototype && "function" === typeof Component$1.prototype.render) {
+				var componentName$1 = getComponentNameFromType(Component$1) || "Unknown";
 				didWarnAboutBadClass[componentName$1] || (console.error("The <%s /> component appears to have a render method, but doesn't extend React.Component. This is likely to cause errors. Change %s to extend React.Component instead.", componentName$1, componentName$1), didWarnAboutBadClass[componentName$1] = !0);
 			}
 			workInProgress$1.mode & StrictLegacyMode && ReactStrictModeWarnings.recordLegacyContextWarning(workInProgress$1, null);
-			null === current$1 && (validateFunctionComponentInDev(workInProgress$1, workInProgress$1.type), Component.contextTypes && (componentName$1 = getComponentNameFromType(Component) || "Unknown", didWarnAboutContextTypes[componentName$1] || (didWarnAboutContextTypes[componentName$1] = !0, console.error("%s uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with React.useContext() instead. (https://react.dev/link/legacy-context)", componentName$1))));
+			null === current$1 && (validateFunctionComponentInDev(workInProgress$1, workInProgress$1.type), Component$1.contextTypes && (componentName$1 = getComponentNameFromType(Component$1) || "Unknown", didWarnAboutContextTypes[componentName$1] || (didWarnAboutContextTypes[componentName$1] = !0, console.error("%s uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with React.useContext() instead. (https://react.dev/link/legacy-context)", componentName$1))));
 			prepareToReadContext(workInProgress$1);
-			Component = renderWithHooks(current$1, workInProgress$1, Component, nextProps, void 0, renderLanes$1);
+			Component$1 = renderWithHooks(current$1, workInProgress$1, Component$1, nextProps, void 0, renderLanes$1);
 			nextProps = checkDidRenderIdHook();
 			if (null !== current$1 && !didReceiveUpdate) return bailoutHooks(current$1, workInProgress$1, renderLanes$1), bailoutOnAlreadyFinishedWork(current$1, workInProgress$1, renderLanes$1);
 			isHydrating && nextProps && pushMaterializedTreeId(workInProgress$1);
 			workInProgress$1.flags |= 1;
-			reconcileChildren(current$1, workInProgress$1, Component, renderLanes$1);
+			reconcileChildren(current$1, workInProgress$1, Component$1, renderLanes$1);
 			return workInProgress$1.child;
 		}
-		function replayFunctionComponent(current$1, workInProgress$1, nextProps, Component, secondArg, renderLanes$1) {
+		function replayFunctionComponent(current$1, workInProgress$1, nextProps, Component$1, secondArg, renderLanes$1) {
 			prepareToReadContext(workInProgress$1);
 			hookTypesUpdateIndexDev = -1;
 			ignorePreviousDependencies = null !== current$1 && current$1.type !== workInProgress$1.type;
 			workInProgress$1.updateQueue = null;
-			nextProps = renderWithHooksAgain(workInProgress$1, Component, nextProps, secondArg);
+			nextProps = renderWithHooksAgain(workInProgress$1, Component$1, nextProps, secondArg);
 			finishRenderingHooks(current$1, workInProgress$1);
-			Component = checkDidRenderIdHook();
+			Component$1 = checkDidRenderIdHook();
 			if (null !== current$1 && !didReceiveUpdate) return bailoutHooks(current$1, workInProgress$1, renderLanes$1), bailoutOnAlreadyFinishedWork(current$1, workInProgress$1, renderLanes$1);
-			isHydrating && Component && pushMaterializedTreeId(workInProgress$1);
+			isHydrating && Component$1 && pushMaterializedTreeId(workInProgress$1);
 			workInProgress$1.flags |= 1;
 			reconcileChildren(current$1, workInProgress$1, nextProps, renderLanes$1);
 			return workInProgress$1.child;
 		}
-		function updateClassComponent(current$1, workInProgress$1, Component, nextProps, renderLanes$1) {
+		function updateClassComponent(current$1, workInProgress$1, Component$1, nextProps, renderLanes$1) {
 			switch (shouldErrorImpl(workInProgress$1)) {
 				case !1:
 					var _instance = workInProgress$1.stateNode, state = new workInProgress$1.type(workInProgress$1.memoizedProps, _instance.context).state;
@@ -6596,14 +6596,14 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			prepareToReadContext(workInProgress$1);
 			if (null === workInProgress$1.stateNode) {
 				state = emptyContextObject;
-				_instance = Component.contextType;
-				"contextType" in Component && null !== _instance && (void 0 === _instance || _instance.$$typeof !== REACT_CONTEXT_TYPE) && !didWarnAboutInvalidateContextType.has(Component) && (didWarnAboutInvalidateContextType.add(Component), lane = void 0 === _instance ? " However, it is set to undefined. This can be caused by a typo or by mixing up named and default imports. This can also happen due to a circular dependency, so try moving the createContext() call to a separate file." : "object" !== typeof _instance ? " However, it is set to a " + typeof _instance + "." : _instance.$$typeof === REACT_CONSUMER_TYPE ? " Did you accidentally pass the Context.Consumer instead?" : " However, it is set to an object with keys {" + Object.keys(_instance).join(", ") + "}.", console.error("%s defines an invalid contextType. contextType should point to the Context object returned by React.createContext().%s", getComponentNameFromType(Component) || "Component", lane));
+				_instance = Component$1.contextType;
+				"contextType" in Component$1 && null !== _instance && (void 0 === _instance || _instance.$$typeof !== REACT_CONTEXT_TYPE) && !didWarnAboutInvalidateContextType.has(Component$1) && (didWarnAboutInvalidateContextType.add(Component$1), lane = void 0 === _instance ? " However, it is set to undefined. This can be caused by a typo or by mixing up named and default imports. This can also happen due to a circular dependency, so try moving the createContext() call to a separate file." : "object" !== typeof _instance ? " However, it is set to a " + typeof _instance + "." : _instance.$$typeof === REACT_CONSUMER_TYPE ? " Did you accidentally pass the Context.Consumer instead?" : " However, it is set to an object with keys {" + Object.keys(_instance).join(", ") + "}.", console.error("%s defines an invalid contextType. contextType should point to the Context object returned by React.createContext().%s", getComponentNameFromType(Component$1) || "Component", lane));
 				"object" === typeof _instance && null !== _instance && (state = readContext(_instance));
-				_instance = new Component(nextProps, state);
+				_instance = new Component$1(nextProps, state);
 				if (workInProgress$1.mode & StrictLegacyMode) {
 					setIsStrictModeForDevtools(!0);
 					try {
-						_instance = new Component(nextProps, state);
+						_instance = new Component$1(nextProps, state);
 					} finally {
 						setIsStrictModeForDevtools(!1);
 					}
@@ -6613,28 +6613,28 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 				workInProgress$1.stateNode = _instance;
 				_instance._reactInternals = workInProgress$1;
 				_instance._reactInternalInstance = fakeInternalInstance;
-				"function" === typeof Component.getDerivedStateFromProps && null === state && (state = getComponentNameFromType(Component) || "Component", didWarnAboutUninitializedState.has(state) || (didWarnAboutUninitializedState.add(state), console.error("`%s` uses `getDerivedStateFromProps` but its initial state is %s. This is not recommended. Instead, define the initial state by assigning an object to `this.state` in the constructor of `%s`. This ensures that `getDerivedStateFromProps` arguments have a consistent shape.", state, null === _instance.state ? "null" : "undefined", state)));
-				if ("function" === typeof Component.getDerivedStateFromProps || "function" === typeof _instance.getSnapshotBeforeUpdate) {
+				"function" === typeof Component$1.getDerivedStateFromProps && null === state && (state = getComponentNameFromType(Component$1) || "Component", didWarnAboutUninitializedState.has(state) || (didWarnAboutUninitializedState.add(state), console.error("`%s` uses `getDerivedStateFromProps` but its initial state is %s. This is not recommended. Instead, define the initial state by assigning an object to `this.state` in the constructor of `%s`. This ensures that `getDerivedStateFromProps` arguments have a consistent shape.", state, null === _instance.state ? "null" : "undefined", state)));
+				if ("function" === typeof Component$1.getDerivedStateFromProps || "function" === typeof _instance.getSnapshotBeforeUpdate) {
 					var foundWillUpdateName = lane = state = null;
 					"function" === typeof _instance.componentWillMount && !0 !== _instance.componentWillMount.__suppressDeprecationWarning ? state = "componentWillMount" : "function" === typeof _instance.UNSAFE_componentWillMount && (state = "UNSAFE_componentWillMount");
 					"function" === typeof _instance.componentWillReceiveProps && !0 !== _instance.componentWillReceiveProps.__suppressDeprecationWarning ? lane = "componentWillReceiveProps" : "function" === typeof _instance.UNSAFE_componentWillReceiveProps && (lane = "UNSAFE_componentWillReceiveProps");
 					"function" === typeof _instance.componentWillUpdate && !0 !== _instance.componentWillUpdate.__suppressDeprecationWarning ? foundWillUpdateName = "componentWillUpdate" : "function" === typeof _instance.UNSAFE_componentWillUpdate && (foundWillUpdateName = "UNSAFE_componentWillUpdate");
 					if (null !== state || null !== lane || null !== foundWillUpdateName) {
-						_instance = getComponentNameFromType(Component) || "Component";
-						var newApiName = "function" === typeof Component.getDerivedStateFromProps ? "getDerivedStateFromProps()" : "getSnapshotBeforeUpdate()";
+						_instance = getComponentNameFromType(Component$1) || "Component";
+						var newApiName = "function" === typeof Component$1.getDerivedStateFromProps ? "getDerivedStateFromProps()" : "getSnapshotBeforeUpdate()";
 						didWarnAboutLegacyLifecyclesAndDerivedState.has(_instance) || (didWarnAboutLegacyLifecyclesAndDerivedState.add(_instance), console.error("Unsafe legacy lifecycles will not be called for components using new component APIs.\n\n%s uses %s but also contains the following legacy lifecycles:%s%s%s\n\nThe above lifecycles should be removed. Learn more about this warning here:\nhttps://react.dev/link/unsafe-component-lifecycles", _instance, newApiName, null !== state ? "\n  " + state : "", null !== lane ? "\n  " + lane : "", null !== foundWillUpdateName ? "\n  " + foundWillUpdateName : ""));
 					}
 				}
 				_instance = workInProgress$1.stateNode;
-				state = getComponentNameFromType(Component) || "Component";
-				_instance.render || (Component.prototype && "function" === typeof Component.prototype.render ? console.error("No `render` method found on the %s instance: did you accidentally return an object from the constructor?", state) : console.error("No `render` method found on the %s instance: you may have forgotten to define `render`.", state));
+				state = getComponentNameFromType(Component$1) || "Component";
+				_instance.render || (Component$1.prototype && "function" === typeof Component$1.prototype.render ? console.error("No `render` method found on the %s instance: did you accidentally return an object from the constructor?", state) : console.error("No `render` method found on the %s instance: you may have forgotten to define `render`.", state));
 				!_instance.getInitialState || _instance.getInitialState.isReactClassApproved || _instance.state || console.error("getInitialState was defined on %s, a plain JavaScript class. This is only supported for classes created using React.createClass. Did you mean to define a state property instead?", state);
 				_instance.getDefaultProps && !_instance.getDefaultProps.isReactClassApproved && console.error("getDefaultProps was defined on %s, a plain JavaScript class. This is only supported for classes created using React.createClass. Use a static property to define defaultProps instead.", state);
 				_instance.contextType && console.error("contextType was defined as an instance property on %s. Use a static property to define contextType instead.", state);
-				Component.childContextTypes && !didWarnAboutChildContextTypes.has(Component) && (didWarnAboutChildContextTypes.add(Component), console.error("%s uses the legacy childContextTypes API which was removed in React 19. Use React.createContext() instead. (https://react.dev/link/legacy-context)", state));
-				Component.contextTypes && !didWarnAboutContextTypes$1.has(Component) && (didWarnAboutContextTypes$1.add(Component), console.error("%s uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with static contextType instead. (https://react.dev/link/legacy-context)", state));
+				Component$1.childContextTypes && !didWarnAboutChildContextTypes.has(Component$1) && (didWarnAboutChildContextTypes.add(Component$1), console.error("%s uses the legacy childContextTypes API which was removed in React 19. Use React.createContext() instead. (https://react.dev/link/legacy-context)", state));
+				Component$1.contextTypes && !didWarnAboutContextTypes$1.has(Component$1) && (didWarnAboutContextTypes$1.add(Component$1), console.error("%s uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with static contextType instead. (https://react.dev/link/legacy-context)", state));
 				"function" === typeof _instance.componentShouldUpdate && console.error("%s has a method called componentShouldUpdate(). Did you mean shouldComponentUpdate()? The name is phrased as a question because the function is expected to return a value.", state);
-				Component.prototype && Component.prototype.isPureReactComponent && "undefined" !== typeof _instance.shouldComponentUpdate && console.error("%s has a method called shouldComponentUpdate(). shouldComponentUpdate should not be used when extending React.PureComponent. Please extend React.Component if shouldComponentUpdate is used.", getComponentNameFromType(Component) || "A pure component");
+				Component$1.prototype && Component$1.prototype.isPureReactComponent && "undefined" !== typeof _instance.shouldComponentUpdate && console.error("%s has a method called shouldComponentUpdate(). shouldComponentUpdate should not be used when extending React.PureComponent. Please extend React.Component if shouldComponentUpdate is used.", getComponentNameFromType(Component$1) || "A pure component");
 				"function" === typeof _instance.componentDidUnmount && console.error("%s has a method called componentDidUnmount(). But there is no such lifecycle method. Did you mean componentWillUnmount()?", state);
 				"function" === typeof _instance.componentDidReceiveProps && console.error("%s has a method called componentDidReceiveProps(). But there is no such lifecycle method. If you meant to update the state in response to changing props, use componentWillReceiveProps(). If you meant to fetch data or run side-effects or mutations after React has updated the UI, use componentDidUpdate().", state);
 				"function" === typeof _instance.componentWillRecieveProps && console.error("%s has a method called componentWillRecieveProps(). Did you mean componentWillReceiveProps()?", state);
@@ -6642,39 +6642,39 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 				lane = _instance.props !== nextProps;
 				void 0 !== _instance.props && lane && console.error("When calling super() in `%s`, make sure to pass up the same props that your component's constructor was passed.", state);
 				_instance.defaultProps && console.error("Setting defaultProps as an instance property on %s is not supported and will be ignored. Instead, define defaultProps as a static property on %s.", state, state);
-				"function" !== typeof _instance.getSnapshotBeforeUpdate || "function" === typeof _instance.componentDidUpdate || didWarnAboutGetSnapshotBeforeUpdateWithoutDidUpdate.has(Component) || (didWarnAboutGetSnapshotBeforeUpdateWithoutDidUpdate.add(Component), console.error("%s: getSnapshotBeforeUpdate() should be used with componentDidUpdate(). This component defines getSnapshotBeforeUpdate() only.", getComponentNameFromType(Component)));
+				"function" !== typeof _instance.getSnapshotBeforeUpdate || "function" === typeof _instance.componentDidUpdate || didWarnAboutGetSnapshotBeforeUpdateWithoutDidUpdate.has(Component$1) || (didWarnAboutGetSnapshotBeforeUpdateWithoutDidUpdate.add(Component$1), console.error("%s: getSnapshotBeforeUpdate() should be used with componentDidUpdate(). This component defines getSnapshotBeforeUpdate() only.", getComponentNameFromType(Component$1)));
 				"function" === typeof _instance.getDerivedStateFromProps && console.error("%s: getDerivedStateFromProps() is defined as an instance method and will be ignored. Instead, declare it as a static method.", state);
 				"function" === typeof _instance.getDerivedStateFromError && console.error("%s: getDerivedStateFromError() is defined as an instance method and will be ignored. Instead, declare it as a static method.", state);
-				"function" === typeof Component.getSnapshotBeforeUpdate && console.error("%s: getSnapshotBeforeUpdate() is defined as a static method and will be ignored. Instead, declare it as an instance method.", state);
+				"function" === typeof Component$1.getSnapshotBeforeUpdate && console.error("%s: getSnapshotBeforeUpdate() is defined as a static method and will be ignored. Instead, declare it as an instance method.", state);
 				(lane = _instance.state) && ("object" !== typeof lane || isArrayImpl(lane)) && console.error("%s.state: must be set to an object or null", state);
-				"function" === typeof _instance.getChildContext && "object" !== typeof Component.childContextTypes && console.error("%s.getChildContext(): childContextTypes must be defined in order to use getChildContext().", state);
+				"function" === typeof _instance.getChildContext && "object" !== typeof Component$1.childContextTypes && console.error("%s.getChildContext(): childContextTypes must be defined in order to use getChildContext().", state);
 				_instance = workInProgress$1.stateNode;
 				_instance.props = nextProps;
 				_instance.state = workInProgress$1.memoizedState;
 				_instance.refs = {};
 				initializeUpdateQueue(workInProgress$1);
-				state = Component.contextType;
+				state = Component$1.contextType;
 				_instance.context = "object" === typeof state && null !== state ? readContext(state) : emptyContextObject;
-				_instance.state === nextProps && (state = getComponentNameFromType(Component) || "Component", didWarnAboutDirectlyAssigningPropsToState.has(state) || (didWarnAboutDirectlyAssigningPropsToState.add(state), console.error("%s: It is not recommended to assign props directly to state because updates to props won't be reflected in state. In most cases, it is better to use props directly.", state)));
+				_instance.state === nextProps && (state = getComponentNameFromType(Component$1) || "Component", didWarnAboutDirectlyAssigningPropsToState.has(state) || (didWarnAboutDirectlyAssigningPropsToState.add(state), console.error("%s: It is not recommended to assign props directly to state because updates to props won't be reflected in state. In most cases, it is better to use props directly.", state)));
 				workInProgress$1.mode & StrictLegacyMode && ReactStrictModeWarnings.recordLegacyContextWarning(workInProgress$1, _instance);
 				ReactStrictModeWarnings.recordUnsafeLifecycleWarnings(workInProgress$1, _instance);
 				_instance.state = workInProgress$1.memoizedState;
-				state = Component.getDerivedStateFromProps;
-				"function" === typeof state && (applyDerivedStateFromProps(workInProgress$1, Component, state, nextProps), _instance.state = workInProgress$1.memoizedState);
-				"function" === typeof Component.getDerivedStateFromProps || "function" === typeof _instance.getSnapshotBeforeUpdate || "function" !== typeof _instance.UNSAFE_componentWillMount && "function" !== typeof _instance.componentWillMount || (state = _instance.state, "function" === typeof _instance.componentWillMount && _instance.componentWillMount(), "function" === typeof _instance.UNSAFE_componentWillMount && _instance.UNSAFE_componentWillMount(), state !== _instance.state && (console.error("%s.componentWillMount(): Assigning directly to this.state is deprecated (except inside a component's constructor). Use setState instead.", getComponentNameFromFiber(workInProgress$1) || "Component"), classComponentUpdater.enqueueReplaceState(_instance, _instance.state, null)), processUpdateQueue(workInProgress$1, nextProps, _instance, renderLanes$1), suspendIfUpdateReadFromEntangledAsyncAction(), _instance.state = workInProgress$1.memoizedState);
+				state = Component$1.getDerivedStateFromProps;
+				"function" === typeof state && (applyDerivedStateFromProps(workInProgress$1, Component$1, state, nextProps), _instance.state = workInProgress$1.memoizedState);
+				"function" === typeof Component$1.getDerivedStateFromProps || "function" === typeof _instance.getSnapshotBeforeUpdate || "function" !== typeof _instance.UNSAFE_componentWillMount && "function" !== typeof _instance.componentWillMount || (state = _instance.state, "function" === typeof _instance.componentWillMount && _instance.componentWillMount(), "function" === typeof _instance.UNSAFE_componentWillMount && _instance.UNSAFE_componentWillMount(), state !== _instance.state && (console.error("%s.componentWillMount(): Assigning directly to this.state is deprecated (except inside a component's constructor). Use setState instead.", getComponentNameFromFiber(workInProgress$1) || "Component"), classComponentUpdater.enqueueReplaceState(_instance, _instance.state, null)), processUpdateQueue(workInProgress$1, nextProps, _instance, renderLanes$1), suspendIfUpdateReadFromEntangledAsyncAction(), _instance.state = workInProgress$1.memoizedState);
 				"function" === typeof _instance.componentDidMount && (workInProgress$1.flags |= 4194308);
 				(workInProgress$1.mode & StrictEffectsMode) !== NoMode && (workInProgress$1.flags |= 134217728);
 				_instance = !0;
 			} else if (null === current$1) {
 				_instance = workInProgress$1.stateNode;
 				var unresolvedOldProps = workInProgress$1.memoizedProps;
-				lane = resolveClassComponentProps(Component, unresolvedOldProps);
+				lane = resolveClassComponentProps(Component$1, unresolvedOldProps);
 				_instance.props = lane;
 				var oldContext = _instance.context;
-				foundWillUpdateName = Component.contextType;
+				foundWillUpdateName = Component$1.contextType;
 				state = emptyContextObject;
 				"object" === typeof foundWillUpdateName && null !== foundWillUpdateName && (state = readContext(foundWillUpdateName));
-				newApiName = Component.getDerivedStateFromProps;
+				newApiName = Component$1.getDerivedStateFromProps;
 				foundWillUpdateName = "function" === typeof newApiName || "function" === typeof _instance.getSnapshotBeforeUpdate;
 				unresolvedOldProps = workInProgress$1.pendingProps !== unresolvedOldProps;
 				foundWillUpdateName || "function" !== typeof _instance.UNSAFE_componentWillReceiveProps && "function" !== typeof _instance.componentWillReceiveProps || (unresolvedOldProps || oldContext !== state) && callComponentWillReceiveProps(workInProgress$1, _instance, nextProps, state);
@@ -6684,19 +6684,19 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 				processUpdateQueue(workInProgress$1, nextProps, _instance, renderLanes$1);
 				suspendIfUpdateReadFromEntangledAsyncAction();
 				oldContext = workInProgress$1.memoizedState;
-				unresolvedOldProps || oldState !== oldContext || hasForceUpdate ? ("function" === typeof newApiName && (applyDerivedStateFromProps(workInProgress$1, Component, newApiName, nextProps), oldContext = workInProgress$1.memoizedState), (lane = hasForceUpdate || checkShouldComponentUpdate(workInProgress$1, Component, lane, nextProps, oldState, oldContext, state)) ? (foundWillUpdateName || "function" !== typeof _instance.UNSAFE_componentWillMount && "function" !== typeof _instance.componentWillMount || ("function" === typeof _instance.componentWillMount && _instance.componentWillMount(), "function" === typeof _instance.UNSAFE_componentWillMount && _instance.UNSAFE_componentWillMount()), "function" === typeof _instance.componentDidMount && (workInProgress$1.flags |= 4194308), (workInProgress$1.mode & StrictEffectsMode) !== NoMode && (workInProgress$1.flags |= 134217728)) : ("function" === typeof _instance.componentDidMount && (workInProgress$1.flags |= 4194308), (workInProgress$1.mode & StrictEffectsMode) !== NoMode && (workInProgress$1.flags |= 134217728), workInProgress$1.memoizedProps = nextProps, workInProgress$1.memoizedState = oldContext), _instance.props = nextProps, _instance.state = oldContext, _instance.context = state, _instance = lane) : ("function" === typeof _instance.componentDidMount && (workInProgress$1.flags |= 4194308), (workInProgress$1.mode & StrictEffectsMode) !== NoMode && (workInProgress$1.flags |= 134217728), _instance = !1);
+				unresolvedOldProps || oldState !== oldContext || hasForceUpdate ? ("function" === typeof newApiName && (applyDerivedStateFromProps(workInProgress$1, Component$1, newApiName, nextProps), oldContext = workInProgress$1.memoizedState), (lane = hasForceUpdate || checkShouldComponentUpdate(workInProgress$1, Component$1, lane, nextProps, oldState, oldContext, state)) ? (foundWillUpdateName || "function" !== typeof _instance.UNSAFE_componentWillMount && "function" !== typeof _instance.componentWillMount || ("function" === typeof _instance.componentWillMount && _instance.componentWillMount(), "function" === typeof _instance.UNSAFE_componentWillMount && _instance.UNSAFE_componentWillMount()), "function" === typeof _instance.componentDidMount && (workInProgress$1.flags |= 4194308), (workInProgress$1.mode & StrictEffectsMode) !== NoMode && (workInProgress$1.flags |= 134217728)) : ("function" === typeof _instance.componentDidMount && (workInProgress$1.flags |= 4194308), (workInProgress$1.mode & StrictEffectsMode) !== NoMode && (workInProgress$1.flags |= 134217728), workInProgress$1.memoizedProps = nextProps, workInProgress$1.memoizedState = oldContext), _instance.props = nextProps, _instance.state = oldContext, _instance.context = state, _instance = lane) : ("function" === typeof _instance.componentDidMount && (workInProgress$1.flags |= 4194308), (workInProgress$1.mode & StrictEffectsMode) !== NoMode && (workInProgress$1.flags |= 134217728), _instance = !1);
 			} else {
 				_instance = workInProgress$1.stateNode;
 				cloneUpdateQueue(current$1, workInProgress$1);
 				state = workInProgress$1.memoizedProps;
-				foundWillUpdateName = resolveClassComponentProps(Component, state);
+				foundWillUpdateName = resolveClassComponentProps(Component$1, state);
 				_instance.props = foundWillUpdateName;
 				newApiName = workInProgress$1.pendingProps;
 				oldState = _instance.context;
-				oldContext = Component.contextType;
+				oldContext = Component$1.contextType;
 				lane = emptyContextObject;
 				"object" === typeof oldContext && null !== oldContext && (lane = readContext(oldContext));
-				unresolvedOldProps = Component.getDerivedStateFromProps;
+				unresolvedOldProps = Component$1.getDerivedStateFromProps;
 				(oldContext = "function" === typeof unresolvedOldProps || "function" === typeof _instance.getSnapshotBeforeUpdate) || "function" !== typeof _instance.UNSAFE_componentWillReceiveProps && "function" !== typeof _instance.componentWillReceiveProps || (state !== newApiName || oldState !== lane) && callComponentWillReceiveProps(workInProgress$1, _instance, nextProps, lane);
 				hasForceUpdate = !1;
 				oldState = workInProgress$1.memoizedState;
@@ -6704,7 +6704,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 				processUpdateQueue(workInProgress$1, nextProps, _instance, renderLanes$1);
 				suspendIfUpdateReadFromEntangledAsyncAction();
 				var newState = workInProgress$1.memoizedState;
-				state !== newApiName || oldState !== newState || hasForceUpdate || null !== current$1 && null !== current$1.dependencies && checkIfContextChanged(current$1.dependencies) ? ("function" === typeof unresolvedOldProps && (applyDerivedStateFromProps(workInProgress$1, Component, unresolvedOldProps, nextProps), newState = workInProgress$1.memoizedState), (foundWillUpdateName = hasForceUpdate || checkShouldComponentUpdate(workInProgress$1, Component, foundWillUpdateName, nextProps, oldState, newState, lane) || null !== current$1 && null !== current$1.dependencies && checkIfContextChanged(current$1.dependencies)) ? (oldContext || "function" !== typeof _instance.UNSAFE_componentWillUpdate && "function" !== typeof _instance.componentWillUpdate || ("function" === typeof _instance.componentWillUpdate && _instance.componentWillUpdate(nextProps, newState, lane), "function" === typeof _instance.UNSAFE_componentWillUpdate && _instance.UNSAFE_componentWillUpdate(nextProps, newState, lane)), "function" === typeof _instance.componentDidUpdate && (workInProgress$1.flags |= 4), "function" === typeof _instance.getSnapshotBeforeUpdate && (workInProgress$1.flags |= 1024)) : ("function" !== typeof _instance.componentDidUpdate || state === current$1.memoizedProps && oldState === current$1.memoizedState || (workInProgress$1.flags |= 4), "function" !== typeof _instance.getSnapshotBeforeUpdate || state === current$1.memoizedProps && oldState === current$1.memoizedState || (workInProgress$1.flags |= 1024), workInProgress$1.memoizedProps = nextProps, workInProgress$1.memoizedState = newState), _instance.props = nextProps, _instance.state = newState, _instance.context = lane, _instance = foundWillUpdateName) : ("function" !== typeof _instance.componentDidUpdate || state === current$1.memoizedProps && oldState === current$1.memoizedState || (workInProgress$1.flags |= 4), "function" !== typeof _instance.getSnapshotBeforeUpdate || state === current$1.memoizedProps && oldState === current$1.memoizedState || (workInProgress$1.flags |= 1024), _instance = !1);
+				state !== newApiName || oldState !== newState || hasForceUpdate || null !== current$1 && null !== current$1.dependencies && checkIfContextChanged(current$1.dependencies) ? ("function" === typeof unresolvedOldProps && (applyDerivedStateFromProps(workInProgress$1, Component$1, unresolvedOldProps, nextProps), newState = workInProgress$1.memoizedState), (foundWillUpdateName = hasForceUpdate || checkShouldComponentUpdate(workInProgress$1, Component$1, foundWillUpdateName, nextProps, oldState, newState, lane) || null !== current$1 && null !== current$1.dependencies && checkIfContextChanged(current$1.dependencies)) ? (oldContext || "function" !== typeof _instance.UNSAFE_componentWillUpdate && "function" !== typeof _instance.componentWillUpdate || ("function" === typeof _instance.componentWillUpdate && _instance.componentWillUpdate(nextProps, newState, lane), "function" === typeof _instance.UNSAFE_componentWillUpdate && _instance.UNSAFE_componentWillUpdate(nextProps, newState, lane)), "function" === typeof _instance.componentDidUpdate && (workInProgress$1.flags |= 4), "function" === typeof _instance.getSnapshotBeforeUpdate && (workInProgress$1.flags |= 1024)) : ("function" !== typeof _instance.componentDidUpdate || state === current$1.memoizedProps && oldState === current$1.memoizedState || (workInProgress$1.flags |= 4), "function" !== typeof _instance.getSnapshotBeforeUpdate || state === current$1.memoizedProps && oldState === current$1.memoizedState || (workInProgress$1.flags |= 1024), workInProgress$1.memoizedProps = nextProps, workInProgress$1.memoizedState = newState), _instance.props = nextProps, _instance.state = newState, _instance.context = lane, _instance = foundWillUpdateName) : ("function" !== typeof _instance.componentDidUpdate || state === current$1.memoizedProps && oldState === current$1.memoizedState || (workInProgress$1.flags |= 4), "function" !== typeof _instance.getSnapshotBeforeUpdate || state === current$1.memoizedProps && oldState === current$1.memoizedState || (workInProgress$1.flags |= 1024), _instance = !1);
 			}
 			lane = _instance;
 			markRef(current$1, workInProgress$1);
@@ -6712,8 +6712,8 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			if (lane || state) {
 				lane = workInProgress$1.stateNode;
 				setCurrentFiber(workInProgress$1);
-				if (state && "function" !== typeof Component.getDerivedStateFromError) Component = null, profilerStartTime = -1;
-				else if (Component = callRenderInDEV(lane), workInProgress$1.mode & StrictLegacyMode) {
+				if (state && "function" !== typeof Component$1.getDerivedStateFromError) Component$1 = null, profilerStartTime = -1;
+				else if (Component$1 = callRenderInDEV(lane), workInProgress$1.mode & StrictLegacyMode) {
 					setIsStrictModeForDevtools(!0);
 					try {
 						callRenderInDEV(lane);
@@ -6722,7 +6722,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 					}
 				}
 				workInProgress$1.flags |= 1;
-				null !== current$1 && state ? (workInProgress$1.child = reconcileChildFibers(workInProgress$1, current$1.child, null, renderLanes$1), workInProgress$1.child = reconcileChildFibers(workInProgress$1, null, Component, renderLanes$1)) : reconcileChildren(current$1, workInProgress$1, Component, renderLanes$1);
+				null !== current$1 && state ? (workInProgress$1.child = reconcileChildFibers(workInProgress$1, current$1.child, null, renderLanes$1), workInProgress$1.child = reconcileChildFibers(workInProgress$1, null, Component$1, renderLanes$1)) : reconcileChildren(current$1, workInProgress$1, Component$1, renderLanes$1);
 				workInProgress$1.memoizedState = lane.state;
 				current$1 = workInProgress$1.child;
 			} else current$1 = bailoutOnAlreadyFinishedWork(current$1, workInProgress$1, renderLanes$1);
@@ -6736,10 +6736,10 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			reconcileChildren(current$1, workInProgress$1, nextChildren, renderLanes$1);
 			return workInProgress$1.child;
 		}
-		function validateFunctionComponentInDev(workInProgress$1, Component) {
-			Component && Component.childContextTypes && console.error("childContextTypes cannot be defined on a function component.\n  %s.childContextTypes = ...", Component.displayName || Component.name || "Component");
-			"function" === typeof Component.getDerivedStateFromProps && (workInProgress$1 = getComponentNameFromType(Component) || "Unknown", didWarnAboutGetDerivedStateOnFunctionComponent[workInProgress$1] || (console.error("%s: Function components do not support getDerivedStateFromProps.", workInProgress$1), didWarnAboutGetDerivedStateOnFunctionComponent[workInProgress$1] = !0));
-			"object" === typeof Component.contextType && null !== Component.contextType && (Component = getComponentNameFromType(Component) || "Unknown", didWarnAboutContextTypeOnFunctionComponent[Component] || (console.error("%s: Function components do not support contextType.", Component), didWarnAboutContextTypeOnFunctionComponent[Component] = !0));
+		function validateFunctionComponentInDev(workInProgress$1, Component$1) {
+			Component$1 && Component$1.childContextTypes && console.error("childContextTypes cannot be defined on a function component.\n  %s.childContextTypes = ...", Component$1.displayName || Component$1.name || "Component");
+			"function" === typeof Component$1.getDerivedStateFromProps && (workInProgress$1 = getComponentNameFromType(Component$1) || "Unknown", didWarnAboutGetDerivedStateOnFunctionComponent[workInProgress$1] || (console.error("%s: Function components do not support getDerivedStateFromProps.", workInProgress$1), didWarnAboutGetDerivedStateOnFunctionComponent[workInProgress$1] = !0));
+			"object" === typeof Component$1.contextType && null !== Component$1.contextType && (Component$1 = getComponentNameFromType(Component$1) || "Unknown", didWarnAboutContextTypeOnFunctionComponent[Component$1] || (console.error("%s: Function components do not support contextType.", Component$1), didWarnAboutContextTypeOnFunctionComponent[Component$1] = !0));
 		}
 		function mountSuspenseOffscreenState(renderLanes$1) {
 			return {
@@ -13848,11 +13848,11 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 			pendingUNSAFE_ComponentWillUpdateWarnings = [];
 			pendingLegacyContextWarning = /* @__PURE__ */ new Map();
 		};
-		var callComponent = { react_stack_bottom_frame: function(Component, props, secondArg) {
+		var callComponent = { react_stack_bottom_frame: function(Component$1, props, secondArg) {
 			var wasRendering = isRendering;
 			isRendering = !0;
 			try {
-				return Component(props, secondArg);
+				return Component$1(props, secondArg);
 			} finally {
 				isRendering = wasRendering;
 			}
@@ -18899,14 +18899,14 @@ var Icon$1 = (0, import_react.forwardRef)(({ color = "currentColor", size: size$
 * See the LICENSE file in the root directory of this source tree.
 */
 var createLucideIcon = (iconName, iconNode) => {
-	const Component = (0, import_react.forwardRef)(({ className, ...props }, ref) => (0, import_react.createElement)(Icon$1, {
+	const Component$1 = (0, import_react.forwardRef)(({ className, ...props }, ref) => (0, import_react.createElement)(Icon$1, {
 		ref,
 		iconNode,
 		className: mergeClasses(`lucide-${toKebabCase(toPascalCase(iconName))}`, `lucide-${iconName}`, className),
 		...props
 	}));
-	Component.displayName = toPascalCase(iconName);
-	return Component;
+	Component$1.displayName = toPascalCase(iconName);
+	return Component$1;
 };
 var ArrowDownToLine = createLucideIcon("arrow-down-to-line", [
 	["path", {
@@ -19451,6 +19451,24 @@ var Receipt = createLucideIcon("receipt", [
 		key: "1jc1ny"
 	}]
 ]);
+var RefreshCcw = createLucideIcon("refresh-ccw", [
+	["path", {
+		d: "M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
+		key: "14sxne"
+	}],
+	["path", {
+		d: "M3 3v5h5",
+		key: "1xhq8a"
+	}],
+	["path", {
+		d: "M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16",
+		key: "1hlbsb"
+	}],
+	["path", {
+		d: "M16 16h5v5",
+		key: "ccwih5"
+	}]
+]);
 var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
 	d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
 	key: "1357e3"
@@ -19586,6 +19604,20 @@ var TrendingUp = createLucideIcon("trending-up", [["path", {
 	d: "m22 7-8.5 8.5-5-5L2 17",
 	key: "1t1m79"
 }]]);
+var TriangleAlert = createLucideIcon("triangle-alert", [
+	["path", {
+		d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
+		key: "wmoenq"
+	}],
+	["path", {
+		d: "M12 9v4",
+		key: "juzpu7"
+	}],
+	["path", {
+		d: "M12 17h.01",
+		key: "p32p05"
+	}]
+]);
 var Truck = createLucideIcon("truck", [
 	["path", {
 		d: "M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2",
@@ -34276,17 +34308,23 @@ const AuthProvider = ({ children }) => {
 	const [profile, setProfile] = (0, import_react.useState)(null);
 	const [permissions, setPermissions] = (0, import_react.useState)([]);
 	const [isLoading, setIsLoading] = (0, import_react.useState)(true);
+	const mountedRef = (0, import_react.useRef)(true);
 	const fetchProfileAndPermissions = async (currentUser) => {
 		try {
 			const userProfile = await authService.ensureProfile(currentUser);
-			if (userProfile) {
-				if (userProfile.status === "disabled") {
-					await supabase.auth.signOut();
-					toast.error("Your account has been disabled.");
-					return;
+			if (mountedRef.current) {
+				if (userProfile) {
+					if (userProfile.status === "disabled") {
+						await supabase.auth.signOut();
+						toast.error("Your account has been disabled.");
+						return;
+					}
+					setProfile(userProfile);
+					if (userProfile.role) {
+						const perms = await authService.getPermissions(userProfile.role);
+						if (mountedRef.current) setPermissions(perms);
+					}
 				}
-				setProfile(userProfile);
-				if (userProfile.role) setPermissions(await authService.getPermissions(userProfile.role));
 			}
 		} catch (error) {
 			console.error("Error fetching profile:", error);
@@ -34294,68 +34332,68 @@ const AuthProvider = ({ children }) => {
 		}
 	};
 	(0, import_react.useEffect)(() => {
-		let mounted = true;
-		const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session$1) => {
-			if (mounted) {
-				setSession(session$1);
-				setUser(session$1?.user ?? null);
-				if (session$1) setIsLoading(true);
-				else {
-					setProfile(null);
-					setPermissions([]);
-					setIsLoading(false);
+		mountedRef.current = true;
+		const initializeAuth = async () => {
+			try {
+				const { data: { session: initialSession } } = await supabase.auth.getSession();
+				if (mountedRef.current) {
+					setSession(initialSession);
+					setUser(initialSession?.user ?? null);
+					if (initialSession?.user) await fetchProfileAndPermissions(initialSession.user);
 				}
+			} catch (error) {
+				console.error("Auth initialization error:", error);
+			} finally {
+				if (mountedRef.current) setIsLoading(false);
 			}
-		});
-		supabase.auth.getSession().then(({ data: { session: session$1 } }) => {
-			if (mounted) {
-				setSession(session$1);
-				setUser(session$1?.user ?? null);
-				if (!session$1) setIsLoading(false);
-				else setIsLoading(true);
+		};
+		initializeAuth();
+		const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, currentSession) => {
+			if (!mountedRef.current) return;
+			setSession(currentSession);
+			setUser(currentSession?.user ?? null);
+			if (event === "SIGNED_IN" && currentSession?.user) {
+				setIsLoading(true);
+				await fetchProfileAndPermissions(currentSession.user);
+				if (mountedRef.current) setIsLoading(false);
+			} else if (event === "SIGNED_OUT") {
+				setProfile(null);
+				setPermissions([]);
+				setIsLoading(false);
+			} else if (event === "TOKEN_REFRESHED" && currentSession?.user) {
+				if (!profile) await fetchProfileAndPermissions(currentSession.user);
 			}
 		});
 		return () => {
-			mounted = false;
+			mountedRef.current = false;
 			subscription.unsubscribe();
 		};
 	}, []);
-	(0, import_react.useEffect)(() => {
-		let mounted = true;
-		async function loadProfile() {
-			if (user) {
-				setIsLoading(true);
-				await fetchProfileAndPermissions(user);
-			}
-			if (mounted) setIsLoading(false);
-		}
-		loadProfile();
-		return () => {
-			mounted = false;
-		};
-	}, [user]);
 	const can = (permission) => {
 		if (profile?.role === "Admin") return true;
 		return permissions.includes(permission);
 	};
 	const signOut = async () => {
 		try {
+			setIsLoading(true);
 			await supabase.auth.signOut();
 		} catch (error) {
 			console.error("Error signing out:", error);
 		} finally {
-			setProfile(null);
-			setPermissions([]);
-			setUser(null);
-			setSession(null);
-			setIsLoading(false);
+			if (mountedRef.current) {
+				setProfile(null);
+				setPermissions([]);
+				setUser(null);
+				setSession(null);
+				setIsLoading(false);
+			}
 		}
 	};
 	const refreshProfile = async () => {
 		if (user) {
 			setIsLoading(true);
 			await fetchProfileAndPermissions(user);
-			setIsLoading(false);
+			if (mountedRef.current) setIsLoading(false);
 		}
 	};
 	const value = {
@@ -45384,15 +45422,22 @@ function OrdersList() {
 				} else if (status !== statusFilter) return false;
 			}
 			if (dateFilterType !== "all") {
-				const orderDate = parseISO(order.order_date);
-				if (dateFilterType === "range" && dateRange?.from) {
-					const from = dateRange.from;
-					if (!isWithinInterval(orderDate, {
-						start: from,
-						end: dateRange.to || dateRange.from
-					})) return false;
-				} else if (dateFilterType === "month" && selectedMonth) {
-					if (!isSameMonth(orderDate, selectedMonth) || !isSameYear(orderDate, selectedMonth)) return false;
+				if (!order.order_date) return false;
+				try {
+					const orderDate = parseISO(order.order_date);
+					if (!isValid(orderDate)) return false;
+					if (dateFilterType === "range" && dateRange?.from) {
+						const from = dateRange.from;
+						if (!isWithinInterval(orderDate, {
+							start: from,
+							end: dateRange.to || dateRange.from
+						})) return false;
+					} else if (dateFilterType === "month" && selectedMonth) {
+						if (!isSameMonth(orderDate, selectedMonth) || !isSameYear(orderDate, selectedMonth)) return false;
+					}
+				} catch (e) {
+					console.warn("Invalid date for order:", order.internal_id);
+					return false;
 				}
 			}
 			return true;
@@ -58856,9 +58901,22 @@ function ResetPassword() {
 function ProtectedRoute({ requiredPermission }) {
 	const { user, isLoading, can } = useAuth();
 	const location = useLocation();
-	if (isLoading) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "h-screen w-full flex items-center justify-center",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-8 w-8 animate-spin text-primary" })
+	const [showLoading, setShowLoading] = (0, import_react.useState)(true);
+	(0, import_react.useEffect)(() => {
+		if (!isLoading) setShowLoading(false);
+	}, [isLoading]);
+	(0, import_react.useEffect)(() => {
+		const timer = setTimeout(() => {
+			setShowLoading(false);
+		}, 1e4);
+		return () => clearTimeout(timer);
+	}, []);
+	if (isLoading || showLoading) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "h-screen w-full flex flex-col items-center justify-center bg-background",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-10 w-10 animate-spin text-primary mb-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			className: "text-muted-foreground animate-pulse",
+			children: "Loading application..."
+		})]
 	});
 	if (!user) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
 		to: "/login",
@@ -58866,26 +58924,100 @@ function ProtectedRoute({ requiredPermission }) {
 		replace: true
 	});
 	if (requiredPermission && !can(requiredPermission)) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "h-screen w-full flex flex-col items-center justify-center gap-4",
+		className: "h-screen w-full flex flex-col items-center justify-center gap-4 bg-background p-4 text-center",
 		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "rounded-full bg-destructive/10 p-4",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+					xmlns: "http://www.w3.org/2000/svg",
+					width: "24",
+					height: "24",
+					viewBox: "0 0 24 24",
+					fill: "none",
+					stroke: "currentColor",
+					strokeWidth: "2",
+					strokeLinecap: "round",
+					strokeLinejoin: "round",
+					className: "h-8 w-8 text-destructive",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+						width: "18",
+						height: "11",
+						x: "3",
+						y: "11",
+						rx: "2",
+						ry: "2"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M7 11V7a5 5 0 0 1 10 0v4" })]
+				})
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-				className: "text-2xl font-bold text-destructive",
+				className: "text-2xl font-bold text-foreground",
 				children: "Access Denied"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-muted-foreground",
-				children: "You do not have permission to view this page."
+				className: "text-muted-foreground max-w-md",
+				children: "You do not have permission to view this page. Please contact your administrator if you believe this is an error."
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 				href: "/",
-				className: "text-primary hover:underline",
-				children: "Return Home"
+				className: "text-primary hover:underline font-medium",
+				children: "Return to Dashboard"
 			})
 		]
 	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {});
 }
-var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
+var ErrorBoundary = class extends import_react.Component {
+	state = {
+		hasError: false,
+		error: null
+	};
+	static getDerivedStateFromError(error) {
+		return {
+			hasError: true,
+			error
+		};
+	}
+	componentDidCatch(error, errorInfo) {
+		console.error("Uncaught error:", error, errorInfo);
+	}
+	render() {
+		if (this.state.hasError) {
+			if (this.props.fallback) return this.props.fallback;
+			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "min-h-[50vh] flex flex-col items-center justify-center p-6 text-center animate-in fade-in zoom-in-95 duration-300",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "bg-destructive/10 p-4 rounded-full mb-4",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "h-12 w-12 text-destructive" })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						className: "text-2xl font-bold mb-2 text-foreground",
+						children: "Something went wrong"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-muted-foreground mb-6 max-w-md",
+						children: this.state.error?.message || "An unexpected error occurred while displaying this content."
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+							onClick: () => window.location.reload(),
+							variant: "outline",
+							className: "gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCcw, { className: "h-4 w-4" }), "Reload Page"]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+							onClick: () => window.location.href = "/",
+							className: "gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(House, { className: "h-4 w-4" }), "Return Home"]
+						})]
+					})
+				]
+			});
+		}
+		return this.props.children;
+	}
+};
+var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 	future: {
 		v7_startTransition: false,
 		v7_relativeSplatPath: false
@@ -58909,7 +59041,7 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { chil
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {}),
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Route, {
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layout, {}),
+					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layout, {}) }),
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/",
@@ -58922,119 +59054,119 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { chil
 							path: "/orders-amount",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "orders.view",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrdersList, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrdersList, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/orders-amount/new",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "orders.create",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderForm, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderForm, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/orders-amount/reports",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "reports.view",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderReports, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderReports, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/orders-amount/:customer_invoice",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "orders.view",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderDetail, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderDetail, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/orders-amount/:id/edit",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "orders.edit",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderForm, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderForm, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/customers",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "customers.view",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerList, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerList, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/customers/new",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "customers.create",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerForm, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerForm, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/customers/reports",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "reports.view",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerReports, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerReports, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/customers/:id",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "customers.view",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerDetail, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerDetail, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/customers/:id/edit",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "customers.edit",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerForm, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerForm, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/expenses",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "reports.view",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpensesList, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpensesList, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/expenses/new",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "reports.view",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseForm, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseForm, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/expenses/:id/edit",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "reports.view",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseForm, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseForm, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/products",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "products.view",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductCategories, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductCategories, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/products/:categoryId",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "products.view",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoryDetail, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoryDetail, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/users",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "admin.users",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserManagement, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserManagement, {}) })
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 							path: "/logs",
 							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
 								requiredPermission: "admin.logs",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ActivityLogs, {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ActivityLogs, {}) })
 							})
 						})
 					]
@@ -59046,8 +59178,8 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { chil
 			})
 		] })
 	] }) })
-}) });
+}) }) });
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-BcqfBQdb.js.map
+//# sourceMappingURL=index-lVe3G3G-.js.map
