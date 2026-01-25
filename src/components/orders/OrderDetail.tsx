@@ -265,13 +265,11 @@ export default function OrderDetail() {
                 <span
                   className={cn(
                     'font-medium',
-                    remainingBalance > 0
-                      ? 'text-red-600'
-                      : 'text-muted-foreground',
+                    remainingBalance > 0.01 ? 'text-red-600' : 'text-green-600',
                   )}
                 >
                   {currencySymbol}{' '}
-                  {remainingBalance.toLocaleString(undefined, {
+                  {Math.max(0, remainingBalance).toLocaleString(undefined, {
                     maximumFractionDigits: 2,
                   })}
                 </span>

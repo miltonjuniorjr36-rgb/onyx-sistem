@@ -217,7 +217,7 @@ export function CustomerPaymentSection({ order }: CustomerPaymentSectionProps) {
         order={order}
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        defaultTab="customer"
+        mode="customer"
       />
     </>
   )

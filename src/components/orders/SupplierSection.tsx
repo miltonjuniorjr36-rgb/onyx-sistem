@@ -526,7 +526,7 @@ export function SupplierSection({ order }: SupplierSectionProps) {
         order={order}
         isOpen={isPaymentModalOpen}
         onClose={() => setIsPaymentModalOpen(false)}
-        defaultTab="supplier"
+        mode="supplier"
       />
     </div>
   )
