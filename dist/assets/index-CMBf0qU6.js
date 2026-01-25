@@ -26777,10 +26777,10 @@ var PostgrestFilterBuilder = class extends PostgrestTransformBuilder {
 	}
 };
 var PostgrestQueryBuilder = class {
-	constructor(url, { headers = {}, schema, fetch: fetch$1 }) {
+	constructor(url, { headers = {}, schema: schema$2, fetch: fetch$1 }) {
 		this.url = url;
 		this.headers = new Headers(headers);
-		this.schema = schema;
+		this.schema = schema$2;
 		this.fetch = fetch$1;
 	}
 	cloneRequestState() {
@@ -26884,10 +26884,10 @@ var PostgrestQueryBuilder = class {
 	}
 };
 var PostgrestClient = class PostgrestClient$1 {
-	constructor(url, { headers = {}, schema, fetch: fetch$1 } = {}) {
+	constructor(url, { headers = {}, schema: schema$2, fetch: fetch$1 } = {}) {
 		this.url = url;
 		this.headers = new Headers(headers);
-		this.schemaName = schema;
+		this.schemaName = schema$2;
 		this.fetch = fetch$1;
 	}
 	from(relation) {
@@ -26898,10 +26898,10 @@ var PostgrestClient = class PostgrestClient$1 {
 			fetch: this.fetch
 		});
 	}
-	schema(schema) {
+	schema(schema$2) {
 		return new PostgrestClient$1(this.url, {
 			headers: this.headers,
-			schema,
+			schema: schema$2,
 			fetch: this.fetch
 		});
 	}
@@ -27683,9 +27683,9 @@ var RealtimeChannel = class RealtimeChannel {
 					const newPostgresBindings = [];
 					for (let i$2 = 0; i$2 < bindingsLen; i$2++) {
 						const clientPostgresBinding = clientPostgresBindings[i$2];
-						const { filter: { event, schema, table, filter } } = clientPostgresBinding;
+						const { filter: { event, schema: schema$2, table, filter } } = clientPostgresBinding;
 						const serverPostgresFilter = postgres_changes$1 && postgres_changes$1[i$2];
-						if (serverPostgresFilter && serverPostgresFilter.event === event && RealtimeChannel.isFilterValueEqual(serverPostgresFilter.schema, schema) && RealtimeChannel.isFilterValueEqual(serverPostgresFilter.table, table) && RealtimeChannel.isFilterValueEqual(serverPostgresFilter.filter, filter)) newPostgresBindings.push(Object.assign(Object.assign({}, clientPostgresBinding), { id: serverPostgresFilter.id }));
+						if (serverPostgresFilter && serverPostgresFilter.event === event && RealtimeChannel.isFilterValueEqual(serverPostgresFilter.schema, schema$2) && RealtimeChannel.isFilterValueEqual(serverPostgresFilter.table, table) && RealtimeChannel.isFilterValueEqual(serverPostgresFilter.filter, filter)) newPostgresBindings.push(Object.assign(Object.assign({}, clientPostgresBinding), { id: serverPostgresFilter.id }));
 						else {
 							this.unsubscribe();
 							this.state = CHANNEL_STATES.errored;
@@ -27901,9 +27901,9 @@ var RealtimeChannel = class RealtimeChannel {
 		}).map((bind) => {
 			if (typeof handledPayload === "object" && "ids" in handledPayload) {
 				const postgresChanges = handledPayload.data;
-				const { schema, table, commit_timestamp, type: type$1, errors } = postgresChanges;
+				const { schema: schema$2, table, commit_timestamp, type: type$1, errors } = postgresChanges;
 				const enrichedPayload = {
-					schema,
+					schema: schema$2,
 					table,
 					commit_timestamp,
 					eventType: type$1,
@@ -34038,8 +34038,8 @@ var SupabaseClient = class {
 	from(relation) {
 		return this.rest.from(relation);
 	}
-	schema(schema) {
-		return this.rest.schema(schema);
+	schema(schema$2) {
+		return this.rest.schema(schema$2);
 	}
 	rpc(fn, args = {}, options$1 = {
 		head: false,
@@ -34213,128 +34213,134 @@ const useLogStore = () => {
 	if (!context) throw new Error("useLogStore must be used within a LogProvider");
 	return context;
 };
-var MOCK_USERS = [
-	{
-		id: "1",
-		name: "Admin User",
-		email: "admin@onyx.com",
-		role: "Admin",
-		active: true,
-		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=male&seed=1"
+const authService = {
+	async getProfile(userId) {
+		const { data, error } = await supabase.from("profiles").select("*").eq("id", userId).single();
+		if (error) throw error;
+		return data;
 	},
-	{
-		id: "2",
-		name: "Manager Bob",
-		email: "manager@onyx.com",
-		role: "Manager",
-		active: true,
-		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=male&seed=2"
+	async getPermissions(roleName) {
+		const { data: role, error: roleError } = await supabase.from("roles").select("id").eq("name", roleName).single();
+		if (roleError || !role) return [];
+		const { data: rolePermissions, error: permError } = await supabase.from("role_permissions").select("permission_id, permissions(code)").eq("role_id", role.id);
+		if (permError) return [];
+		return rolePermissions.map((rp) => rp.permissions.code);
 	},
-	{
-		id: "3",
-		name: "Staff Alice",
-		email: "staff@onyx.com",
-		role: "Staff",
-		active: true,
-		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=female&seed=3"
-	},
-	{
-		id: "4",
-		name: "Product Guy",
-		email: "products@onyx.com",
-		role: "Products Only",
-		active: true,
-		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=male&seed=4"
+	async manageUser(action, userData, userId) {
+		const { data, error } = await supabase.functions.invoke("manage-users", { body: {
+			action,
+			userData,
+			userId
+		} });
+		if (error) throw error;
+		if (data?.error) throw new Error(data.error);
+		return data;
 	}
-];
+};
+var AuthContext = (0, import_react.createContext)(void 0);
+const useAuth = () => {
+	const context = (0, import_react.useContext)(AuthContext);
+	if (context === void 0) throw new Error("useAuth must be used within an AuthProvider");
+	return context;
+};
+const AuthProvider = ({ children }) => {
+	const [user, setUser] = (0, import_react.useState)(null);
+	const [session, setSession] = (0, import_react.useState)(null);
+	const [profile, setProfile] = (0, import_react.useState)(null);
+	const [permissions, setPermissions] = (0, import_react.useState)([]);
+	const [isLoading, setIsLoading] = (0, import_react.useState)(true);
+	const fetchProfileAndPermissions = async (userId) => {
+		try {
+			const userProfile = await authService.getProfile(userId);
+			if (userProfile) {
+				if (userProfile.status === "disabled") {
+					await supabase.auth.signOut();
+					toast.error("Your account has been disabled.");
+					return;
+				}
+				setProfile(userProfile);
+				if (userProfile.role) setPermissions(await authService.getPermissions(userProfile.role));
+			}
+		} catch (error) {
+			console.error("Error fetching profile:", error);
+		}
+	};
+	(0, import_react.useEffect)(() => {
+		let mounted = true;
+		const initAuth = async () => {
+			try {
+				const { data: { session: session$1 } } = await supabase.auth.getSession();
+				if (mounted) {
+					setSession(session$1);
+					setUser(session$1?.user ?? null);
+					if (session$1?.user) await fetchProfileAndPermissions(session$1.user.id);
+				}
+			} catch (error) {
+				console.error("Auth init error", error);
+			} finally {
+				if (mounted) setIsLoading(false);
+			}
+		};
+		initAuth();
+		const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session$1) => {
+			if (!mounted) return;
+			setSession(session$1);
+			setUser(session$1?.user ?? null);
+			if (session$1?.user) await fetchProfileAndPermissions(session$1.user.id);
+			else {
+				setProfile(null);
+				setPermissions([]);
+			}
+			setIsLoading(false);
+		});
+		return () => {
+			mounted = false;
+			subscription.unsubscribe();
+		};
+	}, []);
+	const can = (permission) => {
+		if (profile?.role === "Admin") return true;
+		return permissions.includes(permission);
+	};
+	const signOut = async () => {
+		await supabase.auth.signOut();
+	};
+	const refreshProfile = async () => {
+		if (user) await fetchProfileAndPermissions(user.id);
+	};
+	const value = {
+		user,
+		session,
+		profile,
+		isLoading,
+		permissions,
+		can,
+		signOut,
+		refreshProfile
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthContext.Provider, {
+		value,
+		children
+	});
+};
 var UserContext = (0, import_react.createContext)(void 0);
 const UserProvider = ({ children }) => {
-	const [users, setUsers] = (0, import_react.useState)(MOCK_USERS);
-	const [currentUser, setCurrentUser] = (0, import_react.useState)(MOCK_USERS[0]);
-	const { addLog } = useLogStore();
-	const logActivity = (action, targetName, targetId, summary, changes) => {
-		if (currentUser) addLog({
-			user: currentUser,
-			action,
-			module: "Admin",
-			targetId,
-			targetName,
-			summary,
-			changes
-		});
-	};
-	const addUser = (userData) => {
-		const newUser = {
-			...userData,
-			id: Math.random().toString(36).substring(7)
-		};
-		setUsers((prev) => [...prev, newUser]);
-		logActivity("Create", newUser.name, newUser.id, `Created user ${newUser.name}`);
-	};
-	const updateUser = (id, data) => {
-		const oldUser = users.find((u$1) => u$1.id === id);
-		setUsers((prev) => prev.map((u$1) => u$1.id === id ? {
-			...u$1,
-			...data
-		} : u$1));
-		if (oldUser) {
-			const changes = calculateDiff(oldUser, {
-				...oldUser,
-				...data
-			});
-			logActivity("Edit", oldUser.name, id, `Updated user ${oldUser.name}`, changes);
-		}
-		if (currentUser?.id === id) setCurrentUser((prev) => prev ? {
-			...prev,
-			...data
-		} : null);
-	};
-	const toggleUserStatus = (id) => {
-		const user = users.find((u$1) => u$1.id === id);
-		if (user) {
-			const newStatus = !user.active;
-			setUsers((prev) => prev.map((u$1) => u$1.id === id ? {
-				...u$1,
-				active: newStatus
-			} : u$1));
-			logActivity("Edit", user.name, id, `Changed status to ${newStatus ? "Active" : "Inactive"}`, [{
-				field: "active",
-				oldValue: user.active,
-				newValue: newStatus
-			}]);
-		}
-	};
-	const switchUser = (id) => {
-		const user = users.find((u$1) => u$1.id === id);
-		if (user && user.active) {
-			if (currentUser) addLog({
-				user: currentUser,
-				action: "Logout",
-				module: "Admin",
-				targetId: currentUser.id,
-				targetName: currentUser.name,
-				summary: "User logged out"
-			});
-			setCurrentUser(user);
-			addLog({
-				user,
-				action: "Login",
-				module: "Admin",
-				targetId: user.id,
-				targetName: user.name,
-				summary: "User logged in"
-			});
-		}
-	};
+	const { profile } = useAuth();
+	const currentUser = profile ? {
+		...profile,
+		name: profile.full_name,
+		active: profile.status === "active"
+	} : null;
+	const noop$2 = () => console.warn("Legacy user store function called");
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserContext.Provider, {
 		value: {
-			users,
+			users: [],
 			currentUser,
-			setCurrentUser,
-			addUser,
-			updateUser,
-			toggleUserStatus,
-			switchUser
+			setCurrentUser: noop$2,
+			addUser: noop$2,
+			updateUser: noop$2,
+			toggleUserStatus: noop$2,
+			switchUser: noop$2
 		},
 		children
 	});
@@ -37316,73 +37322,73 @@ const useLanguage = () => {
 function AppSidebar() {
 	const location = useLocation();
 	const { recentOrders } = orderStore_default();
-	const { currentUser } = useUserStore();
+	const { can, signOut } = useAuth();
 	const { state } = useSidebar();
 	const { t: t$1 } = useLanguage();
 	const isCollapsed = state === "collapsed";
-	const isAdmin = currentUser?.role === "Admin";
-	const isProductsOnly = currentUser?.role === "Products Only";
-	const navItems = isProductsOnly ? [{
-		label: t$1("nav.products"),
-		icon: Package,
-		path: "/products"
-	}] : [
+	const navItems = [
 		{
 			label: t$1("nav.dashboard"),
 			icon: House,
-			path: "/orders-amount"
+			path: "/orders-amount",
+			permission: "orders.view"
 		},
 		{
 			label: t$1("nav.customers"),
 			icon: Briefcase,
-			path: "/customers"
+			path: "/customers",
+			permission: "customers.view"
 		},
 		{
 			label: t$1("nav.expenses"),
 			icon: Receipt,
-			path: "/expenses"
+			path: "/expenses",
+			permission: "reports.view"
 		},
 		{
 			label: t$1("nav.reports"),
 			icon: ChartColumn,
-			path: "/orders-amount/reports"
+			path: "/orders-amount/reports",
+			permission: "reports.view"
 		},
 		{
 			label: t$1("nav.products"),
 			icon: Package,
-			path: "/products"
+			path: "/products",
+			permission: "products.view"
 		}
 	];
 	const adminItems = [{
 		label: t$1("nav.users"),
 		icon: Users,
-		path: "/users"
+		path: "/users",
+		permission: "admin.users"
 	}, {
 		label: t$1("nav.logs"),
 		icon: ShieldAlert,
-		path: "/logs"
+		path: "/logs",
+		permission: "admin.logs"
 	}];
+	const filteredNavItems = navItems.filter((item) => can(item.permission));
+	const filteredAdminItems = adminItems.filter((item) => can(item.permission));
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Sidebar, {
 		collapsible: "icon",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarHeader, {
 				className: "h-14 flex items-center justify-center border-b px-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: cn("flex items-center gap-2 font-bold text-xl overflow-hidden transition-all duration-300", isCollapsed ? "w-0 opacity-0" : "w-full opacity-100"),
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "text-primary",
 						children: t$1("app.name")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-xs text-muted-foreground whitespace-nowrap",
-						children: t$1("app.subtitle")
-					})]
+					})
 				}), isCollapsed && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 					className: "text-primary font-bold",
 					children: "O"
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarContent, { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.main_menu") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: navItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.main_menu") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: filteredNavItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
 					asChild: true,
 					isActive: location.pathname.startsWith(item.path),
 					tooltip: item.label,
@@ -37391,7 +37397,7 @@ function AppSidebar() {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(item.icon, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
 					})
 				}) }, item.path)) }) })] }),
-				isAdmin && !isProductsOnly && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.admin") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: adminItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+				filteredAdminItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.admin") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: filteredAdminItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
 					asChild: true,
 					isActive: location.pathname.startsWith(item.path),
 					tooltip: item.label,
@@ -37400,7 +37406,7 @@ function AppSidebar() {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(item.icon, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
 					})
 				}) }, item.path)) }) })] }),
-				recentOrders.length > 0 && !isProductsOnly && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.quick_access") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: recentOrders.map((order) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+				recentOrders.length > 0 && can("orders.view") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.quick_access") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: recentOrders.map((order) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
 					asChild: true,
 					tooltip: order.customer_name,
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
@@ -37412,6 +37418,17 @@ function AppSidebar() {
 					})
 				}) }, order.id)) }) })] })
 			] }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "mt-auto p-2 border-t",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarMenuButton, {
+					onClick: signOut,
+					tooltip: "Sign Out",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "text-destructive" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-destructive",
+						children: "Sign Out"
+					})]
+				}) }) })
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarRail, {})
 		]
 	});
@@ -38689,7 +38706,7 @@ var DropdownMenuShortcut = ({ className, ...props }) => {
 DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
 function Header$1() {
 	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
-	const { currentUser, users, switchUser } = useUserStore();
+	const { profile, signOut } = useAuth();
 	const { t: t$1, language, setLanguage } = useLanguage();
 	const handleSearch = (e) => {
 		e.preventDefault();
@@ -38769,18 +38786,18 @@ function Header$1() {
 							className: "gap-2 px-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "h-8 w-8 rounded-full bg-secondary flex items-center justify-center overflow-hidden",
-								children: currentUser?.avatar ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-									src: currentUser.avatar,
-									alt: currentUser.name
+								children: profile?.avatar_url ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+									src: profile.avatar_url,
+									alt: profile.full_name
 								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, { className: "h-5 w-5" })
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "hidden md:flex flex-col items-start text-xs",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "font-medium",
-									children: currentUser?.name
+									children: profile?.full_name
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "text-muted-foreground",
-									children: currentUser?.role
+									children: profile?.role
 								})]
 							})]
 						})
@@ -38789,22 +38806,9 @@ function Header$1() {
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuLabel, { children: t$1("app.my_account") }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuLabel, {
-								className: "font-normal text-xs text-muted-foreground",
-								children: t$1("app.switch_user")
-							}),
-							users.map((u$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
-								onClick: () => switchUser(u$1.id),
-								className: currentUser?.id === u$1.id ? "bg-muted" : "",
-								children: [
-									u$1.name,
-									" - ",
-									u$1.role
-								]
-							}, u$1.id)),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
 								className: "text-destructive",
+								onClick: signOut,
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "mr-2 h-4 w-4" }),
 									" ",
@@ -39350,28 +39354,12 @@ const useExpenseStore = () => {
 	if (!context) throw new Error("useExpenseStore must be used within an ExpenseProvider");
 	return context;
 };
-function AccessControl() {
-	const { currentUser } = useUserStore();
-	const location = useLocation();
-	const navigate = useNavigate();
-	(0, import_react.useEffect)(() => {
-		if (currentUser?.role === "Products Only") {
-			if (!["/products"].some((path) => location.pathname.startsWith(path)) && location.pathname !== "/") navigate("/products", { replace: true });
-			if (location.pathname === "/") navigate("/products", { replace: true });
-		}
-	}, [
-		currentUser,
-		location,
-		navigate
-	]);
-	return null;
-}
 function Layout() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuotationProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarProvider, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppSidebar, {}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarInset, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$1, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarInset, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$1, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
 			className: "flex-1 overflow-auto bg-[#FAFAFA] dark:bg-zinc-950 p-4 md:p-8",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccessControl, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})]
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
 		})] }),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster$1, {})
 	] }) }) }) }) }) }) }) });
@@ -45327,14 +45315,13 @@ const exportLogsToExcel = (logs) => {
 function OrdersList() {
 	const { orders } = orderStore_default();
 	const { customers } = useCustomerStore();
-	const { currentUser } = useUserStore();
 	const { t: t$1 } = useLanguage();
+	const { can } = useAuth();
 	const [selectedCustomerId, setSelectedCustomerId] = (0, import_react.useState)("all");
 	const [dateFilterType, setDateFilterType] = (0, import_react.useState)("all");
 	const [dateRange, setDateRange] = (0, import_react.useState)();
 	const [selectedMonth, setSelectedMonth] = (0, import_react.useState)(/* @__PURE__ */ new Date());
 	const [statusFilter, setStatusFilter] = (0, import_react.useState)("all");
-	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const filteredOrders = (0, import_react.useMemo)(() => {
 		return orders.filter((order) => {
 			if (selectedCustomerId !== "all" && order.customer_id !== selectedCustomerId) return false;
@@ -45408,6 +45395,7 @@ function OrdersList() {
 		});
 	}, [filteredOrders]);
 	const handleExport = () => {
+		if (!can("reports.export")) return;
 		exportToExcel(prepareGlobalExportData(filteredOrders, customers), `orders_data_${format(/* @__PURE__ */ new Date(), "yyyy-MM-dd")}.xls`);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -45424,13 +45412,13 @@ function OrdersList() {
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-3",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						can("reports.export") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							variant: "outline",
 							className: "gap-2",
 							onClick: handleExport,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4" }), " Export"]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						can("reports.view") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 							to: "/orders-amount/reports",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 								variant: "outline",
@@ -45442,7 +45430,7 @@ function OrdersList() {
 								]
 							})
 						}),
-						canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						can("orders.create") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 							to: "/orders-amount/new",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 								className: "gap-2 shadow-md",
@@ -47876,11 +47864,10 @@ function FobCostSection({ order }) {
 function OrderDetail() {
 	const { customer_invoice } = useParams();
 	const { orders, deleteOrder } = orderStore_default();
-	const { currentUser } = useUserStore();
+	const { can } = useAuth();
 	const { t: t$1 } = useLanguage();
 	const navigate = useNavigate();
 	const [isPaymentModalOpen, setIsPaymentModalOpen] = (0, import_react.useState)(false);
-	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager";
 	const order = orders.find((o$1) => o$1.id === customer_invoice) || orders.find((o$1) => o$1.invoice_no === customer_invoice);
 	if (!order) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex flex-col items-center justify-center h-[60vh] text-center",
@@ -47958,7 +47945,7 @@ function OrderDetail() {
 						className: "flex items-center gap-3 mb-1",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
 							className: "text-3xl font-bold tracking-tight text-foreground flex items-center gap-2",
-							children: [order.customer_name, order.customer_id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							children: [order.customer_name, order.customer_id && can("customers.view") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 								to: `/customers/${order.customer_id}`,
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 									variant: "ghost",
@@ -48001,16 +47988,16 @@ function OrderDetail() {
 							})
 						]
 					})] })]
-				}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-2",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						can("orders.payments") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							variant: "default",
 							className: "gap-2 shadow-sm",
 							onClick: () => setIsPaymentModalOpen(true),
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wallet, { className: "h-4 w-4" }), " Manage Payments"]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						can("orders.edit") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 							to: `/orders-amount/${order.id}/edit`,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 								variant: "outline",
@@ -48022,7 +48009,7 @@ function OrderDetail() {
 								]
 							})
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						can("orders.delete") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							variant: "destructive",
 							size: "sm",
 							onClick: handleDelete,
@@ -48078,7 +48065,7 @@ function OrderDetail() {
 										children: t$1("dashboard.customer")
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-medium",
-										children: order.customer_id ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+										children: order.customer_id && can("customers.view") ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 											to: `/customers/${order.customer_id}`,
 											className: "text-primary hover:underline",
 											children: order.customer_name
@@ -50071,11 +50058,11 @@ const NUMBER_FORMAT_RANGES = {
 	float32: [-34028234663852886e22, 34028234663852886e22],
 	float64: [-Number.MAX_VALUE, Number.MAX_VALUE]
 };
-function pick(schema, mask) {
-	const currDef = schema._zod.def;
+function pick(schema$2, mask) {
+	const currDef = schema$2._zod.def;
 	const checks = currDef.checks;
 	if (checks && checks.length > 0) throw new Error(".pick() cannot be used on object schemas containing refinements");
-	return clone(schema, mergeDefs(schema._zod.def, {
+	return clone(schema$2, mergeDefs(schema$2._zod.def, {
 		get shape() {
 			const newShape = {};
 			for (const key in mask) {
@@ -50089,13 +50076,13 @@ function pick(schema, mask) {
 		checks: []
 	}));
 }
-function omit(schema, mask) {
-	const currDef = schema._zod.def;
+function omit(schema$2, mask) {
+	const currDef = schema$2._zod.def;
 	const checks = currDef.checks;
 	if (checks && checks.length > 0) throw new Error(".omit() cannot be used on object schemas containing refinements");
-	return clone(schema, mergeDefs(schema._zod.def, {
+	return clone(schema$2, mergeDefs(schema$2._zod.def, {
 		get shape() {
-			const newShape = { ...schema._zod.def.shape };
+			const newShape = { ...schema$2._zod.def.shape };
 			for (const key in mask) {
 				if (!(key in currDef.shape)) throw new Error(`Unrecognized key: "${key}"`);
 				if (!mask[key]) continue;
@@ -50107,27 +50094,27 @@ function omit(schema, mask) {
 		checks: []
 	}));
 }
-function extend(schema, shape) {
+function extend(schema$2, shape) {
 	if (!isPlainObject(shape)) throw new Error("Invalid input to extend: expected a plain object");
-	const checks = schema._zod.def.checks;
+	const checks = schema$2._zod.def.checks;
 	if (checks && checks.length > 0) {
-		const existingShape = schema._zod.def.shape;
+		const existingShape = schema$2._zod.def.shape;
 		for (const key in shape) if (Object.getOwnPropertyDescriptor(existingShape, key) !== void 0) throw new Error("Cannot overwrite keys on object schemas containing refinements. Use `.safeExtend()` instead.");
 	}
-	return clone(schema, mergeDefs(schema._zod.def, { get shape() {
+	return clone(schema$2, mergeDefs(schema$2._zod.def, { get shape() {
 		const _shape = {
-			...schema._zod.def.shape,
+			...schema$2._zod.def.shape,
 			...shape
 		};
 		assignProp(this, "shape", _shape);
 		return _shape;
 	} }));
 }
-function safeExtend(schema, shape) {
+function safeExtend(schema$2, shape) {
 	if (!isPlainObject(shape)) throw new Error("Invalid input to safeExtend: expected a plain object");
-	return clone(schema, mergeDefs(schema._zod.def, { get shape() {
+	return clone(schema$2, mergeDefs(schema$2._zod.def, { get shape() {
 		const _shape = {
-			...schema._zod.def.shape,
+			...schema$2._zod.def.shape,
 			...shape
 		};
 		assignProp(this, "shape", _shape);
@@ -50150,12 +50137,12 @@ function merge(a$1, b$1) {
 		checks: []
 	}));
 }
-function partial(Class, schema, mask) {
-	const checks = schema._zod.def.checks;
+function partial(Class, schema$2, mask) {
+	const checks = schema$2._zod.def.checks;
 	if (checks && checks.length > 0) throw new Error(".partial() cannot be used on object schemas containing refinements");
-	return clone(schema, mergeDefs(schema._zod.def, {
+	return clone(schema$2, mergeDefs(schema$2._zod.def, {
 		get shape() {
-			const oldShape = schema._zod.def.shape;
+			const oldShape = schema$2._zod.def.shape;
 			const shape = { ...oldShape };
 			if (mask) for (const key in mask) {
 				if (!(key in oldShape)) throw new Error(`Unrecognized key: "${key}"`);
@@ -50175,9 +50162,9 @@ function partial(Class, schema, mask) {
 		checks: []
 	}));
 }
-function required(Class, schema, mask) {
-	return clone(schema, mergeDefs(schema._zod.def, { get shape() {
-		const oldShape = schema._zod.def.shape;
+function required(Class, schema$2, mask) {
+	return clone(schema$2, mergeDefs(schema$2._zod.def, { get shape() {
+		const oldShape = schema$2._zod.def.shape;
 		const shape = { ...oldShape };
 		if (mask) for (const key in mask) {
 			if (!(key in shape)) throw new Error(`Unrecognized key: "${key}"`);
@@ -50292,9 +50279,9 @@ function formatError(error, mapper = (issue$1) => issue$1.message) {
 	processError(error);
 	return fieldErrors;
 }
-const _parse = (_Err) => (schema, value, _ctx, _params) => {
+const _parse = (_Err) => (schema$2, value, _ctx, _params) => {
 	const ctx = _ctx ? Object.assign(_ctx, { async: false }) : { async: false };
-	const result = schema._zod.run({
+	const result = schema$2._zod.run({
 		value,
 		issues: []
 	}, ctx);
@@ -50307,9 +50294,9 @@ const _parse = (_Err) => (schema, value, _ctx, _params) => {
 	return result.value;
 };
 const parse$1 = /* @__PURE__ */ _parse($ZodRealError);
-const _parseAsync = (_Err) => async (schema, value, _ctx, params) => {
+const _parseAsync = (_Err) => async (schema$2, value, _ctx, params) => {
 	const ctx = _ctx ? Object.assign(_ctx, { async: true }) : { async: true };
-	let result = schema._zod.run({
+	let result = schema$2._zod.run({
 		value,
 		issues: []
 	}, ctx);
@@ -50322,12 +50309,12 @@ const _parseAsync = (_Err) => async (schema, value, _ctx, params) => {
 	return result.value;
 };
 const parseAsync$1 = /* @__PURE__ */ _parseAsync($ZodRealError);
-const _safeParse = (_Err) => (schema, value, _ctx) => {
+const _safeParse = (_Err) => (schema$2, value, _ctx) => {
 	const ctx = _ctx ? {
 		..._ctx,
 		async: false
 	} : { async: false };
-	const result = schema._zod.run({
+	const result = schema$2._zod.run({
 		value,
 		issues: []
 	}, ctx);
@@ -50341,9 +50328,9 @@ const _safeParse = (_Err) => (schema, value, _ctx) => {
 	};
 };
 const safeParse$1 = /* @__PURE__ */ _safeParse($ZodRealError);
-const _safeParseAsync = (_Err) => async (schema, value, _ctx) => {
+const _safeParseAsync = (_Err) => async (schema$2, value, _ctx) => {
 	const ctx = _ctx ? Object.assign(_ctx, { async: true }) : { async: true };
-	let result = schema._zod.run({
+	let result = schema$2._zod.run({
 		value,
 		issues: []
 	}, ctx);
@@ -50357,33 +50344,33 @@ const _safeParseAsync = (_Err) => async (schema, value, _ctx) => {
 	};
 };
 const safeParseAsync$1 = /* @__PURE__ */ _safeParseAsync($ZodRealError);
-const _encode = (_Err) => (schema, value, _ctx) => {
+const _encode = (_Err) => (schema$2, value, _ctx) => {
 	const ctx = _ctx ? Object.assign(_ctx, { direction: "backward" }) : { direction: "backward" };
-	return _parse(_Err)(schema, value, ctx);
+	return _parse(_Err)(schema$2, value, ctx);
 };
-const _decode = (_Err) => (schema, value, _ctx) => {
-	return _parse(_Err)(schema, value, _ctx);
+const _decode = (_Err) => (schema$2, value, _ctx) => {
+	return _parse(_Err)(schema$2, value, _ctx);
 };
-const _encodeAsync = (_Err) => async (schema, value, _ctx) => {
+const _encodeAsync = (_Err) => async (schema$2, value, _ctx) => {
 	const ctx = _ctx ? Object.assign(_ctx, { direction: "backward" }) : { direction: "backward" };
-	return _parseAsync(_Err)(schema, value, ctx);
+	return _parseAsync(_Err)(schema$2, value, ctx);
 };
-const _decodeAsync = (_Err) => async (schema, value, _ctx) => {
-	return _parseAsync(_Err)(schema, value, _ctx);
+const _decodeAsync = (_Err) => async (schema$2, value, _ctx) => {
+	return _parseAsync(_Err)(schema$2, value, _ctx);
 };
-const _safeEncode = (_Err) => (schema, value, _ctx) => {
+const _safeEncode = (_Err) => (schema$2, value, _ctx) => {
 	const ctx = _ctx ? Object.assign(_ctx, { direction: "backward" }) : { direction: "backward" };
-	return _safeParse(_Err)(schema, value, ctx);
+	return _safeParse(_Err)(schema$2, value, ctx);
 };
-const _safeDecode = (_Err) => (schema, value, _ctx) => {
-	return _safeParse(_Err)(schema, value, _ctx);
+const _safeDecode = (_Err) => (schema$2, value, _ctx) => {
+	return _safeParse(_Err)(schema$2, value, _ctx);
 };
-const _safeEncodeAsync = (_Err) => async (schema, value, _ctx) => {
+const _safeEncodeAsync = (_Err) => async (schema$2, value, _ctx) => {
 	const ctx = _ctx ? Object.assign(_ctx, { direction: "backward" }) : { direction: "backward" };
-	return _safeParseAsync(_Err)(schema, value, ctx);
+	return _safeParseAsync(_Err)(schema$2, value, ctx);
 };
-const _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
-	return _safeParseAsync(_Err)(schema, value, _ctx);
+const _safeDecodeAsync = (_Err) => async (schema$2, value, _ctx) => {
+	return _safeParseAsync(_Err)(schema$2, value, _ctx);
 };
 const cuid = /^[cC][^\s-]{8,}$/;
 const cuid2 = /^[0-9a-z]+$/;
@@ -51865,10 +51852,10 @@ var $ZodRegistry = class {
 		this._map = /* @__PURE__ */ new WeakMap();
 		this._idmap = /* @__PURE__ */ new Map();
 	}
-	add(schema, ..._meta) {
+	add(schema$2, ..._meta) {
 		const meta$2 = _meta[0];
-		this._map.set(schema, meta$2);
-		if (meta$2 && typeof meta$2 === "object" && "id" in meta$2) this._idmap.set(meta$2.id, schema);
+		this._map.set(schema$2, meta$2);
+		if (meta$2 && typeof meta$2 === "object" && "id" in meta$2) this._idmap.set(meta$2.id, schema$2);
 		return this;
 	}
 	clear() {
@@ -51876,27 +51863,27 @@ var $ZodRegistry = class {
 		this._idmap = /* @__PURE__ */ new Map();
 		return this;
 	}
-	remove(schema) {
-		const meta$2 = this._map.get(schema);
+	remove(schema$2) {
+		const meta$2 = this._map.get(schema$2);
 		if (meta$2 && typeof meta$2 === "object" && "id" in meta$2) this._idmap.delete(meta$2.id);
-		this._map.delete(schema);
+		this._map.delete(schema$2);
 		return this;
 	}
-	get(schema) {
-		const p$1 = schema._zod.parent;
+	get(schema$2) {
+		const p$1 = schema$2._zod.parent;
 		if (p$1) {
 			const pm = { ...this.get(p$1) ?? {} };
 			delete pm.id;
 			const f = {
 				...pm,
-				...this._map.get(schema)
+				...this._map.get(schema$2)
 			};
 			return Object.keys(f).length ? f : void 0;
 		}
-		return this._map.get(schema);
+		return this._map.get(schema$2);
 	}
-	has(schema) {
-		return this._map.has(schema);
+	has(schema$2) {
+		return this._map.has(schema$2);
 	}
 };
 function registry() {
@@ -52418,16 +52405,16 @@ function initializeContext(params) {
 		external: params?.external ?? void 0
 	};
 }
-function process$1(schema, ctx, _params = {
+function process$1(schema$2, ctx, _params = {
 	path: [],
 	schemaPath: []
 }) {
 	var _a$1;
-	const def = schema._zod.def;
-	const seen$1 = ctx.seen.get(schema);
+	const def = schema$2._zod.def;
+	const seen$1 = ctx.seen.get(schema$2);
 	if (seen$1) {
 		seen$1.count++;
-		if (_params.schemaPath.includes(schema)) seen$1.cycle = _params.path;
+		if (_params.schemaPath.includes(schema$2)) seen$1.cycle = _params.path;
 		return seen$1.schema;
 	}
 	const result = {
@@ -52436,41 +52423,41 @@ function process$1(schema, ctx, _params = {
 		cycle: void 0,
 		path: _params.path
 	};
-	ctx.seen.set(schema, result);
-	const overrideSchema = schema._zod.toJSONSchema?.();
+	ctx.seen.set(schema$2, result);
+	const overrideSchema = schema$2._zod.toJSONSchema?.();
 	if (overrideSchema) result.schema = overrideSchema;
 	else {
 		const params = {
 			..._params,
-			schemaPath: [..._params.schemaPath, schema],
+			schemaPath: [..._params.schemaPath, schema$2],
 			path: _params.path
 		};
-		if (schema._zod.processJSONSchema) schema._zod.processJSONSchema(ctx, result.schema, params);
+		if (schema$2._zod.processJSONSchema) schema$2._zod.processJSONSchema(ctx, result.schema, params);
 		else {
 			const _json = result.schema;
 			const processor = ctx.processors[def.type];
 			if (!processor) throw new Error(`[toJSONSchema]: Non-representable type encountered: ${def.type}`);
-			processor(schema, ctx, _json, params);
+			processor(schema$2, ctx, _json, params);
 		}
-		const parent = schema._zod.parent;
+		const parent = schema$2._zod.parent;
 		if (parent) {
 			if (!result.ref) result.ref = parent;
 			process$1(parent, ctx, params);
 			ctx.seen.get(parent).isParent = true;
 		}
 	}
-	const meta$2 = ctx.metadataRegistry.get(schema);
+	const meta$2 = ctx.metadataRegistry.get(schema$2);
 	if (meta$2) Object.assign(result.schema, meta$2);
-	if (ctx.io === "input" && isTransforming(schema)) {
+	if (ctx.io === "input" && isTransforming(schema$2)) {
 		delete result.schema.examples;
 		delete result.schema.default;
 	}
 	if (ctx.io === "input" && result.schema._prefault) (_a$1 = result.schema).default ?? (_a$1.default = result.schema._prefault);
 	delete result.schema._prefault;
-	return ctx.seen.get(schema).schema;
+	return ctx.seen.get(schema$2).schema;
 }
-function extractDefs(ctx, schema) {
-	const root = ctx.seen.get(schema);
+function extractDefs(ctx, schema$2) {
+	const root = ctx.seen.get(schema$2);
 	if (!root) throw new Error("Unprocessed schema. This is a bug in Zod.");
 	const idToSchema = /* @__PURE__ */ new Map();
 	for (const entry of ctx.seen.entries()) {
@@ -52508,9 +52495,9 @@ function extractDefs(ctx, schema) {
 		const { ref, defId } = makeURI(entry);
 		seen$1.def = { ...seen$1.schema };
 		if (defId) seen$1.defId = defId;
-		const schema$1 = seen$1.schema;
-		for (const key in schema$1) delete schema$1[key];
-		schema$1.$ref = ref;
+		const schema$3 = seen$1.schema;
+		for (const key in schema$3) delete schema$3[key];
+		schema$3.$ref = ref;
 	};
 	if (ctx.cycles === "throw") for (const entry of ctx.seen.entries()) {
 		const seen$1 = entry[1];
@@ -52520,13 +52507,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 	}
 	for (const entry of ctx.seen.entries()) {
 		const seen$1 = entry[1];
-		if (schema === entry[0]) {
+		if (schema$2 === entry[0]) {
 			extractToDef(entry);
 			continue;
 		}
 		if (ctx.external) {
 			const ext = ctx.external.registry.get(entry[0])?.id;
-			if (schema !== entry[0] && ext) {
+			if (schema$2 !== entry[0] && ext) {
 				extractToDef(entry);
 				continue;
 			}
@@ -52547,14 +52534,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 		}
 	}
 }
-function finalize(ctx, schema) {
-	const root = ctx.seen.get(schema);
+function finalize(ctx, schema$2) {
+	const root = ctx.seen.get(schema$2);
 	if (!root) throw new Error("Unprocessed schema. This is a bug in Zod.");
 	const flattenRef = (zodSchema) => {
 		const seen$1 = ctx.seen.get(zodSchema);
 		if (seen$1.ref === null) return;
-		const schema$1 = seen$1.def ?? seen$1.schema;
-		const _cached = { ...schema$1 };
+		const schema$3 = seen$1.def ?? seen$1.schema;
+		const _cached = { ...schema$3 };
 		const ref = seen$1.ref;
 		seen$1.ref = null;
 		if (ref) {
@@ -52562,17 +52549,17 @@ function finalize(ctx, schema) {
 			const refSeen = ctx.seen.get(ref);
 			const refSchema = refSeen.schema;
 			if (refSchema.$ref && (ctx.target === "draft-07" || ctx.target === "draft-04" || ctx.target === "openapi-3.0")) {
-				schema$1.allOf = schema$1.allOf ?? [];
-				schema$1.allOf.push(refSchema);
-			} else Object.assign(schema$1, refSchema);
-			Object.assign(schema$1, _cached);
-			if (zodSchema._zod.parent === ref) for (const key in schema$1) {
+				schema$3.allOf = schema$3.allOf ?? [];
+				schema$3.allOf.push(refSchema);
+			} else Object.assign(schema$3, refSchema);
+			Object.assign(schema$3, _cached);
+			if (zodSchema._zod.parent === ref) for (const key in schema$3) {
 				if (key === "$ref" || key === "allOf") continue;
-				if (!(key in _cached)) delete schema$1[key];
+				if (!(key in _cached)) delete schema$3[key];
 			}
-			if (refSchema.$ref) for (const key in schema$1) {
+			if (refSchema.$ref) for (const key in schema$3) {
 				if (key === "$ref" || key === "allOf") continue;
-				if (key in refSeen.def && JSON.stringify(schema$1[key]) === JSON.stringify(refSeen.def[key])) delete schema$1[key];
+				if (key in refSeen.def && JSON.stringify(schema$3[key]) === JSON.stringify(refSeen.def[key])) delete schema$3[key];
 			}
 		}
 		const parent = zodSchema._zod.parent;
@@ -52580,16 +52567,16 @@ function finalize(ctx, schema) {
 			flattenRef(parent);
 			const parentSeen = ctx.seen.get(parent);
 			if (parentSeen?.schema.$ref) {
-				schema$1.$ref = parentSeen.schema.$ref;
-				if (parentSeen.def) for (const key in schema$1) {
+				schema$3.$ref = parentSeen.schema.$ref;
+				if (parentSeen.def) for (const key in schema$3) {
 					if (key === "$ref" || key === "allOf") continue;
-					if (key in parentSeen.def && JSON.stringify(schema$1[key]) === JSON.stringify(parentSeen.def[key])) delete schema$1[key];
+					if (key in parentSeen.def && JSON.stringify(schema$3[key]) === JSON.stringify(parentSeen.def[key])) delete schema$3[key];
 				}
 			}
 		}
 		ctx.override({
 			zodSchema,
-			jsonSchema: schema$1,
+			jsonSchema: schema$3,
 			path: seen$1.path ?? []
 		});
 	};
@@ -52600,7 +52587,7 @@ function finalize(ctx, schema) {
 	else if (ctx.target === "draft-04") result.$schema = "http://json-schema.org/draft-04/schema#";
 	else if (ctx.target === "openapi-3.0") {}
 	if (ctx.external?.uri) {
-		const id = ctx.external.registry.get(schema)?.id;
+		const id = ctx.external.registry.get(schema$2)?.id;
 		if (!id) throw new Error("Schema is missing an `id` property");
 		result.$id = ctx.external.uri(id);
 	}
@@ -52616,10 +52603,10 @@ function finalize(ctx, schema) {
 		const finalized = JSON.parse(JSON.stringify(result));
 		Object.defineProperty(finalized, "~standard", {
 			value: {
-				...schema["~standard"],
+				...schema$2["~standard"],
 				jsonSchema: {
-					input: createStandardJSONSchemaMethod(schema, "input", ctx.processors),
-					output: createStandardJSONSchemaMethod(schema, "output", ctx.processors)
+					input: createStandardJSONSchemaMethod(schema$2, "input", ctx.processors),
+					output: createStandardJSONSchemaMethod(schema$2, "output", ctx.processors)
 				}
 			},
 			enumerable: false,
@@ -52658,16 +52645,16 @@ function isTransforming(_schema, _ctx) {
 	}
 	return false;
 }
-const createToJSONSchemaMethod = (schema, processors = {}) => (params) => {
+const createToJSONSchemaMethod = (schema$2, processors = {}) => (params) => {
 	const ctx = initializeContext({
 		...params,
 		processors
 	});
-	process$1(schema, ctx);
-	extractDefs(ctx, schema);
-	return finalize(ctx, schema);
+	process$1(schema$2, ctx);
+	extractDefs(ctx, schema$2);
+	return finalize(ctx, schema$2);
 };
-const createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) => {
+const createStandardJSONSchemaMethod = (schema$2, io, processors = {}) => (params) => {
 	const { libraryOptions, target } = params ?? {};
 	const ctx = initializeContext({
 		...libraryOptions ?? {},
@@ -52675,9 +52662,9 @@ const createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params)
 		io,
 		processors
 	});
-	process$1(schema, ctx);
-	extractDefs(ctx, schema);
-	return finalize(ctx, schema);
+	process$1(schema$2, ctx);
+	extractDefs(ctx, schema$2);
+	return finalize(ctx, schema$2);
 };
 var formatMap = {
 	guid: "uuid",
@@ -52686,10 +52673,10 @@ var formatMap = {
 	json_string: "json-string",
 	regex: ""
 };
-const stringProcessor = (schema, ctx, _json, _params) => {
+const stringProcessor = (schema$2, ctx, _json, _params) => {
 	const json = _json;
 	json.type = "string";
-	const { minimum, maximum, format: format$1, patterns: patterns$1, contentEncoding } = schema._zod.bag;
+	const { minimum, maximum, format: format$1, patterns: patterns$1, contentEncoding } = schema$2._zod.bag;
 	if (typeof minimum === "number") json.minLength = minimum;
 	if (typeof maximum === "number") json.maxLength = maximum;
 	if (format$1) {
@@ -52707,9 +52694,9 @@ const stringProcessor = (schema, ctx, _json, _params) => {
 		}))];
 	}
 };
-const numberProcessor = (schema, ctx, _json, _params) => {
+const numberProcessor = (schema$2, ctx, _json, _params) => {
 	const json = _json;
-	const { minimum, maximum, format: format$1, multipleOf, exclusiveMaximum, exclusiveMinimum } = schema._zod.bag;
+	const { minimum, maximum, format: format$1, multipleOf, exclusiveMaximum, exclusiveMinimum } = schema$2._zod.bag;
 	if (typeof format$1 === "string" && format$1.includes("int")) json.type = "integer";
 	else json.type = "number";
 	if (typeof exclusiveMinimum === "number") if (ctx.target === "draft-04" || ctx.target === "openapi-3.0") {
@@ -52737,15 +52724,15 @@ const neverProcessor = (_schema, _ctx, json, _params) => {
 };
 const anyProcessor = (_schema, _ctx, _json, _params) => {};
 const unknownProcessor = (_schema, _ctx, _json, _params) => {};
-const enumProcessor = (schema, _ctx, json, _params) => {
-	const def = schema._zod.def;
+const enumProcessor = (schema$2, _ctx, json, _params) => {
+	const def = schema$2._zod.def;
 	const values = getEnumValues(def.entries);
 	if (values.every((v) => typeof v === "number")) json.type = "number";
 	if (values.every((v) => typeof v === "string")) json.type = "string";
 	json.enum = values;
 };
-const literalProcessor = (schema, ctx, json, _params) => {
-	const def = schema._zod.def;
+const literalProcessor = (schema$2, ctx, json, _params) => {
+	const def = schema$2._zod.def;
 	const vals = [];
 	for (const val of def.values) if (val === void 0) {
 		if (ctx.unrepresentable === "throw") throw new Error("Literal `undefined` cannot be represented in JSON Schema");
@@ -52771,10 +52758,10 @@ const customProcessor = (_schema, ctx, _json, _params) => {
 const transformProcessor = (_schema, ctx, _json, _params) => {
 	if (ctx.unrepresentable === "throw") throw new Error("Transforms cannot be represented in JSON Schema");
 };
-const arrayProcessor = (schema, ctx, _json, params) => {
+const arrayProcessor = (schema$2, ctx, _json, params) => {
 	const json = _json;
-	const def = schema._zod.def;
-	const { minimum, maximum } = schema._zod.bag;
+	const def = schema$2._zod.def;
+	const { minimum, maximum } = schema$2._zod.bag;
 	if (typeof minimum === "number") json.minItems = minimum;
 	if (typeof maximum === "number") json.maxItems = maximum;
 	json.type = "array";
@@ -52783,9 +52770,9 @@ const arrayProcessor = (schema, ctx, _json, params) => {
 		path: [...params.path, "items"]
 	});
 };
-const objectProcessor = (schema, ctx, _json, params) => {
+const objectProcessor = (schema$2, ctx, _json, params) => {
 	const json = _json;
-	const def = schema._zod.def;
+	const def = schema$2._zod.def;
 	json.type = "object";
 	json.properties = {};
 	const shape = def.shape;
@@ -52812,8 +52799,8 @@ const objectProcessor = (schema, ctx, _json, params) => {
 		path: [...params.path, "additionalProperties"]
 	});
 };
-const unionProcessor = (schema, ctx, json, params) => {
-	const def = schema._zod.def;
+const unionProcessor = (schema$2, ctx, json, params) => {
+	const def = schema$2._zod.def;
 	const isExclusive = def.inclusive === false;
 	const options$1 = def.options.map((x$1, i$2) => process$1(x$1, ctx, {
 		...params,
@@ -52826,8 +52813,8 @@ const unionProcessor = (schema, ctx, json, params) => {
 	if (isExclusive) json.oneOf = options$1;
 	else json.anyOf = options$1;
 };
-const intersectionProcessor = (schema, ctx, json, params) => {
-	const def = schema._zod.def;
+const intersectionProcessor = (schema$2, ctx, json, params) => {
+	const def = schema$2._zod.def;
 	const a$1 = process$1(def.left, ctx, {
 		...params,
 		path: [
@@ -52847,39 +52834,39 @@ const intersectionProcessor = (schema, ctx, json, params) => {
 	const isSimpleIntersection = (val) => "allOf" in val && Object.keys(val).length === 1;
 	json.allOf = [...isSimpleIntersection(a$1) ? a$1.allOf : [a$1], ...isSimpleIntersection(b$1) ? b$1.allOf : [b$1]];
 };
-const nullableProcessor = (schema, ctx, json, params) => {
-	const def = schema._zod.def;
+const nullableProcessor = (schema$2, ctx, json, params) => {
+	const def = schema$2._zod.def;
 	const inner = process$1(def.innerType, ctx, params);
-	const seen$1 = ctx.seen.get(schema);
+	const seen$1 = ctx.seen.get(schema$2);
 	if (ctx.target === "openapi-3.0") {
 		seen$1.ref = def.innerType;
 		json.nullable = true;
 	} else json.anyOf = [inner, { type: "null" }];
 };
-const nonoptionalProcessor = (schema, ctx, _json, params) => {
-	const def = schema._zod.def;
+const nonoptionalProcessor = (schema$2, ctx, _json, params) => {
+	const def = schema$2._zod.def;
 	process$1(def.innerType, ctx, params);
-	const seen$1 = ctx.seen.get(schema);
+	const seen$1 = ctx.seen.get(schema$2);
 	seen$1.ref = def.innerType;
 };
-const defaultProcessor = (schema, ctx, json, params) => {
-	const def = schema._zod.def;
+const defaultProcessor = (schema$2, ctx, json, params) => {
+	const def = schema$2._zod.def;
 	process$1(def.innerType, ctx, params);
-	const seen$1 = ctx.seen.get(schema);
+	const seen$1 = ctx.seen.get(schema$2);
 	seen$1.ref = def.innerType;
 	json.default = JSON.parse(JSON.stringify(def.defaultValue));
 };
-const prefaultProcessor = (schema, ctx, json, params) => {
-	const def = schema._zod.def;
+const prefaultProcessor = (schema$2, ctx, json, params) => {
+	const def = schema$2._zod.def;
 	process$1(def.innerType, ctx, params);
-	const seen$1 = ctx.seen.get(schema);
+	const seen$1 = ctx.seen.get(schema$2);
 	seen$1.ref = def.innerType;
 	if (ctx.io === "input") json._prefault = JSON.parse(JSON.stringify(def.defaultValue));
 };
-const catchProcessor = (schema, ctx, json, params) => {
-	const def = schema._zod.def;
+const catchProcessor = (schema$2, ctx, json, params) => {
+	const def = schema$2._zod.def;
 	process$1(def.innerType, ctx, params);
-	const seen$1 = ctx.seen.get(schema);
+	const seen$1 = ctx.seen.get(schema$2);
 	seen$1.ref = def.innerType;
 	let catchValue;
 	try {
@@ -52889,24 +52876,24 @@ const catchProcessor = (schema, ctx, json, params) => {
 	}
 	json.default = catchValue;
 };
-const pipeProcessor = (schema, ctx, _json, params) => {
-	const def = schema._zod.def;
+const pipeProcessor = (schema$2, ctx, _json, params) => {
+	const def = schema$2._zod.def;
 	const innerType = ctx.io === "input" ? def.in._zod.def.type === "transform" ? def.out : def.in : def.out;
 	process$1(innerType, ctx, params);
-	const seen$1 = ctx.seen.get(schema);
+	const seen$1 = ctx.seen.get(schema$2);
 	seen$1.ref = innerType;
 };
-const readonlyProcessor = (schema, ctx, json, params) => {
-	const def = schema._zod.def;
+const readonlyProcessor = (schema$2, ctx, json, params) => {
+	const def = schema$2._zod.def;
 	process$1(def.innerType, ctx, params);
-	const seen$1 = ctx.seen.get(schema);
+	const seen$1 = ctx.seen.get(schema$2);
 	seen$1.ref = def.innerType;
 	json.readOnly = true;
 };
-const optionalProcessor = (schema, ctx, _json, params) => {
-	const def = schema._zod.def;
+const optionalProcessor = (schema$2, ctx, _json, params) => {
+	const def = schema$2._zod.def;
 	process$1(def.innerType, ctx, params);
-	const seen$1 = ctx.seen.get(schema);
+	const seen$1 = ctx.seen.get(schema$2);
 	seen$1.ref = def.innerType;
 };
 function t(r$2, e) {
@@ -53768,7 +53755,7 @@ function OrderForm() {
 	const { id } = useParams();
 	const { addOrder, updateOrder, orders } = orderStore_default();
 	const { customers, credits } = useCustomerStore();
-	const { currentUser } = useUserStore();
+	const { can } = useAuth();
 	const { t: t$1 } = useLanguage();
 	const isEdit = !!id;
 	const existingOrder = orders.find((o$1) => o$1.id === id);
@@ -53852,7 +53839,7 @@ function OrderForm() {
 		orders,
 		credits
 	]);
-	if (currentUser?.role === "Staff") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	if (!can(isEdit ? "orders.edit" : "orders.create")) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex flex-col items-center justify-center h-[50vh] gap-4",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
@@ -54112,6 +54099,7 @@ function OrderForm() {
 									onValueChange: field.onChange,
 									defaultValue: field.value,
 									value: field.value,
+									disabled: !can("orders.status"),
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Select" }) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Awaiting Payment",
@@ -55508,7 +55496,7 @@ function CategoryDetail() {
 	const { categoryId } = useParams();
 	const navigate = useNavigate();
 	const { categories, files, addFile, updateFile, deleteFile } = useProductStore();
-	const { currentUser } = useUserStore();
+	const { can } = useAuth();
 	const { t: t$1 } = useLanguage();
 	const category = categories.find((c) => c.id === categoryId);
 	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
@@ -55516,7 +55504,6 @@ function CategoryDetail() {
 	const [isAddDialogOpen, setIsAddDialogOpen] = (0, import_react.useState)(false);
 	const [editingFileId, setEditingFileId] = (0, import_react.useState)(null);
 	const [deletingFileId, setDeletingFileId] = (0, import_react.useState)(null);
-	const canEdit = currentUser?.role === "Admin" || currentUser?.role === "Manager" || currentUser?.role === "Products Only";
 	const form = useForm({
 		resolver: a((0, import_react.useMemo)(() => object({
 			name: string().min(1, t$1("validation.required")),
@@ -55658,7 +55645,7 @@ function CategoryDetail() {
 							t$1("products.files_found")
 						]
 					})] })]
-				}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+				}), can("products.manage") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 					onClick: () => handleOpenDialog(),
 					className: "gap-2",
 					children: [
@@ -55806,7 +55793,7 @@ function CategoryDetail() {
 												t$1("common.view")
 											]
 										})
-									}), canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+									}), can("products.manage") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownMenuSeparator, {}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DropdownMenuItem, {
 											onClick: () => handleOpenDialog(file.id),
@@ -55926,33 +55913,46 @@ function CategoryDetail() {
 	});
 }
 function UserManagement() {
-	const { users, currentUser, addUser, updateUser, toggleUserStatus } = useUserStore();
+	const { profile } = useAuth();
 	const navigate = useNavigate();
 	const { t: t$1 } = useLanguage();
+	const [users, setUsers] = (0, import_react.useState)([]);
+	const [isLoading, setIsLoading] = (0, import_react.useState)(true);
 	const [isOpen, setIsOpen] = (0, import_react.useState)(false);
+	const [isProcessing, setIsProcessing] = (0, import_react.useState)(false);
 	const [editingUser, setEditingUser] = (0, import_react.useState)(null);
 	const [formData, setFormData] = (0, import_react.useState)({
 		name: "",
 		email: "",
 		role: "Staff",
-		password: ""
+		password: "",
+		status: "active"
 	});
-	if (currentUser?.role !== "Admin") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	const fetchUsers = async () => {
+		setIsLoading(true);
+		try {
+			const { data, error } = await supabase.from("profiles").select("*").order("created_at");
+			if (error) throw error;
+			setUsers(data);
+		} catch (error) {
+			console.error(error);
+			toast.error("Failed to load users");
+		} finally {
+			setIsLoading(false);
+		}
+	};
+	(0, import_react.useEffect)(() => {
+		fetchUsers();
+	}, []);
+	if (profile?.role !== "Admin") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex flex-col items-center justify-center h-[50vh] gap-4",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-				className: "text-2xl font-bold",
-				children: t$1("users.access_denied")
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-muted-foreground",
-				children: t$1("users.access_denied_msg")
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-				onClick: () => navigate("/orders-amount"),
-				children: t$1("common.back")
-			})
-		]
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+			className: "text-2xl font-bold",
+			children: t$1("users.access_denied")
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			onClick: () => navigate("/"),
+			children: t$1("common.back")
+		})]
 	});
 	const handleOpen = (userId) => {
 		if (userId) {
@@ -55960,10 +55960,11 @@ function UserManagement() {
 			if (user) {
 				setEditingUser(userId);
 				setFormData({
-					name: user.name,
+					name: user.full_name,
 					email: user.email,
 					role: user.role,
-					password: ""
+					password: "",
+					status: user.status
 				});
 			}
 		} else {
@@ -55972,45 +55973,47 @@ function UserManagement() {
 				name: "",
 				email: "",
 				role: "Staff",
-				password: ""
+				password: "",
+				status: "active"
 			});
 		}
 		setIsOpen(true);
 	};
-	const handleSave = () => {
+	const handleSave = async () => {
 		if (!formData.name || !formData.email) {
 			toast.error(t$1("validation.required"));
 			return;
 		}
-		if (editingUser) {
-			const updates = {
-				name: formData.name,
-				email: formData.email,
-				role: formData.role
-			};
-			if (formData.password) updates.password = formData.password;
-			updateUser(editingUser, updates);
-			toast.success(t$1("common.save"));
-		} else {
-			addUser({
-				name: formData.name,
-				email: formData.email,
-				role: formData.role,
-				active: true,
-				password: formData.password || "123456",
-				avatar: `https://img.usecurling.com/ppl/thumbnail?gender=male&seed=${Math.floor(Math.random() * 100)}`
-			});
-			toast.success(t$1("common.save"));
+		if (!editingUser && !formData.password) {
+			toast.error("Password is required for new users");
+			return;
 		}
-		setIsOpen(false);
+		setIsProcessing(true);
+		try {
+			if (editingUser) {
+				await authService.manageUser("update", formData, editingUser);
+				toast.success(t$1("common.save"));
+			} else {
+				await authService.manageUser("create", formData);
+				toast.success(t$1("common.save"));
+			}
+			setIsOpen(false);
+			fetchUsers();
+		} catch (error) {
+			console.error(error);
+			toast.error(error.message || "Failed to save user");
+		} finally {
+			setIsProcessing(false);
+		}
 	};
-	const getRoleLabel = (role) => {
-		switch (role) {
-			case "Admin": return t$1("users.roles.admin");
-			case "Manager": return t$1("users.roles.manager");
-			case "Staff": return t$1("users.roles.staff");
-			case "Products Only": return t$1("users.roles.products_only");
-			default: return role;
+	const toggleStatus = async (user) => {
+		if (confirm(`Are you sure you want to ${user.status === "active" ? "disable" : "activate"} this user?`)) try {
+			const newStatus = user.status === "active" ? "disabled" : "active";
+			await authService.manageUser("toggle_status", { status: newStatus }, user.id);
+			toast.success("Status updated");
+			fetchUsers();
+		} catch (error) {
+			toast.error("Failed to update status");
 		}
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -56045,23 +56048,26 @@ function UserManagement() {
 						className: "text-right",
 						children: t$1("common.actions")
 					})
-				] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: users.map((user) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
+				] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: isLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+					colSpan: 5,
+					className: "text-center h-24",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-6 w-6 animate-spin mx-auto" })
+				}) }) : users.map((user) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, { children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 						className: "font-medium flex items-center gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-							src: user.avatar,
-							alt: user.name,
-							className: "h-8 w-8 rounded-full"
-						}), user.name]
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold",
+							children: user.full_name?.charAt(0) || "U"
+						}), user.full_name]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: user.email }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 						variant: "outline",
-						children: getRoleLabel(user.role)
+						children: user.role
 					}) }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-						className: user.active ? "bg-green-500" : "bg-gray-400",
-						children: user.active ? t$1("status.active") : t$1("status.inactive")
+						className: user.status === "active" ? "bg-green-500" : "bg-gray-400",
+						children: user.status
 					}) }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 						className: "text-right space-x-2",
@@ -56070,13 +56076,13 @@ function UserManagement() {
 							size: "icon",
 							onClick: () => handleOpen(user.id),
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4" })
-						}), user.id !== currentUser.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						}), user.id !== profile?.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: user.active ? "text-destructive" : "text-green-600",
-							onClick: () => toggleUserStatus(user.id),
-							title: user.active ? "Deactivate" : "Activate",
-							children: user.active ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PowerOff, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Power, { className: "h-4 w-4" })
+							className: user.status === "active" ? "text-destructive" : "text-green-600",
+							onClick: () => toggleStatus(user),
+							title: user.status === "active" ? "Disable" : "Activate",
+							children: user.status === "active" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PowerOff, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Power, { className: "h-4 w-4" })
 						})]
 					})
 				] }, user.id)) })] })
@@ -56120,19 +56126,27 @@ function UserManagement() {
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Admin",
-											children: t$1("users.roles.admin")
+											children: "Admin"
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Manager",
-											children: t$1("users.roles.manager")
+											children: "Manager"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Finance",
+											children: "Finance"
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Staff",
-											children: t$1("users.roles.staff")
+											children: "Staff"
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 											value: "Products Only",
-											children: t$1("users.roles.products_only")
+											children: "Products Only"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: "Viewer",
+											children: "Viewer"
 										})
 									] })]
 								})]
@@ -56146,7 +56160,7 @@ function UserManagement() {
 										...formData,
 										password: e.target.value
 									}),
-									placeholder: editingUser ? "Leave blank to keep unchanged" : t$1("users.default_pass")
+									placeholder: editingUser ? "Leave blank to keep unchanged" : "Required for new user"
 								})]
 							})
 						]
@@ -56154,10 +56168,12 @@ function UserManagement() {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						variant: "outline",
 						onClick: () => setIsOpen(false),
+						disabled: isProcessing,
 						children: t$1("common.cancel")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 						onClick: handleSave,
-						children: t$1("users.save_user")
+						disabled: isProcessing,
+						children: [isProcessing && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "mr-2 h-4 w-4 animate-spin" }), t$1("users.save_user")]
 					})] })
 				] })
 			})
@@ -56166,7 +56182,7 @@ function UserManagement() {
 }
 function ActivityLogs() {
 	const { logs, clearLogs } = useLogStore();
-	const { currentUser, users } = useUserStore();
+	const { can } = useAuth();
 	const { t: t$1, locale } = useLanguage();
 	const navigate = useNavigate();
 	const [selectedUser, setSelectedUser] = (0, import_react.useState)("all");
@@ -56177,9 +56193,10 @@ function ActivityLogs() {
 	const [inspectLog, setInspectLog] = (0, import_react.useState)(null);
 	const modules = (0, import_react.useMemo)(() => Array.from(new Set(logs.map((l) => l.module))), [logs]);
 	const actions = (0, import_react.useMemo)(() => Array.from(new Set(logs.map((l) => l.action))), [logs]);
+	const userNames = (0, import_react.useMemo)(() => Array.from(new Set(logs.map((l) => l.userName))), [logs]);
 	const filteredLogs = (0, import_react.useMemo)(() => {
 		return logs.filter((log) => {
-			if (selectedUser !== "all" && log.userId !== selectedUser) return false;
+			if (selectedUser !== "all" && log.userName !== selectedUser) return false;
 			if (selectedModule !== "all" && log.module !== selectedModule) return false;
 			if (selectedAction !== "all" && log.action !== selectedAction) return false;
 			if (searchId) {
@@ -56211,22 +56228,15 @@ function ActivityLogs() {
 		setSearchId("");
 		setDateRange(void 0);
 	};
-	if (currentUser?.role !== "Admin") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	if (!can("admin.logs")) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex flex-col items-center justify-center h-[50vh] gap-4",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-				className: "text-2xl font-bold",
-				children: t$1("users.access_denied")
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-muted-foreground",
-				children: t$1("users.access_denied_msg")
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-				onClick: () => navigate("/orders-amount"),
-				children: t$1("common.back")
-			})
-		]
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+			className: "text-2xl font-bold",
+			children: t$1("users.access_denied")
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			onClick: () => navigate("/orders-amount"),
+			children: t$1("common.back")
+		})]
 	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-6 animate-in fade-in duration-500 pb-10",
@@ -56275,10 +56285,10 @@ function ActivityLogs() {
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "All Users" }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 										value: "all",
 										children: "All Users"
-									}), users.map((u$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-										value: u$1.id,
-										children: u$1.name
-									}, u$1.id))] })]
+									}), userNames.map((u$1) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+										value: u$1,
+										children: u$1
+									}, u$1))] })]
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -56585,6 +56595,7 @@ function CustomerList() {
 	const { customers } = useCustomerStore();
 	const { orders } = useOrderStore();
 	const { t: t$1 } = useLanguage();
+	const { can } = useAuth();
 	const navigate = useNavigate();
 	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
 	const filteredCustomers = customers.filter((c) => c.name.toLowerCase().includes(searchQuery.toLowerCase()) || c.company_name?.toLowerCase().includes(searchQuery.toLowerCase()) || c.contact_name?.toLowerCase().includes(searchQuery.toLowerCase()));
@@ -56606,6 +56617,7 @@ function CustomerList() {
 		};
 	};
 	const handleExport = () => {
+		if (!can("reports.export")) return;
 		exportToExcel(prepareGlobalExportData(orders, filteredCustomers), `customers_data_${format(/* @__PURE__ */ new Date(), "yyyy-MM-dd")}.xls`);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -56622,20 +56634,20 @@ function CustomerList() {
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-3",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						can("reports.export") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							variant: "outline",
 							className: "gap-2",
 							onClick: handleExport,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4" }), " Export"]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						can("reports.view") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 							to: "/customers/reports",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 								variant: "outline",
 								children: t$1("customers.reports_title")
 							})
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						can("customers.create") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 							to: "/customers/new",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 								className: "gap-2",
@@ -56717,7 +56729,7 @@ function CustomerList() {
 										size: "icon",
 										onClick: () => navigate(`/customers/${customer.id}`),
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "h-4 w-4" })
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									}), can("customers.edit") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 										variant: "ghost",
 										size: "icon",
 										onClick: () => navigate(`/customers/${customer.id}/edit`),
@@ -57501,6 +57513,7 @@ function CustomerDetail() {
 	const { id } = useParams();
 	const { customers, deleteCustomer, credits } = useCustomerStore();
 	const { orders } = useOrderStore();
+	const { can } = useAuth();
 	const { t: t$1 } = useLanguage();
 	const navigate = useNavigate();
 	const customer = customers.find((c) => c.id === id);
@@ -57624,7 +57637,7 @@ function CustomerDetail() {
 					] })]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+					children: [can("customers.edit") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 						to: `/customers/${customer.id}/edit`,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							variant: "outline",
@@ -57635,7 +57648,7 @@ function CustomerDetail() {
 								t$1("common.edit")
 							]
 						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+					}), can("customers.delete") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 						variant: "destructive",
 						size: "sm",
 						onClick: handleDelete,
@@ -57784,7 +57797,7 @@ function CustomerDetail() {
 											className: "text-right",
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 												className: "flex justify-end gap-2",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+												children: [can("orders.edit") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 													variant: "ghost",
 													size: "sm",
 													asChild: true,
@@ -58087,6 +58100,7 @@ function CustomerReports() {
 function ExpensesList() {
 	const { expenses, deleteExpense } = useExpenseStore();
 	const { t: t$1 } = useLanguage();
+	const { can } = useAuth();
 	const navigate = useNavigate();
 	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
 	const filteredExpenses = (0, import_react.useMemo)(() => {
@@ -58108,7 +58122,7 @@ function ExpensesList() {
 					children: t$1("expenses.subtitle")
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "flex items-center gap-3",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+					children: can("reports.view") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 						to: "/expenses/new",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							className: "gap-2",
@@ -58179,32 +58193,28 @@ function ExpensesList() {
 							className: "text-right",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex justify-end gap-2",
-								children: [
-									expense.attachment_url && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-										href: expense.attachment_url,
-										target: "_blank",
-										rel: "noreferrer",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-											variant: "ghost",
-											size: "icon",
-											title: "Attachment",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Paperclip, { className: "h-4 w-4" })
-										})
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								children: [expense.attachment_url && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+									href: expense.attachment_url,
+									target: "_blank",
+									rel: "noreferrer",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 										variant: "ghost",
 										size: "icon",
-										onClick: () => navigate(`/expenses/${expense.id}/edit`),
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4" })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-										variant: "ghost",
-										size: "icon",
-										className: "text-destructive hover:text-destructive",
-										onClick: () => handleDelete(expense.id),
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+										title: "Attachment",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Paperclip, { className: "h-4 w-4" })
 									})
-								]
+								}), can("reports.view") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									variant: "ghost",
+									size: "icon",
+									onClick: () => navigate(`/expenses/${expense.id}/edit`),
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquarePen, { className: "h-4 w-4" })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									variant: "ghost",
+									size: "icon",
+									className: "text-destructive hover:text-destructive",
+									onClick: () => handleDelete(expense.id),
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+								})] })]
 							})
 						})
 					]
@@ -58481,7 +58491,304 @@ function ExpenseForm() {
 		})]
 	});
 }
-var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
+var loginSchema = object({
+	email: string().email(),
+	password: string().min(6)
+});
+function Login() {
+	const navigate = useNavigate();
+	const location = useLocation();
+	const [isLoading, setIsLoading] = (0, import_react.useState)(false);
+	const from = location.state?.from?.pathname || "/";
+	const form = useForm({
+		resolver: a(loginSchema),
+		defaultValues: {
+			email: "",
+			password: ""
+		}
+	});
+	const onSubmit = async (values) => {
+		setIsLoading(true);
+		try {
+			const { error } = await supabase.auth.signInWithPassword({
+				email: values.email,
+				password: values.password
+			});
+			if (error) {
+				toast.error(error.message);
+				return;
+			}
+			navigate(from, { replace: true });
+		} catch (error) {
+			toast.error("An unexpected error occurred");
+		} finally {
+			setIsLoading(false);
+		}
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "min-h-screen flex items-center justify-center bg-gray-50 dark:bg-zinc-900 p-4",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+			className: "w-full max-w-md",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+				className: "text-2xl text-center",
+				children: "Welcome Back"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, {
+				className: "text-center",
+				children: "Sign in to your account to continue"
+			})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
+				...form,
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+					onSubmit: form.handleSubmit(onSubmit),
+					className: "space-y-4",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+							control: form.control,
+							name: "email",
+							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Email" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									placeholder: "name@example.com",
+									...field
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+							] })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+							control: form.control,
+							name: "password",
+							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Password" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									type: "password",
+									placeholder: "••••••••",
+									...field
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+							] })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-right",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								variant: "link",
+								className: "px-0 font-normal",
+								onClick: () => navigate("/forgot-password"),
+								type: "button",
+								children: "Forgot password?"
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+							type: "submit",
+							className: "w-full",
+							disabled: isLoading,
+							children: [isLoading && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "mr-2 h-4 w-4 animate-spin" }), "Sign In"]
+						})
+					]
+				})
+			}) })]
+		})
+	});
+}
+var schema$1 = object({ email: string().email() });
+function ForgotPassword() {
+	const navigate = useNavigate();
+	const [isLoading, setIsLoading] = (0, import_react.useState)(false);
+	const [sent, setSent] = (0, import_react.useState)(false);
+	const form = useForm({
+		resolver: a(schema$1),
+		defaultValues: { email: "" }
+	});
+	const onSubmit = async (values) => {
+		setIsLoading(true);
+		try {
+			const { error } = await supabase.auth.resetPasswordForEmail(values.email, { redirectTo: `${window.location.origin}/reset-password` });
+			if (error) {
+				toast.error(error.message);
+				return;
+			}
+			setSent(true);
+			toast.success("Password reset email sent");
+		} catch (error) {
+			toast.error("An unexpected error occurred");
+		} finally {
+			setIsLoading(false);
+		}
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "min-h-screen flex items-center justify-center bg-gray-50 dark:bg-zinc-900 p-4",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+			className: "w-full max-w-md",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+				className: "text-2xl text-center",
+				children: "Reset Password"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, {
+				className: "text-center",
+				children: "Enter your email to receive reset instructions"
+			})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: sent ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "text-center space-y-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "p-4 bg-green-50 text-green-700 rounded-md",
+					children: "If an account exists for that email, we have sent password reset instructions."
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+					variant: "outline",
+					onClick: () => navigate("/login"),
+					className: "w-full",
+					children: "Back to Login"
+				})]
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
+				...form,
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+					onSubmit: form.handleSubmit(onSubmit),
+					className: "space-y-4",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+							control: form.control,
+							name: "email",
+							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Email" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									placeholder: "name@example.com",
+									...field
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+							] })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+							type: "submit",
+							className: "w-full",
+							disabled: isLoading,
+							children: [isLoading && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "mr-2 h-4 w-4 animate-spin" }), "Send Reset Link"]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+							variant: "ghost",
+							className: "w-full",
+							onClick: () => navigate("/login"),
+							type: "button",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "mr-2 h-4 w-4" }), " Back to Login"]
+						})
+					]
+				})
+			}) })]
+		})
+	});
+}
+var schema = object({
+	password: string().min(6, "Password must be at least 6 characters"),
+	confirmPassword: string()
+}).refine((data) => data.password === data.confirmPassword, {
+	message: "Passwords don't match",
+	path: ["confirmPassword"]
+});
+function ResetPassword() {
+	const navigate = useNavigate();
+	const [isLoading, setIsLoading] = (0, import_react.useState)(false);
+	const form = useForm({
+		resolver: a(schema),
+		defaultValues: {
+			password: "",
+			confirmPassword: ""
+		}
+	});
+	const onSubmit = async (values) => {
+		setIsLoading(true);
+		try {
+			const { error } = await supabase.auth.updateUser({ password: values.password });
+			if (error) {
+				toast.error(error.message);
+				return;
+			}
+			toast.success("Password updated successfully");
+			navigate("/login");
+		} catch (error) {
+			toast.error("An unexpected error occurred");
+		} finally {
+			setIsLoading(false);
+		}
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "min-h-screen flex items-center justify-center bg-gray-50 dark:bg-zinc-900 p-4",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+			className: "w-full max-w-md",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+				className: "text-2xl text-center",
+				children: "New Password"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, {
+				className: "text-center",
+				children: "Enter your new password below"
+			})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Form, {
+				...form,
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+					onSubmit: form.handleSubmit(onSubmit),
+					className: "space-y-4",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+							control: form.control,
+							name: "password",
+							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "New Password" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									type: "password",
+									...field
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+							] })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormField, {
+							control: form.control,
+							name: "confirmPassword",
+							render: ({ field }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormItem, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormLabel, { children: "Confirm Password" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormControl, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									type: "password",
+									...field
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormMessage, {})
+							] })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+							type: "submit",
+							className: "w-full",
+							disabled: isLoading,
+							children: [isLoading && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "mr-2 h-4 w-4 animate-spin" }), "Update Password"]
+						})
+					]
+				})
+			}) })]
+		})
+	});
+}
+function ProtectedRoute({ requiredPermission }) {
+	const { user, isLoading, can } = useAuth();
+	const location = useLocation();
+	if (isLoading) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "h-screen w-full flex items-center justify-center",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-8 w-8 animate-spin text-primary" })
+	});
+	if (!user) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
+		to: "/login",
+		state: { from: location },
+		replace: true
+	});
+	if (requiredPermission && !can(requiredPermission)) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "h-screen w-full flex flex-col items-center justify-center gap-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+				className: "text-2xl font-bold text-destructive",
+				children: "Access Denied"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-muted-foreground",
+				children: "You do not have permission to view this page."
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+				href: "/",
+				className: "text-primary hover:underline",
+				children: "Return Home"
+			})
+		]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {});
+}
+var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 	future: {
 		v7_startTransition: false,
 		v7_relativeSplatPath: false
@@ -58489,92 +58796,161 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LanguageProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TooltipProvider, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster, {}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster$1, {}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Routes, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Route, {
-			element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layout, {}),
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
-						to: "/orders-amount",
-						replace: true
-					})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/orders-amount",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrdersList, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/orders-amount/new",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderForm, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/orders-amount/reports",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderReports, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/orders-amount/:customer_invoice",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderDetail, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/orders-amount/:id/edit",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderForm, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/customers",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerList, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/customers/new",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerForm, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/customers/reports",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerReports, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/customers/:id",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerDetail, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/customers/:id/edit",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerForm, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/expenses",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpensesList, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/expenses/new",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseForm, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/expenses/:id/edit",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseForm, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/products",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductCategories, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/products/:categoryId",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoryDetail, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/users",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserManagement, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/logs",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ActivityLogs, {})
+		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Routes, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/login",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Login, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/forgot-password",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForgotPassword, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/reset-password",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ResetPassword, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {}),
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Route, {
+					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layout, {}),
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
+								to: "/orders-amount",
+								replace: true
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/orders-amount",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "orders.view",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrdersList, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/orders-amount/new",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "orders.create",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderForm, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/orders-amount/reports",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "reports.view",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderReports, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/orders-amount/:customer_invoice",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "orders.view",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderDetail, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/orders-amount/:id/edit",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "orders.edit",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrderForm, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/customers",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "customers.view",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerList, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/customers/new",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "customers.create",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerForm, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/customers/reports",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "reports.view",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerReports, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/customers/:id",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "customers.view",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerDetail, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/customers/:id/edit",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "customers.edit",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerForm, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/expenses",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "reports.view",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpensesList, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/expenses/new",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "reports.view",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseForm, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/expenses/:id/edit",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "reports.view",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseForm, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/products",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "products.view",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductCategories, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/products/:categoryId",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "products.view",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoryDetail, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/users",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "admin.users",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserManagement, {})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+							path: "/logs",
+							element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
+								requiredPermission: "admin.logs",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ActivityLogs, {})
+							})
+						})
+					]
 				})
-			]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-			path: "*",
-			element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotFound_default, {})
-		})] })
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "*",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotFound_default, {})
+			})
+		] })
 	] }) })
-});
+}) });
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-Ba1XtWGE.js.map
+//# sourceMappingURL=index-CMBf0qU6.js.map

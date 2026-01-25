@@ -3,7 +3,7 @@ import { SidebarTrigger } from '@/components/ui/sidebar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useState } from 'react'
-import { useUserStore } from '@/stores/userStore'
+import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
 import {
   DropdownMenu,
@@ -16,7 +16,7 @@ import {
 
 export function Header() {
   const [searchQuery, setSearchQuery] = useState('')
-  const { currentUser, users, switchUser } = useUserStore()
+  const { profile, signOut } = useAuth()
   const { t, language, setLanguage } = useLanguage()
 
   const handleSearch = (e: React.FormEvent) => {
@@ -86,37 +86,22 @@ export function Header() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="gap-2 px-2">
               <div className="h-8 w-8 rounded-full bg-secondary flex items-center justify-center overflow-hidden">
-                {currentUser?.avatar ? (
-                  <img src={currentUser.avatar} alt={currentUser.name} />
+                {profile?.avatar_url ? (
+                  <img src={profile.avatar_url} alt={profile.full_name} />
                 ) : (
                   <UserIcon className="h-5 w-5" />
                 )}
               </div>
               <div className="hidden md:flex flex-col items-start text-xs">
-                <span className="font-medium">{currentUser?.name}</span>
-                <span className="text-muted-foreground">
-                  {currentUser?.role}
-                </span>
+                <span className="font-medium">{profile?.full_name}</span>
+                <span className="text-muted-foreground">{profile?.role}</span>
               </div>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>{t('app.my_account')}</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuLabel className="font-normal text-xs text-muted-foreground">
-              {t('app.switch_user')}
-            </DropdownMenuLabel>
-            {users.map((u) => (
-              <DropdownMenuItem
-                key={u.id}
-                onClick={() => switchUser(u.id)}
-                className={currentUser?.id === u.id ? 'bg-muted' : ''}
-              >
-                {u.name} - {u.role}
-              </DropdownMenuItem>
-            ))}
-            <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-destructive">
+            <DropdownMenuItem className="text-destructive" onClick={signOut}>
               <LogOut className="mr-2 h-4 w-4" /> {t('app.logout')}
             </DropdownMenuItem>
           </DropdownMenuContent>

@@ -1,6 +1,6 @@
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import useOrderStore from '@/stores/orderStore'
-import { useUserStore } from '@/stores/userStore'
+import { useAuth } from '@/contexts/AuthContext'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -24,14 +24,10 @@ import { OrderPaymentModal } from '@/components/orders/OrderPaymentModal'
 export default function OrderDetail() {
   const { customer_invoice } = useParams<{ customer_invoice: string }>()
   const { orders, deleteOrder } = useOrderStore()
-  const { currentUser } = useUserStore()
+  const { can } = useAuth()
   const { t } = useLanguage()
   const navigate = useNavigate()
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false)
-
-  // Permissions
-  const canEdit =
-    currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
 
   // Support finding by ID or Invoice No for flexible routing
   const order =
@@ -140,7 +136,7 @@ export default function OrderDetail() {
             <div className="flex items-center gap-3 mb-1">
               <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
                 {order.customer_name}
-                {order.customer_id && (
+                {order.customer_id && can('customers.view') && (
                   <Link to={`/customers/${order.customer_id}`}>
                     <Button variant="ghost" size="icon" className="h-6 w-6">
                       <User className="h-4 w-4 text-muted-foreground" />
@@ -179,8 +175,8 @@ export default function OrderDetail() {
             </div>
           </div>
         </div>
-        {canEdit && (
-          <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2">
+          {can('orders.payments') && (
             <Button
               variant="default"
               className="gap-2 shadow-sm"
@@ -188,16 +184,20 @@ export default function OrderDetail() {
             >
               <Wallet className="h-4 w-4" /> Manage Payments
             </Button>
+          )}
+          {can('orders.edit') && (
             <Link to={`/orders-amount/${order.id}/edit`}>
               <Button variant="outline" size="sm">
                 <Edit className="h-4 w-4 mr-2" /> {t('common.edit')}
               </Button>
             </Link>
+          )}
+          {can('orders.delete') && (
             <Button variant="destructive" size="sm" onClick={handleDelete}>
               <Trash2 className="h-4 w-4 mr-2" /> {t('common.delete')}
             </Button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Profit Analysis */}
@@ -237,7 +237,7 @@ export default function OrderDetail() {
                   {t('dashboard.customer')}
                 </span>
                 <span className="font-medium">
-                  {order.customer_id ? (
+                  {order.customer_id && can('customers.view') ? (
                     <Link
                       to={`/customers/${order.customer_id}`}
                       className="text-primary hover:underline"

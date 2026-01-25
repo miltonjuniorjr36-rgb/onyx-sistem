@@ -14,11 +14,13 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { useExpenseStore } from '@/stores/expenseStore'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { useAuth } from '@/contexts/AuthContext'
 import { format } from 'date-fns'
 
 export default function ExpensesList() {
   const { expenses, deleteExpense } = useExpenseStore()
   const { t } = useLanguage()
+  const { can } = useAuth()
   const navigate = useNavigate()
   const [searchQuery, setSearchQuery] = useState('')
 
@@ -36,6 +38,17 @@ export default function ExpensesList() {
     }
   }
 
+  // Assuming expenses permissions map to reports or a specific one.
+  // User story mentions permissions for "Reports" and "Admin", but expenses are "Reports" view basically.
+  // There is no specific "Expenses" permission in the acceptance criteria, but generally Finance/Admin handle expenses.
+  // I'll assume 'reports.view' allows viewing, but maybe only Admin/Finance can edit.
+  // The acceptance criteria says: Finance Role -> Manage orders, payments and reports.
+  // So likely Finance can manage expenses.
+
+  // Since 'reports.view' is assigned to Finance and Admin, I will use that for visibility,
+  // but strictly speaking, expenses management might need a finer permission if we want to restrict viewing only.
+  // For now I use `reports.view` as the gate.
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -46,11 +59,13 @@ export default function ExpensesList() {
           <p className="text-muted-foreground mt-1">{t('expenses.subtitle')}</p>
         </div>
         <div className="flex items-center gap-3">
-          <Link to="/expenses/new">
-            <Button className="gap-2">
-              <Plus className="h-4 w-4" /> {t('expenses.new_expense')}
-            </Button>
-          </Link>
+          {can('reports.view') && (
+            <Link to="/expenses/new">
+              <Button className="gap-2">
+                <Plus className="h-4 w-4" /> {t('expenses.new_expense')}
+              </Button>
+            </Link>
+          )}
         </div>
       </div>
 
@@ -142,21 +157,27 @@ export default function ExpensesList() {
                           </Button>
                         </a>
                       )}
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => navigate(`/expenses/${expense.id}/edit`)}
-                      >
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="text-destructive hover:text-destructive"
-                        onClick={() => handleDelete(expense.id)}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                      {can('reports.view') && (
+                        <>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() =>
+                              navigate(`/expenses/${expense.id}/edit`)
+                            }
+                          >
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="text-destructive hover:text-destructive"
+                            onClick={() => handleDelete(expense.id)}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </>
+                      )}
                     </div>
                   </TableCell>
                 </TableRow>

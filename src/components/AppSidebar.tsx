@@ -21,41 +21,71 @@ import {
   ShieldAlert,
   Briefcase,
   Receipt,
+  LogOut,
 } from 'lucide-react'
 import useOrderStore from '@/stores/orderStore'
-import { useUserStore } from '@/stores/userStore'
+import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { cn } from '@/lib/utils'
 
 export function AppSidebar() {
   const location = useLocation()
   const { recentOrders } = useOrderStore()
-  const { currentUser } = useUserStore()
+  const { can, signOut } = useAuth()
   const { state } = useSidebar()
   const { t } = useLanguage()
   const isCollapsed = state === 'collapsed'
 
-  const isAdmin = currentUser?.role === 'Admin'
-  const isProductsOnly = currentUser?.role === 'Products Only'
-
-  const navItems = isProductsOnly
-    ? [{ label: t('nav.products'), icon: Package, path: '/products' }]
-    : [
-        { label: t('nav.dashboard'), icon: Home, path: '/orders-amount' },
-        { label: t('nav.customers'), icon: Briefcase, path: '/customers' },
-        { label: t('nav.expenses'), icon: Receipt, path: '/expenses' },
-        {
-          label: t('nav.reports'),
-          icon: BarChart3,
-          path: '/orders-amount/reports',
-        },
-        { label: t('nav.products'), icon: Package, path: '/products' },
-      ]
+  const navItems = [
+    {
+      label: t('nav.dashboard'),
+      icon: Home,
+      path: '/orders-amount',
+      permission: 'orders.view',
+    },
+    {
+      label: t('nav.customers'),
+      icon: Briefcase,
+      path: '/customers',
+      permission: 'customers.view',
+    },
+    {
+      label: t('nav.expenses'),
+      icon: Receipt,
+      path: '/expenses',
+      permission: 'reports.view', // Using reports permission for now as expenses is financial
+    },
+    {
+      label: t('nav.reports'),
+      icon: BarChart3,
+      path: '/orders-amount/reports',
+      permission: 'reports.view',
+    },
+    {
+      label: t('nav.products'),
+      icon: Package,
+      path: '/products',
+      permission: 'products.view',
+    },
+  ]
 
   const adminItems = [
-    { label: t('nav.users'), icon: Users, path: '/users' },
-    { label: t('nav.logs'), icon: ShieldAlert, path: '/logs' },
+    {
+      label: t('nav.users'),
+      icon: Users,
+      path: '/users',
+      permission: 'admin.users',
+    },
+    {
+      label: t('nav.logs'),
+      icon: ShieldAlert,
+      path: '/logs',
+      permission: 'admin.logs',
+    },
   ]
+
+  const filteredNavItems = navItems.filter((item) => can(item.permission))
+  const filteredAdminItems = adminItems.filter((item) => can(item.permission))
 
   return (
     <Sidebar collapsible="icon">
@@ -67,9 +97,6 @@ export function AppSidebar() {
           )}
         >
           <span className="text-primary">{t('app.name')}</span>
-          <span className="text-xs text-muted-foreground whitespace-nowrap">
-            {t('app.subtitle')}
-          </span>
         </div>
         {isCollapsed && <span className="text-primary font-bold">O</span>}
       </SidebarHeader>
@@ -78,7 +105,7 @@ export function AppSidebar() {
           <SidebarGroupLabel>{t('nav.main_menu')}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {navItems.map((item) => (
+              {filteredNavItems.map((item) => (
                 <SidebarMenuItem key={item.path}>
                   <SidebarMenuButton
                     asChild
@@ -96,12 +123,12 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {isAdmin && !isProductsOnly && (
+        {filteredAdminItems.length > 0 && (
           <SidebarGroup>
             <SidebarGroupLabel>{t('nav.admin')}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                {adminItems.map((item) => (
+                {filteredAdminItems.map((item) => (
                   <SidebarMenuItem key={item.path}>
                     <SidebarMenuButton
                       asChild
@@ -120,7 +147,7 @@ export function AppSidebar() {
           </SidebarGroup>
         )}
 
-        {recentOrders.length > 0 && !isProductsOnly && (
+        {recentOrders.length > 0 && can('orders.view') && (
           <SidebarGroup>
             <SidebarGroupLabel>{t('nav.quick_access')}</SidebarGroupLabel>
             <SidebarGroupContent>
@@ -140,6 +167,18 @@ export function AppSidebar() {
           </SidebarGroup>
         )}
       </SidebarContent>
+
+      <div className="mt-auto p-2 border-t">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton onClick={signOut} tooltip="Sign Out">
+              <LogOut className="text-destructive" />
+              <span className="text-destructive">Sign Out</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </div>
+
       <SidebarRail />
     </Sidebar>
   )

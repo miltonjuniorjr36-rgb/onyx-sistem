@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { useUserStore } from '@/stores/userStore'
+import { useState, useEffect } from 'react'
+import { useAuth } from '@/contexts/AuthContext'
+import { authService } from '@/services/authService'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -26,18 +27,22 @@ import {
 } from '@/components/ui/select'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
-import { Plus, Edit, Power, PowerOff } from 'lucide-react'
-import { Role } from '@/types'
+import { Plus, Edit, Power, PowerOff, Loader2 } from 'lucide-react'
+import { Role, Profile } from '@/types'
 import { toast } from 'sonner'
 import { useNavigate } from 'react-router-dom'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { supabase } from '@/lib/supabase/client'
 
 export default function UserManagement() {
-  const { users, currentUser, addUser, updateUser, toggleUserStatus } =
-    useUserStore()
+  const { profile } = useAuth()
   const navigate = useNavigate()
   const { t } = useLanguage()
+
+  const [users, setUsers] = useState<Profile[]>([])
+  const [isLoading, setIsLoading] = useState(true)
   const [isOpen, setIsOpen] = useState(false)
+  const [isProcessing, setIsProcessing] = useState(false)
   const [editingUser, setEditingUser] = useState<string | null>(null)
 
   const [formData, setFormData] = useState({
@@ -45,17 +50,36 @@ export default function UserManagement() {
     email: '',
     role: 'Staff' as Role,
     password: '',
+    status: 'active',
   })
 
-  // Security Check
-  if (currentUser?.role !== 'Admin') {
+  // Fetch users
+  const fetchUsers = async () => {
+    setIsLoading(true)
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .order('created_at')
+      if (error) throw error
+      setUsers(data as any)
+    } catch (error) {
+      console.error(error)
+      toast.error('Failed to load users')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchUsers()
+  }, [])
+
+  if (profile?.role !== 'Admin') {
     return (
       <div className="flex flex-col items-center justify-center h-[50vh] gap-4">
         <h2 className="text-2xl font-bold">{t('users.access_denied')}</h2>
-        <p className="text-muted-foreground">{t('users.access_denied_msg')}</p>
-        <Button onClick={() => navigate('/orders-amount')}>
-          {t('common.back')}
-        </Button>
+        <Button onClick={() => navigate('/')}>{t('common.back')}</Button>
       </div>
     )
   }
@@ -66,63 +90,74 @@ export default function UserManagement() {
       if (user) {
         setEditingUser(userId)
         setFormData({
-          name: user.name,
+          name: user.full_name,
           email: user.email,
           role: user.role,
           password: '', // Blank implies no change
+          status: user.status,
         })
       }
     } else {
       setEditingUser(null)
-      setFormData({ name: '', email: '', role: 'Staff', password: '' })
+      setFormData({
+        name: '',
+        email: '',
+        role: 'Staff',
+        password: '',
+        status: 'active',
+      })
     }
     setIsOpen(true)
   }
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!formData.name || !formData.email) {
       toast.error(t('validation.required'))
       return
     }
 
-    if (editingUser) {
-      const updates: any = {
-        name: formData.name,
-        email: formData.email,
-        role: formData.role,
-      }
-      if (formData.password) {
-        updates.password = formData.password
-      }
-
-      updateUser(editingUser, updates)
-      toast.success(t('common.save'))
-    } else {
-      addUser({
-        name: formData.name,
-        email: formData.email,
-        role: formData.role,
-        active: true,
-        password: formData.password || '123456',
-        avatar: `https://img.usecurling.com/ppl/thumbnail?gender=male&seed=${Math.floor(Math.random() * 100)}`,
-      })
-      toast.success(t('common.save'))
+    if (!editingUser && !formData.password) {
+      toast.error('Password is required for new users')
+      return
     }
-    setIsOpen(false)
+
+    setIsProcessing(true)
+    try {
+      if (editingUser) {
+        await authService.manageUser('update', formData, editingUser)
+        toast.success(t('common.save'))
+      } else {
+        await authService.manageUser('create', formData)
+        toast.success(t('common.save'))
+      }
+      setIsOpen(false)
+      fetchUsers()
+    } catch (error: any) {
+      console.error(error)
+      toast.error(error.message || 'Failed to save user')
+    } finally {
+      setIsProcessing(false)
+    }
   }
 
-  const getRoleLabel = (role: string) => {
-    switch (role) {
-      case 'Admin':
-        return t('users.roles.admin')
-      case 'Manager':
-        return t('users.roles.manager')
-      case 'Staff':
-        return t('users.roles.staff')
-      case 'Products Only':
-        return t('users.roles.products_only')
-      default:
-        return role
+  const toggleStatus = async (user: Profile) => {
+    if (
+      confirm(
+        `Are you sure you want to ${user.status === 'active' ? 'disable' : 'activate'} this user?`,
+      )
+    ) {
+      try {
+        const newStatus = user.status === 'active' ? 'disabled' : 'active'
+        await authService.manageUser(
+          'toggle_status',
+          { status: newStatus },
+          user.id,
+        )
+        toast.success('Status updated')
+        fetchUsers()
+      } catch (error) {
+        toast.error('Failed to update status')
+      }
     }
   }
 
@@ -154,55 +189,69 @@ export default function UserManagement() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {users.map((user) => (
-              <TableRow key={user.id}>
-                <TableCell className="font-medium flex items-center gap-3">
-                  <img
-                    src={user.avatar}
-                    alt={user.name}
-                    className="h-8 w-8 rounded-full"
-                  />
-                  {user.name}
+            {isLoading ? (
+              <TableRow>
+                <TableCell colSpan={5} className="text-center h-24">
+                  <Loader2 className="h-6 w-6 animate-spin mx-auto" />
                 </TableCell>
-                <TableCell>{user.email}</TableCell>
-                <TableCell>
-                  <Badge variant="outline">{getRoleLabel(user.role)}</Badge>
-                </TableCell>
-                <TableCell>
-                  <Badge
-                    className={user.active ? 'bg-green-500' : 'bg-gray-400'}
-                  >
-                    {user.active ? t('status.active') : t('status.inactive')}
-                  </Badge>
-                </TableCell>
-                <TableCell className="text-right space-x-2">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => handleOpen(user.id)}
-                  >
-                    <Edit className="h-4 w-4" />
-                  </Button>
-                  {user.id !== currentUser.id && (
+              </TableRow>
+            ) : (
+              users.map((user) => (
+                <TableRow key={user.id}>
+                  <TableCell className="font-medium flex items-center gap-3">
+                    <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                      {user.full_name?.charAt(0) || 'U'}
+                    </div>
+                    {user.full_name}
+                  </TableCell>
+                  <TableCell>{user.email}</TableCell>
+                  <TableCell>
+                    <Badge variant="outline">{user.role}</Badge>
+                  </TableCell>
+                  <TableCell>
+                    <Badge
+                      className={
+                        user.status === 'active'
+                          ? 'bg-green-500'
+                          : 'bg-gray-400'
+                      }
+                    >
+                      {user.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-right space-x-2">
                     <Button
                       variant="ghost"
                       size="icon"
-                      className={
-                        user.active ? 'text-destructive' : 'text-green-600'
-                      }
-                      onClick={() => toggleUserStatus(user.id)}
-                      title={user.active ? 'Deactivate' : 'Activate'}
+                      onClick={() => handleOpen(user.id)}
                     >
-                      {user.active ? (
-                        <PowerOff className="h-4 w-4" />
-                      ) : (
-                        <Power className="h-4 w-4" />
-                      )}
+                      <Edit className="h-4 w-4" />
                     </Button>
-                  )}
-                </TableCell>
-              </TableRow>
-            ))}
+                    {user.id !== profile?.id && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className={
+                          user.status === 'active'
+                            ? 'text-destructive'
+                            : 'text-green-600'
+                        }
+                        onClick={() => toggleStatus(user)}
+                        title={
+                          user.status === 'active' ? 'Disable' : 'Activate'
+                        }
+                      >
+                        {user.status === 'active' ? (
+                          <PowerOff className="h-4 w-4" />
+                        ) : (
+                          <Power className="h-4 w-4" />
+                        )}
+                      </Button>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
           </TableBody>
         </Table>
       </div>
@@ -245,18 +294,12 @@ export default function UserManagement() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="Admin">
-                    {t('users.roles.admin')}
-                  </SelectItem>
-                  <SelectItem value="Manager">
-                    {t('users.roles.manager')}
-                  </SelectItem>
-                  <SelectItem value="Staff">
-                    {t('users.roles.staff')}
-                  </SelectItem>
-                  <SelectItem value="Products Only">
-                    {t('users.roles.products_only')}
-                  </SelectItem>
+                  <SelectItem value="Admin">Admin</SelectItem>
+                  <SelectItem value="Manager">Manager</SelectItem>
+                  <SelectItem value="Finance">Finance</SelectItem>
+                  <SelectItem value="Staff">Staff</SelectItem>
+                  <SelectItem value="Products Only">Products Only</SelectItem>
+                  <SelectItem value="Viewer">Viewer</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -271,16 +314,25 @@ export default function UserManagement() {
                 placeholder={
                   editingUser
                     ? 'Leave blank to keep unchanged'
-                    : t('users.default_pass')
+                    : 'Required for new user'
                 }
               />
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsOpen(false)}>
+            <Button
+              variant="outline"
+              onClick={() => setIsOpen(false)}
+              disabled={isProcessing}
+            >
               {t('common.cancel')}
             </Button>
-            <Button onClick={handleSave}>{t('users.save_user')}</Button>
+            <Button onClick={handleSave} disabled={isProcessing}>
+              {isProcessing && (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              )}
+              {t('users.save_user')}
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

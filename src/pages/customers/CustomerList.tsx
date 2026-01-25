@@ -14,6 +14,7 @@ import {
 import { useCustomerStore } from '@/stores/customerStore'
 import { useOrderStore } from '@/stores/orderStore'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { useAuth } from '@/contexts/AuthContext'
 import { exportToExcel, prepareGlobalExportData } from '@/lib/export'
 import { format } from 'date-fns'
 
@@ -21,6 +22,7 @@ export default function CustomerList() {
   const { customers } = useCustomerStore()
   const { orders } = useOrderStore()
   const { t } = useLanguage()
+  const { can } = useAuth()
   const navigate = useNavigate()
   const [searchQuery, setSearchQuery] = useState('')
 
@@ -61,7 +63,7 @@ export default function CustomerList() {
   }
 
   const handleExport = () => {
-    // Export all orders and filtered customers
+    if (!can('reports.export')) return
     const sheets = prepareGlobalExportData(orders, filteredCustomers)
     exportToExcel(
       sheets,
@@ -81,17 +83,23 @@ export default function CustomerList() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <Button variant="outline" className="gap-2" onClick={handleExport}>
-            <Download className="h-4 w-4" /> Export
-          </Button>
-          <Link to="/customers/reports">
-            <Button variant="outline">{t('customers.reports_title')}</Button>
-          </Link>
-          <Link to="/customers/new">
-            <Button className="gap-2">
-              <Plus className="h-4 w-4" /> {t('customers.new_customer')}
+          {can('reports.export') && (
+            <Button variant="outline" className="gap-2" onClick={handleExport}>
+              <Download className="h-4 w-4" /> Export
             </Button>
-          </Link>
+          )}
+          {can('reports.view') && (
+            <Link to="/customers/reports">
+              <Button variant="outline">{t('customers.reports_title')}</Button>
+            </Link>
+          )}
+          {can('customers.create') && (
+            <Link to="/customers/new">
+              <Button className="gap-2">
+                <Plus className="h-4 w-4" /> {t('customers.new_customer')}
+              </Button>
+            </Link>
+          )}
         </div>
       </div>
 
@@ -172,15 +180,17 @@ export default function CustomerList() {
                         >
                           <Eye className="h-4 w-4" />
                         </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() =>
-                            navigate(`/customers/${customer.id}/edit`)
-                          }
-                        >
-                          <Edit className="h-4 w-4" />
-                        </Button>
+                        {can('customers.edit') && (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() =>
+                              navigate(`/customers/${customer.id}/edit`)
+                            }
+                          >
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                        )}
                       </div>
                     </TableCell>
                   </TableRow>

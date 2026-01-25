@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useCustomerStore } from '@/stores/customerStore'
 import { useOrderStore } from '@/stores/orderStore'
+import { useAuth } from '@/contexts/AuthContext'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -25,6 +26,7 @@ export default function CustomerDetail() {
   const { id } = useParams<{ id: string }>()
   const { customers, deleteCustomer, credits } = useCustomerStore()
   const { orders } = useOrderStore()
+  const { can } = useAuth()
   const { t } = useLanguage()
   const navigate = useNavigate()
 
@@ -42,17 +44,15 @@ export default function CustomerDetail() {
     return credits.filter((c) => c.customer_id === customer.id)
   }, [credits, customer])
 
-  // Calculate Aggregates based on User Story requirements
+  // Calculate Aggregates
   const financialSummary = useMemo(() => {
-    // Initialize totals
     const summary = {
       totalOrdersUSD: 0,
-      totalPaidUSD: 0, // Sent by customer
+      totalPaidUSD: 0,
       totalOrdersRMB: 0,
-      totalPaidRMB: 0, // Sent by customer
+      totalPaidRMB: 0,
     }
 
-    // 1. Calculate Total Orders (Sum of total_value by currency)
     customerOrders.forEach((order) => {
       if (order.currency === 'USD') {
         summary.totalOrdersUSD += order.total_value
@@ -60,11 +60,8 @@ export default function CustomerDetail() {
         summary.totalOrdersRMB += order.total_value
       }
 
-      // 2. Calculate Order-Linked Payments (New Money Only)
-      // We exclude payments that came from existing credits (credit_id is present)
       if (order.customer_payments) {
         order.customer_payments.forEach((payment) => {
-          // If payment has a credit_id, it means it was paid using internal credit, not new money sent.
           if (!payment.credit_id) {
             if (payment.currency === 'USD') {
               summary.totalPaidUSD += payment.amount
@@ -76,10 +73,7 @@ export default function CustomerDetail() {
       }
     })
 
-    // 3. Calculate Unlinked Credits / Deposits (New Money Only)
-    // We exclude credits that were generated from order excess (source_order_id is present)
     customerCredits.forEach((credit) => {
-      // If credit has a source_order_id, it means it's change/excess from an order payment, not new money.
       if (!credit.source_order_id) {
         if (credit.currency === 'USD') {
           summary.totalPaidUSD += credit.amount
@@ -185,14 +179,18 @@ export default function CustomerDetail() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <Link to={`/customers/${customer.id}/edit`}>
-            <Button variant="outline" size="sm">
-              <Edit className="h-4 w-4 mr-2" /> {t('common.edit')}
+          {can('customers.edit') && (
+            <Link to={`/customers/${customer.id}/edit`}>
+              <Button variant="outline" size="sm">
+                <Edit className="h-4 w-4 mr-2" /> {t('common.edit')}
+              </Button>
+            </Link>
+          )}
+          {can('customers.delete') && (
+            <Button variant="destructive" size="sm" onClick={handleDelete}>
+              <Trash2 className="h-4 w-4 mr-2" /> {t('common.delete')}
             </Button>
-          </Link>
-          <Button variant="destructive" size="sm" onClick={handleDelete}>
-            <Trash2 className="h-4 w-4 mr-2" /> {t('common.delete')}
-          </Button>
+          )}
         </div>
       </div>
 
@@ -257,7 +255,6 @@ export default function CustomerDetail() {
                     let totalExcess = 0
 
                     order.customer_payments?.forEach((p) => {
-                      // Normalize to Order Currency if needed for display aggregation
                       const applied = p.applied_amount ?? p.amount
                       const excess = p.excess_amount ?? 0
                       const rate = p.exchange_rate || 7.2
@@ -332,11 +329,13 @@ export default function CustomerDetail() {
                         </TableCell>
                         <TableCell className="text-right">
                           <div className="flex justify-end gap-2">
-                            <Button variant="ghost" size="sm" asChild>
-                              <Link to={`/orders-amount/${order.id}/edit`}>
-                                <Edit className="h-4 w-4" />
-                              </Link>
-                            </Button>
+                            {can('orders.edit') && (
+                              <Button variant="ghost" size="sm" asChild>
+                                <Link to={`/orders-amount/${order.id}/edit`}>
+                                  <Edit className="h-4 w-4" />
+                                </Link>
+                              </Button>
+                            )}
                             <Button variant="ghost" size="sm" asChild>
                               <Link to={`/orders-amount/${order.id}`}>
                                 {t('common.details')}

@@ -144,17 +144,26 @@ export interface Quotation {
   attachmentType: string
 }
 
-export type Role = 'Admin' | 'Manager' | 'Staff' | 'Products Only'
+export type Role =
+  | 'Admin'
+  | 'Manager'
+  | 'Finance'
+  | 'Products Only'
+  | 'Viewer'
+  | 'Staff'
 
-export interface User {
+export interface Profile {
   id: string
-  name: string
   email: string
+  full_name: string
   role: Role
-  active: boolean
-  avatar?: string
-  password?: string
+  status: 'active' | 'disabled'
+  avatar_url?: string
+  permissions?: string[]
 }
+
+// Keeping User interface for backward compatibility but mapping to Profile
+export type User = Profile & { name: string; active: boolean }
 
 export interface LogChange {
   field: string

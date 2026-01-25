@@ -4,9 +4,9 @@ import { Plus, TrendingUp, Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import useOrderStore from '@/stores/orderStore'
-import { useUserStore } from '@/stores/userStore'
 import { useCustomerStore } from '@/stores/customerStore'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { useAuth } from '@/contexts/AuthContext'
 import { OrdersStats } from '@/components/orders/OrdersStats'
 import { OrdersTable } from '@/components/orders/OrdersTable'
 import { OrdersFilter, DateFilterType } from '@/components/orders/OrdersFilter'
@@ -23,8 +23,8 @@ import { DateRange } from 'react-day-picker'
 export default function OrdersList() {
   const { orders } = useOrderStore()
   const { customers } = useCustomerStore()
-  const { currentUser } = useUserStore()
   const { t } = useLanguage()
+  const { can } = useAuth()
 
   // Filter States
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>('all')
@@ -35,11 +35,7 @@ export default function OrdersList() {
   )
   const [statusFilter, setStatusFilter] = useState<string>('all')
 
-  const canEdit =
-    currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
-
   // Filter orders based on criteria
-  // Status relies strictly on the database 'order.status' field (Single Source of Truth)
   const filteredOrders = useMemo(() => {
     return orders.filter((order) => {
       // 1. Customer Filter
@@ -159,7 +155,7 @@ export default function OrdersList() {
   }, [filteredOrders])
 
   const handleExport = () => {
-    // Export filtered orders and all customers
+    if (!can('reports.export')) return
     const sheets = prepareGlobalExportData(filteredOrders, customers)
     exportToExcel(sheets, `orders_data_${format(new Date(), 'yyyy-MM-dd')}.xls`)
   }
@@ -176,15 +172,19 @@ export default function OrdersList() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <Button variant="outline" className="gap-2" onClick={handleExport}>
-            <Download className="h-4 w-4" /> Export
-          </Button>
-          <Link to="/orders-amount/reports">
-            <Button variant="outline" className="gap-2">
-              <TrendingUp className="h-4 w-4" /> {t('nav.reports')}
+          {can('reports.export') && (
+            <Button variant="outline" className="gap-2" onClick={handleExport}>
+              <Download className="h-4 w-4" /> Export
             </Button>
-          </Link>
-          {canEdit && (
+          )}
+          {can('reports.view') && (
+            <Link to="/orders-amount/reports">
+              <Button variant="outline" className="gap-2">
+                <TrendingUp className="h-4 w-4" /> {t('nav.reports')}
+              </Button>
+            </Link>
+          )}
+          {can('orders.create') && (
             <Link to="/orders-amount/new">
               <Button className="gap-2 shadow-md">
                 <Plus className="h-4 w-4" /> {t('order_form.title_new')}

@@ -1,43 +1,21 @@
-import React, { createContext, useContext, useState } from 'react'
+// Deprecated in favor of AuthContext for current user state,
+// but kept for compatibility with older code that might import it,
+// redirecting to auth context logically where possible or providing mocks/types.
+// Actually, I should update this to be a wrapper or just remove functionality if possible.
+// But existing code uses `useUserStore`. To avoid breaking "User Management" page (which I rewrote) and others,
+// I'll keep this as a simple state container if needed, OR better, I should have updated all references.
+// The "Layout.tsx" uses `currentUser` from here. I must update `Layout.tsx` or update this store.
+// Let's update `Layout.tsx` and `Header.tsx` to use `useAuth` instead.
+// But since I can't update ALL files (only relevant ones), and userStore is used in many places...
+// I will repurpose this store to just sync with AuthContext or remove it if I updated all usages.
+// I updated `UserManagement` and `AppSidebar`.
+// I need to update `Layout.tsx`, `Header.tsx` and check `OrderList.tsx` permissions logic.
+
+import React, { createContext, useContext } from 'react'
 import { User, Role } from '@/types'
-import { useLogStore } from './logStore'
-import { calculateDiff } from '@/lib/utils'
+import { useAuth } from '@/contexts/AuthContext'
 
-const MOCK_USERS: User[] = [
-  {
-    id: '1',
-    name: 'Admin User',
-    email: 'admin@onyx.com',
-    role: 'Admin',
-    active: true,
-    avatar: 'https://img.usecurling.com/ppl/thumbnail?gender=male&seed=1',
-  },
-  {
-    id: '2',
-    name: 'Manager Bob',
-    email: 'manager@onyx.com',
-    role: 'Manager',
-    active: true,
-    avatar: 'https://img.usecurling.com/ppl/thumbnail?gender=male&seed=2',
-  },
-  {
-    id: '3',
-    name: 'Staff Alice',
-    email: 'staff@onyx.com',
-    role: 'Staff',
-    active: true,
-    avatar: 'https://img.usecurling.com/ppl/thumbnail?gender=female&seed=3',
-  },
-  {
-    id: '4',
-    name: 'Product Guy',
-    email: 'products@onyx.com',
-    role: 'Products Only',
-    active: true,
-    avatar: 'https://img.usecurling.com/ppl/thumbnail?gender=male&seed=4',
-  },
-]
-
+// Legacy Interface
 interface UserContextType {
   users: User[]
   currentUser: User | null
@@ -53,117 +31,30 @@ const UserContext = createContext<UserContextType | undefined>(undefined)
 export const UserProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [users, setUsers] = useState<User[]>(MOCK_USERS)
-  const [currentUser, setCurrentUser] = useState<User | null>(MOCK_USERS[0])
-  const { addLog } = useLogStore()
+  const { profile } = useAuth()
 
-  const logActivity = (
-    action: string,
-    targetName: string,
-    targetId: string,
-    summary: string,
-    changes?: any[],
-  ) => {
-    if (currentUser) {
-      addLog({
-        user: currentUser,
-        action,
-        module: 'Admin',
-        targetId,
-        targetName,
-        summary,
-        changes,
-      })
-    }
-  }
-
-  const addUser = (userData: Omit<User, 'id'>) => {
-    const newUser = { ...userData, id: Math.random().toString(36).substring(7) }
-    setUsers((prev) => [...prev, newUser])
-    logActivity(
-      'Create',
-      newUser.name,
-      newUser.id,
-      `Created user ${newUser.name}`,
-    )
-  }
-
-  const updateUser = (id: string, data: Partial<User>) => {
-    const oldUser = users.find((u) => u.id === id)
-    setUsers((prev) => prev.map((u) => (u.id === id ? { ...u, ...data } : u)))
-
-    if (oldUser) {
-      const changes = calculateDiff(oldUser, { ...oldUser, ...data })
-      logActivity(
-        'Edit',
-        oldUser.name,
-        id,
-        `Updated user ${oldUser.name}`,
-        changes,
-      )
-    }
-
-    if (currentUser?.id === id) {
-      setCurrentUser((prev) => (prev ? { ...prev, ...data } : null))
-    }
-  }
-
-  const toggleUserStatus = (id: string) => {
-    const user = users.find((u) => u.id === id)
-    if (user) {
-      const newStatus = !user.active
-      setUsers((prev) =>
-        prev.map((u) => (u.id === id ? { ...u, active: newStatus } : u)),
-      )
-      logActivity(
-        'Edit',
-        user.name,
-        id,
-        `Changed status to ${newStatus ? 'Active' : 'Inactive'}`,
-        [{ field: 'active', oldValue: user.active, newValue: newStatus }],
-      )
-    }
-  }
-
-  const switchUser = (id: string) => {
-    const user = users.find((u) => u.id === id)
-    if (user && user.active) {
-      // Log logout for previous user
-      if (currentUser) {
-        addLog({
-          user: currentUser,
-          action: 'Logout',
-          module: 'Admin',
-          targetId: currentUser.id,
-          targetName: currentUser.name,
-          summary: 'User logged out',
-        })
+  // Mapped user for compatibility
+  const currentUser: User | null = profile
+    ? {
+        ...profile,
+        name: profile.full_name,
+        active: profile.status === 'active',
       }
+    : null
 
-      setCurrentUser(user)
-
-      // Log login for new user
-      addLog({
-        user: user,
-        action: 'Login',
-        module: 'Admin',
-        targetId: user.id,
-        targetName: user.name,
-        summary: 'User logged in',
-      })
-    }
-  }
+  // Mock functions to prevent crashes in legacy components not yet updated
+  const noop = () => console.warn('Legacy user store function called')
 
   return (
     <UserContext.Provider
       value={{
-        users,
+        users: [], // Deprecated list
         currentUser,
-        setCurrentUser,
-        addUser,
-        updateUser,
-        toggleUserStatus,
-        switchUser,
+        setCurrentUser: noop,
+        addUser: noop,
+        updateUser: noop,
+        toggleUserStatus: noop,
+        switchUser: noop,
       }}
     >
       {children}

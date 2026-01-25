@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { useLogStore } from '@/stores/logStore'
-import { useUserStore } from '@/stores/userStore'
+import { useAuth } from '@/contexts/AuthContext'
 import { LogEntry } from '@/types'
 import {
   Table,
@@ -50,7 +50,7 @@ import { Badge } from '@/components/ui/badge'
 
 export default function ActivityLogs() {
   const { logs, clearLogs } = useLogStore()
-  const { currentUser, users } = useUserStore()
+  const { can } = useAuth()
   const { t, locale } = useLanguage()
   const navigate = useNavigate()
 
@@ -75,11 +75,15 @@ export default function ActivityLogs() {
     () => Array.from(new Set(logs.map((l) => l.action))),
     [logs],
   )
+  const userNames = useMemo(
+    () => Array.from(new Set(logs.map((l) => l.userName))),
+    [logs],
+  )
 
   const filteredLogs = useMemo(() => {
     return logs.filter((log) => {
-      // User Filter
-      if (selectedUser !== 'all' && log.userId !== selectedUser) return false
+      // User Filter (by Name for simplicity as ID might not be available in dropdown easily)
+      if (selectedUser !== 'all' && log.userName !== selectedUser) return false
 
       // Module Filter
       if (selectedModule !== 'all' && log.module !== selectedModule)
@@ -119,12 +123,11 @@ export default function ActivityLogs() {
     setDateRange(undefined)
   }
 
-  // Security Check - Moved after hooks to comply with Rules of Hooks
-  if (currentUser?.role !== 'Admin') {
+  // Security Check
+  if (!can('admin.logs')) {
     return (
       <div className="flex flex-col items-center justify-center h-[50vh] gap-4">
         <h2 className="text-2xl font-bold">{t('users.access_denied')}</h2>
-        <p className="text-muted-foreground">{t('users.access_denied_msg')}</p>
         <Button onClick={() => navigate('/orders-amount')}>
           {t('common.back')}
         </Button>
@@ -146,6 +149,7 @@ export default function ActivityLogs() {
             <Button variant="outline" onClick={handleExport} className="gap-2">
               <Download className="h-4 w-4" /> Export
             </Button>
+            {/* Clear Logs is destructive and usually shouldn't be easy, maybe hide it or restrict further? */}
             <Button
               variant="outline"
               onClick={clearLogs}
@@ -168,9 +172,9 @@ export default function ActivityLogs() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Users</SelectItem>
-                {users.map((u) => (
-                  <SelectItem key={u.id} value={u.id}>
-                    {u.name}
+                {userNames.map((u) => (
+                  <SelectItem key={u} value={u}>
+                    {u}
                   </SelectItem>
                 ))}
               </SelectContent>

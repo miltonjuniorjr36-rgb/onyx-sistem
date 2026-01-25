@@ -66,7 +66,7 @@ import {
 } from '@/components/ui/form'
 import { Textarea } from '@/components/ui/textarea'
 import { useProductStore } from '@/stores/productStore'
-import { useUserStore } from '@/stores/userStore'
+import { useAuth } from '@/contexts/AuthContext'
 import { toast } from 'sonner'
 import { useLanguage } from '@/contexts/LanguageContext'
 
@@ -75,7 +75,7 @@ export default function CategoryDetail() {
   const navigate = useNavigate()
   const { categories, files, addFile, updateFile, deleteFile } =
     useProductStore()
-  const { currentUser } = useUserStore()
+  const { can } = useAuth()
   const { t } = useLanguage()
 
   const category = categories.find((c) => c.id === categoryId)
@@ -86,11 +86,6 @@ export default function CategoryDetail() {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
   const [editingFileId, setEditingFileId] = useState<string | null>(null)
   const [deletingFileId, setDeletingFileId] = useState<string | null>(null)
-
-  const canEdit =
-    currentUser?.role === 'Admin' ||
-    currentUser?.role === 'Manager' ||
-    currentUser?.role === 'Products Only'
 
   // Memoize schema
   const fileSchema = useMemo(
@@ -247,7 +242,7 @@ export default function CategoryDetail() {
             </p>
           </div>
         </div>
-        {canEdit && (
+        {can('products.manage') && (
           <Button onClick={() => handleOpenDialog()} className="gap-2">
             <Upload className="h-4 w-4" /> {t('products.add_file')}
           </Button>
@@ -394,7 +389,7 @@ export default function CategoryDetail() {
                               {t('common.view')}
                             </a>
                           </DropdownMenuItem>
-                          {canEdit && (
+                          {can('products.manage') && (
                             <>
                               <DropdownMenuSeparator />
                               <DropdownMenuItem

@@ -1,4 +1,3 @@
-/* Main App Component - Handles routing (using react-router-dom), query client and other providers - use this file to add all routes */
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
@@ -19,58 +18,187 @@ import CustomerDetail from './pages/customers/CustomerDetail'
 import CustomerReports from './pages/customers/CustomerReports'
 import ExpensesList from './pages/expenses/ExpensesList'
 import ExpenseForm from './pages/expenses/ExpenseForm'
+import Login from './pages/auth/Login'
+import ForgotPassword from './pages/auth/ForgotPassword'
+import ResetPassword from './pages/auth/ResetPassword'
+import ProtectedRoute from './components/ProtectedRoute'
 import { LanguageProvider } from '@/contexts/LanguageContext'
+import { AuthProvider } from '@/contexts/AuthContext'
 
 const App = () => (
-  <BrowserRouter
-    future={{ v7_startTransition: false, v7_relativeSplatPath: false }}
-  >
-    <LanguageProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <Routes>
-          <Route element={<Layout />}>
-            <Route
-              path="/"
-              element={<Navigate to="/orders-amount" replace />}
-            />
+  <AuthProvider>
+    <BrowserRouter
+      future={{ v7_startTransition: false, v7_relativeSplatPath: false }}
+    >
+      <LanguageProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
 
-            {/* Orders Routes */}
-            <Route path="/orders-amount" element={<OrdersList />} />
-            <Route path="/orders-amount/new" element={<OrderForm />} />
-            <Route path="/orders-amount/reports" element={<OrderReports />} />
-            <Route
-              path="/orders-amount/:customer_invoice"
-              element={<OrderDetail />}
-            />
-            <Route path="/orders-amount/:id/edit" element={<OrderForm />} />
+            <Route element={<ProtectedRoute />}>
+              <Route element={<Layout />}>
+                <Route
+                  path="/"
+                  element={<Navigate to="/orders-amount" replace />}
+                />
 
-            {/* Customers Routes */}
-            <Route path="/customers" element={<CustomerList />} />
-            <Route path="/customers/new" element={<CustomerForm />} />
-            <Route path="/customers/reports" element={<CustomerReports />} />
-            <Route path="/customers/:id" element={<CustomerDetail />} />
-            <Route path="/customers/:id/edit" element={<CustomerForm />} />
+                {/* Orders Routes */}
+                <Route
+                  path="/orders-amount"
+                  element={
+                    <ProtectedRoute requiredPermission="orders.view">
+                      <OrdersList />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orders-amount/new"
+                  element={
+                    <ProtectedRoute requiredPermission="orders.create">
+                      <OrderForm />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orders-amount/reports"
+                  element={
+                    <ProtectedRoute requiredPermission="reports.view">
+                      <OrderReports />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orders-amount/:customer_invoice"
+                  element={
+                    <ProtectedRoute requiredPermission="orders.view">
+                      <OrderDetail />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orders-amount/:id/edit"
+                  element={
+                    <ProtectedRoute requiredPermission="orders.edit">
+                      <OrderForm />
+                    </ProtectedRoute>
+                  }
+                />
 
-            {/* Expenses Routes */}
-            <Route path="/expenses" element={<ExpensesList />} />
-            <Route path="/expenses/new" element={<ExpenseForm />} />
-            <Route path="/expenses/:id/edit" element={<ExpenseForm />} />
+                {/* Customers Routes */}
+                <Route
+                  path="/customers"
+                  element={
+                    <ProtectedRoute requiredPermission="customers.view">
+                      <CustomerList />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/customers/new"
+                  element={
+                    <ProtectedRoute requiredPermission="customers.create">
+                      <CustomerForm />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/customers/reports"
+                  element={
+                    <ProtectedRoute requiredPermission="reports.view">
+                      <CustomerReports />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/customers/:id"
+                  element={
+                    <ProtectedRoute requiredPermission="customers.view">
+                      <CustomerDetail />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/customers/:id/edit"
+                  element={
+                    <ProtectedRoute requiredPermission="customers.edit">
+                      <CustomerForm />
+                    </ProtectedRoute>
+                  }
+                />
 
-            {/* Product Routes */}
-            <Route path="/products" element={<ProductCategories />} />
-            <Route path="/products/:categoryId" element={<CategoryDetail />} />
+                {/* Expenses Routes */}
+                <Route
+                  path="/expenses"
+                  element={
+                    <ProtectedRoute requiredPermission="reports.view">
+                      <ExpensesList />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/expenses/new"
+                  element={
+                    <ProtectedRoute requiredPermission="reports.view">
+                      <ExpenseForm />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/expenses/:id/edit"
+                  element={
+                    <ProtectedRoute requiredPermission="reports.view">
+                      <ExpenseForm />
+                    </ProtectedRoute>
+                  }
+                />
 
-            {/* Admin Routes */}
-            <Route path="/users" element={<UserManagement />} />
-            <Route path="/logs" element={<ActivityLogs />} />
-          </Route>
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </TooltipProvider>
-    </LanguageProvider>
-  </BrowserRouter>
+                {/* Product Routes */}
+                <Route
+                  path="/products"
+                  element={
+                    <ProtectedRoute requiredPermission="products.view">
+                      <ProductCategories />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/products/:categoryId"
+                  element={
+                    <ProtectedRoute requiredPermission="products.view">
+                      <CategoryDetail />
+                    </ProtectedRoute>
+                  }
+                />
+
+                {/* Admin Routes */}
+                <Route
+                  path="/users"
+                  element={
+                    <ProtectedRoute requiredPermission="admin.users">
+                      <UserManagement />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/logs"
+                  element={
+                    <ProtectedRoute requiredPermission="admin.logs">
+                      <ActivityLogs />
+                    </ProtectedRoute>
+                  }
+                />
+              </Route>
+            </Route>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </TooltipProvider>
+      </LanguageProvider>
+    </BrowserRouter>
+  </AuthProvider>
 )
 
 export default App

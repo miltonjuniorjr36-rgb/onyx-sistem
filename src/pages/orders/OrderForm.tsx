@@ -51,7 +51,7 @@ import {
   ChevronsUpDown,
   Info,
 } from 'lucide-react'
-import { useUserStore } from '@/stores/userStore'
+import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { cn } from '@/lib/utils'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -61,7 +61,7 @@ export default function OrderForm() {
   const { id } = useParams()
   const { addOrder, updateOrder, orders } = useOrderStore()
   const { customers, credits } = useCustomerStore()
-  const { currentUser } = useUserStore()
+  const { can } = useAuth()
   const { t } = useLanguage()
 
   const isEdit = !!id
@@ -182,7 +182,7 @@ export default function OrderForm() {
   }, [selectedCustomerId, orders, credits])
 
   // Security Check moved after all hooks
-  if (currentUser?.role === 'Staff') {
+  if (!can(isEdit ? 'orders.edit' : 'orders.create')) {
     return (
       <div className="flex flex-col items-center justify-center h-[50vh] gap-4">
         <h2 className="text-2xl font-bold">{t('order_form.access_denied')}</h2>
@@ -492,6 +492,7 @@ export default function OrderForm() {
                       onValueChange={field.onChange}
                       defaultValue={field.value}
                       value={field.value}
+                      disabled={!can('orders.status')}
                     >
                       <FormControl>
                         <SelectTrigger>
