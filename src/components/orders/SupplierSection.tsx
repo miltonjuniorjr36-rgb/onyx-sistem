@@ -1,9 +1,15 @@
 import { useState } from 'react'
-import { Order, Currency } from '@/types'
-import { Card, CardContent } from '@/components/ui/card'
+import { Order, Supplier, Payment, ExtraCost } from '@/types'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from '@/components/ui/dialog'
 import {
   Select,
   SelectContent,
@@ -11,523 +17,419 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { Label } from '@/components/ui/label'
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogFooter,
-} from '@/components/ui/dialog'
-import { Plus, Trash2, Box, Truck, User, Wallet } from 'lucide-react'
-import useOrderStore from '@/stores/orderStore'
-import { useUserStore } from '@/stores/userStore'
-import { cn } from '@/lib/utils'
-import { Badge } from '@/components/ui/badge'
+  Plus,
+  Trash2,
+  ChevronDown,
+  ChevronRight,
+  DollarSign,
+} from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { OrderPaymentModal } from './OrderPaymentModal'
+import { useOrderStore } from '@/stores/orderStore'
+import { useAuth } from '@/contexts/AuthContext'
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible'
+import { Badge } from '@/components/ui/badge'
+import { toast } from 'sonner'
 
 interface SupplierSectionProps {
   order: Order
 }
 
 export function SupplierSection({ order }: SupplierSectionProps) {
-  const { addSupplier, deleteSupplier, addExtraCost, deleteExtraCost } =
-    useOrderStore()
-  const { currentUser } = useUserStore()
   const { t } = useLanguage()
-  const [isAddOpen, setIsAddOpen] = useState(false)
-  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false)
+  const { can } = useAuth()
+  const {
+    addSupplier,
+    deleteSupplier,
+    addSupplierPayment,
+    addExtraCost,
+    deleteSupplierPayment,
+    deleteExtraCost,
+  } = useOrderStore()
 
-  const canEdit =
-    currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
-
-  // New Supplier State
-  const [newSupplier, setNewSupplier] = useState({
+  const [isAddSupplierOpen, setIsAddSupplierOpen] = useState(false)
+  const [supplierForm, setSupplierForm] = useState({
     name: '',
     invoice_no: '',
-    total_payable: '',
-    currency: 'RMB' as Currency,
+    total_payable: 0,
+    currency: 'RMB' as const,
   })
 
-  // Cost States
   const [activeSupplierId, setActiveSupplierId] = useState<string | null>(null)
-  const [isCostOpen, setIsCostOpen] = useState(false)
-
-  const [tempCost, setTempCost] = useState({
-    label: '',
+  const [isAddPaymentOpen, setIsAddPaymentOpen] = useState(false)
+  const [paymentForm, setPaymentForm] = useState({
+    amount: 0,
     date: new Date().toISOString().split('T')[0],
-    amount: '',
   })
 
-  const handleAddSupplier = () => {
-    if (!newSupplier.name || !newSupplier.total_payable) return
-    addSupplier(order.id, {
-      name: newSupplier.name,
-      invoice_no: newSupplier.invoice_no,
-      total_payable: parseFloat(newSupplier.total_payable),
-      currency: newSupplier.currency,
-      status: 'Unpaid',
+  const [isAddCostOpen, setIsAddCostOpen] = useState(false)
+  const [costForm, setCostForm] = useState({
+    label: '',
+    amount: 0,
+    date: new Date().toISOString().split('T')[0],
+  })
+
+  const handleAddSupplier = async () => {
+    if (!supplierForm.name) return
+    await addSupplier(order.id, {
+      ...supplierForm,
       payments: [],
       extra_costs: [],
+      status: 'Unpaid',
     })
-    setIsAddOpen(false)
-    setNewSupplier({
+    setIsAddSupplierOpen(false)
+    setSupplierForm({
       name: '',
       invoice_no: '',
-      total_payable: '',
+      total_payable: 0,
       currency: 'RMB',
     })
   }
 
-  const handleAddCost = () => {
-    if (!activeSupplierId || !tempCost.amount) return
+  const handleAddPayment = async () => {
+    if (!activeSupplierId) return
     const supplier = order.suppliers.find((s) => s.id === activeSupplierId)
     if (!supplier) return
 
-    addExtraCost(order.id, activeSupplierId, {
-      label: tempCost.label,
-      date: tempCost.date,
-      amount: parseFloat(tempCost.amount),
-      currency: supplier.currency,
+    await addSupplierPayment(order.id, activeSupplierId, {
+      amount: paymentForm.amount,
+      date: paymentForm.date,
+      currency: supplier.currency, // Assume same currency for simplicity
     })
-    setIsCostOpen(false)
-    setTempCost({
-      label: '',
-      date: new Date().toISOString().split('T')[0],
-      amount: '',
-    })
+    setIsAddPaymentOpen(false)
+    setPaymentForm({ amount: 0, date: new Date().toISOString().split('T')[0] })
   }
 
-  const translateStatus = (status: string) => {
-    const key = `status.${status.toLowerCase().replace(/ /g, '_')}`
-    return t(key)
+  const handleAddCost = async () => {
+    if (!activeSupplierId) return
+    const supplier = order.suppliers.find((s) => s.id === activeSupplierId)
+    if (!supplier) return
+
+    await addExtraCost(order.id, activeSupplierId, {
+      label: costForm.label,
+      amount: costForm.amount,
+      date: costForm.date,
+      currency: supplier.currency,
+    })
+    setIsAddCostOpen(false)
+    setCostForm({
+      label: '',
+      amount: 0,
+      date: new Date().toISOString().split('T')[0],
+    })
   }
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight">
-            {t('order_detail.supplier_management')}
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            {t('order_detail.supplier_subtitle')}
-          </p>
-        </div>
-        <div className="flex gap-2">
-          {canEdit && order.suppliers.length > 0 && (
-            <Button
-              variant="outline"
-              className="shadow-sm"
-              onClick={() => setIsPaymentModalOpen(true)}
-            >
-              <Wallet className="mr-2 h-4 w-4" /> Manage Payments
-            </Button>
-          )}
-          {canEdit && (
-            <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
-              <DialogTrigger asChild>
-                <Button className="shadow-sm">
-                  <Plus className="mr-2 h-4 w-4" /> {t('common.add')}
-                </Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>{t('common.new')}</DialogTitle>
-                </DialogHeader>
-                <div className="grid gap-4 py-4">
-                  <div className="space-y-2">
-                    <Label>Name</Label>
-                    <Input
-                      placeholder="Ex: Factory X, DHL, Agent Y"
-                      value={newSupplier.name}
-                      onChange={(e) =>
-                        setNewSupplier({ ...newSupplier, name: e.target.value })
-                      }
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label>{t('dashboard.invoice')} (Ref)</Label>
-                    <Input
-                      placeholder="Invoice No"
-                      value={newSupplier.invoice_no}
-                      onChange={(e) =>
-                        setNewSupplier({
-                          ...newSupplier,
-                          invoice_no: e.target.value,
-                        })
-                      }
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label>{t('common.amount')}</Label>
-                      <Input
-                        type="number"
-                        placeholder="0.00"
-                        value={newSupplier.total_payable}
-                        onChange={(e) =>
-                          setNewSupplier({
-                            ...newSupplier,
-                            total_payable: e.target.value,
-                          })
-                        }
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label>{t('common.currency')}</Label>
-                      <Select
-                        value={newSupplier.currency}
-                        onValueChange={(v) =>
-                          setNewSupplier({
-                            ...newSupplier,
-                            currency: v as Currency,
-                          })
-                        }
-                      >
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="RMB">RMB (¥)</SelectItem>
-                          <SelectItem value="USD">USD ($)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-                </div>
-                <DialogFooter>
-                  <Button
-                    onClick={handleAddSupplier}
-                    disabled={!newSupplier.name || !newSupplier.total_payable}
-                  >
-                    {t('common.save')}
-                  </Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-          )}
-        </div>
+        <h2 className="text-lg font-semibold">
+          {t('order_detail.supplier_management')}
+        </h2>
+        {can('orders.edit') && (
+          <Button
+            onClick={() => setIsAddSupplierOpen(true)}
+            size="sm"
+            variant="outline"
+            className="gap-2"
+          >
+            <Plus className="h-4 w-4" /> Add Supplier
+          </Button>
+        )}
       </div>
 
       {order.suppliers.length === 0 ? (
-        <Card className="border-dashed bg-muted/10">
-          <CardContent className="flex flex-col items-center justify-center h-48 text-muted-foreground gap-3">
-            <div className="bg-muted p-4 rounded-full">
-              <User className="h-8 w-8 opacity-50" />
-            </div>
-            <div className="text-center">
-              <p className="font-medium">{t('order_detail.no_suppliers')}</p>
-              <p className="text-sm">{t('order_detail.add_supplier_hint')}</p>
-            </div>
+        <Card className="border-dashed">
+          <CardContent className="py-8 text-center text-muted-foreground">
+            {t('order_detail.no_suppliers')}
           </CardContent>
         </Card>
       ) : (
-        <Accordion type="single" collapsible className="w-full space-y-3">
-          {order.suppliers.map((supplier) => {
-            const totalPaid = supplier.payments.reduce(
-              (acc, p) => acc + p.amount,
-              0,
-            )
-            const totalExtra = supplier.extra_costs.reduce(
-              (acc, c) => acc + c.amount,
-              0,
-            )
-            const remaining = supplier.total_payable - totalPaid
-            const isPaid = remaining <= 0 && supplier.total_payable > 0
-
-            return (
-              <AccordionItem
-                key={supplier.id}
-                value={supplier.id}
-                className="border rounded-lg bg-card px-4 shadow-sm"
-              >
-                <AccordionTrigger className="hover:no-underline py-4">
-                  <div className="flex items-center justify-between w-full pr-4 gap-4">
-                    <div className="text-left flex-1">
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold">{supplier.name}</span>
-                        <Badge
-                          variant="outline"
-                          className="font-normal text-xs text-muted-foreground"
-                        >
-                          {supplier.currency}
-                        </Badge>
-                      </div>
-                      <div className="text-xs text-muted-foreground mt-0.5">
-                        {supplier.invoice_no}
-                      </div>
+        <div className="grid gap-4">
+          {order.suppliers.map((supplier) => (
+            <Collapsible
+              key={supplier.id}
+              className="border rounded-lg bg-card"
+            >
+              <div className="flex items-center justify-between p-4">
+                <CollapsibleTrigger className="flex items-center gap-2 font-medium hover:underline">
+                  <ChevronDown className="h-4 w-4" />
+                  {supplier.name}
+                  <Badge variant="outline" className="ml-2 font-normal">
+                    {supplier.currency}
+                  </Badge>
+                </CollapsibleTrigger>
+                <div className="flex items-center gap-4">
+                  <div className="text-right text-sm">
+                    <div className="text-muted-foreground">Payable</div>
+                    <div className="font-mono font-medium">
+                      {supplier.total_payable.toLocaleString()}
                     </div>
-
-                    <div className="text-right mr-4 hidden sm:block">
-                      <span className="text-xs text-muted-foreground uppercase tracking-wide">
-                        {t('dashboard.total_committed')}
-                      </span>
-                      <div className="font-mono font-medium">
-                        {supplier.currency === 'USD' ? '$' : '¥'}{' '}
-                        {supplier.total_payable.toLocaleString()}
-                      </div>
-                    </div>
-
-                    <div className="text-right mr-4 hidden sm:block">
-                      <span className="text-xs text-muted-foreground uppercase tracking-wide">
-                        Remaining
-                      </span>
-                      <div
-                        className={cn(
-                          'font-mono font-medium',
-                          remaining > 0 ? 'text-red-600' : 'text-green-600',
-                        )}
-                      >
-                        {remaining.toLocaleString()}
-                      </div>
-                    </div>
-
-                    <Badge
-                      className={cn(
-                        'whitespace-nowrap',
-                        isPaid
-                          ? 'bg-green-500 hover:bg-green-600'
-                          : supplier.status === 'Partial'
-                            ? 'bg-blue-500'
-                            : 'bg-gray-500',
-                      )}
+                  </div>
+                  {can('orders.edit') && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => {
+                        if (confirm('Delete supplier?'))
+                          deleteSupplier(order.id, supplier.id)
+                      }}
+                      className="text-destructive"
                     >
-                      {translateStatus(isPaid ? 'Paid' : supplier.status)}
-                    </Badge>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="pt-2 pb-6 border-t mt-2">
-                  <div className="grid lg:grid-cols-2 gap-8">
-                    {/* Payments Column */}
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <h4 className="font-semibold text-sm flex items-center gap-2 text-foreground/80">
-                          <Truck className="h-4 w-4" />{' '}
-                          {t('profit.paid_suppliers')}
-                        </h4>
-                      </div>
-                      <div className="rounded-md border bg-muted/10 overflow-hidden">
-                        <Table>
-                          <TableHeader>
-                            <TableRow className="h-8 hover:bg-transparent">
-                              <TableHead className="h-8 text-xs font-medium">
-                                {t('common.date')}
-                              </TableHead>
-                              <TableHead className="h-8 text-xs font-medium text-right">
-                                {t('common.amount')}
-                              </TableHead>
-                            </TableRow>
-                          </TableHeader>
-                          <TableBody>
-                            {supplier.payments.length === 0 && (
-                              <TableRow>
-                                <TableCell
-                                  colSpan={2}
-                                  className="text-center text-xs text-muted-foreground py-4"
-                                >
-                                  No payments
-                                </TableCell>
-                              </TableRow>
-                            )}
-                            {supplier.payments.map((p) => (
-                              <TableRow key={p.id} className="h-9">
-                                <TableCell className="py-1 text-xs">
-                                  {p.date}
-                                </TableCell>
-                                <TableCell className="py-1 text-xs text-right font-mono">
-                                  {p.currency === 'USD' ? '$' : '¥'}{' '}
-                                  {p.amount.toLocaleString()}
-                                </TableCell>
-                              </TableRow>
-                            ))}
-                          </TableBody>
-                        </Table>
-                      </div>
-                    </div>
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  )}
+                </div>
+              </div>
 
-                    {/* Extra Costs Column */}
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <h4 className="font-semibold text-sm flex items-center gap-2 text-foreground/80">
-                          <Box className="h-4 w-4" /> {t('profit.extra_costs')}
-                        </h4>
-                        {canEdit && (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-7 text-xs gap-1"
-                            onClick={() => {
-                              setActiveSupplierId(supplier.id)
-                              setIsCostOpen(true)
-                            }}
-                          >
-                            <Plus className="h-3 w-3" /> {t('common.cost')}
-                          </Button>
-                        )}
-                      </div>
-                      <div className="rounded-md border bg-muted/10 overflow-hidden">
-                        <Table>
-                          <TableHeader>
-                            <TableRow className="h-8 hover:bg-transparent">
-                              <TableHead className="h-8 text-xs font-medium">
-                                {t('common.description')}
-                              </TableHead>
-                              <TableHead className="h-8 text-xs font-medium text-right">
-                                {t('common.amount')}
-                              </TableHead>
-                              {canEdit && (
-                                <TableHead className="h-8 w-[40px]"></TableHead>
-                              )}
-                            </TableRow>
-                          </TableHeader>
-                          <TableBody>
-                            {supplier.extra_costs.length === 0 && (
-                              <TableRow>
-                                <TableCell
-                                  colSpan={canEdit ? 3 : 2}
-                                  className="text-center text-xs text-muted-foreground py-4"
-                                >
-                                  No extra costs
-                                </TableCell>
-                              </TableRow>
-                            )}
-                            {supplier.extra_costs.map((c) => (
-                              <TableRow key={c.id} className="h-9">
-                                <TableCell className="py-1 text-xs">
-                                  {c.label}
-                                </TableCell>
-                                <TableCell className="py-1 text-xs text-right font-mono">
-                                  {c.currency === 'USD' ? '$' : '¥'}{' '}
-                                  {c.amount.toLocaleString()}
-                                </TableCell>
-                                {canEdit && (
-                                  <TableCell className="py-1 text-xs text-right">
-                                    <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      className="h-6 w-6"
-                                      onClick={() =>
-                                        deleteExtraCost(
-                                          order.id,
-                                          supplier.id,
-                                          c.id,
-                                        )
-                                      }
-                                    >
-                                      <Trash2 className="h-3 w-3 text-muted-foreground hover:text-destructive" />
-                                    </Button>
-                                  </TableCell>
-                                )}
-                              </TableRow>
-                            ))}
-                          </TableBody>
-                        </Table>
-                      </div>
-                      {totalExtra > 0 && (
-                        <div className="text-right text-xs font-semibold text-muted-foreground pt-1">
-                          Total: {supplier.currency === 'USD' ? '$' : '¥'}{' '}
-                          {totalExtra.toLocaleString()}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {canEdit && (
-                    <div className="flex justify-end mt-6 pt-4 border-t">
+              <CollapsibleContent className="border-t bg-muted/10 p-4 space-y-4">
+                {/* Payments */}
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <h4 className="text-sm font-semibold">Payments</h4>
+                    {can('orders.payments') && (
                       <Button
-                        variant="destructive"
                         size="sm"
-                        className="h-8 text-xs opacity-80 hover:opacity-100"
+                        variant="ghost"
+                        className="h-6 text-xs"
                         onClick={() => {
-                          if (confirm(t('common.warning')))
-                            deleteSupplier(order.id, supplier.id)
+                          setActiveSupplierId(supplier.id)
+                          setIsAddPaymentOpen(true)
                         }}
                       >
-                        {t('common.remove')}
+                        <Plus className="h-3 w-3 mr-1" /> Add Payment
                       </Button>
+                    )}
+                  </div>
+                  {supplier.payments.length > 0 ? (
+                    <div className="space-y-1">
+                      {supplier.payments.map((p) => (
+                        <div
+                          key={p.id}
+                          className="flex justify-between text-sm bg-background p-2 rounded border"
+                        >
+                          <span>{p.date}</span>
+                          <span className="font-mono">
+                            {p.amount.toLocaleString()} {p.currency}
+                          </span>
+                          {can('orders.payments') && (
+                            <Trash2
+                              className="h-3 w-3 cursor-pointer text-muted-foreground hover:text-destructive"
+                              onClick={() =>
+                                deleteSupplierPayment(
+                                  order.id,
+                                  supplier.id,
+                                  p.id,
+                                )
+                              }
+                            />
+                          )}
+                        </div>
+                      ))}
                     </div>
+                  ) : (
+                    <p className="text-xs text-muted-foreground italic">
+                      No payments yet.
+                    </p>
                   )}
-                </AccordionContent>
-              </AccordionItem>
-            )
-          })}
-        </Accordion>
+                </div>
+
+                {/* Extra Costs */}
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <h4 className="text-sm font-semibold">Extra Costs</h4>
+                    {can('orders.edit') && (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="h-6 text-xs"
+                        onClick={() => {
+                          setActiveSupplierId(supplier.id)
+                          setIsAddCostOpen(true)
+                        }}
+                      >
+                        <Plus className="h-3 w-3 mr-1" /> Add Cost
+                      </Button>
+                    )}
+                  </div>
+                  {supplier.extra_costs.length > 0 ? (
+                    <div className="space-y-1">
+                      {supplier.extra_costs.map((c) => (
+                        <div
+                          key={c.id}
+                          className="flex justify-between text-sm bg-background p-2 rounded border"
+                        >
+                          <span>{c.label}</span>
+                          <span className="font-mono">
+                            {c.amount.toLocaleString()} {c.currency}
+                          </span>
+                          {can('orders.edit') && (
+                            <Trash2
+                              className="h-3 w-3 cursor-pointer text-muted-foreground hover:text-destructive"
+                              onClick={() =>
+                                deleteExtraCost(order.id, supplier.id, c.id)
+                              }
+                            />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-muted-foreground italic">
+                      No extra costs.
+                    </p>
+                  )}
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
+          ))}
+        </div>
       )}
 
-      {/* Dialogs reused for items */}
-      <Dialog open={isCostOpen} onOpenChange={setIsCostOpen}>
+      {/* Add Supplier Dialog */}
+      <Dialog open={isAddSupplierOpen} onOpenChange={setIsAddSupplierOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{t('common.cost')}</DialogTitle>
+            <DialogTitle>Add Supplier</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-4">
-            <div className="space-y-2">
-              <Label>{t('common.description')}</Label>
+            <div className="grid gap-2">
+              <Label>Name</Label>
               <Input
-                placeholder="Ex: Shipping, Customs Fee"
-                value={tempCost.label}
+                value={supplierForm.name}
                 onChange={(e) =>
-                  setTempCost({ ...tempCost, label: e.target.value })
+                  setSupplierForm({ ...supplierForm, name: e.target.value })
+                }
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label>Invoice No</Label>
+              <Input
+                value={supplierForm.invoice_no}
+                onChange={(e) =>
+                  setSupplierForm({
+                    ...supplierForm,
+                    invoice_no: e.target.value,
+                  })
                 }
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label>{t('common.date')}</Label>
+              <div className="grid gap-2">
+                <Label>Total Payable</Label>
                 <Input
-                  type="date"
-                  value={tempCost.date}
+                  type="number"
+                  value={supplierForm.total_payable}
                   onChange={(e) =>
-                    setTempCost({ ...tempCost, date: e.target.value })
+                    setSupplierForm({
+                      ...supplierForm,
+                      total_payable: parseFloat(e.target.value),
+                    })
                   }
                 />
               </div>
-              <div className="space-y-2">
-                <Label>{t('common.amount')}</Label>
-                <Input
-                  type="number"
-                  placeholder="0.00"
-                  value={tempCost.amount}
-                  onChange={(e) =>
-                    setTempCost({ ...tempCost, amount: e.target.value })
+              <div className="grid gap-2">
+                <Label>Currency</Label>
+                <Select
+                  value={supplierForm.currency}
+                  onValueChange={(v: any) =>
+                    setSupplierForm({ ...supplierForm, currency: v })
                   }
-                />
+                >
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="RMB">RMB</SelectItem>
+                    <SelectItem value="USD">USD</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
           </div>
           <DialogFooter>
-            <Button
-              onClick={handleAddCost}
-              disabled={!tempCost.amount || !tempCost.label}
-            >
-              {t('common.confirm')}
-            </Button>
+            <Button onClick={handleAddSupplier}>Add</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
-      <OrderPaymentModal
-        order={order}
-        isOpen={isPaymentModalOpen}
-        onClose={() => setIsPaymentModalOpen(false)}
-        mode="supplier"
-      />
+      {/* Add Payment Dialog */}
+      <Dialog open={isAddPaymentOpen} onOpenChange={setIsAddPaymentOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Add Supplier Payment</DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label>Date</Label>
+              <Input
+                type="date"
+                value={paymentForm.date}
+                onChange={(e) =>
+                  setPaymentForm({ ...paymentForm, date: e.target.value })
+                }
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label>Amount</Label>
+              <Input
+                type="number"
+                value={paymentForm.amount}
+                onChange={(e) =>
+                  setPaymentForm({
+                    ...paymentForm,
+                    amount: parseFloat(e.target.value),
+                  })
+                }
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button onClick={handleAddPayment}>Add Payment</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Add Cost Dialog */}
+      <Dialog open={isAddCostOpen} onOpenChange={setIsAddCostOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Add Extra Cost</DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label>Label</Label>
+              <Input
+                placeholder="e.g. Shipping"
+                value={costForm.label}
+                onChange={(e) =>
+                  setCostForm({ ...costForm, label: e.target.value })
+                }
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label>Amount</Label>
+              <Input
+                type="number"
+                value={costForm.amount}
+                onChange={(e) =>
+                  setCostForm({
+                    ...costForm,
+                    amount: parseFloat(e.target.value),
+                  })
+                }
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button onClick={handleAddCost}>Add Cost</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

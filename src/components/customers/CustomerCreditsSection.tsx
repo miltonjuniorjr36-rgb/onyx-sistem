@@ -1,13 +1,6 @@
 import { useState } from 'react'
 import { Customer, CustomerCredit } from '@/types'
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   Table,
   TableBody,
@@ -16,19 +9,27 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { Button } from '@/components/ui/button'
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
+  DialogFooter,
 } from '@/components/ui/dialog'
-import { Plus, Trash2, Calendar, Edit, Paperclip } from 'lucide-react'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { useCustomerStore } from '@/stores/customerStore'
-import { useUserStore } from '@/stores/userStore'
-import { useLanguage } from '@/contexts/LanguageContext'
+import { useAuth } from '@/contexts/AuthContext'
+import { Plus, Trash2, RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
-import { CustomerCreditForm } from './CustomerCreditForm'
 
 interface CustomerCreditsSectionProps {
   customer: Customer
@@ -39,189 +40,223 @@ export function CustomerCreditsSection({
   customer,
   credits,
 }: CustomerCreditsSectionProps) {
-  const { deleteCredit } = useCustomerStore()
-  const { currentUser } = useUserStore()
-  const { t } = useLanguage()
+  const { addCredit, deleteCredit, convertCredit } = useCustomerStore()
+  const { can } = useAuth()
+
   const [isAddOpen, setIsAddOpen] = useState(false)
-  const [editingCredit, setEditingCredit] = useState<CustomerCredit | null>(
-    null,
-  )
+  const [newCredit, setNewCredit] = useState({
+    amount: 0,
+    currency: 'USD' as const,
+    date: new Date().toISOString().split('T')[0],
+    payment_method: 'T/T',
+  })
 
-  const canManage =
-    currentUser?.role === 'Admin' || currentUser?.role === 'Manager'
+  const [isConvertOpen, setIsConvertOpen] = useState(false)
+  const [convertForm, setConvertForm] = useState({ amountUSD: 0, rate: 7.2 })
 
-  const handleDelete = (id: string) => {
-    if (confirm(t('common.warning'))) {
-      deleteCredit(id)
-      toast.success(t('common.delete'))
-    }
+  const handleAdd = async () => {
+    if (newCredit.amount <= 0) return
+    await addCredit({
+      customer_id: customer.id,
+      ...newCredit,
+    })
+    setIsAddOpen(false)
+    setNewCredit({
+      amount: 0,
+      currency: 'USD',
+      date: new Date().toISOString().split('T')[0],
+      payment_method: 'T/T',
+    })
   }
 
-  const totalUSD = credits
-    .filter((c) => c.currency === 'USD')
-    .reduce((sum, c) => sum + c.amount, 0)
-  const totalRMB = credits
-    .filter((c) => c.currency === 'RMB')
-    .reduce((sum, c) => sum + c.amount, 0)
+  const handleConvert = async () => {
+    if (convertForm.amountUSD <= 0) return
+    await convertCredit(
+      customer.id,
+      convertForm.amountUSD,
+      convertForm.rate,
+      new Date().toISOString().split('T')[0],
+    )
+    setIsConvertOpen(false)
+  }
 
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between pb-4">
-        <div>
-          <CardTitle className="text-lg">
-            Customer Credits / Unlinked Payments
-          </CardTitle>
-          <CardDescription>
-            Manage advance payments not linked to specific orders.
-          </CardDescription>
-        </div>
-        {canManage && (
-          <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
-            <DialogTrigger asChild>
-              <Button size="sm" className="gap-1">
-                <Plus className="h-4 w-4" /> {t('common.add')}
+    <div className="space-y-4">
+      <div className="flex justify-between items-center">
+        <h3 className="text-lg font-semibold">Available Credits</h3>
+        <div className="flex gap-2">
+          {can('customers.edit') && (
+            <>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setIsConvertOpen(true)}
+              >
+                <RefreshCw className="h-4 w-4 mr-2" /> Convert USD to RMB
               </Button>
-            </DialogTrigger>
-            <DialogContent
-              onInteractOutside={(e) => {
-                // Prevent closing on click outside to avoid accidental data loss
-                e.preventDefault()
-              }}
-              className="sm:max-w-[500px]"
-            >
-              <DialogHeader>
-                <DialogTitle>Add Customer Credit</DialogTitle>
-              </DialogHeader>
-              <CustomerCreditForm
-                customerId={customer.id}
-                onSuccess={() => setIsAddOpen(false)}
-                onCancel={() => setIsAddOpen(false)}
-              />
-            </DialogContent>
-          </Dialog>
-        )}
-      </CardHeader>
-
-      {/* Summary Strip */}
-      <div className="flex border-b bg-muted/20 divide-x">
-        <div className="flex-1 p-3 text-center">
-          <span className="text-xs text-muted-foreground uppercase">
-            Total USD Credits
-          </span>
-          <div className="font-bold text-lg text-green-700">
-            $ {totalUSD.toLocaleString()}
-          </div>
-        </div>
-        <div className="flex-1 p-3 text-center">
-          <span className="text-xs text-muted-foreground uppercase">
-            Total RMB Credits
-          </span>
-          <div className="font-bold text-lg text-blue-700">
-            ¥ {totalRMB.toLocaleString()}
-          </div>
+              <Button size="sm" onClick={() => setIsAddOpen(true)}>
+                <Plus className="h-4 w-4 mr-2" /> Add Deposit
+              </Button>
+            </>
+          )}
         </div>
       </div>
 
-      <CardContent className="p-0">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Date</TableHead>
-              <TableHead>Amount</TableHead>
-              <TableHead>Method</TableHead>
-              <TableHead>Notes</TableHead>
-              <TableHead className="w-[100px] text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {credits.length === 0 ? (
+      <Card>
+        <CardContent className="p-0">
+          <Table>
+            <TableHeader>
               <TableRow>
-                <TableCell
-                  colSpan={5}
-                  className="text-center py-8 text-muted-foreground"
-                >
-                  <div className="flex flex-col items-center gap-2">
-                    <Calendar className="h-8 w-8 opacity-20" />
-                    <p>No unlinked payments recorded.</p>
-                  </div>
-                </TableCell>
+                <TableHead>Date</TableHead>
+                <TableHead>Amount</TableHead>
+                <TableHead>Method</TableHead>
+                <TableHead>Source</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
               </TableRow>
-            ) : (
-              credits.map((credit) => (
-                <TableRow key={credit.id}>
-                  <TableCell>{credit.date}</TableCell>
-                  <TableCell className="font-mono font-medium">
-                    {credit.currency === 'USD' ? '$' : '¥'}{' '}
-                    {credit.amount.toLocaleString()}
+            </TableHeader>
+            <TableBody>
+              {credits.length === 0 ? (
+                <TableRow>
+                  <TableCell
+                    colSpan={5}
+                    className="text-center py-4 text-muted-foreground"
+                  >
+                    No active credits.
                   </TableCell>
-                  <TableCell>{credit.payment_method}</TableCell>
-                  <TableCell className="max-w-[200px] truncate text-muted-foreground text-xs">
-                    {credit.notes}
-                    {credit.attachment_url && (
-                      <a
-                        href={credit.attachment_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="ml-2 inline-flex items-center text-blue-600 hover:underline"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <Paperclip className="h-3 w-3 mr-1" /> Att.
-                      </a>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {canManage && (
-                      <div className="flex justify-end gap-1">
+                </TableRow>
+              ) : (
+                credits.map((c) => (
+                  <TableRow key={c.id}>
+                    <TableCell>{c.date}</TableCell>
+                    <TableCell className="font-medium font-mono text-green-600">
+                      {c.amount.toLocaleString()} {c.currency}
+                    </TableCell>
+                    <TableCell>{c.payment_method}</TableCell>
+                    <TableCell className="text-xs text-muted-foreground">
+                      {c.source_order_id
+                        ? 'Order Overpayment'
+                        : 'Direct Deposit'}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {can('customers.edit') && (
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8"
-                          onClick={() => setEditingCredit(credit)}
-                        >
-                          <Edit className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-8 w-8 text-destructive"
-                          onClick={() => handleDelete(credit.id)}
+                          className="text-destructive"
+                          onClick={() => {
+                            if (confirm('Delete this credit?'))
+                              deleteCredit(c.id)
+                          }}
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
-                      </div>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
-      </CardContent>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
 
-      {/* Edit Dialog */}
-      {canManage && (
-        <Dialog
-          open={!!editingCredit}
-          onOpenChange={(open) => !open && setEditingCredit(null)}
-        >
-          <DialogContent
-            onInteractOutside={(e) => e.preventDefault()}
-            className="sm:max-w-[500px]"
-          >
-            <DialogHeader>
-              <DialogTitle>Edit Customer Credit</DialogTitle>
-            </DialogHeader>
-            {editingCredit && (
-              <CustomerCreditForm
-                customerId={customer.id}
-                creditToEdit={editingCredit}
-                onSuccess={() => setEditingCredit(null)}
-                onCancel={() => setEditingCredit(null)}
+      {/* Add Dialog */}
+      <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Add Credit/Deposit</DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label>Amount</Label>
+              <Input
+                type="number"
+                value={newCredit.amount}
+                onChange={(e) =>
+                  setNewCredit({
+                    ...newCredit,
+                    amount: parseFloat(e.target.value),
+                  })
+                }
               />
-            )}
-          </DialogContent>
-        </Dialog>
-      )}
-    </Card>
+            </div>
+            <div className="grid gap-2">
+              <Label>Currency</Label>
+              <Select
+                value={newCredit.currency}
+                onValueChange={(v: any) =>
+                  setNewCredit({ ...newCredit, currency: v })
+                }
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="USD">USD</SelectItem>
+                  <SelectItem value="RMB">RMB</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid gap-2">
+              <Label>Date</Label>
+              <Input
+                type="date"
+                value={newCredit.date}
+                onChange={(e) =>
+                  setNewCredit({ ...newCredit, date: e.target.value })
+                }
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button onClick={handleAdd}>Save</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Convert Dialog */}
+      <Dialog open={isConvertOpen} onOpenChange={setIsConvertOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Convert USD Credit to RMB</DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label>Amount (USD)</Label>
+              <Input
+                type="number"
+                value={convertForm.amountUSD}
+                onChange={(e) =>
+                  setConvertForm({
+                    ...convertForm,
+                    amountUSD: parseFloat(e.target.value),
+                  })
+                }
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label>Exchange Rate</Label>
+              <Input
+                type="number"
+                value={convertForm.rate}
+                onChange={(e) =>
+                  setConvertForm({
+                    ...convertForm,
+                    rate: parseFloat(e.target.value),
+                  })
+                }
+              />
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Will create a new RMB credit of ¥{' '}
+              {(convertForm.amountUSD * convertForm.rate).toLocaleString()}.
+            </p>
+          </div>
+          <DialogFooter>
+            <Button onClick={handleConvert}>Convert</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
   )
 }

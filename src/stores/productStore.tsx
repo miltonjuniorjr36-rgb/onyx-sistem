@@ -1,59 +1,21 @@
-import React, { createContext, useContext, useState } from 'react'
+import React, { createContext, useContext, useState, useEffect } from 'react'
 import { ProductCategory, ProductFile } from '@/types'
 import { useLogStore } from './logStore'
 import { useUserStore } from './userStore'
-import { calculateDiff } from '@/lib/utils'
-
-const MOCK_CATEGORIES: ProductCategory[] = [
-  { id: '1', name: 'Home' },
-  { id: '2', name: 'Appliances' },
-  { id: '3', name: 'Toys' },
-  { id: '4', name: 'Tools' },
-]
-
-const MOCK_FILES: ProductFile[] = [
-  {
-    id: 'f1',
-    categoryId: '1',
-    name: 'Sofa Catalog 2024',
-    description: 'Winter collection with new fabrics',
-    date: '2024-01-10',
-    url: '#',
-    type: 'application/pdf',
-    size: 2500000,
-  },
-  {
-    id: 'f2',
-    categoryId: '2',
-    name: 'Turbo Blender Manual',
-    description: 'Updated technical manual',
-    date: '2024-02-15',
-    url: '#',
-    type: 'application/pdf',
-    size: 1200000,
-  },
-  {
-    id: 'f3',
-    categoryId: '3',
-    name: 'Price List - Dolls',
-    date: '2024-03-01',
-    url: '#',
-    type: 'image/jpeg',
-    size: 500000,
-  },
-]
+import { productService } from '@/services/productService'
+import { toast } from 'sonner'
 
 interface ProductContextType {
   categories: ProductCategory[]
   files: ProductFile[]
   isLoading: boolean
   error: Error | null
-  addCategory: (name: string) => void
-  updateCategory: (id: string, name: string) => void
-  deleteCategory: (id: string) => void
-  addFile: (file: Omit<ProductFile, 'id'>) => void
-  updateFile: (id: string, data: Partial<ProductFile>) => void
-  deleteFile: (id: string) => void
+  addCategory: (name: string) => Promise<void>
+  updateCategory: (id: string, name: string) => Promise<void>
+  deleteCategory: (id: string) => Promise<void>
+  addFile: (file: Omit<ProductFile, 'id'>) => Promise<void>
+  updateFile: (id: string, data: Partial<ProductFile>) => Promise<void>
+  deleteFile: (id: string) => Promise<void>
 }
 
 const ProductContext = createContext<ProductContextType | undefined>(undefined)
@@ -61,24 +23,42 @@ const ProductContext = createContext<ProductContextType | undefined>(undefined)
 export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [categories, setCategories] =
-    useState<ProductCategory[]>(MOCK_CATEGORIES)
-  const [files, setFiles] = useState<ProductFile[]>(MOCK_FILES)
-  const [isLoading, setIsLoading] = useState(false)
+  const [categories, setCategories] = useState<ProductCategory[]>([])
+  const [files, setFiles] = useState<ProductFile[]>([])
+  const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<Error | null>(null)
 
   const { addLog } = useLogStore()
   const { currentUser } = useUserStore()
 
-  // Simulate loading even for mocks to test UI
-  // Real implementation would fetch from API
+  useEffect(() => {
+    loadData()
+  }, [])
+
+  const loadData = async () => {
+    setIsLoading(true)
+    setError(null)
+    try {
+      const [cats, fileData] = await Promise.all([
+        productService.fetchCategories(),
+        productService.fetchFiles(),
+      ])
+      setCategories(cats)
+      setFiles(fileData)
+    } catch (err: any) {
+      console.error(err)
+      setError(err)
+      toast.error('Failed to load products')
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   const logActivity = (
     action: string,
     targetName: string,
     targetId: string,
     summary: string,
-    changes?: any[],
   ) => {
     if (currentUser) {
       addLog({
@@ -88,73 +68,88 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({
         targetId,
         targetName,
         summary,
-        changes,
       })
     }
   }
 
-  const addCategory = (name: string) => {
-    const newCategory: ProductCategory = {
-      id: Math.random().toString(36).substring(7),
-      name,
-    }
-    setCategories((prev) => [...prev, newCategory])
-    logActivity('Create', name, newCategory.id, `Created category ${name}`)
-  }
-
-  const updateCategory = (id: string, name: string) => {
-    const oldCat = categories.find((c) => c.id === id)
-    setCategories((prev) => prev.map((c) => (c.id === id ? { ...c, name } : c)))
-    if (oldCat) {
-      logActivity('Edit', oldCat.name, id, `Updated category ${oldCat.name}`, [
-        { field: 'name', oldValue: oldCat.name, newValue: name },
-      ])
+  const addCategory = async (name: string) => {
+    try {
+      const newCat = await productService.createCategory(name)
+      setCategories((prev) => [...prev, newCat])
+      logActivity('Create', name, newCat.id, `Created category ${name}`)
+      toast.success('Category created')
+    } catch (err: any) {
+      toast.error('Failed to create category')
     }
   }
 
-  const deleteCategory = (id: string) => {
+  const updateCategory = async (id: string, name: string) => {
+    try {
+      const updated = await productService.updateCategory(id, name)
+      setCategories((prev) => prev.map((c) => (c.id === id ? updated : c)))
+      logActivity('Edit', name, id, `Updated category to ${name}`)
+      toast.success('Category updated')
+    } catch (err: any) {
+      toast.error('Failed to update category')
+    }
+  }
+
+  const deleteCategory = async (id: string) => {
     const cat = categories.find((c) => c.id === id)
-    setCategories((prev) => prev.filter((c) => c.id !== id))
-    setFiles((prev) => prev.filter((f) => f.categoryId !== id))
-    if (cat) {
-      logActivity('Delete', cat.name, id, `Deleted category ${cat.name}`)
+    try {
+      await productService.deleteCategory(id)
+      setCategories((prev) => prev.filter((c) => c.id !== id))
+      setFiles((prev) => prev.filter((f) => f.categoryId !== id))
+      if (cat) {
+        logActivity('Delete', cat.name, id, `Deleted category ${cat.name}`)
+      }
+      toast.success('Category deleted')
+    } catch (err: any) {
+      toast.error('Failed to delete category')
     }
   }
 
-  const addFile = (file: Omit<ProductFile, 'id'>) => {
-    const newFile: ProductFile = {
-      ...file,
-      id: Math.random().toString(36).substring(7),
-    }
-    setFiles((prev) => [newFile, ...prev])
-    logActivity(
-      'Create',
-      newFile.name,
-      newFile.id,
-      `Uploaded file ${newFile.name}`,
-    )
-  }
-
-  const updateFile = (id: string, data: Partial<ProductFile>) => {
-    const oldFile = files.find((f) => f.id === id)
-    setFiles((prev) => prev.map((f) => (f.id === id ? { ...f, ...data } : f)))
-    if (oldFile) {
-      const changes = calculateDiff(oldFile, { ...oldFile, ...data })
+  const addFile = async (file: Omit<ProductFile, 'id'>) => {
+    try {
+      const newFile = await productService.createFile(file)
+      setFiles((prev) => [newFile, ...prev])
       logActivity(
-        'Edit',
-        oldFile.name,
-        id,
-        `Updated file ${oldFile.name}`,
-        changes,
+        'Create',
+        newFile.name,
+        newFile.id,
+        `Uploaded file ${newFile.name}`,
       )
+      toast.success('File uploaded')
+    } catch (err: any) {
+      toast.error('Failed to upload file')
     }
   }
 
-  const deleteFile = (id: string) => {
+  const updateFile = async (id: string, data: Partial<ProductFile>) => {
+    const oldFile = files.find((f) => f.id === id)
+    try {
+      const updated = await productService.updateFile(id, data)
+      setFiles((prev) => prev.map((f) => (f.id === id ? updated : f)))
+      if (oldFile) {
+        logActivity('Edit', oldFile.name, id, `Updated file ${oldFile.name}`)
+      }
+      toast.success('File updated')
+    } catch (err: any) {
+      toast.error('Failed to update file')
+    }
+  }
+
+  const deleteFile = async (id: string) => {
     const file = files.find((f) => f.id === id)
-    setFiles((prev) => prev.filter((f) => f.id !== id))
-    if (file) {
-      logActivity('Delete', file.name, id, `Deleted file ${file.name}`)
+    try {
+      await productService.deleteFile(id)
+      setFiles((prev) => prev.filter((f) => f.id !== id))
+      if (file) {
+        logActivity('Delete', file.name, id, `Deleted file ${file.name}`)
+      }
+      toast.success('File deleted')
+    } catch (err: any) {
+      toast.error('Failed to delete file')
     }
   }
 

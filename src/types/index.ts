@@ -68,6 +68,8 @@ export interface Order {
   invoice_attachment?: InvoiceAttachment
   fob_cost?: number
   fob_currency?: Currency
+  created_at?: string
+  updated_at?: string
 }
 
 export interface Customer {

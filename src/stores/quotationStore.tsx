@@ -1,37 +1,14 @@
-import React, { createContext, useContext, useState } from 'react'
+import React, { createContext, useContext, useState, useEffect } from 'react'
 import { Quotation } from '@/types'
 import { useLogStore } from './logStore'
 import { useUserStore } from './userStore'
-
-const MOCK_QUOTATIONS: Quotation[] = [
-  {
-    id: 'q1',
-    title: 'Spring Collection Proposal',
-    customerId: 'c1',
-    customerName: 'TechGiant Solutions',
-    date: '2024-03-01',
-    notes: 'Initial proposal for the new lineup.',
-    attachmentName: 'proposal_v1.pdf',
-    attachmentUrl: '#',
-    attachmentType: 'application/pdf',
-  },
-  {
-    id: 'q2',
-    title: 'General Price List 2024',
-    customerName: 'General',
-    date: '2024-01-15',
-    notes: 'Standard price list for distribution.',
-    attachmentName: 'pricelist_2024.xlsx',
-    attachmentUrl: '#',
-    attachmentType:
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  },
-]
+import { quotationService } from '@/services/quotationService'
+import { toast } from 'sonner'
 
 interface QuotationContextType {
   quotations: Quotation[]
-  addQuotation: (quotation: Omit<Quotation, 'id'>) => void
-  deleteQuotation: (id: string) => void
+  addQuotation: (quotation: Omit<Quotation, 'id'>) => Promise<void>
+  deleteQuotation: (id: string) => Promise<void>
 }
 
 const QuotationContext = createContext<QuotationContextType | undefined>(
@@ -41,9 +18,22 @@ const QuotationContext = createContext<QuotationContextType | undefined>(
 export const QuotationProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [quotations, setQuotations] = useState<Quotation[]>(MOCK_QUOTATIONS)
+  const [quotations, setQuotations] = useState<Quotation[]>([])
   const { addLog } = useLogStore()
   const { currentUser } = useUserStore()
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const data = await quotationService.fetchQuotations()
+        setQuotations(data)
+      } catch (err) {
+        console.error(err)
+        toast.error('Failed to load quotations')
+      }
+    }
+    load()
+  }, [])
 
   const logActivity = (
     action: string,
@@ -55,7 +45,7 @@ export const QuotationProvider: React.FC<{ children: React.ReactNode }> = ({
       addLog({
         user: currentUser,
         action,
-        module: 'Products', // Quotations part of products usually
+        module: 'Products',
         targetId,
         targetName,
         summary,
@@ -63,30 +53,38 @@ export const QuotationProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }
 
-  const addQuotation = (quotation: Omit<Quotation, 'id'>) => {
-    const newQuotation: Quotation = {
-      ...quotation,
-      id: Math.random().toString(36).substring(7),
+  const addQuotation = async (quotation: Omit<Quotation, 'id'>) => {
+    try {
+      const newQuotation = await quotationService.createQuotation(quotation)
+      setQuotations((prev) => [newQuotation, ...prev])
+      logActivity(
+        'Create',
+        newQuotation.title,
+        newQuotation.id,
+        `Created quotation ${newQuotation.title}`,
+      )
+      toast.success('Quotation created')
+    } catch (err: any) {
+      toast.error('Failed to create quotation')
     }
-    setQuotations((prev) => [newQuotation, ...prev])
-    logActivity(
-      'Create',
-      newQuotation.title,
-      newQuotation.id,
-      `Created quotation ${newQuotation.title}`,
-    )
   }
 
-  const deleteQuotation = (id: string) => {
+  const deleteQuotation = async (id: string) => {
     const quotation = quotations.find((q) => q.id === id)
-    setQuotations((prev) => prev.filter((q) => q.id !== id))
-    if (quotation) {
-      logActivity(
-        'Delete',
-        quotation.title,
-        id,
-        `Deleted quotation ${quotation.title}`,
-      )
+    try {
+      await quotationService.deleteQuotation(id)
+      setQuotations((prev) => prev.filter((q) => q.id !== id))
+      if (quotation) {
+        logActivity(
+          'Delete',
+          quotation.title,
+          id,
+          `Deleted quotation ${quotation.title}`,
+        )
+      }
+      toast.success('Quotation deleted')
+    } catch (err: any) {
+      toast.error('Failed to delete quotation')
     }
   }
 
