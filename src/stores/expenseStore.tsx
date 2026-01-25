@@ -9,6 +9,7 @@ import { calculateDiff } from '@/lib/utils'
 interface ExpenseContextType {
   expenses: CompanyExpense[]
   isLoading: boolean
+  error: Error | null
   addExpense: (
     expense: Omit<CompanyExpense, 'id' | 'created_at' | 'updated_at'>,
   ) => Promise<void>
@@ -23,18 +24,21 @@ export const ExpenseProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [expenses, setExpenses] = useState<CompanyExpense[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<Error | null>(null)
   const { addLog } = useLogStore()
   const { currentUser } = useUserStore()
 
   useEffect(() => {
     const fetchExpenses = async () => {
       setIsLoading(true)
+      setError(null)
       try {
         const data = await expenseService.fetchExpenses()
         setExpenses(data)
-      } catch (error) {
-        console.error('Failed to load expenses', error)
-        toast.error('Failed to load expenses')
+      } catch (err: any) {
+        console.error('Failed to load expenses', err)
+        setError(err)
+        toast.error('Failed to load expenses: ' + err.message)
       } finally {
         setIsLoading(false)
       }
@@ -75,9 +79,9 @@ export const ExpenseProvider: React.FC<{ children: React.ReactNode }> = ({
         `Created expense: ${newExpense.description || newExpense.category} (${newExpense.amount} ${newExpense.currency})`,
       )
       toast.success('Expense created successfully')
-    } catch (error) {
-      console.error(error)
-      toast.error('Failed to create expense')
+    } catch (err: any) {
+      console.error(err)
+      toast.error('Failed to create expense: ' + err.message)
     }
   }
 
@@ -97,9 +101,9 @@ export const ExpenseProvider: React.FC<{ children: React.ReactNode }> = ({
         )
       }
       toast.success('Expense updated successfully')
-    } catch (error) {
-      console.error(error)
-      toast.error('Failed to update expense')
+    } catch (err: any) {
+      console.error(err)
+      toast.error('Failed to update expense: ' + err.message)
     }
   }
 
@@ -117,9 +121,9 @@ export const ExpenseProvider: React.FC<{ children: React.ReactNode }> = ({
         )
       }
       toast.success('Expense deleted successfully')
-    } catch (error) {
-      console.error(error)
-      toast.error('Failed to delete expense')
+    } catch (err: any) {
+      console.error(err)
+      toast.error('Failed to delete expense: ' + err.message)
     }
   }
 
@@ -128,6 +132,7 @@ export const ExpenseProvider: React.FC<{ children: React.ReactNode }> = ({
       value={{
         expenses,
         isLoading,
+        error,
         addExpense,
         updateExpense,
         deleteExpense,

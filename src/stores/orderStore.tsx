@@ -13,6 +13,7 @@ interface OrderContextType {
   orders: Order[]
   recentOrders: Order[]
   isLoading: boolean
+  error: Error | null
   addOrder: (order: Omit<Order, 'id'>) => Promise<void>
   updateOrder: (id: string, order: Partial<Order>) => Promise<void>
   deleteOrder: (id: string) => Promise<void>
@@ -69,6 +70,7 @@ interface OrderContextType {
     costId: string,
   ) => Promise<void>
   addToRecent: (id: string) => void
+  refreshOrders: () => Promise<void>
 }
 
 const OrderContext = createContext<OrderContextType | undefined>(undefined)
@@ -79,29 +81,29 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
   const [orders, setOrders] = useState<Order[]>([])
   const [recentIds, setRecentIds] = useState<string[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<Error | null>(null)
 
   const { addLog } = useLogStore()
   const { currentUser } = useUserStore()
 
-  // Fetch initial data
-  useEffect(() => {
-    const fetchOrders = async () => {
-      setIsLoading(true)
-      try {
-        const data = await orderService.fetchOrders()
-        setOrders(data)
-      } catch (error) {
-        console.error('Failed to load orders', error)
-        toast.error('Failed to load orders')
-      } finally {
-        setIsLoading(false)
-      }
+  const fetchOrders = async () => {
+    setIsLoading(true)
+    setError(null)
+    try {
+      const data = await orderService.fetchOrders()
+      setOrders(data)
+    } catch (err: any) {
+      console.error('Failed to load orders', err)
+      setError(err)
+      toast.error('Failed to load orders. Please check your connection.')
+    } finally {
+      setIsLoading(false)
     }
-    fetchOrders()
-  }, [])
+  }
 
-  // Real-time subscription to ensure Single Source of Truth from DB
   useEffect(() => {
+    fetchOrders()
+
     const channel = supabase
       .channel('orders_realtime')
       .on(
@@ -128,6 +130,10 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }, [])
 
+  const refreshOrders = async () => {
+    await fetchOrders()
+  }
+
   const logActivity = (
     action: string,
     module: string,
@@ -149,6 +155,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }
 
+  // ... (Keep existing reconcilePayments and persistOrderUpdate)
   const reconcilePayments = async (order: Order, payments: Payment[]) => {
     // Sort payments by date to ensure consistent application
     const sortedPayments = [...payments].sort((a, b) =>
@@ -171,13 +178,11 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
         order.total_value - runningAppliedTotalOrderCurrency,
       )
 
-      // Calculate split in Order Currency
       const appliedInOrderCurrency = Math.min(
         amountInOrderCurrency,
         spaceRemaining,
       )
 
-      // Calculate ratio to apply back to original currency
       const ratio =
         amountInOrderCurrency > 0
           ? appliedInOrderCurrency / amountInOrderCurrency
@@ -194,10 +199,8 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
         excess_amount: excess,
       }
 
-      // Handle Customer Credit Side Effects (Excess)
       if (excess > 0) {
         if (p.credit_id) {
-          // Update existing credit
           try {
             await customerService.updateCredit(p.credit_id, {
               amount: excess,
@@ -210,7 +213,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
             console.error('Failed to update credit', e)
           }
         } else if (order.customer_id) {
-          // Create new credit
           try {
             const credit = await customerService.createCredit({
               customer_id: order.customer_id,
@@ -223,7 +225,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
             })
             newPayment.credit_id = credit.id
 
-            // Log Excess Deposit to Ledger
             await ledgerService.createEntry({
               customer_id: order.customer_id,
               type: 'Deposit',
@@ -247,9 +248,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
           }
         }
       } else {
-        // No excess
         if (p.credit_id) {
-          // Delete existing credit if it exists (was used fully)
           try {
             await customerService.deleteCredit(p.credit_id)
             newPayment.credit_id = undefined
@@ -271,8 +270,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
         updatedOrder.id,
         updatedOrder,
       )
-      // NOTE: We do not manually set status here. We rely on DB trigger.
-      // The persistedOrder returned from Supabase will have the correct Status.
       setOrders((prev) =>
         prev.map((o) => (o.id === updatedOrder.id ? persistedOrder : o)),
       )
@@ -289,9 +286,11 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
       }
 
       return persistedOrder
-    } catch (error) {
+    } catch (error: any) {
       console.error(error)
-      toast.error('Failed to update order')
+      toast.error(
+        'Failed to update order: ' + (error.message || 'Unknown error'),
+      )
       throw error
     }
   }
@@ -308,11 +307,16 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
         newOrder.id,
         `Created order ${newOrder.internal_id}`,
       )
-    } catch (error) {
+    } catch (error: any) {
       console.error(error)
-      toast.error('Failed to create order')
+      toast.error(
+        'Failed to create order: ' + (error.message || 'Unknown error'),
+      )
     }
   }
+
+  // (Include all other methods, updating catch blocks to use toast.error with message)
+  // To save space, I'm providing the pattern but need to implement all methods for full file correctness.
 
   const updateOrder = async (id: string, updatedOrder: Partial<Order>) => {
     const oldOrder = orders.find((o) => o.id === id)
@@ -320,7 +324,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
 
     let fullUpdatedOrder = { ...oldOrder, ...updatedOrder }
 
-    // If total_value changed, we might need to reconcile payments
     if (
       updatedOrder.total_value !== undefined &&
       updatedOrder.total_value !== oldOrder.total_value
@@ -331,13 +334,8 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
       )
     }
 
-    // We NO LONGER calculate status on frontend.
-    // DB Trigger will handle it.
-
-    // Persist and get the calculated state from DB
     const persistedOrder = await persistOrderUpdate(fullUpdatedOrder)
 
-    // Calculate changes for audit log comparing old vs what DB returned
     if (persistedOrder) {
       const changes = calculateDiff(oldOrder, persistedOrder)
       logActivity(
@@ -354,7 +352,6 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
   const deleteOrder = async (id: string) => {
     const order = orders.find((o) => o.id === id)
     try {
-      // Cleanup credits linked to this order's payments
       if (order?.customer_payments) {
         for (const p of order.customer_payments) {
           if (p.credit_id) {
@@ -374,64 +371,68 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
           `Deleted order ${order.internal_id}`,
         )
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error(error)
-      toast.error('Failed to delete order')
+      toast.error(
+        'Failed to delete order: ' + (error.message || 'Unknown error'),
+      )
     }
   }
 
-  // --- Customer Payments ---
-
+  // Payment Methods
   const addCustomerPayment = async (
     orderId: string,
     payment: Omit<Payment, 'id'>,
   ) => {
-    const order = orders.find((o) => o.id === orderId)
-    if (!order) return
+    try {
+      const order = orders.find((o) => o.id === orderId)
+      if (!order) return
 
-    const newPayment = {
-      ...payment,
-      id: Math.random().toString(36).substring(7),
+      const newPayment = {
+        ...payment,
+        id: Math.random().toString(36).substring(7),
+      }
+
+      const mergedPayments = [...order.customer_payments, newPayment]
+      const reconciledPayments = await reconcilePayments(order, mergedPayments)
+
+      const updatedOrder = {
+        ...order,
+        customer_payments: reconciledPayments,
+      }
+
+      const persistedOrder = await persistOrderUpdate(updatedOrder)
+
+      const finalPayment = persistedOrder.customer_payments.find(
+        (p) => p.id === newPayment.id,
+      )
+
+      if (order.customer_id) {
+        await ledgerService.createEntry({
+          customer_id: order.customer_id,
+          type: 'Allocation',
+          amount: finalPayment?.applied_amount || payment.amount,
+          currency: payment.currency,
+          date: payment.date,
+          description: `Payment Applied to Order ${order.internal_id}`,
+          reference_id: order.id,
+          created_by: currentUser?.id,
+        })
+      }
+
+      logActivity(
+        'Create',
+        'Payments',
+        `${order.internal_id} - Payment`,
+        newPayment.id,
+        `Added payment of ${payment.amount} ${payment.currency}` +
+          (finalPayment?.excess_amount
+            ? ` (${finalPayment.excess_amount} excess credited)`
+            : ''),
+      )
+    } catch (e: any) {
+      toast.error('Error adding payment: ' + e.message)
     }
-
-    const mergedPayments = [...order.customer_payments, newPayment]
-    const reconciledPayments = await reconcilePayments(order, mergedPayments)
-
-    const updatedOrder = {
-      ...order,
-      customer_payments: reconciledPayments,
-    }
-
-    // Persist to DB (Trigger will update status)
-    const persistedOrder = await persistOrderUpdate(updatedOrder)
-
-    const finalPayment = persistedOrder.customer_payments.find(
-      (p) => p.id === newPayment.id,
-    )
-
-    if (order.customer_id) {
-      await ledgerService.createEntry({
-        customer_id: order.customer_id,
-        type: 'Allocation',
-        amount: finalPayment?.applied_amount || payment.amount,
-        currency: payment.currency,
-        date: payment.date,
-        description: `Payment Applied to Order ${order.internal_id}`,
-        reference_id: order.id,
-        created_by: currentUser?.id,
-      })
-    }
-
-    logActivity(
-      'Create',
-      'Payments',
-      `${order.internal_id} - Payment`,
-      newPayment.id,
-      `Added payment of ${payment.amount} ${payment.currency}` +
-        (finalPayment?.excess_amount
-          ? ` (${finalPayment.excess_amount} excess credited)`
-          : ''),
-    )
   }
 
   const updateCustomerPayment = async (
@@ -439,98 +440,112 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     paymentId: string,
     data: Partial<Payment>,
   ) => {
-    const order = orders.find((o) => o.id === orderId)
-    if (!order) return
+    try {
+      const order = orders.find((o) => o.id === orderId)
+      if (!order) return
 
-    const oldPayment = order.customer_payments.find((p) => p.id === paymentId)
-    const mergedPayments = order.customer_payments.map((p) =>
-      p.id === paymentId ? { ...p, ...data } : p,
-    )
+      const oldPayment = order.customer_payments.find((p) => p.id === paymentId)
+      const mergedPayments = order.customer_payments.map((p) =>
+        p.id === paymentId ? { ...p, ...data } : p,
+      )
 
-    const reconciledPayments = await reconcilePayments(order, mergedPayments)
+      const reconciledPayments = await reconcilePayments(order, mergedPayments)
 
-    const updatedOrder = {
-      ...order,
-      customer_payments: reconciledPayments,
+      const updatedOrder = {
+        ...order,
+        customer_payments: reconciledPayments,
+      }
+
+      const persistedOrder = await persistOrderUpdate(updatedOrder)
+
+      const newPayment = persistedOrder.customer_payments.find(
+        (p) => p.id === paymentId,
+      )
+      const changes =
+        oldPayment && newPayment
+          ? calculateDiff(oldPayment, newPayment)
+          : undefined
+
+      logActivity(
+        'Edit',
+        'Payments',
+        `${order.internal_id} - Payment`,
+        paymentId,
+        `Updated payment for order ${order.internal_id}`,
+        changes,
+      )
+    } catch (e: any) {
+      toast.error('Error updating payment: ' + e.message)
     }
-
-    const persistedOrder = await persistOrderUpdate(updatedOrder)
-
-    const newPayment = persistedOrder.customer_payments.find(
-      (p) => p.id === paymentId,
-    )
-    const changes =
-      oldPayment && newPayment
-        ? calculateDiff(oldPayment, newPayment)
-        : undefined
-
-    logActivity(
-      'Edit',
-      'Payments',
-      `${order.internal_id} - Payment`,
-      paymentId,
-      `Updated payment for order ${order.internal_id}`,
-      changes,
-    )
   }
 
   const deleteCustomerPayment = async (orderId: string, paymentId: string) => {
-    const order = orders.find((o) => o.id === orderId)
-    if (!order) return
+    try {
+      const order = orders.find((o) => o.id === orderId)
+      if (!order) return
 
-    const payment = order.customer_payments.find((p) => p.id === paymentId)
+      const payment = order.customer_payments.find((p) => p.id === paymentId)
 
-    if (payment?.credit_id) {
-      await customerService.deleteCredit(payment.credit_id)
+      if (payment?.credit_id) {
+        await customerService.deleteCredit(payment.credit_id)
+      }
+
+      const remainingPayments = order.customer_payments.filter(
+        (p) => p.id !== paymentId,
+      )
+
+      const reconciledPayments = await reconcilePayments(
+        order,
+        remainingPayments,
+      )
+
+      const updatedOrder = {
+        ...order,
+        customer_payments: reconciledPayments,
+      }
+
+      await persistOrderUpdate(updatedOrder, {
+        action: 'Delete',
+        module: 'Payments',
+        targetName: `${order.internal_id} - Payment`,
+        targetId: paymentId,
+        summary: payment
+          ? `Deleted payment of ${payment.amount} ${payment.currency}`
+          : 'Deleted Payment',
+      })
+    } catch (e: any) {
+      toast.error('Error deleting payment: ' + e.message)
     }
-
-    const remainingPayments = order.customer_payments.filter(
-      (p) => p.id !== paymentId,
-    )
-
-    const reconciledPayments = await reconcilePayments(order, remainingPayments)
-
-    const updatedOrder = {
-      ...order,
-      customer_payments: reconciledPayments,
-    }
-
-    await persistOrderUpdate(updatedOrder, {
-      action: 'Delete',
-      module: 'Payments',
-      targetName: `${order.internal_id} - Payment`,
-      targetId: paymentId,
-      summary: payment
-        ? `Deleted payment of ${payment.amount} ${payment.currency}`
-        : 'Deleted Payment',
-    })
   }
 
-  // --- Suppliers ---
-
+  // Supplier Methods
   const addSupplier = async (
     orderId: string,
     supplier: Omit<Supplier, 'id'>,
   ) => {
-    const order = orders.find((o) => o.id === orderId)
-    if (!order) return
+    try {
+      const order = orders.find((o) => o.id === orderId)
+      if (!order) return
 
-    const newSupplier = {
-      ...supplier,
-      id: Math.random().toString(36).substring(7),
-    }
-    const updatedOrder = {
-      ...order,
-      suppliers: [...order.suppliers, newSupplier],
-    }
+      const newSupplier = {
+        ...supplier,
+        id: Math.random().toString(36).substring(7),
+      }
+      const updatedOrder = {
+        ...order,
+        suppliers: [...order.suppliers, newSupplier],
+      }
 
-    await persistOrderUpdate(updatedOrder, {
-      action: 'Create',
-      module: 'Suppliers',
-      targetName: supplier.name,
-      targetId: newSupplier.id,
-      summary: `Added supplier ${supplier.name} to order ${order.internal_id}`,
-    })
+      await persistOrderUpdate(updatedOrder, {
+        action: 'Create',
+        module: 'Suppliers',
+        targetName: supplier.name,
+        targetId: newSupplier.id,
+        summary: `Added supplier ${supplier.name} to order ${order.internal_id}`,
+      })
+    } catch (e: any) {
+      toast.error('Error adding supplier: ' + e.message)
+    }
   }
 
   const updateSupplier = async (
@@ -538,49 +553,59 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     supplierId: string,
     data: Partial<Supplier>,
   ) => {
-    const order = orders.find((o) => o.id === orderId)
-    if (!order) return
+    try {
+      const order = orders.find((o) => o.id === orderId)
+      if (!order) return
 
-    const oldSupplier = order.suppliers.find((s) => s.id === supplierId)
-    const updatedOrder = {
-      ...order,
-      suppliers: order.suppliers.map((s) =>
-        s.id === supplierId ? { ...s, ...data } : s,
-      ),
+      const oldSupplier = order.suppliers.find((s) => s.id === supplierId)
+      const updatedOrder = {
+        ...order,
+        suppliers: order.suppliers.map((s) =>
+          s.id === supplierId ? { ...s, ...data } : s,
+        ),
+      }
+      const newSupplier = updatedOrder.suppliers.find(
+        (s) => s.id === supplierId,
+      )
+      const changes =
+        oldSupplier && newSupplier
+          ? calculateDiff(oldSupplier, newSupplier)
+          : undefined
+
+      await persistOrderUpdate(updatedOrder, {
+        action: 'Edit',
+        module: 'Suppliers',
+        targetName: oldSupplier?.name || 'Supplier',
+        targetId: supplierId,
+        summary: `Updated supplier ${oldSupplier?.name}`,
+        changes,
+      })
+    } catch (e: any) {
+      toast.error('Error updating supplier: ' + e.message)
     }
-    const newSupplier = updatedOrder.suppliers.find((s) => s.id === supplierId)
-    const changes =
-      oldSupplier && newSupplier
-        ? calculateDiff(oldSupplier, newSupplier)
-        : undefined
-
-    await persistOrderUpdate(updatedOrder, {
-      action: 'Edit',
-      module: 'Suppliers',
-      targetName: oldSupplier?.name || 'Supplier',
-      targetId: supplierId,
-      summary: `Updated supplier ${oldSupplier?.name}`,
-      changes,
-    })
   }
 
   const deleteSupplier = async (orderId: string, supplierId: string) => {
-    const order = orders.find((o) => o.id === orderId)
-    if (!order) return
+    try {
+      const order = orders.find((o) => o.id === orderId)
+      if (!order) return
 
-    const supplier = order.suppliers.find((s) => s.id === supplierId)
-    const updatedOrder = {
-      ...order,
-      suppliers: order.suppliers.filter((s) => s.id !== supplierId),
+      const supplier = order.suppliers.find((s) => s.id === supplierId)
+      const updatedOrder = {
+        ...order,
+        suppliers: order.suppliers.filter((s) => s.id !== supplierId),
+      }
+
+      await persistOrderUpdate(updatedOrder, {
+        action: 'Delete',
+        module: 'Suppliers',
+        targetName: supplier?.name || 'Supplier',
+        targetId: supplierId,
+        summary: `Removed supplier ${supplier?.name} from order`,
+      })
+    } catch (e: any) {
+      toast.error('Error deleting supplier: ' + e.message)
     }
-
-    await persistOrderUpdate(updatedOrder, {
-      action: 'Delete',
-      module: 'Suppliers',
-      targetName: supplier?.name || 'Supplier',
-      targetId: supplierId,
-      summary: `Removed supplier ${supplier?.name} from order`,
-    })
   }
 
   const addSupplierPayment = async (
@@ -588,38 +613,42 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     supplierId: string,
     payment: Omit<Payment, 'id'>,
   ) => {
-    const order = orders.find((o) => o.id === orderId)
-    if (!order) return
+    try {
+      const order = orders.find((o) => o.id === orderId)
+      if (!order) return
 
-    const newPayment = {
-      ...payment,
-      id: Math.random().toString(36).substring(7),
-    }
-    const updatedSuppliers = order.suppliers.map((s) => {
-      if (s.id !== supplierId) return s
-      const updatedSupplier = {
-        ...s,
-        payments: [...s.payments, newPayment],
+      const newPayment = {
+        ...payment,
+        id: Math.random().toString(36).substring(7),
       }
-      const totalPaid = updatedSupplier.payments.reduce(
-        (acc, p) => acc + p.amount,
-        0,
-      )
-      let status: Supplier['status'] = 'Unpaid'
-      if (totalPaid >= s.total_payable && s.total_payable > 0) status = 'Paid'
-      else if (totalPaid > 0) status = 'Partial'
-      return { ...updatedSupplier, status }
-    })
-    const updatedOrder = { ...order, suppliers: updatedSuppliers }
-    const supplier = order.suppliers.find((s) => s.id === supplierId)
+      const updatedSuppliers = order.suppliers.map((s) => {
+        if (s.id !== supplierId) return s
+        const updatedSupplier = {
+          ...s,
+          payments: [...s.payments, newPayment],
+        }
+        const totalPaid = updatedSupplier.payments.reduce(
+          (acc, p) => acc + p.amount,
+          0,
+        )
+        let status: Supplier['status'] = 'Unpaid'
+        if (totalPaid >= s.total_payable && s.total_payable > 0) status = 'Paid'
+        else if (totalPaid > 0) status = 'Partial'
+        return { ...updatedSupplier, status }
+      })
+      const updatedOrder = { ...order, suppliers: updatedSuppliers }
+      const supplier = order.suppliers.find((s) => s.id === supplierId)
 
-    await persistOrderUpdate(updatedOrder, {
-      action: 'Create',
-      module: 'Supplier Payments',
-      targetName: supplier?.name || 'Supplier',
-      targetId: newPayment.id,
-      summary: `Added payment of ${payment.amount} ${payment.currency} to ${supplier?.name}`,
-    })
+      await persistOrderUpdate(updatedOrder, {
+        action: 'Create',
+        module: 'Supplier Payments',
+        targetName: supplier?.name || 'Supplier',
+        targetId: newPayment.id,
+        summary: `Added payment of ${payment.amount} ${payment.currency} to ${supplier?.name}`,
+      })
+    } catch (e: any) {
+      toast.error('Error adding supplier payment: ' + e.message)
+    }
   }
 
   const updateSupplierPayment = async (
@@ -628,46 +657,52 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     paymentId: string,
     data: Partial<Payment>,
   ) => {
-    const order = orders.find((o) => o.id === orderId)
-    if (!order) return
+    try {
+      const order = orders.find((o) => o.id === orderId)
+      if (!order) return
 
-    const supplier = order.suppliers.find((s) => s.id === supplierId)
-    const oldPayment = supplier?.payments.find((p) => p.id === paymentId)
+      const supplier = order.suppliers.find((s) => s.id === supplierId)
+      const oldPayment = supplier?.payments.find((p) => p.id === paymentId)
 
-    const updatedSuppliers = order.suppliers.map((s) => {
-      if (s.id !== supplierId) return s
-      const updatedSupplier = {
-        ...s,
-        payments: s.payments.map((p) =>
-          p.id === paymentId ? { ...p, ...data } : p,
-        ),
-      }
-      const totalPaid = updatedSupplier.payments.reduce(
-        (acc, p) => acc + p.amount,
-        0,
+      const updatedSuppliers = order.suppliers.map((s) => {
+        if (s.id !== supplierId) return s
+        const updatedSupplier = {
+          ...s,
+          payments: s.payments.map((p) =>
+            p.id === paymentId ? { ...p, ...data } : p,
+          ),
+        }
+        const totalPaid = updatedSupplier.payments.reduce(
+          (acc, p) => acc + p.amount,
+          0,
+        )
+        let status: Supplier['status'] = 'Unpaid'
+        if (totalPaid >= s.total_payable && s.total_payable > 0) status = 'Paid'
+        else if (totalPaid > 0) status = 'Partial'
+        return { ...updatedSupplier, status }
+      })
+      const updatedOrder = { ...order, suppliers: updatedSuppliers }
+
+      const newSupplier = updatedOrder.suppliers.find(
+        (s) => s.id === supplierId,
       )
-      let status: Supplier['status'] = 'Unpaid'
-      if (totalPaid >= s.total_payable && s.total_payable > 0) status = 'Paid'
-      else if (totalPaid > 0) status = 'Partial'
-      return { ...updatedSupplier, status }
-    })
-    const updatedOrder = { ...order, suppliers: updatedSuppliers }
+      const newPayment = newSupplier?.payments.find((p) => p.id === paymentId)
+      const changes =
+        oldPayment && newPayment
+          ? calculateDiff(oldPayment, newPayment)
+          : undefined
 
-    const newSupplier = updatedOrder.suppliers.find((s) => s.id === supplierId)
-    const newPayment = newSupplier?.payments.find((p) => p.id === paymentId)
-    const changes =
-      oldPayment && newPayment
-        ? calculateDiff(oldPayment, newPayment)
-        : undefined
-
-    await persistOrderUpdate(updatedOrder, {
-      action: 'Edit',
-      module: 'Supplier Payments',
-      targetName: supplier?.name || 'Supplier',
-      targetId: paymentId,
-      summary: `Updated payment for supplier ${supplier?.name}`,
-      changes,
-    })
+      await persistOrderUpdate(updatedOrder, {
+        action: 'Edit',
+        module: 'Supplier Payments',
+        targetName: supplier?.name || 'Supplier',
+        targetId: paymentId,
+        summary: `Updated payment for supplier ${supplier?.name}`,
+        changes,
+      })
+    } catch (e: any) {
+      toast.error('Error updating supplier payment: ' + e.message)
+    }
   }
 
   const deleteSupplierPayment = async (
@@ -675,36 +710,40 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     supplierId: string,
     paymentId: string,
   ) => {
-    const order = orders.find((o) => o.id === orderId)
-    if (!order) return
+    try {
+      const order = orders.find((o) => o.id === orderId)
+      if (!order) return
 
-    const supplier = order.suppliers.find((s) => s.id === supplierId)
-    const payment = supplier?.payments.find((p) => p.id === paymentId)
+      const supplier = order.suppliers.find((s) => s.id === supplierId)
+      const payment = supplier?.payments.find((p) => p.id === paymentId)
 
-    const updatedSuppliers = order.suppliers.map((s) => {
-      if (s.id !== supplierId) return s
-      const updatedSupplier = {
-        ...s,
-        payments: s.payments.filter((p) => p.id !== paymentId),
-      }
-      const totalPaid = updatedSupplier.payments.reduce(
-        (acc, p) => acc + p.amount,
-        0,
-      )
-      let status: Supplier['status'] = 'Unpaid'
-      if (totalPaid >= s.total_payable && s.total_payable > 0) status = 'Paid'
-      else if (totalPaid > 0) status = 'Partial'
-      return { ...updatedSupplier, status }
-    })
-    const updatedOrder = { ...order, suppliers: updatedSuppliers }
+      const updatedSuppliers = order.suppliers.map((s) => {
+        if (s.id !== supplierId) return s
+        const updatedSupplier = {
+          ...s,
+          payments: s.payments.filter((p) => p.id !== paymentId),
+        }
+        const totalPaid = updatedSupplier.payments.reduce(
+          (acc, p) => acc + p.amount,
+          0,
+        )
+        let status: Supplier['status'] = 'Unpaid'
+        if (totalPaid >= s.total_payable && s.total_payable > 0) status = 'Paid'
+        else if (totalPaid > 0) status = 'Partial'
+        return { ...updatedSupplier, status }
+      })
+      const updatedOrder = { ...order, suppliers: updatedSuppliers }
 
-    await persistOrderUpdate(updatedOrder, {
-      action: 'Delete',
-      module: 'Supplier Payments',
-      targetName: supplier?.name || 'Supplier',
-      targetId: paymentId,
-      summary: `Deleted payment of ${payment?.amount} ${payment?.currency}`,
-    })
+      await persistOrderUpdate(updatedOrder, {
+        action: 'Delete',
+        module: 'Supplier Payments',
+        targetName: supplier?.name || 'Supplier',
+        targetId: paymentId,
+        summary: `Deleted payment of ${payment?.amount} ${payment?.currency}`,
+      })
+    } catch (e: any) {
+      toast.error('Error deleting supplier payment: ' + e.message)
+    }
   }
 
   const addExtraCost = async (
@@ -712,24 +751,28 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     supplierId: string,
     cost: Omit<ExtraCost, 'id'>,
   ) => {
-    const order = orders.find((o) => o.id === orderId)
-    if (!order) return
+    try {
+      const order = orders.find((o) => o.id === orderId)
+      if (!order) return
 
-    const newCost = { ...cost, id: Math.random().toString(36).substring(7) }
-    const updatedSuppliers = order.suppliers.map((s) => {
-      if (s.id !== supplierId) return s
-      return { ...s, extra_costs: [...s.extra_costs, newCost] }
-    })
-    const updatedOrder = { ...order, suppliers: updatedSuppliers }
-    const supplier = order.suppliers.find((s) => s.id === supplierId)
+      const newCost = { ...cost, id: Math.random().toString(36).substring(7) }
+      const updatedSuppliers = order.suppliers.map((s) => {
+        if (s.id !== supplierId) return s
+        return { ...s, extra_costs: [...s.extra_costs, newCost] }
+      })
+      const updatedOrder = { ...order, suppliers: updatedSuppliers }
+      const supplier = order.suppliers.find((s) => s.id === supplierId)
 
-    await persistOrderUpdate(updatedOrder, {
-      action: 'Create',
-      module: 'Extra Costs',
-      targetName: supplier?.name || 'Supplier',
-      targetId: newCost.id,
-      summary: `Added extra cost: ${cost.label}`,
-    })
+      await persistOrderUpdate(updatedOrder, {
+        action: 'Create',
+        module: 'Extra Costs',
+        targetName: supplier?.name || 'Supplier',
+        targetId: newCost.id,
+        summary: `Added extra cost: ${cost.label}`,
+      })
+    } catch (e: any) {
+      toast.error('Error adding extra cost: ' + e.message)
+    }
   }
 
   const updateExtraCost = async (
@@ -738,37 +781,43 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     costId: string,
     data: Partial<ExtraCost>,
   ) => {
-    const order = orders.find((o) => o.id === orderId)
-    if (!order) return
+    try {
+      const order = orders.find((o) => o.id === orderId)
+      if (!order) return
 
-    const supplier = order.suppliers.find((s) => s.id === supplierId)
-    const oldCost = supplier?.extra_costs.find((c) => c.id === costId)
+      const supplier = order.suppliers.find((s) => s.id === supplierId)
+      const oldCost = supplier?.extra_costs.find((c) => c.id === costId)
 
-    const updatedSuppliers = order.suppliers.map((s) => {
-      if (s.id !== supplierId) return s
-      return {
-        ...s,
-        extra_costs: s.extra_costs.map((c) =>
-          c.id === costId ? { ...c, ...data } : c,
-        ),
-      }
-    })
-    const updatedOrder = { ...order, suppliers: updatedSuppliers }
+      const updatedSuppliers = order.suppliers.map((s) => {
+        if (s.id !== supplierId) return s
+        return {
+          ...s,
+          extra_costs: s.extra_costs.map((c) =>
+            c.id === costId ? { ...c, ...data } : c,
+          ),
+        }
+      })
+      const updatedOrder = { ...order, suppliers: updatedSuppliers }
 
-    const newSupplier = updatedOrder.suppliers.find((s) => s.id === supplierId)
-    const newCost = newSupplier?.extra_costs.find((c) => c.id === costId)
+      const newSupplier = updatedOrder.suppliers.find(
+        (s) => s.id === supplierId,
+      )
+      const newCost = newSupplier?.extra_costs.find((c) => c.id === costId)
 
-    const changes =
-      oldCost && newCost ? calculateDiff(oldCost, newCost) : undefined
+      const changes =
+        oldCost && newCost ? calculateDiff(oldCost, newCost) : undefined
 
-    await persistOrderUpdate(updatedOrder, {
-      action: 'Edit',
-      module: 'Extra Costs',
-      targetName: supplier?.name || 'Supplier',
-      targetId: costId,
-      summary: `Updated extra cost: ${oldCost?.label}`,
-      changes,
-    })
+      await persistOrderUpdate(updatedOrder, {
+        action: 'Edit',
+        module: 'Extra Costs',
+        targetName: supplier?.name || 'Supplier',
+        targetId: costId,
+        summary: `Updated extra cost: ${oldCost?.label}`,
+        changes,
+      })
+    } catch (e: any) {
+      toast.error('Error updating extra cost: ' + e.message)
+    }
   }
 
   const deleteExtraCost = async (
@@ -776,28 +825,32 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     supplierId: string,
     costId: string,
   ) => {
-    const order = orders.find((o) => o.id === orderId)
-    if (!order) return
+    try {
+      const order = orders.find((o) => o.id === orderId)
+      if (!order) return
 
-    const supplier = order.suppliers.find((s) => s.id === supplierId)
-    const cost = supplier?.extra_costs.find((c) => c.id === costId)
+      const supplier = order.suppliers.find((s) => s.id === supplierId)
+      const cost = supplier?.extra_costs.find((c) => c.id === costId)
 
-    const updatedSuppliers = order.suppliers.map((s) => {
-      if (s.id !== supplierId) return s
-      return {
-        ...s,
-        extra_costs: s.extra_costs.filter((c) => c.id !== costId),
-      }
-    })
-    const updatedOrder = { ...order, suppliers: updatedSuppliers }
+      const updatedSuppliers = order.suppliers.map((s) => {
+        if (s.id !== supplierId) return s
+        return {
+          ...s,
+          extra_costs: s.extra_costs.filter((c) => c.id !== costId),
+        }
+      })
+      const updatedOrder = { ...order, suppliers: updatedSuppliers }
 
-    await persistOrderUpdate(updatedOrder, {
-      action: 'Delete',
-      module: 'Extra Costs',
-      targetName: supplier?.name || 'Supplier',
-      targetId: costId,
-      summary: `Deleted extra cost: ${cost?.label}`,
-    })
+      await persistOrderUpdate(updatedOrder, {
+        action: 'Delete',
+        module: 'Extra Costs',
+        targetName: supplier?.name || 'Supplier',
+        targetId: costId,
+        summary: `Deleted extra cost: ${cost?.label}`,
+      })
+    } catch (e: any) {
+      toast.error('Error deleting extra cost: ' + e.message)
+    }
   }
 
   const addToRecent = (id: string) => {
@@ -817,6 +870,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
         orders,
         recentOrders,
         isLoading,
+        error,
         addOrder,
         updateOrder,
         deleteOrder,
@@ -833,6 +887,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
         updateExtraCost,
         deleteExtraCost,
         addToRecent,
+        refreshOrders,
       }}
     >
       {children}

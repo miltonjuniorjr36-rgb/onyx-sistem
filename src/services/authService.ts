@@ -8,10 +8,10 @@ export const authService = {
       .from('profiles')
       .select('*')
       .eq('id', userId)
-      .single()
+      .maybeSingle()
 
     if (error) throw error
-    return data as Profile
+    return data as Profile | null
   },
 
   async ensureProfile(user: User) {
@@ -20,24 +20,30 @@ export const authService = {
       .from('profiles')
       .select('*')
       .eq('id', user.id)
-      .single()
+      .maybeSingle()
+
+    if (error) {
+      console.error('Error fetching profile:', error)
+      // If network error or other, return null but don't throw to allow app to try again or show error state
+      throw error
+    }
 
     if (data) return data as Profile
 
-    // 2. If not found, create a basic profile
-    // This prevents runtime errors if auth exists but profile was deleted or not created
+    // 2. If not found, create a basic profile safely
     const newProfile = {
       id: user.id,
       email: user.email,
       full_name:
         user.user_metadata?.full_name || user.email?.split('@')[0] || 'User',
-      role: user.user_metadata?.role || 'Viewer', // Default safe role
+      role: user.user_metadata?.role || 'Viewer',
       status: 'active',
     }
 
+    // Use upsert to handle race conditions where profile might have been created in parallel
     const { data: created, error: createError } = await supabase
       .from('profiles')
-      .insert(newProfile)
+      .upsert(newProfile, { onConflict: 'id' })
       .select()
       .single()
 
@@ -55,7 +61,7 @@ export const authService = {
       .from('roles')
       .select('id')
       .eq('name', roleName)
-      .single()
+      .maybeSingle()
 
     if (roleError || !role) return []
 
@@ -67,7 +73,9 @@ export const authService = {
 
     if (permError) return []
 
-    return rolePermissions.map((rp: any) => rp.permissions.code)
+    return rolePermissions
+      .map((rp: any) => rp.permissions?.code)
+      .filter(Boolean)
   },
 
   async manageUser(

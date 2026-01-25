@@ -34257,12 +34257,16 @@ const useLogStore = () => {
 };
 const authService = {
 	async getProfile(userId) {
-		const { data, error } = await supabase.from("profiles").select("*").eq("id", userId).single();
+		const { data, error } = await supabase.from("profiles").select("*").eq("id", userId).maybeSingle();
 		if (error) throw error;
 		return data;
 	},
 	async ensureProfile(user) {
-		const { data, error } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+		const { data, error } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
+		if (error) {
+			console.error("Error fetching profile:", error);
+			throw error;
+		}
 		if (data) return data;
 		const newProfile = {
 			id: user.id,
@@ -34271,7 +34275,7 @@ const authService = {
 			role: user.user_metadata?.role || "Viewer",
 			status: "active"
 		};
-		const { data: created, error: createError } = await supabase.from("profiles").insert(newProfile).select().single();
+		const { data: created, error: createError } = await supabase.from("profiles").upsert(newProfile, { onConflict: "id" }).select().single();
 		if (createError) {
 			console.error("Failed to auto-create profile:", createError);
 			throw createError;
@@ -34279,11 +34283,11 @@ const authService = {
 		return created;
 	},
 	async getPermissions(roleName) {
-		const { data: role, error: roleError } = await supabase.from("roles").select("id").eq("name", roleName).single();
+		const { data: role, error: roleError } = await supabase.from("roles").select("id").eq("name", roleName).maybeSingle();
 		if (roleError || !role) return [];
 		const { data: rolePermissions, error: permError } = await supabase.from("role_permissions").select("permission_id, permissions(code)").eq("role_id", role.id);
 		if (permError) return [];
-		return rolePermissions.map((rp) => rp.permissions.code);
+		return rolePermissions.map((rp) => rp.permissions?.code).filter(Boolean);
 	},
 	async manageUser(action, userData, userId) {
 		const { data, error } = await supabase.functions.invoke("manage-users", { body: {
@@ -34308,9 +34312,11 @@ const AuthProvider = ({ children }) => {
 	const [profile, setProfile] = (0, import_react.useState)(null);
 	const [permissions, setPermissions] = (0, import_react.useState)([]);
 	const [isLoading, setIsLoading] = (0, import_react.useState)(true);
+	const [error, setError] = (0, import_react.useState)(null);
 	const mountedRef = (0, import_react.useRef)(true);
-	const fetchProfileAndPermissions = async (currentUser) => {
+	const fetchProfileAndPermissions = (0, import_react.useCallback)(async (currentUser) => {
 		try {
+			setError(null);
 			const userProfile = await authService.ensureProfile(currentUser);
 			if (mountedRef.current) {
 				if (userProfile) {
@@ -34326,11 +34332,11 @@ const AuthProvider = ({ children }) => {
 					}
 				}
 			}
-		} catch (error) {
-			console.error("Error fetching profile:", error);
-			toast.error("Failed to load user profile. Please try logging in again.");
+		} catch (err) {
+			console.error("Error fetching profile:", err);
+			if (mountedRef.current) setError(err);
 		}
-	};
+	}, []);
 	(0, import_react.useEffect)(() => {
 		mountedRef.current = true;
 		const initializeAuth = async () => {
@@ -34341,8 +34347,9 @@ const AuthProvider = ({ children }) => {
 					setUser(initialSession?.user ?? null);
 					if (initialSession?.user) await fetchProfileAndPermissions(initialSession.user);
 				}
-			} catch (error) {
-				console.error("Auth initialization error:", error);
+			} catch (err) {
+				console.error("Auth initialization error:", err);
+				if (mountedRef.current) setError(err);
 			} finally {
 				if (mountedRef.current) setIsLoading(false);
 			}
@@ -34360,6 +34367,7 @@ const AuthProvider = ({ children }) => {
 				setProfile(null);
 				setPermissions([]);
 				setIsLoading(false);
+				setError(null);
 			} else if (event === "TOKEN_REFRESHED" && currentSession?.user) {
 				if (!profile) await fetchProfileAndPermissions(currentSession.user);
 			}
@@ -34368,43 +34376,42 @@ const AuthProvider = ({ children }) => {
 			mountedRef.current = false;
 			subscription.unsubscribe();
 		};
-	}, []);
-	const can = (permission) => {
-		if (profile?.role === "Admin") return true;
-		return permissions.includes(permission);
-	};
-	const signOut = async () => {
-		try {
-			setIsLoading(true);
-			await supabase.auth.signOut();
-		} catch (error) {
-			console.error("Error signing out:", error);
-		} finally {
-			if (mountedRef.current) {
-				setProfile(null);
-				setPermissions([]);
-				setUser(null);
-				setSession(null);
-				setIsLoading(false);
-			}
-		}
-	};
-	const refreshProfile = async () => {
-		if (user) {
-			setIsLoading(true);
-			await fetchProfileAndPermissions(user);
-			if (mountedRef.current) setIsLoading(false);
-		}
-	};
+	}, [fetchProfileAndPermissions, profile]);
 	const value = {
 		user,
 		session,
 		profile,
 		isLoading,
+		error,
 		permissions,
-		can,
-		signOut,
-		refreshProfile
+		can: (0, import_react.useCallback)((permission) => {
+			if (profile?.role === "Admin") return true;
+			return permissions.includes(permission);
+		}, [profile, permissions]),
+		signOut: (0, import_react.useCallback)(async () => {
+			try {
+				setIsLoading(true);
+				await supabase.auth.signOut();
+			} catch (err) {
+				console.error("Error signing out:", err);
+			} finally {
+				if (mountedRef.current) {
+					setProfile(null);
+					setPermissions([]);
+					setUser(null);
+					setSession(null);
+					setIsLoading(false);
+					setError(null);
+				}
+			}
+		}, []),
+		refreshProfile: (0, import_react.useCallback)(async () => {
+			if (user) {
+				setIsLoading(true);
+				await fetchProfileAndPermissions(user);
+				if (mountedRef.current) setIsLoading(false);
+			}
+		}, [user, fetchProfileAndPermissions])
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthContext.Provider, {
 		value,
@@ -34521,23 +34528,24 @@ const OrderProvider = ({ children }) => {
 	const [orders, setOrders] = (0, import_react.useState)([]);
 	const [recentIds, setRecentIds] = (0, import_react.useState)([]);
 	const [isLoading, setIsLoading] = (0, import_react.useState)(true);
+	const [error, setError] = (0, import_react.useState)(null);
 	const { addLog } = useLogStore();
 	const { currentUser } = useUserStore();
+	const fetchOrders = async () => {
+		setIsLoading(true);
+		setError(null);
+		try {
+			setOrders(await orderService.fetchOrders());
+		} catch (err) {
+			console.error("Failed to load orders", err);
+			setError(err);
+			toast.error("Failed to load orders. Please check your connection.");
+		} finally {
+			setIsLoading(false);
+		}
+	};
 	(0, import_react.useEffect)(() => {
-		const fetchOrders = async () => {
-			setIsLoading(true);
-			try {
-				setOrders(await orderService.fetchOrders());
-			} catch (error) {
-				console.error("Failed to load orders", error);
-				toast.error("Failed to load orders");
-			} finally {
-				setIsLoading(false);
-			}
-		};
 		fetchOrders();
-	}, []);
-	(0, import_react.useEffect)(() => {
 		const channel = supabase.channel("orders_realtime").on("postgres_changes", {
 			event: "*",
 			schema: "public",
@@ -34551,6 +34559,9 @@ const OrderProvider = ({ children }) => {
 			supabase.removeChannel(channel);
 		};
 	}, []);
+	const refreshOrders = async () => {
+		await fetchOrders();
+	};
 	const logActivity = (action, module$1, targetName, targetId, summary, changes) => {
 		if (currentUser) addLog({
 			user: currentUser,
@@ -34632,10 +34643,10 @@ const OrderProvider = ({ children }) => {
 			setOrders((prev) => prev.map((o$1) => o$1.id === updatedOrder.id ? persistedOrder : o$1));
 			if (actionInfo) logActivity(actionInfo.action, actionInfo.module, actionInfo.targetName, actionInfo.targetId, actionInfo.summary, actionInfo.changes);
 			return persistedOrder;
-		} catch (error) {
-			console.error(error);
-			toast.error("Failed to update order");
-			throw error;
+		} catch (error$1) {
+			console.error(error$1);
+			toast.error("Failed to update order: " + (error$1.message || "Unknown error"));
+			throw error$1;
 		}
 	};
 	const addOrder = async (order) => {
@@ -34644,9 +34655,9 @@ const OrderProvider = ({ children }) => {
 			setOrders((prev) => [newOrder, ...prev]);
 			addToRecent(newOrder.id);
 			logActivity("Create", "Orders", newOrder.internal_id, newOrder.id, `Created order ${newOrder.internal_id}`);
-		} catch (error) {
-			console.error(error);
-			toast.error("Failed to create order");
+		} catch (error$1) {
+			console.error(error$1);
+			toast.error("Failed to create order: " + (error$1.message || "Unknown error"));
 		}
 	};
 	const updateOrder = async (id, updatedOrder) => {
@@ -34672,303 +34683,351 @@ const OrderProvider = ({ children }) => {
 			await orderService.deleteOrder(id);
 			setOrders((prev) => prev.filter((o$1) => o$1.id !== id));
 			if (order) logActivity("Delete", "Orders", order.internal_id, id, `Deleted order ${order.internal_id}`);
-		} catch (error) {
-			console.error(error);
-			toast.error("Failed to delete order");
+		} catch (error$1) {
+			console.error(error$1);
+			toast.error("Failed to delete order: " + (error$1.message || "Unknown error"));
 		}
 	};
 	const addCustomerPayment = async (orderId, payment) => {
-		const order = orders.find((o$1) => o$1.id === orderId);
-		if (!order) return;
-		const newPayment = {
-			...payment,
-			id: Math.random().toString(36).substring(7)
-		};
-		const reconciledPayments = await reconcilePayments(order, [...order.customer_payments, newPayment]);
-		const finalPayment = (await persistOrderUpdate({
-			...order,
-			customer_payments: reconciledPayments
-		})).customer_payments.find((p$1) => p$1.id === newPayment.id);
-		if (order.customer_id) await ledgerService.createEntry({
-			customer_id: order.customer_id,
-			type: "Allocation",
-			amount: finalPayment?.applied_amount || payment.amount,
-			currency: payment.currency,
-			date: payment.date,
-			description: `Payment Applied to Order ${order.internal_id}`,
-			reference_id: order.id,
-			created_by: currentUser?.id
-		});
-		logActivity("Create", "Payments", `${order.internal_id} - Payment`, newPayment.id, `Added payment of ${payment.amount} ${payment.currency}` + (finalPayment?.excess_amount ? ` (${finalPayment.excess_amount} excess credited)` : ""));
+		try {
+			const order = orders.find((o$1) => o$1.id === orderId);
+			if (!order) return;
+			const newPayment = {
+				...payment,
+				id: Math.random().toString(36).substring(7)
+			};
+			const reconciledPayments = await reconcilePayments(order, [...order.customer_payments, newPayment]);
+			const finalPayment = (await persistOrderUpdate({
+				...order,
+				customer_payments: reconciledPayments
+			})).customer_payments.find((p$1) => p$1.id === newPayment.id);
+			if (order.customer_id) await ledgerService.createEntry({
+				customer_id: order.customer_id,
+				type: "Allocation",
+				amount: finalPayment?.applied_amount || payment.amount,
+				currency: payment.currency,
+				date: payment.date,
+				description: `Payment Applied to Order ${order.internal_id}`,
+				reference_id: order.id,
+				created_by: currentUser?.id
+			});
+			logActivity("Create", "Payments", `${order.internal_id} - Payment`, newPayment.id, `Added payment of ${payment.amount} ${payment.currency}` + (finalPayment?.excess_amount ? ` (${finalPayment.excess_amount} excess credited)` : ""));
+		} catch (e) {
+			toast.error("Error adding payment: " + e.message);
+		}
 	};
 	const updateCustomerPayment = async (orderId, paymentId, data) => {
-		const order = orders.find((o$1) => o$1.id === orderId);
-		if (!order) return;
-		const oldPayment = order.customer_payments.find((p$1) => p$1.id === paymentId);
-		const reconciledPayments = await reconcilePayments(order, order.customer_payments.map((p$1) => p$1.id === paymentId ? {
-			...p$1,
-			...data
-		} : p$1));
-		const newPayment = (await persistOrderUpdate({
-			...order,
-			customer_payments: reconciledPayments
-		})).customer_payments.find((p$1) => p$1.id === paymentId);
-		const changes = oldPayment && newPayment ? calculateDiff(oldPayment, newPayment) : void 0;
-		logActivity("Edit", "Payments", `${order.internal_id} - Payment`, paymentId, `Updated payment for order ${order.internal_id}`, changes);
+		try {
+			const order = orders.find((o$1) => o$1.id === orderId);
+			if (!order) return;
+			const oldPayment = order.customer_payments.find((p$1) => p$1.id === paymentId);
+			const reconciledPayments = await reconcilePayments(order, order.customer_payments.map((p$1) => p$1.id === paymentId ? {
+				...p$1,
+				...data
+			} : p$1));
+			const newPayment = (await persistOrderUpdate({
+				...order,
+				customer_payments: reconciledPayments
+			})).customer_payments.find((p$1) => p$1.id === paymentId);
+			const changes = oldPayment && newPayment ? calculateDiff(oldPayment, newPayment) : void 0;
+			logActivity("Edit", "Payments", `${order.internal_id} - Payment`, paymentId, `Updated payment for order ${order.internal_id}`, changes);
+		} catch (e) {
+			toast.error("Error updating payment: " + e.message);
+		}
 	};
 	const deleteCustomerPayment = async (orderId, paymentId) => {
-		const order = orders.find((o$1) => o$1.id === orderId);
-		if (!order) return;
-		const payment = order.customer_payments.find((p$1) => p$1.id === paymentId);
-		if (payment?.credit_id) await customerService.deleteCredit(payment.credit_id);
-		const reconciledPayments = await reconcilePayments(order, order.customer_payments.filter((p$1) => p$1.id !== paymentId));
-		await persistOrderUpdate({
-			...order,
-			customer_payments: reconciledPayments
-		}, {
-			action: "Delete",
-			module: "Payments",
-			targetName: `${order.internal_id} - Payment`,
-			targetId: paymentId,
-			summary: payment ? `Deleted payment of ${payment.amount} ${payment.currency}` : "Deleted Payment"
-		});
+		try {
+			const order = orders.find((o$1) => o$1.id === orderId);
+			if (!order) return;
+			const payment = order.customer_payments.find((p$1) => p$1.id === paymentId);
+			if (payment?.credit_id) await customerService.deleteCredit(payment.credit_id);
+			const reconciledPayments = await reconcilePayments(order, order.customer_payments.filter((p$1) => p$1.id !== paymentId));
+			await persistOrderUpdate({
+				...order,
+				customer_payments: reconciledPayments
+			}, {
+				action: "Delete",
+				module: "Payments",
+				targetName: `${order.internal_id} - Payment`,
+				targetId: paymentId,
+				summary: payment ? `Deleted payment of ${payment.amount} ${payment.currency}` : "Deleted Payment"
+			});
+		} catch (e) {
+			toast.error("Error deleting payment: " + e.message);
+		}
 	};
 	const addSupplier = async (orderId, supplier) => {
-		const order = orders.find((o$1) => o$1.id === orderId);
-		if (!order) return;
-		const newSupplier = {
-			...supplier,
-			id: Math.random().toString(36).substring(7)
-		};
-		await persistOrderUpdate({
-			...order,
-			suppliers: [...order.suppliers, newSupplier]
-		}, {
-			action: "Create",
-			module: "Suppliers",
-			targetName: supplier.name,
-			targetId: newSupplier.id,
-			summary: `Added supplier ${supplier.name} to order ${order.internal_id}`
-		});
+		try {
+			const order = orders.find((o$1) => o$1.id === orderId);
+			if (!order) return;
+			const newSupplier = {
+				...supplier,
+				id: Math.random().toString(36).substring(7)
+			};
+			await persistOrderUpdate({
+				...order,
+				suppliers: [...order.suppliers, newSupplier]
+			}, {
+				action: "Create",
+				module: "Suppliers",
+				targetName: supplier.name,
+				targetId: newSupplier.id,
+				summary: `Added supplier ${supplier.name} to order ${order.internal_id}`
+			});
+		} catch (e) {
+			toast.error("Error adding supplier: " + e.message);
+		}
 	};
 	const updateSupplier = async (orderId, supplierId, data) => {
-		const order = orders.find((o$1) => o$1.id === orderId);
-		if (!order) return;
-		const oldSupplier = order.suppliers.find((s$2) => s$2.id === supplierId);
-		const updatedOrder = {
-			...order,
-			suppliers: order.suppliers.map((s$2) => s$2.id === supplierId ? {
-				...s$2,
-				...data
-			} : s$2)
-		};
-		const newSupplier = updatedOrder.suppliers.find((s$2) => s$2.id === supplierId);
-		const changes = oldSupplier && newSupplier ? calculateDiff(oldSupplier, newSupplier) : void 0;
-		await persistOrderUpdate(updatedOrder, {
-			action: "Edit",
-			module: "Suppliers",
-			targetName: oldSupplier?.name || "Supplier",
-			targetId: supplierId,
-			summary: `Updated supplier ${oldSupplier?.name}`,
-			changes
-		});
+		try {
+			const order = orders.find((o$1) => o$1.id === orderId);
+			if (!order) return;
+			const oldSupplier = order.suppliers.find((s$2) => s$2.id === supplierId);
+			const updatedOrder = {
+				...order,
+				suppliers: order.suppliers.map((s$2) => s$2.id === supplierId ? {
+					...s$2,
+					...data
+				} : s$2)
+			};
+			const newSupplier = updatedOrder.suppliers.find((s$2) => s$2.id === supplierId);
+			const changes = oldSupplier && newSupplier ? calculateDiff(oldSupplier, newSupplier) : void 0;
+			await persistOrderUpdate(updatedOrder, {
+				action: "Edit",
+				module: "Suppliers",
+				targetName: oldSupplier?.name || "Supplier",
+				targetId: supplierId,
+				summary: `Updated supplier ${oldSupplier?.name}`,
+				changes
+			});
+		} catch (e) {
+			toast.error("Error updating supplier: " + e.message);
+		}
 	};
 	const deleteSupplier = async (orderId, supplierId) => {
-		const order = orders.find((o$1) => o$1.id === orderId);
-		if (!order) return;
-		const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
-		await persistOrderUpdate({
-			...order,
-			suppliers: order.suppliers.filter((s$2) => s$2.id !== supplierId)
-		}, {
-			action: "Delete",
-			module: "Suppliers",
-			targetName: supplier?.name || "Supplier",
-			targetId: supplierId,
-			summary: `Removed supplier ${supplier?.name} from order`
-		});
+		try {
+			const order = orders.find((o$1) => o$1.id === orderId);
+			if (!order) return;
+			const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
+			await persistOrderUpdate({
+				...order,
+				suppliers: order.suppliers.filter((s$2) => s$2.id !== supplierId)
+			}, {
+				action: "Delete",
+				module: "Suppliers",
+				targetName: supplier?.name || "Supplier",
+				targetId: supplierId,
+				summary: `Removed supplier ${supplier?.name} from order`
+			});
+		} catch (e) {
+			toast.error("Error deleting supplier: " + e.message);
+		}
 	};
 	const addSupplierPayment = async (orderId, supplierId, payment) => {
-		const order = orders.find((o$1) => o$1.id === orderId);
-		if (!order) return;
-		const newPayment = {
-			...payment,
-			id: Math.random().toString(36).substring(7)
-		};
-		const updatedSuppliers = order.suppliers.map((s$2) => {
-			if (s$2.id !== supplierId) return s$2;
-			const updatedSupplier = {
-				...s$2,
-				payments: [...s$2.payments, newPayment]
+		try {
+			const order = orders.find((o$1) => o$1.id === orderId);
+			if (!order) return;
+			const newPayment = {
+				...payment,
+				id: Math.random().toString(36).substring(7)
 			};
-			const totalPaid = updatedSupplier.payments.reduce((acc, p$1) => acc + p$1.amount, 0);
-			let status = "Unpaid";
-			if (totalPaid >= s$2.total_payable && s$2.total_payable > 0) status = "Paid";
-			else if (totalPaid > 0) status = "Partial";
-			return {
-				...updatedSupplier,
-				status
+			const updatedSuppliers = order.suppliers.map((s$2) => {
+				if (s$2.id !== supplierId) return s$2;
+				const updatedSupplier = {
+					...s$2,
+					payments: [...s$2.payments, newPayment]
+				};
+				const totalPaid = updatedSupplier.payments.reduce((acc, p$1) => acc + p$1.amount, 0);
+				let status = "Unpaid";
+				if (totalPaid >= s$2.total_payable && s$2.total_payable > 0) status = "Paid";
+				else if (totalPaid > 0) status = "Partial";
+				return {
+					...updatedSupplier,
+					status
+				};
+			});
+			const updatedOrder = {
+				...order,
+				suppliers: updatedSuppliers
 			};
-		});
-		const updatedOrder = {
-			...order,
-			suppliers: updatedSuppliers
-		};
-		const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
-		await persistOrderUpdate(updatedOrder, {
-			action: "Create",
-			module: "Supplier Payments",
-			targetName: supplier?.name || "Supplier",
-			targetId: newPayment.id,
-			summary: `Added payment of ${payment.amount} ${payment.currency} to ${supplier?.name}`
-		});
+			const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
+			await persistOrderUpdate(updatedOrder, {
+				action: "Create",
+				module: "Supplier Payments",
+				targetName: supplier?.name || "Supplier",
+				targetId: newPayment.id,
+				summary: `Added payment of ${payment.amount} ${payment.currency} to ${supplier?.name}`
+			});
+		} catch (e) {
+			toast.error("Error adding supplier payment: " + e.message);
+		}
 	};
 	const updateSupplierPayment = async (orderId, supplierId, paymentId, data) => {
-		const order = orders.find((o$1) => o$1.id === orderId);
-		if (!order) return;
-		const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
-		const oldPayment = supplier?.payments.find((p$1) => p$1.id === paymentId);
-		const updatedSuppliers = order.suppliers.map((s$2) => {
-			if (s$2.id !== supplierId) return s$2;
-			const updatedSupplier = {
-				...s$2,
-				payments: s$2.payments.map((p$1) => p$1.id === paymentId ? {
-					...p$1,
-					...data
-				} : p$1)
+		try {
+			const order = orders.find((o$1) => o$1.id === orderId);
+			if (!order) return;
+			const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
+			const oldPayment = supplier?.payments.find((p$1) => p$1.id === paymentId);
+			const updatedSuppliers = order.suppliers.map((s$2) => {
+				if (s$2.id !== supplierId) return s$2;
+				const updatedSupplier = {
+					...s$2,
+					payments: s$2.payments.map((p$1) => p$1.id === paymentId ? {
+						...p$1,
+						...data
+					} : p$1)
+				};
+				const totalPaid = updatedSupplier.payments.reduce((acc, p$1) => acc + p$1.amount, 0);
+				let status = "Unpaid";
+				if (totalPaid >= s$2.total_payable && s$2.total_payable > 0) status = "Paid";
+				else if (totalPaid > 0) status = "Partial";
+				return {
+					...updatedSupplier,
+					status
+				};
+			});
+			const updatedOrder = {
+				...order,
+				suppliers: updatedSuppliers
 			};
-			const totalPaid = updatedSupplier.payments.reduce((acc, p$1) => acc + p$1.amount, 0);
-			let status = "Unpaid";
-			if (totalPaid >= s$2.total_payable && s$2.total_payable > 0) status = "Paid";
-			else if (totalPaid > 0) status = "Partial";
-			return {
-				...updatedSupplier,
-				status
-			};
-		});
-		const updatedOrder = {
-			...order,
-			suppliers: updatedSuppliers
-		};
-		const newPayment = updatedOrder.suppliers.find((s$2) => s$2.id === supplierId)?.payments.find((p$1) => p$1.id === paymentId);
-		const changes = oldPayment && newPayment ? calculateDiff(oldPayment, newPayment) : void 0;
-		await persistOrderUpdate(updatedOrder, {
-			action: "Edit",
-			module: "Supplier Payments",
-			targetName: supplier?.name || "Supplier",
-			targetId: paymentId,
-			summary: `Updated payment for supplier ${supplier?.name}`,
-			changes
-		});
+			const newPayment = updatedOrder.suppliers.find((s$2) => s$2.id === supplierId)?.payments.find((p$1) => p$1.id === paymentId);
+			const changes = oldPayment && newPayment ? calculateDiff(oldPayment, newPayment) : void 0;
+			await persistOrderUpdate(updatedOrder, {
+				action: "Edit",
+				module: "Supplier Payments",
+				targetName: supplier?.name || "Supplier",
+				targetId: paymentId,
+				summary: `Updated payment for supplier ${supplier?.name}`,
+				changes
+			});
+		} catch (e) {
+			toast.error("Error updating supplier payment: " + e.message);
+		}
 	};
 	const deleteSupplierPayment = async (orderId, supplierId, paymentId) => {
-		const order = orders.find((o$1) => o$1.id === orderId);
-		if (!order) return;
-		const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
-		const payment = supplier?.payments.find((p$1) => p$1.id === paymentId);
-		const updatedSuppliers = order.suppliers.map((s$2) => {
-			if (s$2.id !== supplierId) return s$2;
-			const updatedSupplier = {
-				...s$2,
-				payments: s$2.payments.filter((p$1) => p$1.id !== paymentId)
-			};
-			const totalPaid = updatedSupplier.payments.reduce((acc, p$1) => acc + p$1.amount, 0);
-			let status = "Unpaid";
-			if (totalPaid >= s$2.total_payable && s$2.total_payable > 0) status = "Paid";
-			else if (totalPaid > 0) status = "Partial";
-			return {
-				...updatedSupplier,
-				status
-			};
-		});
-		await persistOrderUpdate({
-			...order,
-			suppliers: updatedSuppliers
-		}, {
-			action: "Delete",
-			module: "Supplier Payments",
-			targetName: supplier?.name || "Supplier",
-			targetId: paymentId,
-			summary: `Deleted payment of ${payment?.amount} ${payment?.currency}`
-		});
+		try {
+			const order = orders.find((o$1) => o$1.id === orderId);
+			if (!order) return;
+			const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
+			const payment = supplier?.payments.find((p$1) => p$1.id === paymentId);
+			const updatedSuppliers = order.suppliers.map((s$2) => {
+				if (s$2.id !== supplierId) return s$2;
+				const updatedSupplier = {
+					...s$2,
+					payments: s$2.payments.filter((p$1) => p$1.id !== paymentId)
+				};
+				const totalPaid = updatedSupplier.payments.reduce((acc, p$1) => acc + p$1.amount, 0);
+				let status = "Unpaid";
+				if (totalPaid >= s$2.total_payable && s$2.total_payable > 0) status = "Paid";
+				else if (totalPaid > 0) status = "Partial";
+				return {
+					...updatedSupplier,
+					status
+				};
+			});
+			await persistOrderUpdate({
+				...order,
+				suppliers: updatedSuppliers
+			}, {
+				action: "Delete",
+				module: "Supplier Payments",
+				targetName: supplier?.name || "Supplier",
+				targetId: paymentId,
+				summary: `Deleted payment of ${payment?.amount} ${payment?.currency}`
+			});
+		} catch (e) {
+			toast.error("Error deleting supplier payment: " + e.message);
+		}
 	};
 	const addExtraCost = async (orderId, supplierId, cost) => {
-		const order = orders.find((o$1) => o$1.id === orderId);
-		if (!order) return;
-		const newCost = {
-			...cost,
-			id: Math.random().toString(36).substring(7)
-		};
-		const updatedSuppliers = order.suppliers.map((s$2) => {
-			if (s$2.id !== supplierId) return s$2;
-			return {
-				...s$2,
-				extra_costs: [...s$2.extra_costs, newCost]
+		try {
+			const order = orders.find((o$1) => o$1.id === orderId);
+			if (!order) return;
+			const newCost = {
+				...cost,
+				id: Math.random().toString(36).substring(7)
 			};
-		});
-		await persistOrderUpdate({
-			...order,
-			suppliers: updatedSuppliers
-		}, {
-			action: "Create",
-			module: "Extra Costs",
-			targetName: order.suppliers.find((s$2) => s$2.id === supplierId)?.name || "Supplier",
-			targetId: newCost.id,
-			summary: `Added extra cost: ${cost.label}`
-		});
+			const updatedSuppliers = order.suppliers.map((s$2) => {
+				if (s$2.id !== supplierId) return s$2;
+				return {
+					...s$2,
+					extra_costs: [...s$2.extra_costs, newCost]
+				};
+			});
+			await persistOrderUpdate({
+				...order,
+				suppliers: updatedSuppliers
+			}, {
+				action: "Create",
+				module: "Extra Costs",
+				targetName: order.suppliers.find((s$2) => s$2.id === supplierId)?.name || "Supplier",
+				targetId: newCost.id,
+				summary: `Added extra cost: ${cost.label}`
+			});
+		} catch (e) {
+			toast.error("Error adding extra cost: " + e.message);
+		}
 	};
 	const updateExtraCost = async (orderId, supplierId, costId, data) => {
-		const order = orders.find((o$1) => o$1.id === orderId);
-		if (!order) return;
-		const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
-		const oldCost = supplier?.extra_costs.find((c) => c.id === costId);
-		const updatedSuppliers = order.suppliers.map((s$2) => {
-			if (s$2.id !== supplierId) return s$2;
-			return {
-				...s$2,
-				extra_costs: s$2.extra_costs.map((c) => c.id === costId ? {
-					...c,
-					...data
-				} : c)
+		try {
+			const order = orders.find((o$1) => o$1.id === orderId);
+			if (!order) return;
+			const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
+			const oldCost = supplier?.extra_costs.find((c) => c.id === costId);
+			const updatedSuppliers = order.suppliers.map((s$2) => {
+				if (s$2.id !== supplierId) return s$2;
+				return {
+					...s$2,
+					extra_costs: s$2.extra_costs.map((c) => c.id === costId ? {
+						...c,
+						...data
+					} : c)
+				};
+			});
+			const updatedOrder = {
+				...order,
+				suppliers: updatedSuppliers
 			};
-		});
-		const updatedOrder = {
-			...order,
-			suppliers: updatedSuppliers
-		};
-		const newCost = updatedOrder.suppliers.find((s$2) => s$2.id === supplierId)?.extra_costs.find((c) => c.id === costId);
-		const changes = oldCost && newCost ? calculateDiff(oldCost, newCost) : void 0;
-		await persistOrderUpdate(updatedOrder, {
-			action: "Edit",
-			module: "Extra Costs",
-			targetName: supplier?.name || "Supplier",
-			targetId: costId,
-			summary: `Updated extra cost: ${oldCost?.label}`,
-			changes
-		});
+			const newCost = updatedOrder.suppliers.find((s$2) => s$2.id === supplierId)?.extra_costs.find((c) => c.id === costId);
+			const changes = oldCost && newCost ? calculateDiff(oldCost, newCost) : void 0;
+			await persistOrderUpdate(updatedOrder, {
+				action: "Edit",
+				module: "Extra Costs",
+				targetName: supplier?.name || "Supplier",
+				targetId: costId,
+				summary: `Updated extra cost: ${oldCost?.label}`,
+				changes
+			});
+		} catch (e) {
+			toast.error("Error updating extra cost: " + e.message);
+		}
 	};
 	const deleteExtraCost = async (orderId, supplierId, costId) => {
-		const order = orders.find((o$1) => o$1.id === orderId);
-		if (!order) return;
-		const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
-		const cost = supplier?.extra_costs.find((c) => c.id === costId);
-		const updatedSuppliers = order.suppliers.map((s$2) => {
-			if (s$2.id !== supplierId) return s$2;
-			return {
-				...s$2,
-				extra_costs: s$2.extra_costs.filter((c) => c.id !== costId)
-			};
-		});
-		await persistOrderUpdate({
-			...order,
-			suppliers: updatedSuppliers
-		}, {
-			action: "Delete",
-			module: "Extra Costs",
-			targetName: supplier?.name || "Supplier",
-			targetId: costId,
-			summary: `Deleted extra cost: ${cost?.label}`
-		});
+		try {
+			const order = orders.find((o$1) => o$1.id === orderId);
+			if (!order) return;
+			const supplier = order.suppliers.find((s$2) => s$2.id === supplierId);
+			const cost = supplier?.extra_costs.find((c) => c.id === costId);
+			const updatedSuppliers = order.suppliers.map((s$2) => {
+				if (s$2.id !== supplierId) return s$2;
+				return {
+					...s$2,
+					extra_costs: s$2.extra_costs.filter((c) => c.id !== costId)
+				};
+			});
+			await persistOrderUpdate({
+				...order,
+				suppliers: updatedSuppliers
+			}, {
+				action: "Delete",
+				module: "Extra Costs",
+				targetName: supplier?.name || "Supplier",
+				targetId: costId,
+				summary: `Deleted extra cost: ${cost?.label}`
+			});
+		} catch (e) {
+			toast.error("Error deleting extra cost: " + e.message);
+		}
 	};
 	const addToRecent = (id) => {
 		setRecentIds((prev) => {
@@ -34981,6 +35040,7 @@ const OrderProvider = ({ children }) => {
 			orders,
 			recentOrders,
 			isLoading,
+			error,
 			addOrder,
 			updateOrder,
 			deleteOrder,
@@ -34996,7 +35056,8 @@ const OrderProvider = ({ children }) => {
 			addExtraCost,
 			updateExtraCost,
 			deleteExtraCost,
-			addToRecent
+			addToRecent,
+			refreshOrders
 		},
 		children
 	});
@@ -37410,7 +37471,7 @@ const useLanguage = () => {
 function AppSidebar() {
 	const location = useLocation();
 	const { recentOrders } = orderStore_default();
-	const { can, signOut } = useAuth();
+	const { can, signOut, user } = useAuth();
 	const { state } = useSidebar();
 	const { t: t$1 } = useLanguage();
 	const isCollapsed = state === "collapsed";
@@ -37476,7 +37537,7 @@ function AppSidebar() {
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarContent, { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.main_menu") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: filteredNavItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+				user && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.main_menu") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: filteredNavItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
 					asChild: true,
 					isActive: location.pathname.startsWith(item.path),
 					tooltip: item.label,
@@ -37485,7 +37546,7 @@ function AppSidebar() {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(item.icon, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
 					})
 				}) }, item.path)) }) })] }),
-				filteredAdminItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.admin") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: filteredAdminItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+				user && filteredAdminItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.admin") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: filteredAdminItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
 					asChild: true,
 					isActive: location.pathname.startsWith(item.path),
 					tooltip: item.label,
@@ -37494,7 +37555,7 @@ function AppSidebar() {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(item.icon, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
 					})
 				}) }, item.path)) }) })] }),
-				recentOrders.length > 0 && can("orders.view") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.quick_access") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: recentOrders.map((order) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
+				user && recentOrders.length > 0 && can("orders.view") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SidebarGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupLabel, { children: t$1("nav.quick_access") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarGroupContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenu, { children: recentOrders.map((order) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuItem, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarMenuButton, {
 					asChild: true,
 					tooltip: order.customer_name,
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
@@ -38963,6 +39024,8 @@ var ProductContext = (0, import_react.createContext)(void 0);
 const ProductProvider = ({ children }) => {
 	const [categories, setCategories] = (0, import_react.useState)(MOCK_CATEGORIES);
 	const [files, setFiles] = (0, import_react.useState)(MOCK_FILES);
+	const [isLoading, setIsLoading] = (0, import_react.useState)(false);
+	const [error, setError] = (0, import_react.useState)(null);
 	const { addLog } = useLogStore();
 	const { currentUser } = useUserStore();
 	const logActivity = (action, targetName, targetId, summary, changes) => {
@@ -39033,6 +39096,8 @@ const ProductProvider = ({ children }) => {
 		value: {
 			categories,
 			files,
+			isLoading,
+			error,
 			addCategory,
 			updateCategory,
 			deleteCategory,
@@ -39054,18 +39119,21 @@ const CustomerProvider = ({ children }) => {
 	const [credits, setCredits] = (0, import_react.useState)([]);
 	const [ledger, setLedger] = (0, import_react.useState)([]);
 	const [isLoading, setIsLoading] = (0, import_react.useState)(true);
+	const [error, setError] = (0, import_react.useState)(null);
 	const { addLog } = useLogStore();
 	const { currentUser } = useUserStore();
 	(0, import_react.useEffect)(() => {
 		const fetchData = async () => {
 			setIsLoading(true);
+			setError(null);
 			try {
 				const [customersData, creditsData] = await Promise.all([customerService.fetchCustomers(), customerService.fetchCredits()]);
 				setCustomers(customersData);
 				setCredits(creditsData);
-			} catch (error) {
-				console.error("Error fetching customer data:", error);
-				toast.error("Failed to load customer data");
+			} catch (err) {
+				console.error("Error fetching customer data:", err);
+				setError(err);
+				toast.error("Failed to load customer data. Please try refreshing.");
 			} finally {
 				setIsLoading(false);
 			}
@@ -39088,9 +39156,9 @@ const CustomerProvider = ({ children }) => {
 			const newCustomer = await customerService.createCustomer(data);
 			setCustomers((prev) => [newCustomer, ...prev]);
 			logActivity("Create", newCustomer.name, newCustomer.id, `Created customer ${newCustomer.name}`);
-		} catch (error) {
-			console.error(error);
-			toast.error("Failed to create customer");
+		} catch (err) {
+			console.error(err);
+			toast.error("Failed to create customer: " + err.message);
 		}
 	};
 	const updateCustomer = async (id, data) => {
@@ -39102,9 +39170,9 @@ const CustomerProvider = ({ children }) => {
 				const changes = calculateDiff(oldCustomer, updatedCustomer);
 				logActivity("Edit", oldCustomer.name, id, `Updated customer ${oldCustomer.name}`, changes);
 			}
-		} catch (error) {
-			console.error(error);
-			toast.error("Failed to update customer");
+		} catch (err) {
+			console.error(err);
+			toast.error("Failed to update customer: " + err.message);
 		}
 	};
 	const deleteCustomer = async (id) => {
@@ -39113,9 +39181,9 @@ const CustomerProvider = ({ children }) => {
 			await customerService.deleteCustomer(id);
 			setCustomers((prev) => prev.filter((c) => c.id !== id));
 			if (customer) logActivity("Delete", customer.name, id, `Deleted customer ${customer.name}`);
-		} catch (error) {
-			console.error(error);
-			toast.error("Failed to delete customer");
+		} catch (err) {
+			console.error(err);
+			toast.error("Failed to delete customer: " + err.message);
 		}
 	};
 	const addCredit = async (data) => {
@@ -39133,9 +39201,9 @@ const CustomerProvider = ({ children }) => {
 				created_by: currentUser?.id
 			});
 			logActivity("Create", customers.find((c) => c.id === data.customer_id)?.name || "Unknown", newCredit.id, `Added credit/payment of ${data.amount} ${data.currency}`);
-		} catch (error) {
-			console.error(error);
-			toast.error("Failed to add credit");
+		} catch (err) {
+			console.error(err);
+			toast.error("Failed to add credit: " + err.message);
 		}
 	};
 	const updateCredit = async (id, data) => {
@@ -39148,9 +39216,9 @@ const CustomerProvider = ({ children }) => {
 				const changes = calculateDiff(oldCredit, updatedCredit);
 				logActivity("Edit", customer?.name || "Unknown", id, `Updated credit/payment`, changes);
 			}
-		} catch (error) {
-			console.error(error);
-			toast.error("Failed to update credit");
+		} catch (err) {
+			console.error(err);
+			toast.error("Failed to update credit: " + err.message);
 		}
 	};
 	const deleteCredit = async (id) => {
@@ -39171,16 +39239,17 @@ const CustomerProvider = ({ children }) => {
 				});
 				logActivity("Delete", customers.find((c) => c.id === credit.customer_id)?.name || "Unknown", id, `Deleted credit of ${credit.amount} ${credit.currency}`);
 			}
-		} catch (error) {
-			console.error(error);
-			toast.error("Failed to delete credit");
+		} catch (err) {
+			console.error(err);
+			toast.error("Failed to delete credit: " + err.message);
 		}
 	};
 	const fetchCustomerLedger = async (customerId) => {
 		try {
 			setLedger(await ledgerService.fetchLedger(customerId));
-		} catch (error) {
-			console.error("Failed to fetch ledger", error);
+		} catch (err) {
+			console.error("Failed to fetch ledger", err);
+			toast.error("Failed to load ledger history");
 		}
 	};
 	const convertCredit = async (customerId, amountUSD, exchangeRate, date$2, notes) => {
@@ -39246,9 +39315,9 @@ const CustomerProvider = ({ children }) => {
 			fetchCustomerLedger(customerId);
 			logActivity("Convert", "Customer Balance", customerId, `Converted ${amountUSD} USD to ${amountRMB} RMB`);
 			toast.success("Conversion successful");
-		} catch (error) {
-			console.error("Conversion failed", error);
-			toast.error("Failed to convert credits");
+		} catch (err) {
+			console.error("Conversion failed", err);
+			toast.error("Failed to convert credits: " + err.message);
 		}
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerContext.Provider, {
@@ -39257,6 +39326,7 @@ const CustomerProvider = ({ children }) => {
 			credits,
 			ledger,
 			isLoading,
+			error,
 			addCustomer,
 			updateCustomer,
 			deleteCustomer,
@@ -39361,16 +39431,19 @@ var ExpenseContext = (0, import_react.createContext)(void 0);
 const ExpenseProvider = ({ children }) => {
 	const [expenses, setExpenses] = (0, import_react.useState)([]);
 	const [isLoading, setIsLoading] = (0, import_react.useState)(true);
+	const [error, setError] = (0, import_react.useState)(null);
 	const { addLog } = useLogStore();
 	const { currentUser } = useUserStore();
 	(0, import_react.useEffect)(() => {
 		const fetchExpenses = async () => {
 			setIsLoading(true);
+			setError(null);
 			try {
 				setExpenses(await expenseService.fetchExpenses());
-			} catch (error) {
-				console.error("Failed to load expenses", error);
-				toast.error("Failed to load expenses");
+			} catch (err) {
+				console.error("Failed to load expenses", err);
+				setError(err);
+				toast.error("Failed to load expenses: " + err.message);
 			} finally {
 				setIsLoading(false);
 			}
@@ -39394,9 +39467,9 @@ const ExpenseProvider = ({ children }) => {
 			setExpenses((prev) => [newExpense, ...prev]);
 			logActivity("Create", newExpense.category, newExpense.id, `Created expense: ${newExpense.description || newExpense.category} (${newExpense.amount} ${newExpense.currency})`);
 			toast.success("Expense created successfully");
-		} catch (error) {
-			console.error(error);
-			toast.error("Failed to create expense");
+		} catch (err) {
+			console.error(err);
+			toast.error("Failed to create expense: " + err.message);
 		}
 	};
 	const updateExpense = async (id, data) => {
@@ -39409,9 +39482,9 @@ const ExpenseProvider = ({ children }) => {
 				logActivity("Edit", oldExpense.category, id, `Updated expense: ${oldExpense.description || oldExpense.category}`, changes);
 			}
 			toast.success("Expense updated successfully");
-		} catch (error) {
-			console.error(error);
-			toast.error("Failed to update expense");
+		} catch (err) {
+			console.error(err);
+			toast.error("Failed to update expense: " + err.message);
 		}
 	};
 	const deleteExpense = async (id) => {
@@ -39421,15 +39494,16 @@ const ExpenseProvider = ({ children }) => {
 			setExpenses((prev) => prev.filter((e) => e.id !== id));
 			if (expense) logActivity("Delete", expense.category, id, `Deleted expense: ${expense.description || expense.category}`);
 			toast.success("Expense deleted successfully");
-		} catch (error) {
-			console.error(error);
-			toast.error("Failed to delete expense");
+		} catch (err) {
+			console.error(err);
+			toast.error("Failed to delete expense: " + err.message);
 		}
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseContext.Provider, {
 		value: {
 			expenses,
 			isLoading,
+			error,
 			addExpense,
 			updateExpense,
 			deleteExpense
@@ -58899,7 +58973,7 @@ function ResetPassword() {
 	});
 }
 function ProtectedRoute({ requiredPermission }) {
-	const { user, isLoading, can } = useAuth();
+	const { user, isLoading, can, error, refreshProfile } = useAuth();
 	const location = useLocation();
 	const [showLoading, setShowLoading] = (0, import_react.useState)(true);
 	(0, import_react.useEffect)(() => {
@@ -58908,15 +58982,47 @@ function ProtectedRoute({ requiredPermission }) {
 	(0, import_react.useEffect)(() => {
 		const timer = setTimeout(() => {
 			setShowLoading(false);
-		}, 1e4);
+		}, 8e3);
 		return () => clearTimeout(timer);
 	}, []);
 	if (isLoading || showLoading) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "h-screen w-full flex flex-col items-center justify-center bg-background",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-10 w-10 animate-spin text-primary mb-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+		className: "h-screen w-full flex flex-col items-center justify-center bg-background space-y-4",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-10 w-10 animate-spin text-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			className: "text-muted-foreground animate-pulse",
-			children: "Loading application..."
+			children: "Loading Application Data..."
 		})]
+	});
+	if (error && !user) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
+		to: "/login",
+		state: { from: location },
+		replace: true
+	});
+	if (error && user) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "h-screen w-full flex flex-col items-center justify-center gap-4 bg-background p-4 text-center",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "rounded-full bg-destructive/10 p-4",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "h-8 w-8 text-destructive" })
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+				className: "text-2xl font-bold text-foreground",
+				children: "Failed to load profile"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-muted-foreground max-w-md",
+				children: "We encountered an issue loading your user profile and permissions."
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				onClick: () => window.location.reload(),
+				variant: "outline",
+				children: "Reload Page"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				onClick: refreshProfile,
+				variant: "default",
+				children: "Try Again"
+			})
+		]
 	});
 	if (!user) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
 		to: "/login",
@@ -58924,7 +59030,7 @@ function ProtectedRoute({ requiredPermission }) {
 		replace: true
 	});
 	if (requiredPermission && !can(requiredPermission)) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "h-screen w-full flex flex-col items-center justify-center gap-4 bg-background p-4 text-center",
+		className: "h-screen w-full flex flex-col items-center justify-center gap-4 bg-background p-4 text-center animate-in fade-in zoom-in-95 duration-300",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "rounded-full bg-destructive/10 p-4",
@@ -58957,10 +59063,13 @@ function ProtectedRoute({ requiredPermission }) {
 				className: "text-muted-foreground max-w-md",
 				children: "You do not have permission to view this page. Please contact your administrator if you believe this is an error."
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-				href: "/",
-				className: "text-primary hover:underline font-medium",
-				children: "Return to Dashboard"
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				asChild: true,
+				variant: "link",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+					href: "/",
+					children: "Return to Dashboard"
+				})
 			})
 		]
 	});
@@ -59182,4 +59291,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, { chi
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-lVe3G3G-.js.map
+//# sourceMappingURL=index-6rxscuD4.js.map

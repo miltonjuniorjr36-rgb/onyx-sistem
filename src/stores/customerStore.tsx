@@ -1,10 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
-import {
-  Customer,
-  CustomerCredit,
-  CustomerLedgerEntry,
-  Currency,
-} from '@/types'
+import { Customer, CustomerCredit, CustomerLedgerEntry } from '@/types'
 import { useLogStore } from './logStore'
 import { useUserStore } from './userStore'
 import { calculateDiff } from '@/lib/utils'
@@ -17,6 +12,7 @@ interface CustomerContextType {
   credits: CustomerCredit[]
   ledger: CustomerLedgerEntry[]
   isLoading: boolean
+  error: Error | null
   addCustomer: (customer: Omit<Customer, 'id' | 'created_at'>) => Promise<void>
   updateCustomer: (id: string, data: Partial<Customer>) => Promise<void>
   deleteCustomer: (id: string) => Promise<void>
@@ -44,6 +40,7 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
   const [credits, setCredits] = useState<CustomerCredit[]>([])
   const [ledger, setLedger] = useState<CustomerLedgerEntry[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<Error | null>(null)
 
   const { addLog } = useLogStore()
   const { currentUser } = useUserStore()
@@ -51,6 +48,7 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true)
+      setError(null)
       try {
         const [customersData, creditsData] = await Promise.all([
           customerService.fetchCustomers(),
@@ -58,9 +56,10 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
         ])
         setCustomers(customersData)
         setCredits(creditsData)
-      } catch (error) {
-        console.error('Error fetching customer data:', error)
-        toast.error('Failed to load customer data')
+      } catch (err: any) {
+        console.error('Error fetching customer data:', err)
+        setError(err)
+        toast.error('Failed to load customer data. Please try refreshing.')
       } finally {
         setIsLoading(false)
       }
@@ -88,8 +87,6 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }
 
-  // --- Customers ---
-
   const addCustomer = async (data: Omit<Customer, 'id' | 'created_at'>) => {
     try {
       const newCustomer = await customerService.createCustomer(data)
@@ -100,9 +97,9 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
         newCustomer.id,
         `Created customer ${newCustomer.name}`,
       )
-    } catch (error) {
-      console.error(error)
-      toast.error('Failed to create customer')
+    } catch (err: any) {
+      console.error(err)
+      toast.error('Failed to create customer: ' + err.message)
     }
   }
 
@@ -123,9 +120,9 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
           changes,
         )
       }
-    } catch (error) {
-      console.error(error)
-      toast.error('Failed to update customer')
+    } catch (err: any) {
+      console.error(err)
+      toast.error('Failed to update customer: ' + err.message)
     }
   }
 
@@ -142,20 +139,17 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
           `Deleted customer ${customer.name}`,
         )
       }
-    } catch (error) {
-      console.error(error)
-      toast.error('Failed to delete customer')
+    } catch (err: any) {
+      console.error(err)
+      toast.error('Failed to delete customer: ' + err.message)
     }
   }
-
-  // --- Credits / Unlinked Payments ---
 
   const addCredit = async (data: Omit<CustomerCredit, 'id'>) => {
     try {
       const newCredit = await customerService.createCredit(data)
       setCredits((prev) => [newCredit, ...prev])
 
-      // Add to Ledger
       await ledgerService.createEntry({
         customer_id: data.customer_id,
         type: 'Deposit',
@@ -174,9 +168,9 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
         newCredit.id,
         `Added credit/payment of ${data.amount} ${data.currency}`,
       )
-    } catch (error) {
-      console.error(error)
-      toast.error('Failed to add credit')
+    } catch (err: any) {
+      console.error(err)
+      toast.error('Failed to add credit: ' + err.message)
     }
   }
 
@@ -185,11 +179,6 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
     try {
       const updatedCredit = await customerService.updateCredit(id, data)
       setCredits((prev) => prev.map((c) => (c.id === id ? updatedCredit : c)))
-
-      // Update ledger? Usually ledger is immutable for amount changes on past events
-      // But for "Adjustments" we should probably just add an adjustment entry if amount changes significantly
-      // For simplicity here, we assume editing a credit is fixing a mistake, not a new transaction.
-      // Ideally we should void old ledger entry and create new one, but let's just log audit.
 
       if (oldCredit) {
         const customer = customers.find((c) => c.id === oldCredit.customer_id)
@@ -202,9 +191,9 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
           changes,
         )
       }
-    } catch (error) {
-      console.error(error)
-      toast.error('Failed to update credit')
+    } catch (err: any) {
+      console.error(err)
+      toast.error('Failed to update credit: ' + err.message)
     }
   }
 
@@ -215,7 +204,6 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
       setCredits((prev) => prev.filter((c) => c.id !== id))
 
       if (credit) {
-        // Add Ledger entry for deletion/removal
         await ledgerService.createEntry({
           customer_id: credit.customer_id,
           type: 'Adjustment',
@@ -235,20 +223,19 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
           `Deleted credit of ${credit.amount} ${credit.currency}`,
         )
       }
-    } catch (error) {
-      console.error(error)
-      toast.error('Failed to delete credit')
+    } catch (err: any) {
+      console.error(err)
+      toast.error('Failed to delete credit: ' + err.message)
     }
   }
-
-  // --- Ledger & Conversion ---
 
   const fetchCustomerLedger = async (customerId: string) => {
     try {
       const data = await ledgerService.fetchLedger(customerId)
       setLedger(data)
-    } catch (error) {
-      console.error('Failed to fetch ledger', error)
+    } catch (err: any) {
+      console.error('Failed to fetch ledger', err)
+      toast.error('Failed to load ledger history')
     }
   }
 
@@ -259,7 +246,6 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
     date: string,
     notes?: string,
   ) => {
-    // 1. Validate Balance
     const customerCreditsUSD = credits.filter(
       (c) => c.customer_id === customerId && c.currency === 'USD',
     )
@@ -271,7 +257,6 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
     }
 
     try {
-      // 2. Consume USD Credits
       let remainingToConsume = amountUSD
       const creditsToUpdate: {
         id: string
@@ -279,7 +264,6 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
         oldAmount: number
       }[] = []
 
-      // Sort by date (FIFO usually preferred, but simple loop here)
       const sortedCredits = [...customerCreditsUSD].sort((a, b) =>
         a.date.localeCompare(b.date),
       )
@@ -295,7 +279,6 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
         remainingToConsume -= consume
       }
 
-      // Perform updates/deletes
       for (const item of creditsToUpdate) {
         if (item.newAmount <= 0.001) {
           await customerService.deleteCredit(item.id)
@@ -306,7 +289,6 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
         }
       }
 
-      // Update local state for credits
       setCredits((prev) => {
         let newCredits = [...prev]
         for (const item of creditsToUpdate) {
@@ -321,7 +303,6 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
         return newCredits
       })
 
-      // 3. Create RMB Credit
       const amountRMB = amountUSD * exchangeRate
       const newCreditRMB = await customerService.createCredit({
         customer_id: customerId,
@@ -334,7 +315,6 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
 
       setCredits((prev) => [newCreditRMB, ...prev])
 
-      // 4. Ledger Entries
       await ledgerService.createEntries([
         {
           customer_id: customerId,
@@ -358,7 +338,6 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
         },
       ])
 
-      // Refresh Ledger
       fetchCustomerLedger(customerId)
 
       logActivity(
@@ -368,10 +347,9 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
         `Converted ${amountUSD} USD to ${amountRMB} RMB`,
       )
       toast.success('Conversion successful')
-    } catch (error) {
-      console.error('Conversion failed', error)
-      toast.error('Failed to convert credits')
-      // Ideally we should rollback here (DB transaction), but simplifying for now.
+    } catch (err: any) {
+      console.error('Conversion failed', err)
+      toast.error('Failed to convert credits: ' + err.message)
     }
   }
 
@@ -382,6 +360,7 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({
         credits,
         ledger,
         isLoading,
+        error,
         addCustomer,
         updateCustomer,
         deleteCustomer,

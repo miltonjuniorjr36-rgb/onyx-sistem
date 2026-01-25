@@ -31,7 +31,7 @@ import { cn } from '@/lib/utils'
 export function AppSidebar() {
   const location = useLocation()
   const { recentOrders } = useOrderStore()
-  const { can, signOut } = useAuth()
+  const { can, signOut, user } = useAuth()
   const { state } = useSidebar()
   const { t } = useLanguage()
   const isCollapsed = state === 'collapsed'
@@ -53,7 +53,7 @@ export function AppSidebar() {
       label: t('nav.expenses'),
       icon: Receipt,
       path: '/expenses',
-      permission: 'reports.view', // Using reports permission for now as expenses is financial
+      permission: 'reports.view',
     },
     {
       label: t('nav.reports'),
@@ -101,29 +101,31 @@ export function AppSidebar() {
         {isCollapsed && <span className="text-primary font-bold">O</span>}
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>{t('nav.main_menu')}</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {filteredNavItems.map((item) => (
-                <SidebarMenuItem key={item.path}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={location.pathname.startsWith(item.path)}
-                    tooltip={item.label}
-                  >
-                    <Link to={item.path}>
-                      <item.icon />
-                      <span>{item.label}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {user && (
+          <SidebarGroup>
+            <SidebarGroupLabel>{t('nav.main_menu')}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {filteredNavItems.map((item) => (
+                  <SidebarMenuItem key={item.path}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={location.pathname.startsWith(item.path)}
+                      tooltip={item.label}
+                    >
+                      <Link to={item.path}>
+                        <item.icon />
+                        <span>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
 
-        {filteredAdminItems.length > 0 && (
+        {user && filteredAdminItems.length > 0 && (
           <SidebarGroup>
             <SidebarGroupLabel>{t('nav.admin')}</SidebarGroupLabel>
             <SidebarGroupContent>
@@ -147,7 +149,7 @@ export function AppSidebar() {
           </SidebarGroup>
         )}
 
-        {recentOrders.length > 0 && can('orders.view') && (
+        {user && recentOrders.length > 0 && can('orders.view') && (
           <SidebarGroup>
             <SidebarGroupLabel>{t('nav.quick_access')}</SidebarGroupLabel>
             <SidebarGroupContent>

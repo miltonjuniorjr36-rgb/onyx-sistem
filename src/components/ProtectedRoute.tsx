@@ -1,7 +1,8 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
-import { Loader2 } from 'lucide-react'
+import { Loader2, AlertTriangle } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { Button } from '@/components/ui/button'
 
 interface ProtectedRouteProps {
   requiredPermission?: string
@@ -10,33 +11,60 @@ interface ProtectedRouteProps {
 export default function ProtectedRoute({
   requiredPermission,
 }: ProtectedRouteProps) {
-  const { user, isLoading, can } = useAuth()
+  const { user, isLoading, can, error, refreshProfile } = useAuth()
   const location = useLocation()
   const [showLoading, setShowLoading] = useState(true)
 
-  // Use a small delay/effect to prevent flash of content or immediate redirect if loading is super fast
-  // or to ensure we don't get stuck in loading state forever if something weird happens
   useEffect(() => {
     if (!isLoading) {
       setShowLoading(false)
     }
   }, [isLoading])
 
-  // Safety timeout to prevent infinite loading screen
+  // Safety timeout to prevent infinite loading
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowLoading(false)
-    }, 10000) // 10 seconds timeout
+    }, 8000)
     return () => clearTimeout(timer)
   }, [])
 
   if (isLoading || showLoading) {
     return (
-      <div className="h-screen w-full flex flex-col items-center justify-center bg-background">
-        <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
+      <div className="h-screen w-full flex flex-col items-center justify-center bg-background space-y-4">
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
         <p className="text-muted-foreground animate-pulse">
-          Loading application...
+          Loading Application Data...
         </p>
+      </div>
+    )
+  }
+
+  // Handle Auth Error (e.g. Profile fetch failed)
+  if (error && !user) {
+    // If we have an error and no user, likely session issue or network, redirect to login might be best,
+    // but if we have a session token but profile fetch failed:
+    return <Navigate to="/login" state={{ from: location }} replace />
+  }
+
+  if (error && user) {
+    return (
+      <div className="h-screen w-full flex flex-col items-center justify-center gap-4 bg-background p-4 text-center">
+        <div className="rounded-full bg-destructive/10 p-4">
+          <AlertTriangle className="h-8 w-8 text-destructive" />
+        </div>
+        <h1 className="text-2xl font-bold text-foreground">
+          Failed to load profile
+        </h1>
+        <p className="text-muted-foreground max-w-md">
+          We encountered an issue loading your user profile and permissions.
+        </p>
+        <Button onClick={() => window.location.reload()} variant="outline">
+          Reload Page
+        </Button>
+        <Button onClick={refreshProfile} variant="default">
+          Try Again
+        </Button>
       </div>
     )
   }
@@ -47,7 +75,7 @@ export default function ProtectedRoute({
 
   if (requiredPermission && !can(requiredPermission)) {
     return (
-      <div className="h-screen w-full flex flex-col items-center justify-center gap-4 bg-background p-4 text-center">
+      <div className="h-screen w-full flex flex-col items-center justify-center gap-4 bg-background p-4 text-center animate-in fade-in zoom-in-95 duration-300">
         <div className="rounded-full bg-destructive/10 p-4">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -70,9 +98,9 @@ export default function ProtectedRoute({
           You do not have permission to view this page. Please contact your
           administrator if you believe this is an error.
         </p>
-        <a href="/" className="text-primary hover:underline font-medium">
-          Return to Dashboard
-        </a>
+        <Button asChild variant="link">
+          <a href="/">Return to Dashboard</a>
+        </Button>
       </div>
     )
   }

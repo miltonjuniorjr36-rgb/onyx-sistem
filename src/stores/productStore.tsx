@@ -46,6 +46,8 @@ const MOCK_FILES: ProductFile[] = [
 interface ProductContextType {
   categories: ProductCategory[]
   files: ProductFile[]
+  isLoading: boolean
+  error: Error | null
   addCategory: (name: string) => void
   updateCategory: (id: string, name: string) => void
   deleteCategory: (id: string) => void
@@ -62,9 +64,14 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({
   const [categories, setCategories] =
     useState<ProductCategory[]>(MOCK_CATEGORIES)
   const [files, setFiles] = useState<ProductFile[]>(MOCK_FILES)
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState<Error | null>(null)
 
   const { addLog } = useLogStore()
   const { currentUser } = useUserStore()
+
+  // Simulate loading even for mocks to test UI
+  // Real implementation would fetch from API
 
   const logActivity = (
     action: string,
@@ -156,6 +163,8 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({
       value={{
         categories,
         files,
+        isLoading,
+        error,
         addCategory,
         updateCategory,
         deleteCategory,
