@@ -19431,6 +19431,13 @@ var Receipt = createLucideIcon("receipt", [
 		key: "1jc1ny"
 	}]
 ]);
+var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
+	d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
+	key: "1357e3"
+}], ["path", {
+	d: "M3 3v5h5",
+	key: "1xhq8a"
+}]]);
 var Scale = createLucideIcon("scale", [
 	["path", {
 		d: "M12 3v18",
@@ -53577,8 +53584,8 @@ function OrderReportTable({ data }) {
 function OrderReports() {
 	const { orders } = orderStore_default();
 	const { expenses } = useExpenseStore();
-	const { t: t$1, locale } = useLanguage();
-	const [mode, setMode] = (0, import_react.useState)("month");
+	const { t: t$1 } = useLanguage();
+	const [mode, setMode] = (0, import_react.useState)("all");
 	const [dateRange, setDateRange] = (0, import_react.useState)({
 		from: startOfMonth(/* @__PURE__ */ new Date()),
 		to: endOfMonth(/* @__PURE__ */ new Date())
@@ -53602,32 +53609,26 @@ function OrderReports() {
 		"December"
 	];
 	const processedData = (0, import_react.useMemo)(() => {
-		let rangeStart;
-		let rangeEnd;
-		if (mode === "month") {
+		let interval = null;
+		if (mode === "year") {
+			const y = parseInt(selectedYear);
+			interval = {
+				start: startOfYear(new Date(y, 0)),
+				end: endOfYear(new Date(y, 0))
+			};
+		} else if (mode === "month") {
 			const y = parseInt(selectedYear);
 			const m$1 = parseInt(selectedMonth);
-			rangeStart = startOfMonth(new Date(y, m$1));
-			rangeEnd = endOfMonth(new Date(y, m$1));
-		} else {
-			if (!dateRange?.from) return {
-				stats: {
-					count: 0,
-					moneyIn: 0,
-					costs: 0,
-					profit: 0,
-					expenses: 0,
-					netResult: 0
-				},
-				items: []
+			interval = {
+				start: startOfMonth(new Date(y, m$1)),
+				end: endOfMonth(new Date(y, m$1))
 			};
-			rangeStart = startOfDay(dateRange.from);
-			rangeEnd = endOfDay(dateRange.to || dateRange.from);
+		} else if (mode === "range") {
+			if (dateRange?.from) interval = {
+				start: startOfDay(dateRange.from),
+				end: endOfDay(dateRange.to || dateRange.from)
+			};
 		}
-		const interval = {
-			start: rangeStart,
-			end: rangeEnd
-		};
 		let count$3 = 0;
 		let totalMoneyIn = 0;
 		let totalCosts = 0;
@@ -53641,7 +53642,8 @@ function OrderReports() {
 		orders.forEach((order) => {
 			if (!order.order_date) return;
 			const orderDate = parseISO(order.order_date);
-			if (!isValid(orderDate) || !isWithinInterval(orderDate, interval)) return;
+			if (!isValid(orderDate)) return;
+			if (interval && !isWithinInterval(orderDate, interval)) return;
 			count$3++;
 			let moneyInRMB = 0;
 			order.customer_payments.forEach((p$1) => {
@@ -53677,7 +53679,8 @@ function OrderReports() {
 		});
 		let totalExpensesRMB = 0;
 		expenses.forEach((e) => {
-			if (isWithinInterval(new Date(e.date), interval)) totalExpensesRMB += convertToRMB(e.amount, e.currency, e.exchange_rate);
+			const expenseDate = new Date(e.date);
+			if (!interval || isWithinInterval(expenseDate, interval)) totalExpensesRMB += convertToRMB(e.amount, e.currency, e.exchange_rate);
 		});
 		const totalOrderProfit = totalMoneyIn - totalCosts;
 		const netResult = totalOrderProfit - totalExpensesRMB;
@@ -53734,6 +53737,15 @@ function OrderReports() {
 		link.click();
 		document.body.removeChild(link);
 	};
+	const handleReset = () => {
+		setMode("all");
+		setDateRange({
+			from: startOfMonth(/* @__PURE__ */ new Date()),
+			to: endOfMonth(/* @__PURE__ */ new Date())
+		});
+		setSelectedMonth((/* @__PURE__ */ new Date()).getMonth().toString());
+		setSelectedYear((/* @__PURE__ */ new Date()).getFullYear().toString());
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8 animate-in fade-in duration-500 pb-10",
 		children: [
@@ -53757,97 +53769,137 @@ function OrderReports() {
 					className: "bg-white p-4 border rounded-lg shadow-sm flex flex-col md:flex-row gap-6 items-end md:items-center",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "w-full md:w-auto flex flex-col gap-2",
+							className: "w-full md:w-[200px] flex flex-col gap-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 								className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
-								children: "Period Mode"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-2 bg-slate-100 p-1 rounded-md",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-									variant: mode === "month" ? "default" : "ghost",
-									size: "sm",
-									onClick: () => setMode("month"),
-									className: "flex-1",
-									children: "Month / Year"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-									variant: mode === "range" ? "default" : "ghost",
-									size: "sm",
-									onClick: () => setMode("range"),
-									className: "flex-1",
-									children: "Date Range"
-								})]
+								children: "Filter View"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+								value: mode,
+								onValueChange: (v) => setMode(v),
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+										value: "all",
+										children: "All Time"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+										value: "year",
+										children: "By Year"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+										value: "month",
+										children: "By Month & Year"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+										value: "range",
+										children: "Custom Range"
+									})
+								] })]
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Separator, {
 							orientation: "vertical",
 							className: "hidden md:block h-10"
 						}),
-						mode === "month" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex gap-4 w-full md:w-auto",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-col gap-2 w-full md:w-[180px]",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-									className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
-									children: "Month"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
-									value: selectedMonth,
-									onValueChange: setSelectedMonth,
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: months.map((m$1, i$2) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-										value: i$2.toString(),
-										children: m$1
-									}, i$2)) })]
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-col gap-2 w-full md:w-[120px]",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-									className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
-									children: "Year"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
-									value: selectedYear,
-									onValueChange: setSelectedYear,
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: years.map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-										value: y.toString(),
-										children: y
-									}, y)) })]
-								})]
-							})]
-						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-col gap-2 w-full md:w-auto flex-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
-								children: "Select Range"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popover, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverTrigger, {
-								asChild: true,
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-									id: "date",
-									variant: "outline",
-									className: cn("w-full md:w-[300px] justify-start text-left font-normal", !dateRange && "text-muted-foreground"),
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "mr-2 h-4 w-4" }), dateRange?.from ? dateRange.to ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-										format(dateRange.from, "LLL dd, y"),
-										" -",
-										" ",
-										format(dateRange.to, "LLL dd, y")
-									] }) : format(dateRange.from, "LLL dd, y") : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Pick a date range" })]
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex-1 flex flex-col md:flex-row gap-4 w-full items-end md:items-center",
+							children: [
+								mode === "year" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex flex-col gap-2 w-full md:w-[150px]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
+										children: "Select Year"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+										value: selectedYear,
+										onValueChange: setSelectedYear,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: years.map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: y.toString(),
+											children: y
+										}, y)) })]
+									})]
+								}),
+								mode === "month" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex gap-4 w-full md:w-auto",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-col gap-2 w-full md:w-[180px]",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
+											children: "Select Month"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+											value: selectedMonth,
+											onValueChange: setSelectedMonth,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: months.map((m$1, i$2) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+												value: i$2.toString(),
+												children: m$1
+											}, i$2)) })]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-col gap-2 w-full md:w-[120px]",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
+											children: "Select Year"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+											value: selectedYear,
+											onValueChange: setSelectedYear,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: years.map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+												value: y.toString(),
+												children: y
+											}, y)) })]
+										})]
+									})]
+								}),
+								mode === "range" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex flex-col gap-2 w-full md:w-auto flex-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
+										children: "Select Date Range"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popover, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverTrigger, {
+										asChild: true,
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+											id: "date",
+											variant: "outline",
+											className: cn("w-full md:w-[300px] justify-start text-left font-normal", !dateRange && "text-muted-foreground"),
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "mr-2 h-4 w-4" }), dateRange?.from ? dateRange.to ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+												format(dateRange.from, "LLL dd, y"),
+												" -",
+												" ",
+												format(dateRange.to, "LLL dd, y")
+											] }) : format(dateRange.from, "LLL dd, y") : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Pick a date range" })]
+										})
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContent, {
+										className: "w-auto p-0",
+										align: "start",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar$1, {
+											initialFocus: true,
+											mode: "range",
+											defaultMonth: dateRange?.from,
+											selected: dateRange,
+											onSelect: setDateRange,
+											numberOfMonths: 2
+										})
+									})] })]
+								}),
+								mode === "all" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "flex items-center text-sm text-slate-500 italic h-10",
+									children: "Showing cumulative data for all time."
 								})
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContent, {
-								className: "w-auto p-0",
-								align: "start",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar$1, {
-									initialFocus: true,
-									mode: "range",
-									defaultMonth: dateRange?.from,
-									selected: dateRange,
-									onSelect: setDateRange,
-									numberOfMonths: 2
-								})
-							})] })]
+							]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "hidden md:flex flex-1 justify-end items-center",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-2 text-sm text-slate-500",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Filtering by ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Date" })] })]
-							})
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex justify-end items-center gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "hidden xl:flex items-center gap-2 text-sm text-slate-500",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+									"Filtering by",
+									" ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: mode === "all" ? "All Time" : "Date" })
+								] })]
+							}), mode !== "all" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+								variant: "ghost",
+								size: "sm",
+								onClick: handleReset,
+								className: "text-muted-foreground hover:text-foreground",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4 mr-2" }), "Reset Filters"]
+							})]
 						})
 					]
 				})]
@@ -57767,4 +57819,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-1vGa3Btv.js.map
+//# sourceMappingURL=index-2I6Iq3js.js.map

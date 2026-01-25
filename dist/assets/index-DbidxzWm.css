@@ -3461,6 +3461,9 @@ section[aria-label='Notifications alt+T'] {
   .md\:w-\[120px\]{
     width: 120px;
   }
+  .md\:w-\[150px\]{
+    width: 150px;
+  }
   .md\:w-\[160px\]{
     width: 160px;
   }
@@ -3567,6 +3570,9 @@ section[aria-label='Notifications alt+T'] {
   }
 }
 @media (min-width: 1280px){
+  .xl\:flex{
+    display: flex;
+  }
   .xl\:grid-cols-6{
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }

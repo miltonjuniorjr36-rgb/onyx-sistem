@@ -57,6 +57,48 @@ export type Database = {
         }
         Relationships: []
       }
+      company_expenses: {
+        Row: {
+          amount: number
+          attachment_name: string | null
+          attachment_url: string | null
+          category: string
+          created_at: string
+          currency: string
+          date: string
+          description: string | null
+          exchange_rate: number | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          amount?: number
+          attachment_name?: string | null
+          attachment_url?: string | null
+          category: string
+          created_at?: string
+          currency: string
+          date: string
+          description?: string | null
+          exchange_rate?: number | null
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          attachment_name?: string | null
+          attachment_url?: string | null
+          category?: string
+          created_at?: string
+          currency?: string
+          date?: string
+          description?: string | null
+          exchange_rate?: number | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       customer_credits: {
         Row: {
           amount: number
