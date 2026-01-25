@@ -34439,9 +34439,12 @@ const OrderProvider = ({ children }) => {
 			return acc + convertToOrderCurrency(p$1.applied_amount ?? p$1.amount, p$1.currency, order.currency, p$1.exchange_rate || 7.2);
 		}, 0);
 		let newStatus = order.status;
-		if (totalReceived >= order.total_value - .01 && order.total_value > 0) newStatus = "Paid Total";
-		else if (totalReceived > 0) newStatus = "Paid Partial";
-		else if (order.status === "Paid Total" || order.status === "Paid Partial") newStatus = "Awaiting Payment";
+		const tolerance = .01;
+		if (order.total_value > 0) {
+			if (totalReceived >= order.total_value - tolerance) newStatus = "Paid Total";
+			else if (totalReceived > tolerance) newStatus = "Paid Partial";
+			else if (order.status === "Paid Total" || order.status === "Paid Partial") newStatus = "Awaiting Payment";
+		} else if (order.status !== "Cancelled" && order.status !== "Shipped" && order.status !== "Finished") newStatus = "Paid Total";
 		return {
 			...order,
 			status: newStatus
@@ -34471,11 +34474,12 @@ const OrderProvider = ({ children }) => {
 	const updateOrder = async (id, updatedOrder) => {
 		const oldOrder = orders.find((o$1) => o$1.id === id);
 		if (!oldOrder) return;
-		const fullUpdatedOrder = {
+		let fullUpdatedOrder = {
 			...oldOrder,
 			...updatedOrder
 		};
 		if (updatedOrder.total_value !== void 0 && updatedOrder.total_value !== oldOrder.total_value) fullUpdatedOrder.customer_payments = await reconcilePayments(fullUpdatedOrder, fullUpdatedOrder.customer_payments);
+		if (updatedOrder.total_value !== void 0 || updatedOrder.currency !== void 0 || updatedOrder.customer_payments) fullUpdatedOrder = refreshOrderStatus(fullUpdatedOrder);
 		const changes = calculateDiff(oldOrder, fullUpdatedOrder);
 		await persistOrderUpdate(fullUpdatedOrder, {
 			action: "Edit",
@@ -39299,6 +39303,9 @@ function OrdersTable({ orders }) {
 	const { t: t$1 } = useLanguage();
 	const navigate = useNavigate();
 	const translateStatus = (status) => {
+		if (status === "Paid Total") return t$1("status.paid") || "Paid";
+		if (status === "Paid Partial") return t$1("status.partially_paid") || "Partially Paid";
+		if (status === "Awaiting Payment") return t$1("status.pending_payment") || "Pending Payment";
 		return t$1(`status.${status.toLowerCase().replace(/ /g, "_")}`);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -57030,4 +57037,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-B1Qfa57t.js.map
+//# sourceMappingURL=index-D_59iEz3.js.map

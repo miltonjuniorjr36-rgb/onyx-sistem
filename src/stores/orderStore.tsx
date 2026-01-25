@@ -259,15 +259,31 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     }, 0)
 
     let newStatus = order.status
-    if (totalReceived >= order.total_value - 0.01 && order.total_value > 0) {
-      newStatus = 'Paid Total'
-    } else if (totalReceived > 0) {
-      newStatus = 'Paid Partial'
+    const tolerance = 0.01
+
+    if (order.total_value > 0) {
+      if (totalReceived >= order.total_value - tolerance) {
+        newStatus = 'Paid Total'
+      } else if (totalReceived > tolerance) {
+        newStatus = 'Paid Partial'
+      } else {
+        // Only revert to Awaiting Payment if it was previously a financial status
+        // allowing 'In Production' etc to persist if set manually before payment
+        if (order.status === 'Paid Total' || order.status === 'Paid Partial') {
+          newStatus = 'Awaiting Payment'
+        }
+      }
     } else {
-      if (order.status === 'Paid Total' || order.status === 'Paid Partial') {
-        newStatus = 'Awaiting Payment'
+      // Special case for zero value orders, if not cancelled/shipped, consider Paid
+      if (
+        order.status !== 'Cancelled' &&
+        order.status !== 'Shipped' &&
+        order.status !== 'Finished'
+      ) {
+        newStatus = 'Paid Total'
       }
     }
+
     return { ...order, status: newStatus }
   }
 
@@ -319,7 +335,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
     const oldOrder = orders.find((o) => o.id === id)
     if (!oldOrder) return
 
-    const fullUpdatedOrder = { ...oldOrder, ...updatedOrder }
+    let fullUpdatedOrder = { ...oldOrder, ...updatedOrder }
 
     // If total_value changed, we might need to reconcile payments
     if (
@@ -330,6 +346,15 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({
         fullUpdatedOrder,
         fullUpdatedOrder.customer_payments,
       )
+    }
+
+    // Always refresh status if financial fields are updated
+    if (
+      updatedOrder.total_value !== undefined ||
+      updatedOrder.currency !== undefined ||
+      updatedOrder.customer_payments
+    ) {
+      fullUpdatedOrder = refreshOrderStatus(fullUpdatedOrder)
     }
 
     const changes = calculateDiff(oldOrder, fullUpdatedOrder)

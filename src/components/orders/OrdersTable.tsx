@@ -21,6 +21,14 @@ export function OrdersTable({ orders }: OrdersTableProps) {
   const navigate = useNavigate()
 
   const translateStatus = (status: string) => {
+    // Override specific status labels if needed to match User Story requirements
+    // if the translation file hasn't been updated yet
+    if (status === 'Paid Total') return t('status.paid') || 'Paid'
+    if (status === 'Paid Partial')
+      return t('status.partially_paid') || 'Partially Paid'
+    if (status === 'Awaiting Payment')
+      return t('status.pending_payment') || 'Pending Payment'
+
     const key = `status.${status.toLowerCase().replace(/ /g, '_')}`
     return t(key)
   }
