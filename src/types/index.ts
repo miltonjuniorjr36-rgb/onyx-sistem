@@ -81,6 +81,8 @@ export interface Customer {
   company_name?: string
   notes?: string
   created_at: string
+  consignee?: string
+  notify_party?: string
 }
 
 export interface CustomerCredit {
@@ -199,4 +201,51 @@ export interface CompanyExpense {
   attachment_name?: string
   created_at: string
   updated_at: string
+}
+
+// ---- Invoice Module ----
+export interface InvoiceItem {
+  id: string
+  description: string
+  qty: number
+  unit_price_usd: number
+  unit_price_rmb: number
+}
+
+export interface Invoice {
+  id: string
+  invoice_no: string
+  order_id?: string
+  customer_id?: string
+  customer_name?: string
+  date: string
+  items: InvoiceItem[]
+  commission_pct: number
+  inland_cost_rmb: number
+  inland_cost_usd: number
+  total_rmb: number
+  total_usd: number
+  notes?: string
+  attachment?: InvoiceAttachment
+  created_at?: string
+  updated_at?: string
+}
+
+// ---- Wallet Module ----
+export type SupportedCurrency = 'USD' | 'RMB' | 'EUR' | 'GBP'
+
+export interface WalletDeposit {
+  id: string
+  customer_id: string
+  date: string
+  original_amount: number
+  original_currency: SupportedCurrency
+  exchange_rate: number
+  final_amount: number
+  final_currency: Currency
+  payment_method?: string
+  reference?: string
+  notes?: string
+  attachment?: InvoiceAttachment
+  created_at?: string
 }

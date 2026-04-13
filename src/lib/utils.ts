@@ -91,3 +91,16 @@ export function convertAmount(
     return amount * (exchangeRate || 7.2)
   return amount
 }
+
+/**
+ * Converts any amount to RMB using the provided exchange rate.
+ * If currency is already RMB, returns amount unchanged.
+ */
+export function convertToRMB(
+  amount: number,
+  currency: string,
+  exchangeRate: number = 7.2
+): number {
+  if (currency === 'RMB') return amount
+  return amount * (exchangeRate || 7.2)
+}
