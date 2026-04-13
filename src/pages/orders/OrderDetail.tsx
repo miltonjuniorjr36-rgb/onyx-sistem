@@ -1,5 +1,6 @@
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import useOrderStore from '@/stores/orderStore'
+import { useInvoiceStore } from '@/stores/invoiceStore'
 import { useAuth } from '@/contexts/AuthContext'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -24,6 +25,7 @@ import { OrderPaymentModal } from '@/components/orders/OrderPaymentModal'
 export default function OrderDetail() {
   const { customer_invoice } = useParams<{ customer_invoice: string }>()
   const { orders, deleteOrder } = useOrderStore()
+  const { invoices } = useInvoiceStore()
   const { can } = useAuth()
   const { t } = useLanguage()
   const navigate = useNavigate()
@@ -342,6 +344,26 @@ export default function OrderDetail() {
         isOpen={isPaymentModalOpen}
         onClose={() => setIsPaymentModalOpen(false)}
       />
+
+      {/* Linked Invoices */}
+      {(() => {
+        const linked = invoices.filter((i) => i.order_id === order.id)
+        if (linked.length === 0) return null
+        return (
+          <section className="mt-6 border rounded-lg p-4 bg-card">
+            <h3 className="text-sm font-semibold mb-3">Linked Invoices</h3>
+            <div className="flex flex-wrap gap-2">
+              {linked.map((inv) => (
+                <Link key={inv.id} to={`/invoices/${inv.id}`}>
+                  <Badge variant="outline" className="cursor-pointer hover:bg-primary/10 font-mono text-sm px-3 py-1">
+                    {inv.invoice_no}
+                  </Badge>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )
+      })()}
     </div>
   )
 }

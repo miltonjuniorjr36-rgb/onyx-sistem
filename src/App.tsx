@@ -18,6 +18,10 @@ import CustomerDetail from './pages/customers/CustomerDetail'
 import CustomerReports from './pages/customers/CustomerReports'
 import ExpensesList from './pages/expenses/ExpensesList'
 import ExpenseForm from './pages/expenses/ExpenseForm'
+import InvoiceList from './pages/invoices/InvoiceList'
+import InvoiceForm from './pages/invoices/InvoiceForm'
+import InvoiceDetail from './pages/invoices/InvoiceDetail'
+import FinancialReports from './pages/reports/FinancialReports'
 import Login from './pages/auth/Login'
 import ForgotPassword from './pages/auth/ForgotPassword'
 import ResetPassword from './pages/auth/ResetPassword'
@@ -206,6 +210,60 @@ const App = () => (
                       <ProtectedRoute requiredPermission="products.view">
                         <ErrorBoundary>
                           <CategoryDetail />
+                        </ErrorBoundary>
+                      </ProtectedRoute>
+                    }
+                  />
+
+                  {/* Invoice Routes */}
+                  <Route
+                    path="/invoices"
+                    element={
+                      <ProtectedRoute requiredPermission="invoices.view">
+                        <ErrorBoundary>
+                          <InvoiceList />
+                        </ErrorBoundary>
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/invoices/new"
+                    element={
+                      <ProtectedRoute requiredPermission="invoices.create">
+                        <ErrorBoundary>
+                          <InvoiceForm />
+                        </ErrorBoundary>
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/invoices/:id"
+                    element={
+                      <ProtectedRoute requiredPermission="invoices.view">
+                        <ErrorBoundary>
+                          <InvoiceDetail />
+                        </ErrorBoundary>
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/invoices/:id/edit"
+                    element={
+                      <ProtectedRoute requiredPermission="invoices.edit">
+                        <ErrorBoundary>
+                          <InvoiceForm />
+                        </ErrorBoundary>
+                      </ProtectedRoute>
+                    }
+                  />
+
+                  {/* Financial Reports */}
+                  <Route
+                    path="/reports/financial"
+                    element={
+                      <ProtectedRoute requiredPermission="reports.financial">
+                        <ErrorBoundary>
+                          <FinancialReports />
                         </ErrorBoundary>
                       </ProtectedRoute>
                     }

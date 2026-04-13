@@ -19,6 +19,7 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import { CustomerCreditsSection } from '@/components/customers/CustomerCreditsSection'
 import { CustomerLedger } from '@/components/customers/CustomerLedger'
 import { CustomerFinancialOverview } from '@/components/customers/CustomerFinancialOverview'
+import { CustomerWallet } from '@/components/customers/CustomerWallet'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { cn } from '@/lib/utils'
 
@@ -207,7 +208,8 @@ export default function CustomerDetail() {
             {t('customers.order_history')}
           </TabsTrigger>
           <TabsTrigger value="credits">Credits / Deposits</TabsTrigger>
-          <TabsTrigger value="ledger">Wallet Ledger</TabsTrigger>
+          <TabsTrigger value="ledger">Ledger</TabsTrigger>
+          <TabsTrigger value="wallet">Wallet</TabsTrigger>
         </TabsList>
 
         <TabsContent value="orders">
@@ -361,6 +363,10 @@ export default function CustomerDetail() {
 
         <TabsContent value="ledger">
           <CustomerLedger customerId={customer.id} />
+        </TabsContent>
+
+        <TabsContent value="wallet">
+          <CustomerWallet customerId={customer.id} />
         </TabsContent>
       </Tabs>
     </div>

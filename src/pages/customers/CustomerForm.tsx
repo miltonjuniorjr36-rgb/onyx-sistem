@@ -41,6 +41,8 @@ export default function CustomerForm() {
     phone: z.string().optional(),
     email: z.string().email().optional().or(z.literal('')),
     company_name: z.string().optional(),
+    consignee: z.string().optional(),
+    notify_party: z.string().optional(),
     notes: z.string().optional(),
   })
 
@@ -52,6 +54,8 @@ export default function CustomerForm() {
       phone: '',
       email: '',
       company_name: '',
+      consignee: '',
+      notify_party: '',
       notes: '',
     },
   })
@@ -64,6 +68,8 @@ export default function CustomerForm() {
         phone: existingCustomer.phone || '',
         email: existingCustomer.email || '',
         company_name: existingCustomer.company_name || '',
+        consignee: existingCustomer.consignee || '',
+        notify_party: existingCustomer.notify_party || '',
         notes: existingCustomer.notes || '',
       })
     }
@@ -173,6 +179,35 @@ export default function CustomerForm() {
                       <FormLabel>{t('customers.phone')}</FormLabel>
                       <FormControl>
                         <Input placeholder="+1 234 567 890" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="consignee"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Consignee</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Consignee name / address" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="notify_party"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Notify Party</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Notify party name / address" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

@@ -22,6 +22,8 @@ import {
   Briefcase,
   Receipt,
   LogOut,
+  FileText,
+  TrendingUp,
 } from 'lucide-react'
 import useOrderStore from '@/stores/orderStore'
 import { useAuth } from '@/contexts/AuthContext'
@@ -66,6 +68,18 @@ export function AppSidebar() {
       icon: Package,
       path: '/products',
       permission: 'products.view',
+    },
+    {
+      label: 'Invoices',
+      icon: FileText,
+      path: '/invoices',
+      permission: 'invoices.view',
+    },
+    {
+      label: 'Financial Report',
+      icon: TrendingUp,
+      path: '/reports/financial',
+      permission: 'reports.financial',
     },
   ]
 
