@@ -1,3 +1,18 @@
+> # ⛔ ARQUIVO — SISTEMA PAUSADO. NÃO É O SISTEMA DESTE REPOSITÓRIO.
+>
+> **Este documento descreve o `onyx-prod` (`ywabekbexcxhkcvmpdme`) — a plataforma de
+> importação China→Brasil. O Milton PAUSOU esse sistema em 20/08/2026 e não vai
+> dar continuidade nele.**
+>
+> **O sistema deste repositório é OUTRO: o ONYX System / ONYX SCM
+> (`ovbormkocovunjqboiey`). Para trabalhar nele, leia o `CLAUDE.md` na raiz.**
+>
+> Este arquivo fica guardado só para consulta, caso um dia o `onyx-prod` volte.
+> Nada aqui vale para o ONYX System — nem o esquema, nem as regras, nem a conta
+> de imposto. Não use este documento como referência para escrever código aqui.
+
+---
+
 # CLAUDE.md — ONYX (importação) · Supabase `onyx-prod`
 
 > Este arquivo é lido automaticamente no início de toda sessão. Ele existe para o Milton
