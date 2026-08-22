@@ -1,0 +1,56 @@
+{
+  "_comentario": "Estado do pedido PRI-2603 (orders.id da840b38-91f6-458e-a480-c162efb0c265) ANTES da aplicacao da packing list final e da criacao do PRI-2604, em 22/08/2026.",
+  "id": "da840b38-91f6-458e-a480-c162efb0c265",
+  "internal_id": "005",
+  "invoice_no": "PRI-2603",
+  "customer_id": "f96757ac-536c-4c51-b7eb-0edd4832a855",
+  "customer_name": "PRISMATIC",
+  "order_date": "2026-03-24",
+  "total_value": 186345.94,
+  "currency": "RMB",
+  "status": "Pending Customer Payment",
+  "operational_status": "Ready to Ship",
+  "workflow_status": "CANCELLED",
+  "exporter": "RCW",
+  "incoterm": "FOB",
+  "fob_cost": 6000,
+  "fob_currency": "RMB",
+  "commission_rate": 5.00,
+  "advance_percentage": 30.00,
+  "inland_cost_rmb": 0.00,
+  "bank_account_id": "f3baee43-4b76-4811-8adb-a929930fc64f",
+  "origin_invoice_id": "84491f0e-13d6-413d-ad23-0b13e1bc81da",
+  "split_from": null,
+  "total_cartons": 575,
+  "total_cbm": 68.13,
+  "total_gross_weight_kg": 10900.00,
+  "total_paid_by_customer": 0,
+  "total_paid_to_suppliers": 0,
+  "total_extra_costs": 0,
+  "profit": 0,
+  "notes": "",
+  "shipping_info": {},
+  "documents": [],
+  "customer_payments": [],
+  "items": [
+    {"id": "wpb9eb", "qty": 10000, "unit": "pcs", "model": "PR-2040", "hs_code": "", "item_no": "1", "carton_cbm": 0.066, "unit_price": 6.4, "description": "Antena interna com base magnética e cabo de 5m", "carton_weight_kg": 12.5, "units_per_carton": 50},
+    {"id": "jod5j8", "qty": 1575, "unit": "pcs", "model": "PR-2095", "hs_code": "", "item_no": "2", "carton_cbm": 0.107, "unit_price": 30.25, "description": "Varal vertical de chão com múltiplos níveis (dobrável)", "carton_weight_kg": 24, "units_per_carton": 9},
+    {"id": "jut7w1", "qty": 2000, "unit": "pcs", "model": "PR-2096", "hs_code": "", "item_no": "3", "carton_cbm": 0.181, "unit_price": 32.2, "description": "Varal de chão dobrável tipo asa", "carton_weight_kg": 21, "units_per_carton": 10}
+  ],
+  "extra_costs": [
+    {"id": "7cmjkt", "date": "2026-05-01", "label": "frete", "amount": 1500, "currency": "RMB"}
+  ],
+  "suppliers": [
+    {"id": "8qy2b9", "name": "ANTENA FACTORY", "status": "Paid", "currency": "RMB", "invoice_no": "", "total_payable": 60000, "extra_costs": [],
+     "payments": [{"id": "l7s1no", "date": "2026-05-18", "note": "", "amount": 60000, "currency": "RMB"}]},
+    {"id": "qbhzfm", "name": "CLOTHES RACK FACTORY", "status": "Paid", "currency": "RMB", "invoice_no": "", "total_payable": 102478.75, "extra_costs": [],
+     "payments": [{"id": "30lygx", "date": "2026-05-18", "note": "", "amount": 102478.75, "currency": "RMB"}]}
+  ],
+  "invoice_attachment": {
+    "url": "https://ovbormkocovunjqboiey.supabase.co/storage/v1/object/public/attachments/invoice_PR-2603_1774324392141.pdf",
+    "name": "Invoice_PR-2603.pdf",
+    "type": "application/pdf"
+  },
+  "created_at": "2026-03-24T03:53:16.249285+00:00",
+  "updated_at": "2026-03-24T03:53:16.249285+00:00"
+}
