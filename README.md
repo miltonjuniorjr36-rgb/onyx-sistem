@@ -1,3 +1,20 @@
+> # ⛔ REPOSITÓRIO DESATIVADO — 22/08/2026
+>
+> Este app **não é o sistema da ONYX**. Ele nasceu no Skip ("Replicar Planilha
+> Pedido"), antes do ONYX SCM, e ficou apontando para o **mesmo banco de dados**
+> do sistema atual — com poder de criar, alterar e **apagar** pedidos reais por
+> telas que desconhecem itens, caixas, CBM, NCM, contêiner e documentos.
+>
+> **O sistema da ONYX é o `miltonjuniorjr36-rgb/onyx-scm`** (onyx-scm.vercel.app).
+>
+> O desligamento tem três camadas: `.env` sem credenciais,
+> `src/lib/supabase/client.ts` derrubando qualquer chamada ao banco, e
+> `src/main.tsx` mostrando um aviso no lugar do app. O código original continua
+> no histórico do git, intacto.
+>
+> Se este endereço ainda estiver publicado em algum lugar (Vercel, Netlify ou o
+> próprio Skip), **remova a publicação lá também** — daqui não dá para fazer isso.
+
 # Projeto Criado com o Skip
 
 Este projeto foi criado de ponta a ponta com o [Skip](https://goskip.dev).

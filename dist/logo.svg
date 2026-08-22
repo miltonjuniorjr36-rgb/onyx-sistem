@@ -1,6 +1,0 @@
-<svg width="180" height="48" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M24 8L38 15.5V32.5L24 40L10 32.5V15.5L24 8Z" fill="#D31133"/>
-  <path d="M24 14L32 18.5V29.5L24 34L16 29.5V18.5L24 14Z" fill="white" fill-opacity="0.2"/>
-  <text x="50" y="32" fill="#0F172A" font-family="Arial, sans-serif" font-weight="bold" font-size="24" letter-spacing="1">ONYX</text>
-  <text x="125" y="32" fill="#64748B" font-family="Arial, sans-serif" font-size="12" letter-spacing="0.5">SCM</text>
-</svg>
